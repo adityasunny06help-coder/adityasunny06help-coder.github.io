@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://adityasunny06.cv/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://adityasunny06.cv/blog.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/pine-labs-idor.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/bseb-certin-disclosure.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/meta-admin-removal.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/shop-apotheke-account-takeover.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/abb-nextjs-auth-bypass.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/napkin-account-takeover.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/dell-order-without-payment.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/viator-session-token-exfiltration.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/linktree-cicd-takeover.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/adamnetworks-host-header-and-key.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/tandoor-advisories.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/microsoft-openvmm-netvsp.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+</urlset>

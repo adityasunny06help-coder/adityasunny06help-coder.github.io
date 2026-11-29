@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adityasunny06.cv/sitemap.xml
