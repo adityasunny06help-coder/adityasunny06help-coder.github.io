@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Security Tools — CVSS Calculator, Recon Generator, JWT Decoder | Aditya Sunny</title>
+<meta name="description" content="Free browser-based security tools by Aditay Kumar (Aditya Sunny): CVSS 3.1 calculator, recon command generator, JWT decoder, Base64/URL encoder, SHA-256 hasher, password generator. 100% private — runs locally.">
+<link rel="canonical" href="https://adityasunny06.cv/tools.html"><meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:title" content="Free Security Tools — Aditya Sunny"><meta property="og:description" content="CVSS calculator, recon generator, JWT decoder & more — free, private, in your browser."><meta property="og:url" content="https://adityasunny06.cv/tools.html">
+<meta name="twitter:card" content="summary"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo">
+<style>:root{--bg:#08080c;--bg2:#0e0e14;--panel:rgba(255,255,255,.035);--panel2:rgba(255,255,255,.06);--line:rgba(255,255,255,.09);--text:#f4f2ec;--muted:#a3a099;--acc:#d9ff3f;--acc2:#7dd3fc;--acc3:#c4b5fd;--radius:20px}
+[data-theme=light]{--bg:#f6f4ee;--bg2:#fff;--panel:rgba(10,10,20,.04);--panel2:rgba(10,10,20,.07);--line:rgba(10,10,20,.12);--text:#131318;--muted:#5c5c66;--acc:#65a30d;--acc2:#0369a1;--acc3:#6d28d9}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;overflow-x:hidden;transition:background .3s,color .3s}
+::selection{background:var(--acc);color:#111}
+a{color:inherit;text-decoration:none}
+.mesh{position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 400px at 15% -5%,rgba(217,255,63,.10),transparent 60%),radial-gradient(900px 500px at 90% 0%,rgba(125,211,252,.10),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(196,181,253,.08),transparent 60%)}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1180px,94vw);background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:-.02em}.logo b{color:var(--acc)}
+.nav-links{display:flex;gap:4px;align-items:center}.nav-links a{padding:8px 13px;border-radius:999px;color:var(--muted);font-size:.92rem}.nav-links a:hover{background:var(--panel2);color:var(--text)}
+.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 13px;cursor:pointer;font-size:.9rem}
+@media(max-width:820px){.nav-links a{display:none}.nav-links a.cta{display:block}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.hero{padding:170px 0 60px;position:relative}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);padding:7px 14px;border-radius:999px;font-size:.85rem;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(74,222,128,.05)}}
+h1.display{font-size:clamp(2.9rem,8vw,6rem);line-height:.98;letter-spacing:-.035em;font-weight:850;margin:26px 0 8px}
+h1.display .grad{background:linear-gradient(92deg,var(--acc),var(--acc2),var(--acc3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1.display .serif{font-family:Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero-sub{color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:700px;margin-top:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{padding:14px 26px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:var(--panel);display:inline-flex;gap:8px;align-items:center;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--acc);color:#101010;border:none}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:18px;margin-top:54px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.idcard{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.idcard .ava{width:74px;height:74px;border-radius:20px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#101010}
+.idcard h3{font-size:1.3rem;margin-top:14px}.idcard p{color:var(--muted);font-size:.94rem}
+.term{background:#0a0a0e;color:#e8e8e8;border:1px solid var(--line);border-radius:var(--radius);padding:22px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;white-space:pre-wrap;overflow-x:auto}
+[data-theme=light] .term{background:#121218}
+.term .d{color:#8b8b93}.term .a{color:#d9ff3f}.term .b{color:#7dd3fc}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.stat .num{font-size:2.3rem;font-weight:850;letter-spacing:-.03em}
+.stat .lbl{color:var(--muted);font-size:.9rem}
+section{padding:88px 0 10px}
+.eyebrow{font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);font-size:.8rem;margin-bottom:16px}
+h2.big{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;letter-spacing:-.03em;font-weight:820;max-width:820px}
+h2.big .serif{font-family:Georgia,serif;font-style:italic;font-weight:400}
+.lead{color:var(--muted);margin-top:14px;max-width:700px;font-size:1.03rem}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin-top:30px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mtrack{display:flex;gap:26px;width:max-content;animation:scroll 36s linear infinite;align-items:center}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.witem{font-family:Georgia,serif;font-size:1.5rem;white-space:nowrap}.wdot{color:var(--acc)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 6px}
+.fbtn{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 16px;border-radius:999px;cursor:pointer;font-size:.9rem}
+.fbtn.on{background:var(--acc);color:#101010;border-color:transparent;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.22s}
+.card:hover{transform:translateY(-4px);background:var(--panel2);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.card h3{font-size:1.08rem;letter-spacing:-.01em;margin:10px 0 5px}.card p{color:var(--muted);font-size:.93rem}
+.card-top{display:flex;justify-content:space-between;gap:8px}
+.chip{font-size:.72rem;font-family:ui-monospace,monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.amt{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
+.chip.kind{margin-top:12px;display:inline-block}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:24px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.step .n{font-family:ui-monospace,monospace;color:var(--acc)}
+.step h3{font-family:Georgia,serif;font-weight:400;font-size:1.55rem;margin:8px 0}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:24px}
+.toolcard{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.toolcard .ic{font-size:1.7rem}.toolcard h3{margin:10px 0 5px}.toolcard p{color:var(--muted);font-size:.92rem}
+.faq{margin-top:22px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:20px 2px}
+.faq summary{cursor:pointer;font-size:1.18rem;font-weight:650}
+.faq p{color:var(--muted);margin-top:9px;max-width:780px}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 1.2s}
+.skill{margin:15px 0}.skill-head{display:flex;justify-content:space-between;font-size:.95rem}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.show{opacity:1;transform:none}
+.cta{text-align:center;padding:100px 0 20px}
+.cta h2{font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:-.03em;line-height:1.02}
+.cta h2 .serif{font-family:Georgia,serif;font-style:italic;font-weight:400}
+footer{color:var(--muted);text-align:center;padding:50px 20px 42px;font-size:.9rem}
+.socials a{display:inline-block;margin:5px;padding:11px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.socials a:hover{color:var(--acc)}
+input,textarea,select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;font:inherit;font-size:.95rem}
+label{font-size:.88rem;color:var(--muted);display:block;margin:12px 0 5px}
+.out{background:#0a0a0e;color:#d9ff3f;border:1px solid var(--line);border-radius:12px;padding:14px;font-family:ui-monospace,monospace;font-size:.85rem;white-space:pre-wrap;word-break:break-all;min-height:52px}
+[data-theme=light] .out{background:#121218}
+.copy{margin-top:10px}
+.sev{font-weight:800;padding:10px 16px;border-radius:12px;text-align:center;margin-top:12px}
+</style></head><body><nav><a class="logo" href="/">aditya<b>sunny</b>.cv</a><div class="nav-links">
+<a href="/#findings">Findings</a><a href="/blog.html">Writeups</a><a href="/tools.html">Tools</a><a href="/#oss">Open Source</a><a href="/#hunter">About</a>
+<button class="iconbtn" id="themeBtn">◐ Theme</button><a class="cta btn solid" style="padding:9px 18px" href="mailto:sr558079@gmail.com">Hire / Contact</a></div></nav><div class="mesh"></div><div class="wrap">
+<header class="hero" style="padding-bottom:20px"><span class="pill"><span class="dot"></span> 100% client-side · nothing you type leaves this device</span>
+<h1 class="display">The hunter's <span class="serif">toolbox.</span></h1>
+<p class="hero-sub">Six tools I actually use, rebuilt for the browser. Free forever, no sign-up.</p></header>
+
+<section id="cvss" class="reveal show"><p class="eyebrow">Tool 01</p><h2 class="big">CVSS 3.1 <span class="serif">Calculator</span></h2>
+<div class="card" style="margin-top:20px">
+<label>Attack Vector</label><select id="av"><option value="0.85">Network (N)</option><option value="0.62">Adjacent (A)</option><option value="0.55">Local (L)</option><option value="0.2">Physical (P)</option></select>
+<label>Attack Complexity</label><select id="ac"><option value="0.77">Low (L)</option><option value="0.44">High (H)</option></select>
+<label>Privileges Required</label><select id="pr"><option value="0.85">None (N)</option><option value="0.62">Low (L)</option><option value="0.27">High (H)</option></select>
+<label>User Interaction</label><select id="ui"><option value="0.85">None (N)</option><option value="0.62">Required (R)</option></select>
+<label>Scope</label><select id="sc"><option value="U">Unchanged (U)</option><option value="C">Changed (C)</option></select>
+<label>Confidentiality</label><select id="cf"><option value="0">None</option><option value="0.22">Low</option><option value="0.56" selected>High</option></select>
+<label>Integrity</label><select id="ig"><option value="0">None</option><option value="0.22">Low</option><option value="0.56" selected>High</option></select>
+<label>Availability</label><select id="avb"><option value="0">None</option><option value="0.22">Low</option><option value="0.56" selected>High</option></select>
+<div class="sev" id="cvssOut" style="background:#7a1f1f;color:#fff">Score: — </div>
+<p style="color:var(--muted);font-size:.88rem;margin-top:8px" id="cvssVec"></p>
+</div></section>
+
+<section id="recon" class="reveal show"><p class="eyebrow">Tool 02</p><h2 class="big">Recon Command <span class="serif">Generator</span></h2>
+<div class="card" style="margin-top:20px"><label>Target domain (only test what you're authorized to test)</label>
+<input id="dom" placeholder="example.com" value="example.com">
+<div class="out" id="reconOut"></div><button class="btn solid copy" data-copy="reconOut">📋 Copy pipeline</button></div></section>
+
+<section id="jwt" class="reveal show"><p class="eyebrow">Tool 03</p><h2 class="big">JWT <span class="serif">Decoder</span></h2>
+<div class="card" style="margin-top:20px"><label>Paste a JWT</label><textarea id="jwtIn" rows="3" placeholder="eyJhbGciOi..."></textarea>
+<div class="out" id="jwtOut">Header and payload will appear here.</div></div></section>
+
+<section id="enc" class="reveal show"><p class="eyebrow">Tool 04</p><h2 class="big">Encoder <span class="serif">Toolkit</span></h2>
+<div class="card" style="margin-top:20px"><label>Input</label><textarea id="encIn" rows="3" placeholder="Type or paste text..."></textarea>
+<div class="btns" style="margin-top:14px">
+<button class="btn" id="b64e">Base64 Encode</button><button class="btn" id="b64d">Base64 Decode</button>
+<button class="btn" id="urle">URL Encode</button><button class="btn" id="urld">URL Decode</button>
+<button class="btn" id="sha">SHA-256 Hash</button></div>
+<div class="out" id="encOut" style="margin-top:14px">Output appears here.</div>
+<button class="btn solid copy" data-copy="encOut">📋 Copy output</button></div></section>
+
+<section id="pass" class="reveal show"><p class="eyebrow">Tool 05</p><h2 class="big">Password &amp; UUID <span class="serif">Generator</span></h2>
+<div class="card" style="margin-top:20px"><label>Password length: <span id="plenVal">20</span></label>
+<input type="range" id="plen" min="8" max="64" value="20" style="padding:0">
+<div class="btns" style="margin-top:12px"><button class="btn solid" id="genPass">🎲 Generate password</button><button class="btn" id="genUuid">Generate UUID</button></div>
+<div class="out" id="passOut" style="margin-top:14px">Click generate.</div>
+<button class="btn solid copy" data-copy="passOut">📋 Copy</button></div></section>
+
+<div class="cta"><h2>Found these useful?<br><span class="serif">Read how they're used in real hunts.</span></h2>
+<div class="btns" style="justify-content:center"><a class="btn solid" href="/blog.html">Read the writeups</a><a class="btn" href="/">Back to homepage</a></div></div>
+<footer>© 2026 Aditay Kumar (Aditya Sunny) · Tools run 100% in your browser · adityasunny06.cv</footer>
+</div>
+<script>
+document.getElementById('themeBtn').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';localStorage.setItem('theme',h.dataset.theme)};
+const sv=localStorage.getItem('theme');if(sv)document.documentElement.dataset.theme=sv;
+const $=id=>document.getElementById(id);
+function cvss(){const AV=+$('av').value,AC=+$('ac').value,PRu=+$('pr').value,UI=+$('ui').value,S=$('sc').value,C=+$('cf').value,I=+$('ig').value,A=+$('avb').value;
+let PR=PRu; if(S==='C'){PR = PRu===0.62?0.68:(PRu===0.27?0.5:0.85)}
+const ISC=1-((1-C)*(1-I)*(1-A)); let isc,exp;
+if(S==='U'){isc=6.42*ISC}else{isc=7.52*(ISC-0.029)-3.25*Math.pow(ISC-0.02,15); if(isc<0)isc=0}
+exp=8.22*AV*AC*PR*UI; let score;
+if(S==='U')score=Math.min(isc+exp,10); else score=Math.min(1.08*(isc+exp),10);
+score=Math.ceil(score*10)/10;
+const sev=score===0?'None':score<4?'Low':score<7?'Medium':score<9?'High':'Critical';
+const col={None:'#555',Low:'#3b82f6',Medium:'#b45309',High:'#c2410c',Critical:'#991b1b'}[sev];
+const o=$('cvssOut');o.style.background=col;o.textContent='Score: '+score.toFixed(1)+' — '+sev;
+$('cvssVec').textContent='Adjust any metric — the score updates live. Base metrics only (CVSS 3.1).';}
+['av','ac','pr','ui','sc','cf','ig','avb'].forEach(i=>$(i).addEventListener('change',cvss));cvss();
+function recon(){const d=($('dom').value||'example.com').replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+$('reconOut').textContent=
+'# 1) Subdomains (passive)\\nsubfinder -d '+d+' -all -silent -o subs.txt\\n\\n'+
+'# 2) Resolve + live hosts\\ndnsx -l subs.txt -silent | httpx -silent -title -status-code -tech-detect -o live.txt\\n\\n'+
+'# 3) Crawl URLs\\nkatana -list live.txt -silent -jc -kf all -o urls.txt\\n\\n'+
+'# 4) Historical URLs\\ngau '+d+' >> urls.txt; waybackurls '+d+' >> urls.txt; sort -u urls.txt -o urls.txt\\n\\n'+
+'# 5) Template scan (reviewed templates only)\\nnuclei -list live.txt -severity critical,high -silent\\n\\n'+
+'# 6) Ports\\nnaabu -host '+d+' -top-ports 1000 -silent';}
+$('dom').addEventListener('input',recon);recon();
+function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
+$('jwtIn').addEventListener('input',()=>{const v=$('jwtIn').value.trim();if(!v)return;try{const p=v.split('.');$('jwtOut').textContent='HEADER:\\n'+JSON.stringify(JSON.parse(b64d(p[0])),null,2)+'\\n\\nPAYLOAD:\\n'+JSON.stringify(JSON.parse(b64d(p[1])),null,2)+(p[2]?'\\n\\nSignature present: yes':'\\n\\nSignature: MISSING (alg none?)')}catch(e){$('jwtOut').textContent='Could not decode — check the token format.'}});
+const encOut=$('encOut'),encIn=()=>$('encIn').value;
+$('b64e').onclick=()=>encOut.textContent=btoa(unescape(encodeURIComponent(encIn())));
+$('b64d').onclick=()=>{try{encOut.textContent=b64d(encIn())}catch(e){encOut.textContent='Invalid Base64'}};
+$('urle').onclick=()=>encOut.textContent=encodeURIComponent(encIn());
+$('urld').onclick=()=>{try{encOut.textContent=decodeURIComponent(encIn())}catch(e){encOut.textContent='Invalid URL encoding'}};
+$('sha').onclick=async()=>{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(encIn()));encOut.textContent=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')};
+$('plen').addEventListener('input',()=>$('plenVal').textContent=$('plen').value);
+$('genPass').onclick=()=>{const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*()-_=+';const n=+$('plen').value;const arr=new Uint32Array(n);crypto.getRandomValues(arr);$('passOut').textContent=[...arr].map(x=>chars[x%chars.length]).join('')};
+$('genUuid').onclick=()=>$('passOut').textContent=crypto.randomUUID();
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='✅ Copied!';setTimeout(()=>b.textContent='📋 Copy',1500)});
+</script></body></html>
