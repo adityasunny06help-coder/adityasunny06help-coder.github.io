@@ -1,26 +1,127 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog &amp; Security Writeups — Aditay Kumar (Aditya Sunny) | Aditay Kumar (Aditya Sunny)</title>
-<meta name="description" content="Bug bounty writeups by Aditay Kumar (Aditya Sunny): IDOR, account takeover, auth bypass, business logic and open-source advisories — Pine Labs, BSEB/CERT-In, Meta, Dell, ABB, Napkin, ADAMnetworks, Tandoor, OpenVMM.">
+<meta name="theme-color" content="#0B0C0E">
+<title>Blog — Security Writeups by Aditya Sunny</title>
+<meta name="description" content="Detailed security writeups: IDOR, account takeover, business logic, CI/CD, privacy disclosures and open-source advisories by Aditay Kumar (Aditya Sunny).">
 <link rel="canonical" href="https://adityasunny06.cv/blog.html">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="article"><meta property="og:title" content="Blog &amp; Security Writeups — Aditay Kumar (Aditya Sunny)">
-<meta property="og:description" content="Bug bounty writeups by Aditay Kumar (Aditya Sunny): IDOR, account takeover, auth bypass, business logic and open-source advisories — Pine Labs, BSEB/CERT-In, Meta, Dell, ABB, Napkin, ADAMnetworks, Tandoor, OpenVMM."><meta property="og:url" content="https://adityasunny06.cv/blog.html">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Blog &amp; Security Writeups — Aditay Kumar (Aditya Sunny)">
-<meta name="twitter:description" content="Bug bounty writeups by Aditay Kumar (Aditya Sunny): IDOR, account takeover, auth bypass, business logic and open-source advisories — Pine Labs, BSEB/CERT-In, Meta, Dell, ABB, Napkin, ADAMnetworks, Tandoor, OpenVMM.">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Blog & Security Writeups \u2014 Aditay Kumar (Aditya Sunny)", "description": "Bug bounty writeups by Aditay Kumar (Aditya Sunny): IDOR, account takeover, auth bypass, business logic and open-source advisories \u2014 Pine Labs, BSEB/CERT-In, Meta, Dell, ABB, Napkin, ADAMnetworks, Tandoor, OpenVMM.", "author": {"@type": "Person", "name": "Aditay Kumar", "alternateName": "Aditya Sunny", "url": "https://adityasunny06.cv"}, "mainEntityOfPage": "https://adityasunny06.cv/blog.html", "publisher": {"@type": "Person", "name": "Aditay Kumar"}}</script>
-<style>
-:root{--bg:#0B0C0E;--card:#131518;--text:#F2F3F5;--muted:#7A7F88;--accent:#D8FF3E;--accent2:#4CC2FF;--border:#23262B}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
-nav{padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:28px}
-h1{font-size:2rem;line-height:1.25}h2{color:var(--accent);margin-top:30px}
-.meta{color:var(--muted)}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:16px 0}
-.tag{display:inline-block;font-size:.78rem;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.12);color:var(--accent);margin-right:6px}
-footer{color:var(--muted);text-align:center;margin-top:48px;font-size:.9rem}
-</style><meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"></head><body><div class="wrap"><nav><a href="/">← adityasunny06.cv</a> · <a href="/tools.html">Tools 🧰</a></nav>
-<h1>Blog &amp; Security Writeups</h1><p class="meta">Verified findings, written up — by Aditay Kumar (Aditya Sunny), Cybersecurity Researcher. New writeup published daily.</p>
-<div class="card"><span class="tag">IDOR / Broken Access Control</span><h3 style="margin:8px 0 4px"><a href="/writeups/pine-labs-idor.html">IDOR in Pine Labs Merchant Transaction Retrieval API</a></h3><p class="meta">YesWeHack · Hall of Fame Rank 43</p><p>Predictable merchant transaction IDs in Pine Labs&#x27; Merchant Transaction Retrieval API exposed other merchants&#x27; transaction records. This writeup covers how the IDOR was found throu...</p></div><div class="card"><span class="tag">IDOR / PII Exposure</span><h3 style="margin:8px 0 4px"><a href="/writeups/bseb-certin-disclosure.html">BSEB Dummy Admit Card Portal — PII Disclosure (CERT-In CERTIn-30125626)</a></h3><p class="meta">CERT-In Coordinated Disclosure · Verified Fixed</p><p>The BSEB Intermediate Dummy Admit Card portal (2025-27) leaked student mobile numbers through photo filenames, and predictable Registration Number + College Code combinations creat...</p></div><div class="card"><span class="tag">Broken Access Control</span><h3 style="margin:8px 0 4px"><a href="/writeups/meta-admin-removal.html">Meta — Authorization Flaw Allowed Removing an Administrator</a></h3><p class="meta">Meta Bug Bounty · Report #873666381201910 · Resolved · $550</p><p>An authorization flaw in a Meta surface allowed removing an administrator without the required permission. The report (#873666381201910) was resolved by Meta with a $550 reward ($5...</p></div><div class="card"><span class="tag">Account Takeover</span><h3 style="margin:8px 0 4px"><a href="/writeups/shop-apotheke-account-takeover.html">Shop Apotheke / Redcare — Account Takeover via Deep-Link Token</a></h3><p class="meta">Intigriti · SHOPAPOTHEKE-P4HH8PXQ · Resolved · €1,500 + €50 retest</p><p>A deep-link token flow in the Redcare / Shop Apotheke app could be abused for account takeover — parameter pollution bypassed origin validation of the token. Reported on Intigriti ...</p></div><div class="card"><span class="tag">Authentication Bypass</span><h3 style="margin:8px 0 4px"><a href="/writeups/abb-nextjs-auth-bypass.html">ABB — Authentication Bypass in Next.js Server Actions</a></h3><p class="meta">HackerOne · Reports #3463806 &amp; #3467975 · Resolved</p><p>Two HackerOne reports (#3463806 and #3467975, same root cause) documented an authentication bypass in ABB&#x27;s Next.js Server Actions. Both were resolved, and I verified the remediati...</p></div><div class="card"><span class="tag">Account Takeover / Session</span><h3 style="margin:8px 0 4px"><a href="/writeups/napkin-account-takeover.html">Napkin AI — Complete Account Takeover via Insecure Session Cookie</a></h3><p class="meta">HackerOne · Report #3507307 · Resolved · $150</p><p>An insecure session cookie in Napkin AI allowed complete account takeover. Reported as HackerOne #3507307, resolved with a $150 Tier 2 bounty, and I verified the fix myself after r...</p></div><div class="card"><span class="tag">Business Logic</span><h3 style="margin:8px 0 4px"><a href="/writeups/dell-order-without-payment.html">Dell — Order Confirmed Without Payment Using Old Order ID</a></h3><p class="meta">Bugcrowd · $3,500</p><p>A business-logic flaw in Dell&#x27;s ordering flow allowed an order to be confirmed without payment by reusing an old Order ID. Reported on Bugcrowd with a $3,500 reward — my largest si...</p></div><div class="card"><span class="tag">Token Exfiltration / Android</span><h3 style="margin:8px 0 4px"><a href="/writeups/viator-session-token-exfiltration.html">Viator — Session Token Exfiltration via DeepLinkActivity</a></h3><p class="meta">Bugcrowd · Resolved · $750</p><p>A deep-link handling flaw (DeepLinkActivity) in Viator&#x27;s Android app allowed session token exfiltration. Reported on Bugcrowd, resolved with $750, and listed in Viator&#x27;s Hall of Fa...</p></div><div class="card"><span class="tag">CI/CD / Secret Leak</span><h3 style="margin:8px 0 4px"><a href="/writeups/linktree-cicd-takeover.html">Linktree — CI/CD Takeover via Leaked Codemagic API Key</a></h3><p class="meta">Bugcrowd · $1,000</p><p>A leaked Codemagic API key exposed Linktree&#x27;s CI/CD pipeline to takeover. Reported on Bugcrowd with a $1,000 reward and a Linktree Hall of Fame listing....</p></div><div class="card"><span class="tag">Host Header Injection / CWE-276</span><h3 style="margin:8px 0 4px"><a href="/writeups/adamnetworks-host-header-and-key.html">ADAMnetworks — Host Header Injection &amp; World-Readable Secret Key</a></h3><p class="meta">HackerOne · #4208772 &amp; #4208712 · Both Resolved</p><p>Two ADAMnetworks findings, both resolved: (F2, #4208772) Host Header Injection in the dashboard invite flow — vendor accepted; and (F1, #4208712) a fresh install leaving the Ed2551...</p></div><div class="card"><span class="tag">IDOR / Access Control</span><h3 style="margin:8px 0 4px"><a href="/writeups/tandoor-advisories.html">Tandoor Recipes — A Family of Access-Control Advisories, Fixed in 2.7.5</a></h3><p class="meta">GitHub Security Advisories · Published / Fixed in 2.7.5</p><p>A series of my GitHub advisories against Tandoor Recipes — including a share recipient flipping a private recipe public (GHSA-4crj-r7q3-qxhw) and recipe shopping copying foreign pr...</p></div><div class="card"><span class="tag">Hyper-V / Rust</span><h3 style="margin:8px 0 4px"><a href="/writeups/microsoft-openvmm-netvsp.html">Microsoft OpenVMM — netvsp Panic (Issue #4715, Fix Merged)</a></h3><p class="meta">GitHub · microsoft/openvmm · Fix PR #4722 Merged</p><p>I reported a panic in OpenVMM&#x27;s netvsp device model (microsoft/openvmm issue #4715). The maintainer acknowledged it and the fix (PR #4722) was merged. I also reported a GPADL colli...</p></div>
-<footer>© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></footer></div></body></html>
+<meta property="og:type" content="website"><meta property="og:title" content="Blog — Security Writeups by Aditya Sunny">
+<meta property="og:description" content="Detailed writeups of verified findings: IDOR, ATO, business logic, CI/CD, CERT-In disclosure and open-source advisories.">
+<meta property="og:image" content="https://adityasunny06.cv/img/idor.jpg">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
+<h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
+<p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
+<main class="grid"><article class="post"><a href="/writeups/pine-labs-idor.html"><img src="/img/idor.jpg" alt="Merchant dashboard with highlighted database records" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-11-01 · YesWeHack · IDOR / BOLA</p>
+<h3><a href="/writeups/pine-labs-idor.html">IDOR on Pine Labs: Reading Other Merchants&#x27; Data</a></h3>
+<p>How an insecure direct object reference on Pine Labs&#x27; merchant platform let one merchant account read other merchants&#x27; data — discovery, impact and lessons. YesWeHack Hall of Fame, Rank 43.</p>
+<a href="/writeups/pine-labs-idor.html">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/bseb-certin-disclosure.html"><img src="/img/privacy.jpg" alt="Blurred student ID cards next to a laptop" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-11-22 · CERT-In · CERTIn-30125626</p>
+<h3><a href="/writeups/bseb-certin-disclosure.html">BSEB Dummy Admit Cards: A Photo Filename That Leaked Mobile Numbers</a></h3>
+<p>A Bihar School Examination Board portal exposed students&#x27; mobile numbers through photo filenames and predictable identifiers — 12,20,042 registrations potentially at risk. Registered by CERT-In (Ref CERTIn-30125626) and verified fixed on 25 November 2026.</p>
+<a href="/writeups/bseb-certin-disclosure.html">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/meta-admin-removal.html"><img src="/img/social.jpg" alt="Social media admin dashboard with a shield" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-15 · Bugcrowd · $550</p>
+<h3><a href="/writeups/meta-admin-removal.html">Meta: Removing an Admin From Their Own Page</a></h3>
+<p>A privilege-escalation flaw in Meta&#x27;s Page management let a lower-privileged role remove an admin — reported on Bugcrowd and paid $550 (report #873666381201910).</p>
+<a href="/writeups/meta-admin-removal.html">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/shop-apotheke-account-takeover.html"><img src="/img/pharmacy.jpg" alt="Smartphone with a pharmacy app and medicine boxes" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-20 · Intigriti · €1,550</p>
+<h3><a href="/writeups/shop-apotheke-account-takeover.html">Shop Apotheke: Account Takeover via Deep Link</a></h3>
+<p>A deep-link flaw in Shop Apotheke&#x27;s mobile flow allowed full account takeover — reported on Intigriti and paid €1,550 (Rank 43).</p>
+<a href="/writeups/shop-apotheke-account-takeover.html">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/abb-nextjs-auth-bypass.html"><img src="/img/codeauth.jpg" alt="Code editor with authentication code and a bypassed lock" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-25 · HackerOne · #3463806 + #3467975</p>
+<h3><a href="/writeups/abb-nextjs-auth-bypass.html">Authentication Bypass in ABB&#x27;s Next.js Server Actions</a></h3>
+<p>Two HackerOne reports (#3463806, #3467975) combined: an authentication bypass in ABB&#x27;s Next.js Server Actions — resolved, with remediation verified by retest.</p>
+<a href="/writeups/abb-nextjs-auth-bypass.html">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/napkin-account-takeover.html"><img src="/img/ato.jpg" alt="Smartphone login screen with an open padlock hologram" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-18 · HackerOne · #3507307</p>
+<h3><a href="/writeups/napkin-account-takeover.html">Napkin AI: Account Takeover, Reported and Paid</a></h3>
+<p>An account-takeover flaw in Napkin AI — reported on HackerOne (#3507307) and paid $150.</p>
+<a href="/writeups/napkin-account-takeover.html">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/dell-order-without-payment.html"><img src="/img/payment.jpg" alt="Laptop with an online shopping checkout" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-12 · Bugcrowd · $3,500</p>
+<h3><a href="/writeups/dell-order-without-payment.html">Dell: Ordering Without Paying — a Business-Logic Failure</a></h3>
+<p>A business-logic flaw in Dell&#x27;s ordering flow allowed placing an order without payment — Bugcrowd paid $3,500. A companion price-manipulation report paid $100.</p>
+<a href="/writeups/dell-order-without-payment.html">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/viator-session-token-exfiltration.html"><img src="/img/travel.jpg" alt="Travel app on a phone with light leaking from the screen" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-10 · Bugcrowd · $750</p>
+<h3><a href="/writeups/viator-session-token-exfiltration.html">Viator: Session Token Exfiltration</a></h3>
+<p>A flaw in Viator&#x27;s web flow allowed a traveller&#x27;s session token to be exfiltrated to an attacker-controlled destination — Bugcrowd paid $750; Hall of Fame.</p>
+<a href="/writeups/viator-session-token-exfiltration.html">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/linktree-cicd-takeover.html"><img src="/img/cicd.jpg" alt="Glowing CI/CD pipeline with a cracked node leaking a key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-08 · Bugcrowd · $1,000</p>
+<h3><a href="/writeups/linktree-cicd-takeover.html">Linktree: When the CI/CD Pipeline Is the Vulnerability</a></h3>
+<p>A critical CI/CD weakness at Linktree — the build pipeline itself became the attack surface. Bugcrowd paid $1,000; Hall of Fame.</p>
+<a href="/writeups/linktree-cicd-takeover.html">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/adamnetworks-host-header-and-key.html"><img src="/img/network.jpg" alt="Network router with glowing cables and a key hologram" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-11-23 · ADAMnetworks VDP · CWE-276 · Resolved</p>
+<h3><a href="/writeups/adamnetworks-host-header-and-key.html">ADAMnetworks: Host Header Injection on the adamONE Dashboard</a></h3>
+<p>Two ADAMnetworks findings, both resolved: a world-readable private key on fresh installs (F1) and Host Header Injection on the dashboard (F2, accepted at Medium 4.8).</p>
+<a href="/writeups/adamnetworks-host-header-and-key.html">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/tandoor-advisories.html"><img src="/img/opensource.jpg" alt="Glowing git branches with shield icons" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-11-27 · Tandoor Recipes · 11 advisories</p>
+<h3><a href="/writeups/tandoor-advisories.html">Tandoor Recipes: Eleven Advisories, One Release</a></h3>
+<p>Eleven of my security advisories for Tandoor Recipes — IDORs, share-link flaws, serializer bypasses — all fixed together in release 2.7.5.</p>
+<a href="/writeups/tandoor-advisories.html">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/microsoft-openvmm-netvsp.html"><img src="/img/vm.jpg" alt="Glowing virtual machine cubes above a server, one glitching" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-21 · MSRC Hyper-V · #4715 · Fix PR #4722 merged</p>
+<h3><a href="/writeups/microsoft-openvmm-netvsp.html">Microsoft OpenVMM: A Guest-Triggerable Panic in netvsp</a></h3>
+<p>A malformed network configuration from a guest could panic Microsoft&#x27;s OpenVMM virtual network switch (issue #4715) — fix PR #4722 merged. A second issue, #4716 (GPADL collision), followed.</p>
+<a href="/writeups/microsoft-openvmm-netvsp.html">Read the full writeup →</a></div></article>
+</main>
+<footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
