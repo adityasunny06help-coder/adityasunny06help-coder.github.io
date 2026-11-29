@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandoor Recipes — A Family of Access-Control Advisories, Fixed in 2.7.5 | Aditay Kumar (Aditya Sunny)</title>
+<meta name="description" content="A series of my GitHub advisories against Tandoor Recipes — including a share recipient flipping a private recipe public (GHSA-4crj-r7q3-qxhw) and recipe shopping copying foreign private ingredients (GHSA-9548-23jw-mxww), plus shopping-list injection, share-link minting, CookLog leaks and UserFile IDOR — were all closed by the maintainer as fixed in release 2.7.5.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/tandoor-advisories.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article"><meta property="og:title" content="Tandoor Recipes — A Family of Access-Control Advisories, Fixed in 2.7.5">
+<meta property="og:description" content="A series of my GitHub advisories against Tandoor Recipes — including a share recipient flipping a private recipe public (GHSA-4crj-r7q3-qxhw) and recipe shopping copying foreign private ingredients (GHSA-9548-23jw-mxww), plus shopping-list injection, share-link minting, CookLog leaks and UserFile IDOR — were all closed by the maintainer as fixed in release 2.7.5."><meta property="og:url" content="https://adityasunny06.cv/writeups/tandoor-advisories.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Tandoor Recipes — A Family of Access-Control Advisories, Fixed in 2.7.5">
+<meta name="twitter:description" content="A series of my GitHub advisories against Tandoor Recipes — including a share recipient flipping a private recipe public (GHSA-4crj-r7q3-qxhw) and recipe shopping copying foreign private ingredients (GHSA-9548-23jw-mxww), plus shopping-list injection, share-link minting, CookLog leaks and UserFile IDOR — were all closed by the maintainer as fixed in release 2.7.5.">
+<!-- GA_MEASUREMENT_ID -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Tandoor Recipes \u2014 A Family of Access-Control Advisories, Fixed in 2.7.5", "description": "A series of my GitHub advisories against Tandoor Recipes \u2014 including a share recipient flipping a private recipe public (GHSA-4crj-r7q3-qxhw) and recipe shopping copying foreign private ingredients (GHSA-9548-23jw-mxww), plus shopping-list injection, share-link minting, CookLog leaks and UserFile IDOR \u2014 were all closed by the maintainer as fixed in release 2.7.5.", "author": {"@type": "Person", "name": "Aditay Kumar", "alternateName": "Aditya Sunny", "url": "https://adityasunny06.cv"}, "mainEntityOfPage": "https://adityasunny06.cv/writeups/tandoor-advisories.html", "publisher": {"@type": "Person", "name": "Aditay Kumar"}}</script>
+<style>
+:root{--bg:#070d1a;--card:#101a2f;--text:#e8eefc;--muted:#9fb0d0;--accent:#38bdf8;--accent2:#a78bfa;--border:#1e2c4a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+nav{padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:28px}
+h1{font-size:2rem;line-height:1.25}h2{color:var(--accent);margin-top:30px}
+.meta{color:var(--muted)}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:16px 0}
+.tag{display:inline-block;font-size:.78rem;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.12);color:var(--accent);margin-right:6px}
+footer{color:var(--muted);text-align:center;margin-top:48px;font-size:.9rem}
+</style></head><body><div class="wrap">
+<nav><a href="/">← adityasunny06.cv</a> · <a href="/blog.html">Blog &amp; Writeups</a></nav>
+<span class="tag">IDOR / Access Control</span>
+<h1>Tandoor Recipes — A Family of Access-Control Advisories, Fixed in 2.7.5</h1><p class="meta">GitHub Security Advisories · Published / Fixed in 2.7.5 · By Aditay Kumar (Aditya Sunny), Cybersecurity Researcher</p>
+<div class="card"><p>A series of my GitHub advisories against Tandoor Recipes — including a share recipient flipping a private recipe public (GHSA-4crj-r7q3-qxhw) and recipe shopping copying foreign private ingredients (GHSA-9548-23jw-mxww), plus shopping-list injection, share-link minting, CookLog leaks and UserFile IDOR — were all closed by the maintainer as fixed in release 2.7.5.</p></div>
+<h2>Writeup</h2><p>Method: source audit of sharing/permission models, then dynamic verification of each boundary.</p><p>Outcome: 11 advisories closed at once as fixed in 2.7.5 (no CVE assigned).</p>
+<h2>About the researcher</h2><p>Aditay Kumar (Aditya Sunny) is a cybersecurity researcher and bug bounty hunter from Arwal, Bihar, India — $10,000+ in bounties, Hall of Fame listings on Bugcrowd (Dell, Viator, Linktree, Majid Al Futtaim, Xfinity), Meta, Samsung and Adobe, and a CERT-In registered disclosure (CERTIn-30125626). Full profile: <a href="/">adityasunny06.cv</a></p>
+<footer>© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></footer>
+</div></body></html>
