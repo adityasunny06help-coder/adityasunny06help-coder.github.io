@@ -68,7 +68,7 @@ footer{text-align:center;color:var(--muted);padding:56px 20px 40px;font-size:.92
 </style>
 </head>
 <body>
-<nav><div class="nav-in"><a class="logo" href="#">Aditya<span>Sunny</span>.cv</a><div class="nav-links"><a href="#about">About</a><a href="#findings">Findings</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="nav-in"><a class="logo" href="#">Aditya<span>Sunny</span>.cv</a><div class="nav-links"><a href="#about">About</a><a href="#hof">Hall of Fame</a><a href="#findings">Findings</a><a href="#oss">Open Source</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="hero"><div>
 <div class="avatar">AK</div>
@@ -87,17 +87,72 @@ footer{text-align:center;color:var(--muted);padding:56px 20px 40px;font-size:.92
 
 <section id="about" class="reveal"><h2>About <span>Me</span></h2><p class="lead">Security researcher specialising in web application security, recon and vulnerability research.</p>
 <div class="card"><p>I'm Aditay Kumar — also known as <b>Aditya Sunny</b> — a cybersecurity researcher from Arwal, Bihar, India. I hunt on HackerOne, Bugcrowd, Intigriti and YesWeHack, and report to Microsoft MSRC. My BSEB disclosure was registered by CERT-In (Ref: CERTIn-30125626) and the bug was verified fixed. Alongside research, I'm a Class 12 Science student and a full-stack developer.</p>
-<div><span class="tag">Web Security</span><span class="tag purple">Recon</span><span class="tag green">Responsible Disclosure</span><span class="tag">Full-Stack Developer</span></div></div></section>
+<div><span class="tag">Web Security</span><span class="tag purple">Recon</span><span class="tag green">Responsible Disclosure</span><span class="tag">Full-Stack Developer</span></div>
+<p style="margin-top:14px" class="meta"><b>Method:</b> Recon → Fingerprinting → Dynamic Verification → PoC → CVSS 3.1 Scoring → Report → Retest / Remediation Verification. Verified-bug-only rule — no report without a reproduced proof of concept.</p>
+<p class="meta"><b>Tools:</b> Burp Suite · ProjectDiscovery (Nuclei, Subfinder, httpx, Katana) · Nmap · jadx · Frida (basics) · Python &amp; Bash scripting for custom PoCs</p>
+<p class="meta"><b>Vulnerability classes:</b> IDOR / Broken Access Control · Authentication Flaws · SSRF · XSS · SQL Injection · Business Logic · Race Conditions · Host Header Injection · CI/CD &amp; Secret Leaks</p></div></section>
 
-<section id="findings" class="reveal"><h2>Selected <span>Findings</span></h2><p class="lead">Confirmed, resolved and recognised work — only verified findings are listed.</p>
+<section id="hof" class="reveal"><h2>Hall of Fame &amp; <span>Recognition</span></h2><p class="lead">Har program jaha mera kaam recognise hua — sara ek jagah.</p>
 <div class="grid">
-<div class="card"><h3>Pine Labs — IDOR</h3><p class="meta">YesWeHack · Hall of Fame Rank 43</p><span class="tag">IDOR</span><span class="tag green">Confirmed</span></div>
-<div class="card"><h3>Meta — Admin Removal</h3><p class="meta">Meta Bug Bounty · Confirmed finding</p><span class="tag">Access Control</span><span class="tag green">Confirmed</span></div>
-<div class="card"><h3>Shop Apotheke — Account Takeover</h3><p class="meta">Intigriti · Rank 43</p><span class="tag">ATO</span><span class="tag green">Confirmed</span></div>
-<div class="card"><h3>ABB — Authentication Bypass</h3><p class="meta">Next.js Server Actions · Reports #3463806 + #3467975 · Resolved, remediation verified</p><span class="tag">Auth Bypass</span><span class="tag green">Resolved</span></div>
-<div class="card"><h3>Napkin — Account Takeover</h3><p class="meta">Confirmed finding</p><span class="tag">ATO</span><span class="tag green">Confirmed</span></div>
-<div class="card"><h3>BSEB — PII Disclosure</h3><p class="meta">CERT-In Ref: CERTIn-30125626 · Bug verified fixed Nov 2025</p><span class="tag">IDOR / PII</span><span class="tag purple">CERT-In Registered</span></div>
+<div class="card"><h3>Bugcrowd Hall of Fame — 5 Programs</h3><p class="meta">Dell Technologies · Viator · Linktree · Majid Al Futtaim Lifestyle · Xfinity Home &amp; xFi</p><span class="tag">Bugcrowd @adityasunny06</span><span class="tag green">21 vulns · 66 points</span></div>
+<div class="card"><h3>Program Hall of Fame</h3><p class="meta">Meta · Samsung · Adobe</p><span class="tag purple">Recognition</span></div>
+<div class="card"><h3>HackerOne Recognition</h3><p class="meta">ABB Information Systems · Audible · Napkin AI · ADAMnetworks</p><span class="tag">HackerOne @adityasunny_06</span></div>
+<div class="card"><h3>YesWeHack — Pine Labs</h3><p class="meta">Pine Labs Bug Bounty Hall of Fame · Rank 43</p><span class="tag green">Rank 43</span></div>
+<div class="card"><h3>Intigriti — Shop Apotheke</h3><p class="meta">Program Leaderboard · Rank 43 (all-time)</p><span class="tag green">Rank 43</span></div>
+<div class="card"><h3>More Recognition</h3><p class="meta">Bajaj Finserv — Security Heroes page · Verisk — Hall of Fame (separate) · CERT-In Registered Disclosure CERTIn-30125626</p><span class="tag purple">India</span></div>
 </div></section>
+
+<section id="findings" class="reveal"><h2>All <span>Findings</span></h2><p class="lead">Platform findings — Bugcrowd, HackerOne, Intigriti, YesWeHack, Meta aur coordinated disclosure. Sirf verified / resolved / recognised kaam.</p>
+<div class="grid">
+<div class="card"><h3>Pine Labs — Merchant Transaction IDOR</h3><p class="meta">IDOR in Merchant Transaction Retrieval API — predictable IDs exposed other merchants' transaction records · YesWeHack</p><span class="tag">IDOR</span><span class="tag green">HoF Rank 43</span></div>
+<div class="card"><h3>BSEB — Dummy Admit Card PII Disclosure</h3><p class="meta">Photo filename exposes student mobile numbers; predictable RegistrationNo/CollegeCode — potential IDOR for records linked to 12,20,042 registrations · CERT-In Ref CERTIn-30125626 · Verified fixed 25 Nov 2026</p><span class="tag">PII / IDOR</span><span class="tag purple">CERT-In</span></div>
+<div class="card"><h3>Meta — Admin Removal Without Permission</h3><p class="meta">Authorization flaw allowed removing an administrator · Report #873666381201910 · Resolved · $550 ($500 + $50 bonus)</p><span class="tag">Access Control</span><span class="tag green">Resolved</span></div>
+<div class="card"><h3>Shop Apotheke / Redcare — Account Takeover</h3><p class="meta">ATO via deep-link token — parameter pollution bypassed origin validation · Intigriti SHOPAPOTHEKE-P4HH8PXQ · Resolved · €1,500 + €50 retest</p><span class="tag">ATO</span><span class="tag green">Resolved</span></div>
+<div class="card"><h3>ABB — Next.js Server Actions Auth Bypass</h3><p class="meta">Reports #3463806 &amp; #3467975 (same root cause) · HackerOne · Both Resolved, remediation verified on retest (403)</p><span class="tag">Auth Bypass</span><span class="tag green">Resolved</span></div>
+<div class="card"><h3>Napkin AI — Complete Account Takeover</h3><p class="meta">ATO via insecure session cookie · HackerOne #3507307 · Resolved, fix verified · $150</p><span class="tag">ATO</span><span class="tag green">Resolved</span></div>
+<div class="card"><h3>Dell — Order Confirmed Without Payment</h3><p class="meta">Order confirmed without payment using an old Order ID · Bugcrowd · $3,500</p><span class="tag">Business Logic</span><span class="tag green">Bugcrowd</span></div>
+<div class="card"><h3>Dell — Price Manipulation</h3><p class="meta">Bugcrowd · Resolved · $100</p><span class="tag">Business Logic</span><span class="tag green">Resolved</span></div>
+<div class="card"><h3>Viator — Session Token Exfiltration</h3><p class="meta">Session-token exfiltration via DeepLinkActivity · Bugcrowd · Resolved · $750</p><span class="tag">Token Leak</span><span class="tag green">Resolved</span></div>
+<div class="card"><h3>Linktree — CI/CD Takeover</h3><p class="meta">CI/CD takeover via leaked Codemagic API key · Bugcrowd · $1,000</p><span class="tag">CI/CD</span><span class="tag green">Bugcrowd</span></div>
+<div class="card"><h3>Majid Al Futtaim — Finding</h3><p class="meta">Bugcrowd · Resolved · $300 · Hall of Fame</p><span class="tag green">Resolved</span></div>
+<div class="card"><h3>Audible — Hardcoded AWS Cognito Credentials</h3><p class="meta">Collaborator report #3671931 · HackerOne · Triaged · $600 total reward</p><span class="tag">Credentials</span><span class="tag purple">Triaged</span></div>
+<div class="card"><h3>ADAMnetworks F1 — World-Readable Secret Key</h3><p class="meta">Fresh install leaves signature.sk 0644 world-readable (CWE-276) · HackerOne #4208712 · Resolved — fix shipped in adamone v26.11.0 / OpenWrt v26.4.1</p><span class="tag">CWE-276</span><span class="tag green">Resolved</span></div>
+<div class="card"><h3>ADAMnetworks F2 — Host Header Injection</h3><p class="meta">Dashboard invite flow Host Header Injection · HackerOne #4208772 · Resolved, vendor accepted</p><span class="tag">Host Header</span><span class="tag green">Resolved</span></div>
+<div class="card"><h3>Adobe — Race Condition</h3><p class="meta">Race condition (LinkedIn Premium coupons) · As listed on platform</p><span class="tag">Race Condition</span></div>
+<div class="card"><h3>PrestaShop — 9 Access-Control Reports</h3><p class="meta">Security Core received &amp; logged (19–20 Nov 2026) · AdminStores / AdminTags family confirmed as known-issue instances, fix in progress, advisory credit offered</p><span class="tag">Access Control</span><span class="tag purple">Logged</span></div>
+<div class="card"><h3>Microsoft MSRC — 13 Reports</h3><p class="meta">.NET, Azure Developer Tools, Azure Identity / Entra, Hyper-V (OpenVMM) bounty programs · Cases incl. 166600, 166610, 166615, 167572</p><span class="tag">MSRC</span></div>
+<div class="card"><h3>Verily Life Sciences — 2 Reports</h3><p class="meta">HackerOne #4146184 middleware access-control bypass · #4146353 gRPC BFF fail-open auth (65 methods)</p><span class="tag">Access Control</span></div>
+</div></section>
+
+<section id="oss" class="reveal"><h2>Open-Source Security <span>Research</span></h2><p class="lead">GitHub advisories aur issues — maintainer-confirmed accepted, fixed ya published. Advisory ID pe click karke verify kar sakte ho.</p>
+<div class="grid">
+<div class="card"><h3>Tandoor Recipes — 11+ Advisories Fixed in 2.7.5</h3><p class="meta">Published: <a href="https://github.com/TandoorRecipes/recipes/security/advisories/GHSA-4crj-r7q3-qxhw">GHSA-4crj-r7q3-qxhw</a> (share recipient flips private recipe public) · <a href="https://github.com/TandoorRecipes/recipes/security/advisories/GHSA-9548-23jw-mxww">GHSA-9548-23jw-mxww</a> (shopping copies foreign private ingredients) + shopping-list inject, share-link mint, CookLog leak, UserFile IDOR &amp; more — all closed fixed in 2.7.5</p><span class="tag green">Published / Fixed</span></div>
+<div class="card"><h3>Wekan — Published Advisory</h3><p class="meta"><a href="https://github.com/wekan/wekan/security/advisories/GHSA-394w-8q99-q4qx">GHSA-394w-8q99-q4qx</a></p><span class="tag green">Published</span></div>
+<div class="card"><h3>nektos/act — Published Advisory</h3><p class="meta">GHSA-f6r7-ghpj-6p4f · Accepted &amp; published by maintainer (28 Nov 2026)</p><span class="tag green">Published</span></div>
+<div class="card"><h3>FOG Project — Published Advisory</h3><p class="meta"><a href="https://github.com/FOGProject/fogproject/security/advisories/GHSA-q38j-qx5x-w25v">GHSA-q38j-qx5x-w25v</a> · Low-priv user could read domain passwords &amp; product keys · Fixed in 1.6.0.272+</p><span class="tag green">Published</span></div>
+<div class="card"><h3>Eclipse Jetty — 2 Accepted</h3><p class="meta"><a href="https://github.com/eclipse-jetty/jetty.project/security/advisories/GHSA-453j-vp8m-53mx">GHSA-453j-vp8m-53mx</a> (severity rose to 7.5, CVE requested) · <a href="https://github.com/eclipse-jetty/jetty.project/security/advisories/GHSA-7hxj-4hq3-gvrm">GHSA-7hxj-4hq3-gvrm</a></p><span class="tag">Accepted</span></div>
+<div class="card"><h3>Directus — Accepted &amp; Fixed</h3><p class="meta"><a href="https://github.com/directus/directus/security/advisories/GHSA-m6fh-9434-4jp3">GHSA-m6fh-9434-4jp3</a> · Fixed in v12.7.0 (PR #28522)</p><span class="tag green">Fixed</span></div>
+<div class="card"><h3>node-opcua — Accepted &amp; Fixed</h3><p class="meta"><a href="https://github.com/node-opcua/node-opcua/security/advisories/GHSA-h7jw-6655-p6rh">GHSA-h7jw-6655-p6rh</a> · Fix released in v2.187.30</p><span class="tag green">Fixed</span></div>
+<div class="card"><h3>Microsoft OpenVMM — Fix Merged</h3><p class="meta">Issue <a href="https://github.com/microsoft/openvmm/issues/4715">#4715</a> (netvsp panic) · Fix PR <a href="https://github.com/microsoft/openvmm/pull/4722">#4722</a> merged · Issue #4716 (GPADL collision) also reported</p><span class="tag green">Merged</span></div>
+<div class="card"><h3>Bolt CMS — 2 Accepted + Patches</h3><p class="meta"><a href="https://github.com/bolt/core/security/advisories/GHSA-5q63-44x3-r86m">GHSA-5q63-44x3-r86m</a> · <a href="https://github.com/bolt/core/security/advisories/GHSA-j3xw-5xp6-jhrv">GHSA-j3xw-5xp6-jhrv</a> · Fix patches authored by me, submitted to private forks</p><span class="tag">Accepted</span></div>
+<div class="card"><h3>EspoCRM — Accepted</h3><p class="meta"><a href="https://github.com/espocrm/espocrm/security/advisories/GHSA-v6ch-8fwv-584r">GHSA-v6ch-8fwv-584r</a> · Note-attachment download bypasses stream ACL</p><span class="tag">Accepted</span></div>
+<div class="card"><h3>Group-Office — Accepted</h3><p class="meta"><a href="https://github.com/advisories/GHSA-84jx-57pp-6f5f">GHSA-84jx-57pp-6f5f</a> · Fix made by maintainer</p><span class="tag">Accepted</span></div>
+<div class="card"><h3>KitchenOwl — Fixed</h3><p class="meta">Issue <a href="https://github.com/TomBursch/kitchenowl/issues/1216">#1216</a> · Fixed in PR <a href="https://github.com/TomBursch/kitchenowl/pull/1224">#1224</a></p><span class="tag green">Fixed</span></div>
+<div class="card"><h3>GROWI — 3 Confirmed</h3><p class="meta">All 3 reports confirmed by maintainer (28 Nov 2026) · CVE requests planned via JPCERT/CC</p><span class="tag">Confirmed</span></div>
+<div class="card"><h3>SuiteCRM — Accepted</h3><p class="meta">GHSA-58q7-p24j-fmp4 (Important) · First of 13 reports accepted, CVE to follow fix</p><span class="tag">Accepted</span></div>
+<div class="card"><h3>ArcadeDB — Accepted</h3><p class="meta">GHSA-r3mr-xj7m-xj5x · Accepted by maintainer</p><span class="tag">Accepted</span></div>
+<div class="card"><h3>AzuraCast — Published</h3><p class="meta">GHSA-x26x · Published by maintainer, fix in Rolling Release</p><span class="tag green">Published</span></div>
+<div class="card"><h3>More Accepted / Confirmed</h3><p class="meta">LlamaIndex (ReDoS GHSA-2945-6m7m-92ch) · Gradio · Immich (album takeover) · Mealie ×2 · Audiobookshelf ×3 · Argo Workflows GHSA-f9x6-478v-8rxh · Novu GHSA-9vmm-rvqm-9jjv · Apache Answer (CVE promised) · Apache Airflow C1 (registered) · XWiki (XWIKI-25774 / 25772, CVE likely) · Portainer ×2 (consolidated, credit) · Mailcow (confirmed, fix promised) · phpIPAM ×4 · ERPNext (fix confirmed) · Dozzle · JupyterHub · OnionShare · Thumbor (confirmed valid, consolidated GHSA-g7f6-mwwx-gv36, credit)</p><span class="tag">Accepted / Confirmed</span></div>
+</div></section>
+
+<section id="profiles" class="reveal"><h2>Platform <span>Profiles</span></h2><p class="lead">Mere saare public researcher profiles.</p>
+<div class="card"><div class="socials">
+<a href="https://hackerone.com/adityasunny_06" target="_blank" rel="noopener">HackerOne — @adityasunny_06</a>
+<a href="https://bugcrowd.com/adityasunny06" target="_blank" rel="noopener">Bugcrowd — @adityasunny06</a>
+<a href="https://www.linkedin.com/in/aadityasunny06" target="_blank" rel="noopener">LinkedIn — aadityasunny06</a>
+<a href="https://github.com/adityasunny06help-coder" target="_blank" rel="noopener">GitHub — adityasunny06help-coder</a>
+<a href="https://adityasunny06.medium.com" target="_blank" rel="noopener">Medium — adityasunny06</a>
+</div><p class="meta" style="margin-top:12px">YesWeHack: @aadhya_sny · Intigriti: Shop Apotheke Rank 43 · Website: winkkr.com (my own Flutter web app)</p></div></section>
 
 <section id="skills" class="reveal"><h2>My <span>Skills</span></h2><p class="lead">Core hunting and research capabilities.</p>
 <div class="card">
