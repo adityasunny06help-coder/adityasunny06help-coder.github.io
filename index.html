@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
 <title>Aditay Kumar (Aditya Sunny) — Cybersecurity Researcher & Bug Bounty Hunter</title>
 <meta name="description" content="Aditay Kumar (Aditya Sunny) — cybersecurity researcher with $10,000+ in bug bounties, Hall of Fame at Dell, Meta, Samsung and Adobe, and a CERT-In registered disclosure. Findings, writeups and free security tools.">
 <link rel="canonical" href="https://adityasunny06.cv/"><meta name="robots" content="index, follow">
@@ -133,9 +134,19 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.show{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+.hero h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .sub,.hero .row{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.search{width:100%;max-width:440px;background:var(--raise);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:13px 20px;font:inherit;font-size:.95rem;margin:0 0 14px}
+.search:focus{outline:2px solid var(--acc);outline-offset:1px}
+.now-grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:900px){.now-grid{grid-template-columns:repeat(3,1fr)}}
+.xbar{height:6px;background:var(--raise2);border-radius:99px;overflow:hidden;margin-top:7px}.xbar i{display:block;height:100%;width:0;background:var(--acc);transition:width 1.2s}
+.xskill{margin:13px 0}.xskill .xh{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted)}
 </style></head>
 <body>
-<div id="spot"></div><div id="progress"></div>
+<div class="grain"></div><div id="spot"></div><div id="progress"></div>
 <header class="bar"><div class="bar-in">
 <a class="logo" href="/">adityasunny<span>.cv</span></a>
 <nav class="links">
@@ -150,6 +161,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 <div class="row">
 <a class="btn solid" href="#findings">View findings <span class="arr">↗</span></a>
 <a class="btn" href="#writeups">Read writeups</a>
+<a class="btn" href="/resume.pdf" download>Download résumé ↓</a>
 <button class="mailchip" id="copyMail" title="Copy email">sr558079@gmail.com ⧉</button>
 </div>
 <div class="ticker"><div class="ttrack"><span class="titem"><b>Latest</b> — ADAMnetworks F1 fix shipped — adamone v26.11.0 &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — BSEB disclosure verified fixed — CERTIn-30125626 &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — Tandoor — 11 advisories closed, fixed in 2.7.5 &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — nektos/act advisory published — GHSA-f6r7-ghpj-6p4f &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — FOG advisory published — fixed in 1.6.0.272+ &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — GROWI — 3 reports confirmed, CVE requested &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — SuiteCRM advisory accepted — GHSA-58q7-p24j-fmp4 &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — ADAMnetworks F1 fix shipped — adamone v26.11.0 &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — BSEB disclosure verified fixed — CERTIn-30125626 &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — Tandoor — 11 advisories closed, fixed in 2.7.5 &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — nektos/act advisory published — GHSA-f6r7-ghpj-6p4f &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — FOG advisory published — fixed in 1.6.0.272+ &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — GROWI — 3 reports confirmed, CVE requested &nbsp;·&nbsp; </span><span class="titem"><b>Latest</b> — SuiteCRM advisory accepted — GHSA-58q7-p24j-fmp4 &nbsp;·&nbsp; </span></div></div>
@@ -190,7 +202,8 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 <section id="findings" class="reveal">
 <div class="sec-head"><span class="no">02</span><h2>Selected <em>findings</em></h2></div>
 <p class="lead">Filter by severity or platform. If a finding is listed here, it was reproduced, reported, and recorded by the program itself.</p>
-<div class="filters" style="margin-top:22px">
+<input class="search" id="fsearch" type="search" placeholder="Search findings — try IDOR, Dell, takeover…" aria-label="Search findings">
+<div class="filters" style="margin-top:6px">
 <button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="Critical">Critical</button><button class="fbtn" data-f="High">High</button><button class="fbtn" data-f="Medium">Medium</button><button class="fbtn" data-f="Bugcrowd">Bugcrowd</button><button class="fbtn" data-f="HackerOne">HackerOne</button>
 </div>
 <p class="showing" id="showing"></p>
@@ -214,8 +227,22 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 <article class="card" data-sev="Multiple" data-plat="MSRC"><div class="top"><span class="pill Multiple">Multiple</span><span class="plat">MSRC</span></div><h3>Microsoft MSRC</h3><p>13 reports across .NET, Azure Developer tools, Azure Identity and Hyper-V</p><div class="foot"><span class="amt">Cases opened</span><span class="kind">Multiple</span></div></article></div>
 </section>
 
+<section id="oss" class="reveal">
+<div class="sec-head"><span class="no">03</span><h2>Open <em>source</em></h2></div>
+<p class="lead">Advisories that maintainers accepted, fixed and published — the open-source half of my work, separate from the bounty platforms.</p>
+<div class="rows" style="margin-top:22px"><a class="wrow" href="/blog.html"><span class="wt">Tandoor Recipes — 11 advisories, all fixed in 2.7.5</span><span class="wm">GitHub · Published</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog.html"><span class="wt">Eclipse Jetty — GHSA-453j (7.5) + GHSA-7hxj accepted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog.html"><span class="wt">Directus — GHSA-m6fh, fixed in v12.7.0</span><span class="wm">GitHub · Fixed</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog.html"><span class="wt">node-opcua — GHSA-h7jw, fix released v2.187.30</span><span class="wm">GitHub · Fixed</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/microsoft-openvmm-netvsp.html"><span class="wt">Microsoft OpenVMM — issue #4715, fix PR #4722 merged</span><span class="wm">GitHub · Merged</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog.html"><span class="wt">Bolt CMS — two advisories accepted, my patches submitted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog.html"><span class="wt">Wekan · nektos/act · FOG — advisories published</span><span class="wm">GitHub · Published</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog.html"><span class="wt">GROWI · SuiteCRM · ArcadeDB · EspoCRM · Group-Office — confirmed / accepted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a></div>
+</section>
+
 <section id="writeups" class="reveal">
-<div class="sec-head"><span class="no">03</span><h2>Write<em>ups</em></h2></div>
+<div class="sec-head"><span class="no">04</span><h2>Write<em>ups</em></h2></div>
+<input class="search" id="wsearch" type="search" placeholder="Search writeups…" aria-label="Search writeups">
 <div class="rows"><a class="wrow" href="/writeups/pine-labs-idor.html"><span class="wt">IDOR in Pine Labs' merchant transaction API</span><span class="wm">YesWeHack · IDOR</span><span class="wa">↗</span></a>
 <a class="wrow" href="/writeups/bseb-certin-disclosure.html"><span class="wt">BSEB admit-card PII disclosure — the CERT-In report</span><span class="wm">CERT-In · PII / IDOR</span><span class="wa">↗</span></a>
 <a class="wrow" href="/writeups/meta-admin-removal.html"><span class="wt">Removing a Meta page admin without permission</span><span class="wm">Meta · Access Control</span><span class="wa">↗</span></a>
@@ -232,7 +259,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 </section>
 
 <section id="tools" class="reveal">
-<div class="sec-head"><span class="no">04</span><h2>Free <em>tools</em></h2></div>
+<div class="sec-head"><span class="no">05</span><h2>Free <em>tools</em></h2></div>
 <p class="lead">The tools I use, rebuilt for the browser. They run 100% on your device — nothing you type is sent anywhere.</p>
 <div class="bento" style="margin-top:24px">
 <a class="tool" href="/tools.html#cvss"><div class="ti">🎯</div><h3>CVSS 3.1 Calculator</h3><p>Score any vulnerability interactively — vector, score and severity, live.</p><span class="go">OPEN TOOL ↗</span></a>
@@ -245,7 +272,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 </section>
 
 <section id="about" class="reveal">
-<div class="sec-head"><span class="no">05</span><h2>The <em>hunter</em></h2></div>
+<div class="sec-head"><span class="no">06</span><h2>The <em>hunter</em></h2></div>
 <p class="lead">A student from Arwal, Bihar, hunting globally. Ex-Navodayan (JNV Arwal) · ITI ICTSM, Government ITI Arwal (2023–25) · Class 12 Science, High School Umiarabad (2027) · CompTIA CySA+ prep in progress. I also build — winkkr.com is my own Flutter web app.</p>
 <div class="steps" style="margin-top:26px">
 <div class="step"><p class="sn">STEP 01</p><h3>Recon</h3><p>Passive first — certificates, ASN ranges, cloud buckets. Resolve, fingerprint, set the odd subdomains aside.</p></div>
@@ -258,10 +285,21 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 <div class="step"><h3>🛠️ Stack</h3><p>Burp Suite · Nuclei · Subfinder · httpx · Katana · Nmap · jadx · Frida · Python · Bash</p></div>
 <div class="step"><h3>🤝 Open to</h3><p>Cybersecurity internships · research collaboration · vendor retests (always free for my own reports)</p></div>
 </div>
+<div class="now-grid" style="margin-top:12px">
+<div class="step"><p class="sn">NOW — HUNTING</p><h3>MSRC programs</h3><p>Microsoft .NET and Hyper-V bounty scope — local verification first, Critical/Important only.</p></div>
+<div class="step"><p class="sn">NOW — STUDYING</p><h3>CompTIA CySA+</h3><p>Preparation in progress, alongside Class 12 Science (finals 2027).</p></div>
+<div class="step"><p class="sn">NOW — OPEN TO</p><h3>Internships</h3><p>Cybersecurity internships and research collaboration. Email is the fastest route.</p></div>
+</div>
+<div class="step" id="focusBox" style="margin-top:12px"><h3>📊 Focus areas</h3>
+<div class="xskill"><div class="xh"><span>Web Application Security</span><span>95</span></div><div class="xbar"><i data-w="95"></i></div></div>
+<div class="xskill"><div class="xh"><span>IDOR / Broken Access Control</span><span>93</span></div><div class="xbar"><i data-w="93"></i></div></div>
+<div class="xskill"><div class="xh"><span>Recon &amp; OSINT</span><span>92</span></div><div class="xbar"><i data-w="92"></i></div></div>
+<div class="xskill"><div class="xh"><span>Open-Source Vuln Research</span><span>90</span></div><div class="xbar"><i data-w="90"></i></div></div>
+</div>
 </section>
 
 <section id="faq" class="reveal">
-<div class="sec-head"><span class="no">06</span><h2>Quest<em>ions</em></h2></div>
+<div class="sec-head"><span class="no">07</span><h2>Quest<em>ions</em></h2></div>
 <details><summary>Are these findings really yours?</summary><p>Yes — each sits on my own profiles (HackerOne @adityasunny_06, Bugcrowd @adityasunny06, YesWeHack @aadhya_sny) or in GitHub advisories credited to adityasunny06help-coder.</p></details>
 <details><summary>What is the CERT-In disclosure?</summary><p>BSEB's dummy admit-card portal exposed student mobile numbers in photo filenames, and predictable registration numbers created a potential IDOR risk across 12,20,042 registrations. CERT-In registered it as CERTIn-30125626; I verified the fix myself on 25 November 2026.</p></details>
 <details><summary>Are the tools really private?</summary><p>Yes. Every tool runs entirely in your browser — no server receives your input, and nothing is stored.</p></details>
@@ -308,6 +346,19 @@ $('#copyMail').onclick=copyMail;$('#copyMail2').onclick=copyMail;
 // magnetic CTA (fine pointers)
 const mag=$('#magBtn');
 if(matchMedia('(pointer:fine)').matches){mag.addEventListener('pointermove',e=>{const r=mag.getBoundingClientRect();mag.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)'});mag.addEventListener('pointerleave',()=>mag.style.transform='')}
+
+// combined findings filter (pill + search)
+let curF='all';const fsEl=document.getElementById('fsearch');
+function applyAll(){const q=(fsEl.value||'').toLowerCase();let n=0;cards.forEach(c=>{const okP=curF==='all'||c.dataset.sev===curF||c.dataset.plat===curF;const okQ=!q||c.textContent.toLowerCase().includes(q);const ok=okP&&okQ;c.style.display=ok?'':'none';if(ok)n++});document.getElementById('showing').textContent='SHOWING '+n+' / '+cards.length+' FINDINGS'}
+document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');curF=b.dataset.f;applyAll()});
+fsEl.addEventListener('input',applyAll);applyAll();
+// writeups search
+const wsEl=document.getElementById('wsearch');
+wsEl.addEventListener('input',()=>{const q=wsEl.value.toLowerCase();document.querySelectorAll('#writeups .wrow').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')});
+// focus bars
+const fb=document.getElementById('focusBox');
+if(fb){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fb.querySelectorAll('.xbar i').forEach(b=>b.style.width=b.dataset.w+'%');o.disconnect()}}),{threshold:.25});o.observe(fb)}
+
 // IST clock
 function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));$('#clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 clock();setInterval(clock,30000);
