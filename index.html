@@ -144,6 +144,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 .now-grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:900px){.now-grid{grid-template-columns:repeat(3,1fr)}}
 .xbar{height:6px;background:var(--raise2);border-radius:99px;overflow:hidden;margin-top:7px}.xbar i{display:block;height:100%;width:0;background:var(--acc);transition:width 1.2s}
 .xskill{margin:13px 0}.xskill .xh{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted)}
+.wthumb{width:86px;height:54px;object-fit:cover;border-radius:9px;border:1px solid var(--line);flex:none}@media(max-width:640px){.wthumb{width:64px;height:44px}}
 </style></head>
 <body>
 <div class="grain"></div><div id="spot"></div><div id="progress"></div>
@@ -234,7 +235,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 <a class="wrow" href="/blog.html"><span class="wt">Eclipse Jetty — GHSA-453j (7.5) + GHSA-7hxj accepted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a>
 <a class="wrow" href="/blog.html"><span class="wt">Directus — GHSA-m6fh, fixed in v12.7.0</span><span class="wm">GitHub · Fixed</span><span class="wa">↗</span></a>
 <a class="wrow" href="/blog.html"><span class="wt">node-opcua — GHSA-h7jw, fix released v2.187.30</span><span class="wm">GitHub · Fixed</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/microsoft-openvmm-netvsp.html"><span class="wt">Microsoft OpenVMM — issue #4715, fix PR #4722 merged</span><span class="wm">GitHub · Merged</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/microsoft-openvmm-netvsp.html"><img class="wthumb" src="/img/vm.jpg" alt="" loading="lazy"><span class="wt">Microsoft OpenVMM — issue #4715, fix PR #4722 merged</span><span class="wm">GitHub · Merged</span><span class="wa">↗</span></a>
 <a class="wrow" href="/blog.html"><span class="wt">Bolt CMS — two advisories accepted, my patches submitted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a>
 <a class="wrow" href="/blog.html"><span class="wt">Wekan · nektos/act · FOG — advisories published</span><span class="wm">GitHub · Published</span><span class="wa">↗</span></a>
 <a class="wrow" href="/blog.html"><span class="wt">GROWI · SuiteCRM · ArcadeDB · EspoCRM · Group-Office — confirmed / accepted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a></div>
@@ -243,17 +244,17 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 <section id="writeups" class="reveal">
 <div class="sec-head"><span class="no">04</span><h2>Write<em>ups</em></h2></div>
 <input class="search" id="wsearch" type="search" placeholder="Search writeups…" aria-label="Search writeups">
-<div class="rows"><a class="wrow" href="/writeups/pine-labs-idor.html"><span class="wt">IDOR in Pine Labs' merchant transaction API</span><span class="wm">YesWeHack · IDOR</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/bseb-certin-disclosure.html"><span class="wt">BSEB admit-card PII disclosure — the CERT-In report</span><span class="wm">CERT-In · PII / IDOR</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/meta-admin-removal.html"><span class="wt">Removing a Meta page admin without permission</span><span class="wm">Meta · Access Control</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/shop-apotheke-account-takeover.html"><span class="wt">Account takeover at Shop Apotheke via a deep link</span><span class="wm">Intigriti · ATO</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/abb-nextjs-auth-bypass.html"><span class="wt">Auth bypass in ABB's Next.js Server Actions</span><span class="wm">HackerOne · Auth Bypass</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/napkin-account-takeover.html"><span class="wt">Napkin AI account takeover via an insecure cookie</span><span class="wm">HackerOne · ATO</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/dell-order-without-payment.html"><span class="wt">A Dell order confirmed without payment</span><span class="wm">Bugcrowd · Business Logic</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/viator-session-token-exfiltration.html"><span class="wt">Viator session-token exfiltration via deep links</span><span class="wm">Bugcrowd · Token Leak</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/linktree-cicd-takeover.html"><span class="wt">Linktree CI/CD takeover from a leaked API key</span><span class="wm">Bugcrowd · CI/CD</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/adamnetworks-host-header-and-key.html"><span class="wt">ADAMnetworks: a world-readable key & a poisoned Host header</span><span class="wm">HackerOne · Two findings</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/tandoor-advisories.html"><span class="wt">Eleven Tandoor advisories, one fix release</span><span class="wm">GitHub · Open Source</span><span class="wa">↗</span></a>
+<div class="rows"><a class="wrow" href="/writeups/pine-labs-idor.html"><img class="wthumb" src="/img/idor.jpg" alt="" loading="lazy"><span class="wt">IDOR in Pine Labs' merchant transaction API</span><span class="wm">YesWeHack · IDOR</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/bseb-certin-disclosure.html"><img class="wthumb" src="/img/privacy.jpg" alt="" loading="lazy"><span class="wt">BSEB admit-card PII disclosure — the CERT-In report</span><span class="wm">CERT-In · PII / IDOR</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/meta-admin-removal.html"><img class="wthumb" src="/img/social.jpg" alt="" loading="lazy"><span class="wt">Removing a Meta page admin without permission</span><span class="wm">Meta · Access Control</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/shop-apotheke-account-takeover.html"><img class="wthumb" src="/img/pharmacy.jpg" alt="" loading="lazy"><span class="wt">Account takeover at Shop Apotheke via a deep link</span><span class="wm">Intigriti · ATO</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/abb-nextjs-auth-bypass.html"><img class="wthumb" src="/img/codeauth.jpg" alt="" loading="lazy"><span class="wt">Auth bypass in ABB's Next.js Server Actions</span><span class="wm">HackerOne · Auth Bypass</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/napkin-account-takeover.html"><img class="wthumb" src="/img/ato.jpg" alt="" loading="lazy"><span class="wt">Napkin AI account takeover via an insecure cookie</span><span class="wm">HackerOne · ATO</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/dell-order-without-payment.html"><img class="wthumb" src="/img/payment.jpg" alt="" loading="lazy"><span class="wt">A Dell order confirmed without payment</span><span class="wm">Bugcrowd · Business Logic</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/viator-session-token-exfiltration.html"><img class="wthumb" src="/img/travel.jpg" alt="" loading="lazy"><span class="wt">Viator session-token exfiltration via deep links</span><span class="wm">Bugcrowd · Token Leak</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/linktree-cicd-takeover.html"><img class="wthumb" src="/img/cicd.jpg" alt="" loading="lazy"><span class="wt">Linktree CI/CD takeover from a leaked API key</span><span class="wm">Bugcrowd · CI/CD</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/adamnetworks-host-header-and-key.html"><img class="wthumb" src="/img/network.jpg" alt="" loading="lazy"><span class="wt">ADAMnetworks: a world-readable key & a poisoned Host header</span><span class="wm">HackerOne · Two findings</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/tandoor-advisories.html"><img class="wthumb" src="/img/opensource.jpg" alt="" loading="lazy"><span class="wt">Eleven Tandoor advisories, one fix release</span><span class="wm">GitHub · Open Source</span><span class="wa">↗</span></a>
 <a class="wrow" href="/writeups/microsoft-openvmm-netvsp.html"><span class="wt">Crashing Microsoft's OpenVMM with a malformed VM packet</span><span class="wm">MSRC · Hyper-V</span><span class="wa">↗</span></a></div>
 <p style="margin-top:18px"><a class="btn" href="/blog.html">All writeups on the blog <span class="arr">↗</span></a></p>
 </section>
