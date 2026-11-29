@@ -2,18 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0C0E">
-<title>IDOR on Pine Labs: Reading Other Merchants&#x27; Data — Aditya Sunny</title>
-<meta name="description" content="How an insecure direct object reference on Pine Labs&#x27; merchant platform let one merchant account read other merchants&#x27; data — discovery, impact and lessons. YesWeHack Hall of Fame, Rank 43.">
+<title>IDOR on a Payments Platform: Reading Other Merchants&#x27; Data — Aditya Sunny</title>
+<meta name="description" content="How an insecure direct object reference on a major payments platform&#x27;s merchant system let one merchant account read other merchants&#x27; data — discovery, impact and lessons. YesWeHack Hall of Fame, Rank 43.">
 <link rel="canonical" href="https://adityasunny06.cv/writeups/pine-labs-idor.html">
-<meta property="og:type" content="article"><meta property="og:title" content="IDOR on Pine Labs: Reading Other Merchants&#x27; Data">
-<meta property="og:description" content="How an insecure direct object reference on Pine Labs&#x27; merchant platform let one merchant account read other merchants&#x27; data — discovery, impact and lessons. YesWeHack Hall of Fame, Rank 43.">
+<meta property="og:type" content="article"><meta property="og:title" content="IDOR on a Payments Platform: Reading Other Merchants&#x27; Data">
+<meta property="og:description" content="How an insecure direct object reference on a major payments platform&#x27;s merchant system let one merchant account read other merchants&#x27; data — discovery, impact and lessons. YesWeHack Hall of Fame, Rank 43.">
 <meta property="og:image" content="https://adityasunny06.cv/img/idor.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "IDOR on Pine Labs: Reading Other Merchants' Data", "description": "How an insecure direct object reference on Pine Labs' merchant platform let one merchant account read other merchants' data \u2014 discovery, impact and lessons. YesWeHack Hall of Fame, Rank 43.", "image": "https://adityasunny06.cv/img/idor.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-11-01", "mainEntityOfPage": "https://adityasunny06.cv/writeups/pine-labs-idor.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "IDOR on a Payments Platform: Reading Other Merchants' Data", "description": "How an insecure direct object reference on a major payments platform's merchant system let one merchant account read other merchants' data \u2014 discovery, impact and lessons. YesWeHack Hall of Fame, Rank 43.", "image": "https://adityasunny06.cv/img/idor.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-11-01", "mainEntityOfPage": "https://adityasunny06.cv/writeups/pine-labs-idor.html"}</script>
 <style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -67,9 +67,9 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="meta"><span class="pill">Platform: YesWeHack</span><span class="pill">Class: IDOR / BOLA</span><span class="pill">Status: Resolved</span><span class="pill">Hall of Fame · Rank 43</span></div>
 <img class="hero" src="/img/idor.jpg" alt="Merchant dashboard with highlighted database records" loading="eager">
 <p class="cap">A missing ownership check turns a normal dashboard into everyone's dashboard.</p>
-<div class="tldr"><b>TL;DR —</b> On Pine Labs' merchant-facing platform, object identifiers in API requests were not checked against the logged-in merchant. By changing an identifier in a request made from my own merchant account, I could read data belonging to other merchants. The report was accepted on YesWeHack and earned a Hall of Fame place (Rank 43).</div>
+<div class="tldr"><b>TL;DR —</b> On the merchant-facing platform of a major Indian payments company, object identifiers in API requests were not checked against the logged-in merchant. By changing an identifier in a request made from my own merchant account, I could read data belonging to other merchants. The report was accepted on YesWeHack and earned a Hall of Fame place (Rank 43).</div>
 <h2>Background</h2>
-<p>Pine Labs is one of India's largest merchant commerce platforms — point-of-sale terminals and payment services used by a very large number of businesses. Platforms like this are multi-tenant by design: thousands of merchants share the same application, and the only thing separating one merchant's business data from another's is authorization logic on the server.</p>
+<p>The platform — whose name I am withholding in this writeup — is one of India's largest merchant commerce platforms — point-of-sale terminals and payment services used by a very large number of businesses. Platforms like this are multi-tenant by design: thousands of merchants share the same application, and the only thing separating one merchant's business data from another's is authorization logic on the server.</p>
 <p>That makes them a perfect place to hunt for <b>IDOR (Insecure Direct Object Reference)</b>, also called BOLA — Broken Object Level Authorization, #1 on the OWASP API Security Top 10. The bug is never exotic: the server authenticates <i>who you are</i> but forgets to check <i>whether this object belongs to you</i>.</p>
 <h2>The vulnerability</h2>
 <p>The pattern is simple and devastating:</p>
