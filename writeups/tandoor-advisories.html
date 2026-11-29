@@ -1,31 +1,104 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tandoor Recipes — A Family of Access-Control Advisories, Fixed in 2.7.5 | Aditay Kumar (Aditya Sunny)</title>
-<meta name="description" content="A series of my GitHub advisories against Tandoor Recipes — including a share recipient flipping a private recipe public (GHSA-4crj-r7q3-qxhw) and recipe shopping copying foreign private ingredients (GHSA-9548-23jw-mxww), plus shopping-list injection, share-link minting, CookLog leaks and UserFile IDOR — were all closed by the maintainer as fixed in release 2.7.5.">
+<meta name="theme-color" content="#0B0C0E">
+<title>Tandoor Recipes: Eleven Advisories, One Release — Aditya Sunny</title>
+<meta name="description" content="Eleven of my security advisories for Tandoor Recipes — IDORs, share-link flaws, serializer bypasses — all fixed together in release 2.7.5.">
 <link rel="canonical" href="https://adityasunny06.cv/writeups/tandoor-advisories.html">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="article"><meta property="og:title" content="Tandoor Recipes — A Family of Access-Control Advisories, Fixed in 2.7.5">
-<meta property="og:description" content="A series of my GitHub advisories against Tandoor Recipes — including a share recipient flipping a private recipe public (GHSA-4crj-r7q3-qxhw) and recipe shopping copying foreign private ingredients (GHSA-9548-23jw-mxww), plus shopping-list injection, share-link minting, CookLog leaks and UserFile IDOR — were all closed by the maintainer as fixed in release 2.7.5."><meta property="og:url" content="https://adityasunny06.cv/writeups/tandoor-advisories.html">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Tandoor Recipes — A Family of Access-Control Advisories, Fixed in 2.7.5">
-<meta name="twitter:description" content="A series of my GitHub advisories against Tandoor Recipes — including a share recipient flipping a private recipe public (GHSA-4crj-r7q3-qxhw) and recipe shopping copying foreign private ingredients (GHSA-9548-23jw-mxww), plus shopping-list injection, share-link minting, CookLog leaks and UserFile IDOR — were all closed by the maintainer as fixed in release 2.7.5.">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Tandoor Recipes \u2014 A Family of Access-Control Advisories, Fixed in 2.7.5", "description": "A series of my GitHub advisories against Tandoor Recipes \u2014 including a share recipient flipping a private recipe public (GHSA-4crj-r7q3-qxhw) and recipe shopping copying foreign private ingredients (GHSA-9548-23jw-mxww), plus shopping-list injection, share-link minting, CookLog leaks and UserFile IDOR \u2014 were all closed by the maintainer as fixed in release 2.7.5.", "author": {"@type": "Person", "name": "Aditay Kumar", "alternateName": "Aditya Sunny", "url": "https://adityasunny06.cv"}, "mainEntityOfPage": "https://adityasunny06.cv/writeups/tandoor-advisories.html", "publisher": {"@type": "Person", "name": "Aditay Kumar"}}</script>
-<style>
-:root{--bg:#0B0C0E;--card:#131518;--text:#F2F3F5;--muted:#7A7F88;--accent:#D8FF3E;--accent2:#4CC2FF;--border:#23262B}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
-nav{padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:28px}
-h1{font-size:2rem;line-height:1.25}h2{color:var(--accent);margin-top:30px}
-.meta{color:var(--muted)}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:16px 0}
-.tag{display:inline-block;font-size:.78rem;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.12);color:var(--accent);margin-right:6px}
-footer{color:var(--muted);text-align:center;margin-top:48px;font-size:.9rem}
-</style><meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"></head><body><div class="wrap">
-<nav><a href="/">← adityasunny06.cv</a> · <a href="/blog.html">Blog &amp; Writeups</a></nav>
-<span class="tag">IDOR / Access Control</span>
-<h1>Tandoor Recipes — A Family of Access-Control Advisories, Fixed in 2.7.5</h1><p class="meta">GitHub Security Advisories · Published / Fixed in 2.7.5 · By Aditay Kumar (Aditya Sunny), Cybersecurity Researcher</p>
-<div class="card"><p>A series of my GitHub advisories against Tandoor Recipes — including a share recipient flipping a private recipe public (GHSA-4crj-r7q3-qxhw) and recipe shopping copying foreign private ingredients (GHSA-9548-23jw-mxww), plus shopping-list injection, share-link minting, CookLog leaks and UserFile IDOR — were all closed by the maintainer as fixed in release 2.7.5.</p></div>
-<h2>Writeup</h2><p>Method: source audit of sharing/permission models, then dynamic verification of each boundary.</p><p>Outcome: 11 advisories closed at once as fixed in 2.7.5 (no CVE assigned).</p>
-<h2>About the researcher</h2><p>Aditay Kumar (Aditya Sunny) is a cybersecurity researcher and bug bounty hunter from Arwal, Bihar, India — $10,000+ in bounties, Hall of Fame listings on Bugcrowd (Dell, Viator, Linktree, Majid Al Futtaim, Xfinity), Meta, Samsung and Adobe, and a CERT-In registered disclosure (CERTIn-30125626). Full profile: <a href="/">adityasunny06.cv</a></p>
-<footer>© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></footer>
-</div></body></html>
+<meta property="og:type" content="article"><meta property="og:title" content="Tandoor Recipes: Eleven Advisories, One Release">
+<meta property="og:description" content="Eleven of my security advisories for Tandoor Recipes — IDORs, share-link flaws, serializer bypasses — all fixed together in release 2.7.5.">
+<meta property="og:image" content="https://adityasunny06.cv/img/opensource.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Tandoor Recipes: Eleven Advisories, One Release", "description": "Eleven of my security advisories for Tandoor Recipes \u2014 IDORs, share-link flaws, serializer bypasses \u2014 all fixed together in release 2.7.5.", "image": "https://adityasunny06.cv/img/opensource.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-11-27", "mainEntityOfPage": "https://adityasunny06.cv/writeups/tandoor-advisories.html"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">GitHub Advisory · Open Source · 11 reports</p>
+<h1>Eleven advisories, <em>one</em> very busy maintainer</h1>
+<div class="meta"><span class="pill">Project: Tandoor Recipes</span><span class="pill">Reports: 11 advisories</span><span class="pill">Status: All fixed in 2.7.5</span><span class="pill">Route: GitHub Security Advisories</span></div>
+<img class="hero" src="/img/opensource.jpg" alt="Glowing git branches with shield icons" loading="eager">
+<p class="cap">Self-hosted apps are used by families and small teams who trust the maintainer — and the researcher — to get this right.</p>
+<div class="tldr"><b>TL;DR —</b> A systematic audit of Tandoor Recipes, the popular self-hosted recipe manager, produced <b>eleven security advisories</b>: cross-user data leaks, share-link abuse, and authorization bypasses. The maintainer fixed all of them in release <b>2.7.5</b>, closing the batch on 27 November 2026.</div>
+<h2>Background</h2>
+<p>Tandoor is how thousands of households and small communities organise recipes, meal plans and shopping lists. Multi-user by design — which means its security story is a story about boundaries between users and spaces. Where a SaaS has a security team, a project like Tandoor has a maintainer and whoever bothers to look. I looked.</p>
+<h2>The eleven</h2>
+<table>
+<tr><th>#</th><th>Finding</th><th>Class</th></tr>
+<tr><td>1</td><td>Shopping-list injection — write into another user's list</td><td>IDOR / broken access control</td></tr>
+<tr><td>2</td><td>Share-link minting for objects you don't own</td><td>Authorization bypass</td></tr>
+<tr><td>3</td><td>CookLog entries leaking across users</td><td>IDOR</td></tr>
+<tr><td>4</td><td>PATCH turning a private recipe public</td><td>Broken access control</td></tr>
+<tr><td>5</td><td>Recipe-book serializer exposing data it shouldn't</td><td>Excessive data exposure</td></tr>
+<tr><td>6</td><td>Source-duplicate oracle — probing other users' content</td><td>Information disclosure</td></tr>
+<tr><td>7</td><td>UserFile IDOR — other users' uploaded files</td><td>IDOR</td></tr>
+<tr><td>8</td><td>Ingredient copy crossing ownership</td><td>Broken access control</td></tr>
+<tr><td>9</td><td>Meal-plan injection into another user's plan</td><td>IDOR</td></tr>
+<tr><td>10</td><td>batch_update rewriting shared lists</td><td>Authorization bypass</td></tr>
+<tr><td>11</td><td>Related-endpoint leaking names across the boundary</td><td>Information disclosure</td></tr>
+</table>
+<h2>The pattern behind the batch</h2>
+<p>Eleven advisories, essentially one root cause repeated: <b>object access without an ownership/space check</b>. Django/DRF makes it easy to build a viewset that fetches by ID; the queryset scoping that restricts it to the caller's space is one extra line — and the line most often forgotten on the <i>secondary</i> endpoints: the batch action, the related list, the serializer's nested field, the helpful "duplicate" feature. The main CRUD screens get reviewed; the edges don't.</p>
+<h2>How the audit ran</h2>
+<ul>
+<li><b>Full route inventory first</b> — every endpoint, not just the ones the UI uses.</li>
+<li><b>Two users, two spaces.</b> Every route replayed cross-user and cross-space, read <i>and</i> write verbs — several findings were write-side (PATCH, batch_update) where testers usually only try GET.</li>
+<li><b>One report per root issue</b>, each with reproduction and the affected endpoint — a maintainer should be able to fix from the report alone.</li>
+<li><b>Coordinated disclosure</b> through GitHub Security Advisories; publication followed the fix.</li>
+</ul>
+<h2>Outcome</h2>
+<p>All eleven closed as fixed in <b>2.7.5</b>. No CVEs were assigned — common for projects of this size — but the fixes are real, shipped, and protecting every self-hosted instance that updates.</p>
+<h2>Lessons</h2>
+<p>Audit the edges: batch endpoints, serializers, share features and "duplicate/copy" helpers are where authorization goes to die. And when you find a pattern, report the pattern — eleven precise reports beat one vague "your app has IDORs".</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

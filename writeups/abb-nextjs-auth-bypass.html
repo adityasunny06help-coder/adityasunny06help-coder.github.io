@@ -1,31 +1,96 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ABB — Authentication Bypass in Next.js Server Actions | Aditay Kumar (Aditya Sunny)</title>
-<meta name="description" content="Two HackerOne reports (#3463806 and #3467975, same root cause) documented an authentication bypass in ABB&#x27;s Next.js Server Actions. Both were resolved, and I verified the remediation on retest — the bypass now returns 403.">
+<meta name="theme-color" content="#0B0C0E">
+<title>Authentication Bypass in ABB&#x27;s Next.js Server Actions — Aditya Sunny</title>
+<meta name="description" content="Two HackerOne reports (#3463806, #3467975) combined: an authentication bypass in ABB&#x27;s Next.js Server Actions — resolved, with remediation verified by retest.">
 <link rel="canonical" href="https://adityasunny06.cv/writeups/abb-nextjs-auth-bypass.html">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="article"><meta property="og:title" content="ABB — Authentication Bypass in Next.js Server Actions">
-<meta property="og:description" content="Two HackerOne reports (#3463806 and #3467975, same root cause) documented an authentication bypass in ABB&#x27;s Next.js Server Actions. Both were resolved, and I verified the remediation on retest — the bypass now returns 403."><meta property="og:url" content="https://adityasunny06.cv/writeups/abb-nextjs-auth-bypass.html">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="ABB — Authentication Bypass in Next.js Server Actions">
-<meta name="twitter:description" content="Two HackerOne reports (#3463806 and #3467975, same root cause) documented an authentication bypass in ABB&#x27;s Next.js Server Actions. Both were resolved, and I verified the remediation on retest — the bypass now returns 403.">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ABB \u2014 Authentication Bypass in Next.js Server Actions", "description": "Two HackerOne reports (#3463806 and #3467975, same root cause) documented an authentication bypass in ABB's Next.js Server Actions. Both were resolved, and I verified the remediation on retest \u2014 the bypass now returns 403.", "author": {"@type": "Person", "name": "Aditay Kumar", "alternateName": "Aditya Sunny", "url": "https://adityasunny06.cv"}, "mainEntityOfPage": "https://adityasunny06.cv/writeups/abb-nextjs-auth-bypass.html", "publisher": {"@type": "Person", "name": "Aditay Kumar"}}</script>
-<style>
-:root{--bg:#0B0C0E;--card:#131518;--text:#F2F3F5;--muted:#7A7F88;--accent:#D8FF3E;--accent2:#4CC2FF;--border:#23262B}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
-nav{padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:28px}
-h1{font-size:2rem;line-height:1.25}h2{color:var(--accent);margin-top:30px}
-.meta{color:var(--muted)}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:16px 0}
-.tag{display:inline-block;font-size:.78rem;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.12);color:var(--accent);margin-right:6px}
-footer{color:var(--muted);text-align:center;margin-top:48px;font-size:.9rem}
-</style><meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"></head><body><div class="wrap">
-<nav><a href="/">← adityasunny06.cv</a> · <a href="/blog.html">Blog &amp; Writeups</a></nav>
-<span class="tag">Authentication Bypass</span>
-<h1>ABB — Authentication Bypass in Next.js Server Actions</h1><p class="meta">HackerOne · Reports #3463806 &amp; #3467975 · Resolved · By Aditay Kumar (Aditya Sunny), Cybersecurity Researcher</p>
-<div class="card"><p>Two HackerOne reports (#3463806 and #3467975, same root cause) documented an authentication bypass in ABB&#x27;s Next.js Server Actions. Both were resolved, and I verified the remediation on retest — the bypass now returns 403.</p></div>
-<h2>Writeup</h2><p>Analysis: traced how Server Actions validated (or failed to validate) authentication on sensitive actions.</p><p>Verification: reproduced the bypass end-to-end before filing; after the fix, retested and confirmed 403 responses.</p><p>Outcome: Both reports Resolved on HackerOne.</p>
-<h2>About the researcher</h2><p>Aditay Kumar (Aditya Sunny) is a cybersecurity researcher and bug bounty hunter from Arwal, Bihar, India — $10,000+ in bounties, Hall of Fame listings on Bugcrowd (Dell, Viator, Linktree, Majid Al Futtaim, Xfinity), Meta, Samsung and Adobe, and a CERT-In registered disclosure (CERTIn-30125626). Full profile: <a href="/">adityasunny06.cv</a></p>
-<footer>© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></footer>
-</div></body></html>
+<meta property="og:type" content="article"><meta property="og:title" content="Authentication Bypass in ABB&#x27;s Next.js Server Actions">
+<meta property="og:description" content="Two HackerOne reports (#3463806, #3467975) combined: an authentication bypass in ABB&#x27;s Next.js Server Actions — resolved, with remediation verified by retest.">
+<meta property="og:image" content="https://adityasunny06.cv/img/codeauth.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Authentication Bypass in ABB's Next.js Server Actions", "description": "Two HackerOne reports (#3463806, #3467975) combined: an authentication bypass in ABB's Next.js Server Actions \u2014 resolved, with remediation verified by retest.", "image": "https://adityasunny06.cv/img/codeauth.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-10-25", "mainEntityOfPage": "https://adityasunny06.cv/writeups/abb-nextjs-auth-bypass.html"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne · Auth Bypass · Resolved</p>
+<h1>Server Actions that forgot to ask <em>who's calling</em></h1>
+<div class="meta"><span class="pill">Platform: HackerOne</span><span class="pill">Reports: #3463806 + #3467975</span><span class="pill">Class: Authentication bypass</span><span class="pill">Status: Resolved · Retest verified</span></div>
+<img class="hero" src="/img/codeauth.jpg" alt="Code editor with authentication code and a bypassed lock" loading="eager">
+<p class="cap">The framework was modern. The missing check was ancient.</p>
+<div class="tldr"><b>TL;DR —</b> ABB's application, built on Next.js, exposed Server Actions that performed privileged operations without verifying the caller's authentication. Two of my HackerOne reports (#3463806 and #3467975) were combined by the triage team into one issue — <b>authentication bypass in Next.js Server Actions</b> — resolved by ABB, and I verified the fix on retest.</div>
+<h2>Background: the Server Actions trap</h2>
+<p>Next.js Server Actions let developers write server functions that the frontend calls like ordinary functions. The convenience hides a sharp edge: <b>a Server Action is a public HTTP endpoint</b>. Anyone can call it directly with a crafted request — the UI's login screen is not in the way, because the caller is no longer using the UI.</p>
+<p>The recurring failure mode across the industry: a page checks the session before rendering, the developer assumes the action behind that page inherits the protection, and the action itself never checks anything. Page-level auth is a fence around a house whose back door — the action endpoint — opens for anyone who knocks correctly.</p>
+<h2>The vulnerability</h2>
+<p>In ABB's application, privileged Server Actions could be invoked <b>without a valid authenticated session</b>. By calling the action endpoints directly — with the action identifier and payload, outside any browser flow — the operations executed as if a legitimate user had triggered them.</p>
+<h2>How I found it</h2>
+<ul>
+<li><b>Inventory the actions.</b> Modern frameworks ship their route map to the browser. The client bundles reveal action identifiers and their payload shapes — that is the attack surface list.</li>
+<li><b>Call them cold.</b> Each action gets replayed with no session, a garbage session, and a low-privilege session. The interesting responses are the ones that should have been <code>401/403</code> and weren't.</li>
+<li><b>Confirm real effect.</b> A success code is not a bug; a state change or protected data returned is. Each candidate was verified end-to-end before reporting.</li>
+<li><b>Report, then retest.</b> After ABB shipped the fix, I re-ran the same calls and confirmed they were rejected — a report isn't finished until the retest passes.</li>
+</ul>
+<h2>Impact</h2>
+<p>Unauthenticated invocation of privileged server functions collapses the application's entire access model: whatever those actions can do — read, modify, administer — an anonymous internet user can do. Severity follows the most powerful reachable action.</p>
+<h2>Remediation</h2>
+<ul>
+<li>Authenticate and authorize <b>inside every Server Action</b>, as its first statement — never rely on the calling page's checks.</li>
+<li>Treat action IDs as public knowledge (they are), not as secrets.</li>
+<li>Add middleware or a shared wrapper so a new action cannot ship without the check — the bug class, not just the instance, needs fixing.</li>
+</ul>
+<h2>Lessons</h2>
+<p>Every framework convenience that hides HTTP also hides the threat model. When a feature makes server calls feel like local function calls, ask the unfashionable question: <i>what does this request look like from an attacker's terminal?</i></p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

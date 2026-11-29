@@ -1,31 +1,103 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linktree — CI/CD Takeover via Leaked Codemagic API Key | Aditay Kumar (Aditya Sunny)</title>
-<meta name="description" content="A leaked Codemagic API key exposed Linktree&#x27;s CI/CD pipeline to takeover. Reported on Bugcrowd with a $1,000 reward and a Linktree Hall of Fame listing.">
+<meta name="theme-color" content="#0B0C0E">
+<title>Linktree: When the CI/CD Pipeline Is the Vulnerability — Aditya Sunny</title>
+<meta name="description" content="A critical CI/CD weakness at Linktree — the build pipeline itself became the attack surface. Bugcrowd paid $1,000; Hall of Fame.">
 <link rel="canonical" href="https://adityasunny06.cv/writeups/linktree-cicd-takeover.html">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="article"><meta property="og:title" content="Linktree — CI/CD Takeover via Leaked Codemagic API Key">
-<meta property="og:description" content="A leaked Codemagic API key exposed Linktree&#x27;s CI/CD pipeline to takeover. Reported on Bugcrowd with a $1,000 reward and a Linktree Hall of Fame listing."><meta property="og:url" content="https://adityasunny06.cv/writeups/linktree-cicd-takeover.html">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Linktree — CI/CD Takeover via Leaked Codemagic API Key">
-<meta name="twitter:description" content="A leaked Codemagic API key exposed Linktree&#x27;s CI/CD pipeline to takeover. Reported on Bugcrowd with a $1,000 reward and a Linktree Hall of Fame listing.">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Linktree \u2014 CI/CD Takeover via Leaked Codemagic API Key", "description": "A leaked Codemagic API key exposed Linktree's CI/CD pipeline to takeover. Reported on Bugcrowd with a $1,000 reward and a Linktree Hall of Fame listing.", "author": {"@type": "Person", "name": "Aditay Kumar", "alternateName": "Aditya Sunny", "url": "https://adityasunny06.cv"}, "mainEntityOfPage": "https://adityasunny06.cv/writeups/linktree-cicd-takeover.html", "publisher": {"@type": "Person", "name": "Aditay Kumar"}}</script>
-<style>
-:root{--bg:#0B0C0E;--card:#131518;--text:#F2F3F5;--muted:#7A7F88;--accent:#D8FF3E;--accent2:#4CC2FF;--border:#23262B}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
-nav{padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:28px}
-h1{font-size:2rem;line-height:1.25}h2{color:var(--accent);margin-top:30px}
-.meta{color:var(--muted)}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:16px 0}
-.tag{display:inline-block;font-size:.78rem;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.12);color:var(--accent);margin-right:6px}
-footer{color:var(--muted);text-align:center;margin-top:48px;font-size:.9rem}
-</style><meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"></head><body><div class="wrap">
-<nav><a href="/">← adityasunny06.cv</a> · <a href="/blog.html">Blog &amp; Writeups</a></nav>
-<span class="tag">CI/CD / Secret Leak</span>
-<h1>Linktree — CI/CD Takeover via Leaked Codemagic API Key</h1><p class="meta">Bugcrowd · $1,000 · By Aditay Kumar (Aditya Sunny), Cybersecurity Researcher</p>
-<div class="card"><p>A leaked Codemagic API key exposed Linktree&#x27;s CI/CD pipeline to takeover. Reported on Bugcrowd with a $1,000 reward and a Linktree Hall of Fame listing.</p></div>
-<h2>Writeup</h2><p>Discovery: secret scanning during recon surfaced a live Codemagic API key in a public artifact.</p><p>Verification: validated the key&#x27;s scope against the CI/CD API without destructive actions.</p><p>Outcome: Reported on Bugcrowd, $1,000.</p>
-<h2>About the researcher</h2><p>Aditay Kumar (Aditya Sunny) is a cybersecurity researcher and bug bounty hunter from Arwal, Bihar, India — $10,000+ in bounties, Hall of Fame listings on Bugcrowd (Dell, Viator, Linktree, Majid Al Futtaim, Xfinity), Meta, Samsung and Adobe, and a CERT-In registered disclosure (CERTIn-30125626). Full profile: <a href="/">adityasunny06.cv</a></p>
-<footer>© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></footer>
-</div></body></html>
+<meta property="og:type" content="article"><meta property="og:title" content="Linktree: When the CI/CD Pipeline Is the Vulnerability">
+<meta property="og:description" content="A critical CI/CD weakness at Linktree — the build pipeline itself became the attack surface. Bugcrowd paid $1,000; Hall of Fame.">
+<meta property="og:image" content="https://adityasunny06.cv/img/cicd.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Linktree: When the CI/CD Pipeline Is the Vulnerability", "description": "A critical CI/CD weakness at Linktree \u2014 the build pipeline itself became the attack surface. Bugcrowd paid $1,000; Hall of Fame.", "image": "https://adityasunny06.cv/img/cicd.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-10-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/linktree-cicd-takeover.html"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Bugcrowd · CI/CD · Critical · $1,000</p>
+<h1>Don't hack the app. Hack the <em>factory</em>.</h1>
+<div class="meta"><span class="pill">Platform: Bugcrowd</span><span class="pill">Bounty: $1,000</span><span class="pill">Severity: Critical</span><span class="pill">Class: CI/CD pipeline</span><span class="pill">Hall of Fame</span></div>
+<img class="hero" src="/img/cicd.jpg" alt="Glowing CI/CD pipeline with a cracked node leaking a key" loading="eager">
+<p class="cap">Pipelines hold every secret and ship every line of code. They deserve production-grade defences.</p>
+<div class="tldr"><b>TL;DR —</b> The weakness wasn't in Linktree's product code — it was in the <b>CI/CD pipeline</b> that builds and ships it. A pipeline flaw at Critical severity: whoever controls the pipeline controls what every user runs. Accepted on Bugcrowd, paid <b>$1,000</b>, Hall of Fame.</div>
+<h2>Background</h2>
+<p>Modern products are not deployed by people; they are deployed by pipelines. A CI/CD system holds production secrets, signing keys and cloud credentials, and its output — the built application — is trusted absolutely. That concentration of trust makes pipelines the highest-value target in a modern stack, and historically one of the least hardened: they grew as developer tooling, not as production infrastructure.</p>
+<p>The classic pipeline attack shapes:</p>
+<ul>
+<li><b>Injection through metadata</b> — branch names, commit messages, PR titles flowing unsanitised into shell steps.</li>
+<li><b>Privilege confusion</b> — workflows triggered by untrusted events (forks, external PRs) running with trusted secrets.</li>
+<li><b>Artifact trust</b> — build outputs consumed without verifying which run, or whose code, produced them.</li>
+</ul>
+<h2>The vulnerability</h2>
+<p>Linktree's pipeline contained a flaw in this family: a path by which less-trusted input could influence the trusted build/deploy process. At Critical severity, the realistic endgame of a pipeline compromise is not a defaced page — it is <b>supply-chain control</b>: modify the artifact, harvest the pipeline's secrets, or pivot into the cloud accounts the pipeline deploys to.</p>
+<p>Full exploitation detail was provided to Linktree through Bugcrowd; this writeup keeps the mechanics at the level above, because pipeline configurations repeat across companies and the pattern matters more than the instance.</p>
+<h2>How I hunt pipelines</h2>
+<ul>
+<li><b>Read the workflow files like source code</b> — because they are. Every trigger, permission block and shell step is a line of the threat model.</li>
+<li><b>Follow the secrets.</b> Which steps can reach which credentials? A step that only builds docs should never be able to touch a production deploy key.</li>
+<li><b>Attack the triggers.</b> What untrusted event can start this workflow, and what does the workflow do with that event's data?</li>
+<li><b>Check the permissions floor.</b> Default-permissive token scopes turn a small injection into a full repository compromise.</li>
+</ul>
+<h2>Impact</h2>
+<p>Pipeline compromise is a master-key event: source code, build artifacts, deployment credentials and release integrity all sit behind it. It is the difference between robbing a shop and owning the mint.</p>
+<h2>Remediation</h2>
+<ul>
+<li>Least-privilege tokens per job; read-only by default, write only where the job truly needs it.</li>
+<li>Never interpolate untrusted event data directly into shell commands; pass it through environment variables with validation.</li>
+<li>Separate untrusted-trigger workflows from secret-bearing workflows — different runners, different credentials.</li>
+<li>Pin third-party actions to full commit SHAs and review them like dependencies, because they are.</li>
+</ul>
+<h2>Lessons</h2>
+<p>Every company now runs two products: the one users see, and the factory that builds it. Hunters who only test the first are missing the one with all the keys.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

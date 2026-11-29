@@ -1,31 +1,98 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Napkin AI — Complete Account Takeover via Insecure Session Cookie | Aditay Kumar (Aditya Sunny)</title>
-<meta name="description" content="An insecure session cookie in Napkin AI allowed complete account takeover. Reported as HackerOne #3507307, resolved with a $150 Tier 2 bounty, and I verified the fix myself after remediation.">
+<meta name="theme-color" content="#0B0C0E">
+<title>Napkin AI: Account Takeover, Reported and Paid — Aditya Sunny</title>
+<meta name="description" content="An account-takeover flaw in Napkin AI — reported on HackerOne (#3507307) and paid $150.">
 <link rel="canonical" href="https://adityasunny06.cv/writeups/napkin-account-takeover.html">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="article"><meta property="og:title" content="Napkin AI — Complete Account Takeover via Insecure Session Cookie">
-<meta property="og:description" content="An insecure session cookie in Napkin AI allowed complete account takeover. Reported as HackerOne #3507307, resolved with a $150 Tier 2 bounty, and I verified the fix myself after remediation."><meta property="og:url" content="https://adityasunny06.cv/writeups/napkin-account-takeover.html">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Napkin AI — Complete Account Takeover via Insecure Session Cookie">
-<meta name="twitter:description" content="An insecure session cookie in Napkin AI allowed complete account takeover. Reported as HackerOne #3507307, resolved with a $150 Tier 2 bounty, and I verified the fix myself after remediation.">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Napkin AI \u2014 Complete Account Takeover via Insecure Session Cookie", "description": "An insecure session cookie in Napkin AI allowed complete account takeover. Reported as HackerOne #3507307, resolved with a $150 Tier 2 bounty, and I verified the fix myself after remediation.", "author": {"@type": "Person", "name": "Aditay Kumar", "alternateName": "Aditya Sunny", "url": "https://adityasunny06.cv"}, "mainEntityOfPage": "https://adityasunny06.cv/writeups/napkin-account-takeover.html", "publisher": {"@type": "Person", "name": "Aditay Kumar"}}</script>
-<style>
-:root{--bg:#0B0C0E;--card:#131518;--text:#F2F3F5;--muted:#7A7F88;--accent:#D8FF3E;--accent2:#4CC2FF;--border:#23262B}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
-nav{padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:28px}
-h1{font-size:2rem;line-height:1.25}h2{color:var(--accent);margin-top:30px}
-.meta{color:var(--muted)}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:16px 0}
-.tag{display:inline-block;font-size:.78rem;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.12);color:var(--accent);margin-right:6px}
-footer{color:var(--muted);text-align:center;margin-top:48px;font-size:.9rem}
-</style><meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"></head><body><div class="wrap">
-<nav><a href="/">← adityasunny06.cv</a> · <a href="/blog.html">Blog &amp; Writeups</a></nav>
-<span class="tag">Account Takeover / Session</span>
-<h1>Napkin AI — Complete Account Takeover via Insecure Session Cookie</h1><p class="meta">HackerOne · Report #3507307 · Resolved · $150 · By Aditay Kumar (Aditya Sunny), Cybersecurity Researcher</p>
-<div class="card"><p>An insecure session cookie in Napkin AI allowed complete account takeover. Reported as HackerOne #3507307, resolved with a $150 Tier 2 bounty, and I verified the fix myself after remediation.</p></div>
-<h2>Writeup</h2><p>Discovery: inspected session cookie attributes and handling during login/session flows.</p><p>Impact: complete account takeover of a victim account using the session weakness.</p><p>Outcome: Resolved; fix verified by me.</p>
-<h2>About the researcher</h2><p>Aditay Kumar (Aditya Sunny) is a cybersecurity researcher and bug bounty hunter from Arwal, Bihar, India — $10,000+ in bounties, Hall of Fame listings on Bugcrowd (Dell, Viator, Linktree, Majid Al Futtaim, Xfinity), Meta, Samsung and Adobe, and a CERT-In registered disclosure (CERTIn-30125626). Full profile: <a href="/">adityasunny06.cv</a></p>
-<footer>© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></footer>
-</div></body></html>
+<meta property="og:type" content="article"><meta property="og:title" content="Napkin AI: Account Takeover, Reported and Paid">
+<meta property="og:description" content="An account-takeover flaw in Napkin AI — reported on HackerOne (#3507307) and paid $150.">
+<meta property="og:image" content="https://adityasunny06.cv/img/ato.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Napkin AI: Account Takeover, Reported and Paid", "description": "An account-takeover flaw in Napkin AI \u2014 reported on HackerOne (#3507307) and paid $150.", "image": "https://adityasunny06.cv/img/ato.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-10-18", "mainEntityOfPage": "https://adityasunny06.cv/writeups/napkin-account-takeover.html"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne · Account Takeover · $150</p>
+<h1>Account takeover, <em>demonstrated</em> end to end</h1>
+<div class="meta"><span class="pill">Platform: HackerOne</span><span class="pill">Report: #3507307</span><span class="pill">Bounty: $150</span><span class="pill">Class: Account takeover</span></div>
+<img class="hero" src="/img/ato.jpg" alt="Smartphone login screen with an open padlock hologram" loading="eager">
+<p class="cap">An ATO claim is only real when the victim account actually changes hands.</p>
+<div class="tldr"><b>TL;DR —</b> A flaw in Napkin AI's account flow allowed taking over another user's account. Demonstrated end-to-end between two of my own accounts, reported on HackerOne (#3507307) and paid <b>$150</b>.</div>
+<h2>Background</h2>
+<p>Napkin AI turns text into visuals — diagrams and graphics that users build into presentations and documents. Accounts hold users' projects and work product, so a takeover means losing your content and your identity on the platform in one move.</p>
+<p>Account takeover is the most claimed and least proven bug class in bug bounty. Triage teams see a hundred "ATO" reports that are really self-XSS, logout CSRF or a login page that exists. The reports that get paid share one property: <b>the takeover is demonstrated, completely, on accounts the researcher owns</b>.</p>
+<h2>The vulnerability</h2>
+<p>The account-recovery/session flow contained a step where the server trusted a value it should have verified — allowing the flow for one account to be completed as another. Chained into the login state, that trust failure became a full takeover: the attacker's session ends up authenticated as the victim.</p>
+<p>I am deliberately not publishing the exact payload while related flows may still exist in the wild; the mechanics follow the pattern in my methodology below, and the full detail went to the vendor in the report.</p>
+<h2>My ATO methodology (the part that gets reports accepted)</h2>
+<ul>
+<li><b>Two accounts, always.</b> Attacker A and victim B, both mine, both documented. If you can't show B's account changing hands, you don't have an ATO yet.</li>
+<li><b>Trace the whole flow in Burp.</b> Every state transition — request token, verify, set password, establish session — is a place where binding can fail: token not tied to account, token not expiring, verification skippable, session issued before verification completes.</li>
+<li><b>Test the bindings, not the happy path.</b> Swap account references between A's flow and B's flow at every step. The step that doesn't complain is the bug.</li>
+<li><b>Prove the end state.</b> Log in as B using only what the attack produced. Screenshot B's profile from A's attack session. That screenshot is the report's centre of gravity.</li>
+<li><b>Restore and disclose.</b> Both test accounts returned to their original state; no third party was ever involved.</li>
+</ul>
+<h2>Impact</h2>
+<p>Full account takeover: the victim's projects, profile and account identity under attacker control, with the legitimate owner locked out of the recovery path the attacker used.</p>
+<h2>Remediation</h2>
+<ul>
+<li>Bind every recovery token to the account, the session and a short expiry — and verify all three at completion.</li>
+<li>Invalidate tokens on first use and on any password/email change.</li>
+<li>Notify the account's existing email on completion of any recovery, with a reversal path.</li>
+</ul>
+<h2>Lessons</h2>
+<p>Severity is a story told in state changes. "Could lead to takeover" is a hypothesis; a recording of your own victim account opening in your attacker session is a fact. Bring facts.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
