@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#0B0C0E">
 <title>Blog — Security Writeups by Aditya Sunny</title>
 <meta name="description" content="Detailed security writeups: IDOR, account takeover, business logic, CI/CD, privacy disclosures and open-source advisories by Aditay Kumar (Aditya Sunny).">
-<link rel="canonical" href="https://adityasunny06.cv/blog.html">
+<link rel="canonical" href="https://adityasunny06.cv/blog">
 <meta property="og:type" content="website"><meta property="og:title" content="Blog — Security Writeups by Aditya Sunny">
 <meta property="og:description" content="Detailed writeups of verified findings: IDOR, ATO, business logic, CI/CD, CERT-In disclosure and open-source advisories.">
 <meta property="og:image" content="https://adityasunny06.cv/img/idor.jpg">
@@ -58,80 +58,130 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 </style></head>
 <body>
 <header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
-<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/pine-labs-idor.html"><img src="/img/idor.jpg" alt="Merchant dashboard with highlighted database records" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/pine-labs-idor"><img src="/img/idor.jpg" alt="Merchant dashboard with highlighted database records" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-11-01 · YesWeHack · IDOR / BOLA</p>
-<h3><a href="/writeups/pine-labs-idor.html">IDOR on a Payments Platform: Reading Other Merchants&#x27; Data</a></h3>
+<h3><a href="/writeups/pine-labs-idor">IDOR on a Payments Platform: Reading Other Merchants&#x27; Data</a></h3>
 <p>How an insecure direct object reference on a major payments platform&#x27;s merchant system let one merchant account read other merchants&#x27; data — discovery, impact and lessons. YesWeHack Hall of Fame, Rank 43.</p>
-<a href="/writeups/pine-labs-idor.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/bseb-certin-disclosure.html"><img src="/img/privacy.jpg" alt="Blurred student ID cards next to a laptop" loading="lazy"></a>
+<a href="/writeups/pine-labs-idor">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/bseb-certin-disclosure"><img src="/img/privacy.jpg" alt="Blurred student ID cards next to a laptop" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-11-22 · CERT-In · CERTIn-30125626</p>
-<h3><a href="/writeups/bseb-certin-disclosure.html">BSEB Dummy Admit Cards: A Photo Filename That Leaked Mobile Numbers</a></h3>
+<h3><a href="/writeups/bseb-certin-disclosure">BSEB Dummy Admit Cards: A Photo Filename That Leaked Mobile Numbers</a></h3>
 <p>A Bihar School Examination Board portal exposed students&#x27; mobile numbers through photo filenames and predictable identifiers — 12,20,042 registrations potentially at risk. Registered by CERT-In (Ref CERTIn-30125626) and verified fixed on 25 November 2026.</p>
-<a href="/writeups/bseb-certin-disclosure.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/meta-admin-removal.html"><img src="/img/social.jpg" alt="Social media admin dashboard with a shield" loading="lazy"></a>
+<a href="/writeups/bseb-certin-disclosure">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/meta-admin-removal"><img src="/img/social.jpg" alt="Social media admin dashboard with a shield" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-10-15 · Bugcrowd · $550</p>
-<h3><a href="/writeups/meta-admin-removal.html">Meta: Removing an Admin From Their Own Page</a></h3>
+<h3><a href="/writeups/meta-admin-removal">Meta: Removing an Admin From Their Own Page</a></h3>
 <p>A privilege-escalation flaw in Meta&#x27;s Page management let a lower-privileged role remove an admin — reported on Bugcrowd and paid $550 (report #873666381201910).</p>
-<a href="/writeups/meta-admin-removal.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/shop-apotheke-account-takeover.html"><img src="/img/pharmacy.jpg" alt="Smartphone with a pharmacy app and medicine boxes" loading="lazy"></a>
+<a href="/writeups/meta-admin-removal">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/shop-apotheke-account-takeover"><img src="/img/pharmacy.jpg" alt="Smartphone with a pharmacy app and medicine boxes" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-10-20 · Intigriti · €1,550</p>
-<h3><a href="/writeups/shop-apotheke-account-takeover.html">Shop Apotheke: Account Takeover via Deep Link</a></h3>
+<h3><a href="/writeups/shop-apotheke-account-takeover">Shop Apotheke: Account Takeover via Deep Link</a></h3>
 <p>A deep-link flaw in Shop Apotheke&#x27;s mobile flow allowed full account takeover — reported on Intigriti and paid €1,550 (Rank 43).</p>
-<a href="/writeups/shop-apotheke-account-takeover.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/abb-nextjs-auth-bypass.html"><img src="/img/codeauth.jpg" alt="Code editor with authentication code and a bypassed lock" loading="lazy"></a>
+<a href="/writeups/shop-apotheke-account-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/abb-nextjs-auth-bypass"><img src="/img/codeauth.jpg" alt="Code editor with authentication code and a bypassed lock" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-10-25 · HackerOne · #3463806 + #3467975</p>
-<h3><a href="/writeups/abb-nextjs-auth-bypass.html">Authentication Bypass in ABB&#x27;s Next.js Server Actions</a></h3>
+<h3><a href="/writeups/abb-nextjs-auth-bypass">Authentication Bypass in ABB&#x27;s Next.js Server Actions</a></h3>
 <p>Two HackerOne reports (#3463806, #3467975) combined: an authentication bypass in ABB&#x27;s Next.js Server Actions — resolved, with remediation verified by retest.</p>
-<a href="/writeups/abb-nextjs-auth-bypass.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/napkin-account-takeover.html"><img src="/img/ato.jpg" alt="Smartphone login screen with an open padlock hologram" loading="lazy"></a>
+<a href="/writeups/abb-nextjs-auth-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/napkin-account-takeover"><img src="/img/ato.jpg" alt="Smartphone login screen with an open padlock hologram" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-10-18 · HackerOne · #3507307</p>
-<h3><a href="/writeups/napkin-account-takeover.html">Napkin AI: Account Takeover, Reported and Paid</a></h3>
+<h3><a href="/writeups/napkin-account-takeover">Napkin AI: Account Takeover, Reported and Paid</a></h3>
 <p>An account-takeover flaw in Napkin AI — reported on HackerOne (#3507307) and paid $150.</p>
-<a href="/writeups/napkin-account-takeover.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/dell-order-without-payment.html"><img src="/img/payment.jpg" alt="Laptop with an online shopping checkout" loading="lazy"></a>
+<a href="/writeups/napkin-account-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/dell-order-without-payment"><img src="/img/payment.jpg" alt="Laptop with an online shopping checkout" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-10-12 · Bugcrowd · $3,500</p>
-<h3><a href="/writeups/dell-order-without-payment.html">Dell: Ordering Without Paying — a Business-Logic Failure</a></h3>
+<h3><a href="/writeups/dell-order-without-payment">Dell: Ordering Without Paying — a Business-Logic Failure</a></h3>
 <p>A business-logic flaw in Dell&#x27;s ordering flow allowed placing an order without payment — Bugcrowd paid $3,500. A companion price-manipulation report paid $100.</p>
-<a href="/writeups/dell-order-without-payment.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/viator-session-token-exfiltration.html"><img src="/img/travel.jpg" alt="Travel app on a phone with light leaking from the screen" loading="lazy"></a>
+<a href="/writeups/dell-order-without-payment">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/viator-session-token-exfiltration"><img src="/img/travel.jpg" alt="Travel app on a phone with light leaking from the screen" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-10-10 · Bugcrowd · $750</p>
-<h3><a href="/writeups/viator-session-token-exfiltration.html">Viator: Session Token Exfiltration</a></h3>
+<h3><a href="/writeups/viator-session-token-exfiltration">Viator: Session Token Exfiltration</a></h3>
 <p>A flaw in Viator&#x27;s web flow allowed a traveller&#x27;s session token to be exfiltrated to an attacker-controlled destination — Bugcrowd paid $750; Hall of Fame.</p>
-<a href="/writeups/viator-session-token-exfiltration.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/linktree-cicd-takeover.html"><img src="/img/cicd.jpg" alt="Glowing CI/CD pipeline with a cracked node leaking a key" loading="lazy"></a>
+<a href="/writeups/viator-session-token-exfiltration">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/linktree-cicd-takeover"><img src="/img/cicd.jpg" alt="Glowing CI/CD pipeline with a cracked node leaking a key" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-10-08 · Bugcrowd · $1,000</p>
-<h3><a href="/writeups/linktree-cicd-takeover.html">Linktree: When the CI/CD Pipeline Is the Vulnerability</a></h3>
+<h3><a href="/writeups/linktree-cicd-takeover">Linktree: When the CI/CD Pipeline Is the Vulnerability</a></h3>
 <p>A critical CI/CD weakness at Linktree — the build pipeline itself became the attack surface. Bugcrowd paid $1,000; Hall of Fame.</p>
-<a href="/writeups/linktree-cicd-takeover.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/adamnetworks-host-header-and-key.html"><img src="/img/network.jpg" alt="Network router with glowing cables and a key hologram" loading="lazy"></a>
+<a href="/writeups/linktree-cicd-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/adamnetworks-host-header-and-key"><img src="/img/network.jpg" alt="Network router with glowing cables and a key hologram" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-11-23 · ADAMnetworks VDP · CWE-276 · Resolved</p>
-<h3><a href="/writeups/adamnetworks-host-header-and-key.html">ADAMnetworks: Host Header Injection on the adamONE Dashboard</a></h3>
+<h3><a href="/writeups/adamnetworks-host-header-and-key">ADAMnetworks: Host Header Injection on the adamONE Dashboard</a></h3>
 <p>Two ADAMnetworks findings, both resolved: a world-readable private key on fresh installs (F1) and Host Header Injection on the dashboard (F2, accepted at Medium 4.8).</p>
-<a href="/writeups/adamnetworks-host-header-and-key.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/tandoor-advisories.html"><img src="/img/opensource.jpg" alt="Glowing git branches with shield icons" loading="lazy"></a>
+<a href="/writeups/adamnetworks-host-header-and-key">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/tandoor-advisories"><img src="/img/opensource.jpg" alt="Glowing git branches with shield icons" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-11-27 · Tandoor Recipes · 11 advisories</p>
-<h3><a href="/writeups/tandoor-advisories.html">Tandoor Recipes: Eleven Advisories, One Release</a></h3>
+<h3><a href="/writeups/tandoor-advisories">Tandoor Recipes: Eleven Advisories, One Release</a></h3>
 <p>Eleven of my security advisories for Tandoor Recipes — IDORs, share-link flaws, serializer bypasses — all fixed together in release 2.7.5.</p>
-<a href="/writeups/tandoor-advisories.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/microsoft-openvmm-netvsp.html"><img src="/img/vm.jpg" alt="Glowing virtual machine cubes above a server, one glitching" loading="lazy"></a>
+<a href="/writeups/tandoor-advisories">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/microsoft-openvmm-netvsp"><img src="/img/vm.jpg" alt="Glowing virtual machine cubes above a server, one glitching" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-10-21 · MSRC Hyper-V · #4715 · Fix PR #4722 merged</p>
-<h3><a href="/writeups/microsoft-openvmm-netvsp.html">Microsoft OpenVMM: A Guest-Triggerable Panic in netvsp</a></h3>
+<h3><a href="/writeups/microsoft-openvmm-netvsp">Microsoft OpenVMM: A Guest-Triggerable Panic in netvsp</a></h3>
 <p>A malformed network configuration from a guest could panic Microsoft&#x27;s OpenVMM virtual network switch (issue #4715) — fix PR #4722 merged. A second issue, #4716 (GPADL collision), followed.</p>
-<a href="/writeups/microsoft-openvmm-netvsp.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/adobe-race-condition.html"><img src="/img/race.jpg" alt="Parallel requests hitting a server, coupons bursting out" loading="lazy"></a>
+<a href="/writeups/microsoft-openvmm-netvsp">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/adobe-race-condition"><img src="/img/race.jpg" alt="Parallel requests hitting a server, coupons bursting out" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-09-29 · Intigriti · ADOBE-0XUD3K74</p>
-<h3><a href="/writeups/adobe-race-condition.html">Adobe: One Benefit, Many Coupons — a Race Condition (and a Duplicate)</a></h3>
+<h3><a href="/writeups/adobe-race-condition">Adobe: One Benefit, Many Coupons — a Race Condition (and a Duplicate)</a></h3>
 <p>Five parallel requests to Adobe&#x27;s membership-benefits endpoint generated five unique LinkedIn Premium coupons from a single entitlement. A valid race condition — closed as a duplicate on Intigriti. The bug, the proof, and the lesson.</p>
-<a href="/writeups/adobe-race-condition.html">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/drupal-fail2install.html"><img src="/img/fail2install.jpg" alt="A website installer screen reopening in the dark" loading="lazy"></a>
+<a href="/writeups/adobe-race-condition">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/drupal-fail2install"><img src="/img/fail2install.jpg" alt="A website installer screen reopening in the dark" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-11-30 · Trending this week · CVE-2026-132165</p>
-<h3><a href="/writeups/drupal-fail2install.html">Fail2Install: Drupal&#x27;s Installer Is Back From the Dead — and Attackers Know It</a></h3>
+<h3><a href="/writeups/drupal-fail2install">Fail2Install: Drupal&#x27;s Installer Is Back From the Dead — and Attackers Know It</a></h3>
 <p>CVE-2026-132165 &#x27;Fail2Install&#x27; lets an unauthenticated attacker reopen Drupal&#x27;s installer on a live site by exhausting database connections — full mechanism, affected versions (SA-CORE-2026-017), the follow-on CVE-2026-136716, exploitation timeline, and the checks to run today. Researched from the Drupal advisory, Searchlight Cyber&#x27;s original write-up and independent reproductions.</p>
-<a href="/writeups/drupal-fail2install.html">Read the full writeup →</a></div></article>
+<a href="/writeups/drupal-fail2install">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/google-idx-xss-rce"><img src="/img/idx.jpg" alt="Cloud code editor with a glowing injected script thread" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-09-09 · Google VRP · XSS → RCE</p>
+<h3><a href="/writeups/google-idx-xss-rce">XSS in Google IDX Workstation → RCE: $22,500 Bounty</a></h3>
+<p>A postMessage origin-validation flaw in Google&#x27;s IDX cloud workstation let an attacker relay arbitrary messages into a victim&#x27;s workspace — XSS that escalated to remote code execution and leaked gcloud tokens with full cloud-platform scope. Google VRP, accepted and fixed, $22,500.</p>
+<a href="/writeups/google-idx-xss-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/google-drive-auth-bypass"><img src="/img/drive.jpg" alt="Shared cloud folder spilling hidden documents and a spreadsheet" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-07-17 · Google VRP · Authorization Bypass</p>
+<h3><a href="/writeups/google-drive-auth-bypass">Google Drive Auth Bypass: View-Only Folder Sharing Leaked Form Responses ($5,000 Bug)</a></h3>
+<p>A view-only shared Google Drive folder quietly included a form&#x27;s private response CSV in its &#x27;Download All&#x27; zip — an authorization bypass in plain sight. A writeup of the $5,000 Google VRP bug discovered by researcher Andrew Sirkin.</p>
+<a href="/writeups/google-drive-auth-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/whatsapp-admin-vulnerability"><img src="/img/whatsapp.jpg" alt="Messaging group chat with an admin badge changing hands" loading="lazy"></a>
+<div class="pb"><p class="pm">2024-12-09 · Meta Bug Bounty · Broken Access Control</p>
+<h3><a href="/writeups/whatsapp-admin-vulnerability">How I Discovered a Critical Vulnerability in WhatsApp&#x27;s Admin System</a></h3>
+<p>WhatsApp&#x27;s group settings said a co-admin could not remove the group owner — but a loophole in the admin permission checks let them do exactly that, seizing full control of the group. Reported to Meta&#x27;s Bug Bounty Program and rewarded $550.</p>
+<a href="/writeups/whatsapp-admin-vulnerability">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/metro-gate-bypass"><img src="/img/metro.jpg" alt="Metro turnstile gate opening under a handheld device&#x27;s glow" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-06-04 · Physical Security · RFID UID Trust (observed)</p>
+<h3><a href="/writeups/metro-gate-bypass">Inside the Gate: How I Witnessed a Tool Bypass a Metro Entry Without a Ticket</a></h3>
+<p>At a metro entry gate, a man waved a small device at the RFID reader — no card, no token — and the gate opened. An observational writeup on UID replay, NFC emulation tools like Flipper Zero and Proxmark3, and why physical systems with weak trust models are a security wake-up call.</p>
+<a href="/writeups/metro-gate-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/cicd-takeover-supply-chain"><img src="/img/cicd.jpg" alt="Mobile app build pipeline with exposed keys" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-04-07 · Bugcrowd (Linktree) · Hardcoded Secrets / Supply Chain</p>
+<h3><a href="/writeups/cicd-takeover-supply-chain">CI/CD Takeover &amp; Supply Chain Risk: One XML File, Total Compromise</a></h3>
+<p>Decompiling Linktree&#x27;s Android app revealed a strings.xml packed with hardcoded production secrets — a Codemagic CI/CD key with delete rights, CodePush keys able to push OTA updates to every user, Auth0 credentials and a Filestack signature valid until 2100. Initially closed as Not Applicable on Bugcrowd, then accepted and rewarded after a fight.</p>
+<a href="/writeups/cicd-takeover-supply-chain">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/pakistani-tv-channels-hijack"><img src="/img/tv.jpg" alt="Television news studio monitors and a satellite dish under a night sky" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-03-08 · RF / Satellite Security · Technical Analysis</p>
+<h3><a href="/writeups/pakistani-tv-channels-hijack">How Pakistani TV Channels Were Hijacked</a></h3>
+<p>A deep-dive analysis of the March 2026 satellite broadcast intrusion against Geo News, ARY and Samaa — how &#x27;uplink overpowering&#x27; lets a stronger RF signal steal a TV channel&#x27;s transponder, and the defenses (BISS-CA, Carrier ID) that stop it. First published on Medium.</p>
+<a href="/writeups/pakistani-tv-channels-hijack">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/google-docs-drive-hijack-chain"><img src="/img/docs.jpg" alt="Chain of documents and folders with one glowing weak link" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-10-07 · Google VRP · $4,133.70</p>
+<h3><a href="/writeups/google-docs-drive-hijack-chain">A Chain of Google Docs Flaws Leads to One-Click Drive Folder/File Hijack — $4,133.70</a></h3>
+<p>Six small, individually harmless behaviors across Google Slides, YouTube and Docs chained into a one-click attack: a victim clicks &#x27;Send&#x27; and an attacker becomes Editor on their private Drive file or folder. Google VRP, $4,133.70. Original reporter: Rebane; report written by Aditya Sunny. First published on Medium.</p>
+<a href="/writeups/google-docs-drive-hijack-chain">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/google-drive-keyword-side-channel"><img src="/img/sidechannel.jpg" alt="Timing waveforms over a dark cloud of files" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-08-22 · Google VRP · $5,000</p>
+<h3><a href="/writeups/google-drive-keyword-side-channel">I Leaked Keywords from Google Drive with a Tiny Side-Channel ($5,000 Bounty)</a></h3>
+<p>A classic XS-Search: frame counting on drive.google.com/drive/search leaked whether a query returned results — and since Drive indexes document contents, that one bit per keyword reveals what a target&#x27;s private files are about. Google VRP, $5,000, fix shipped. First published on Medium.</p>
+<a href="/writeups/google-drive-keyword-side-channel">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/appsheet-deserialization-rce"><img src="/img/appsheet.jpg" alt="No-code app building blocks cracking open to reveal a terminal" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-08-10 · Google VRP · $10,000</p>
+<h3><a href="/writeups/appsheet-deserialization-rce">$10,000 Google Bug Bounty: How a Deserialization RCE in AppSheet Could Have Led to Remote Code Execution</a></h3>
+<p>Google&#x27;s no-code platform AppSheet had a deserialization flaw in its Automation webhook feature: a crafted JSON body with .NET type information executed arbitrary PowerShell on the backend. Reported to Google VRP in September 2022, patched, $10,000 bounty. Case study written by Aditya Sunny. First published on Medium.</p>
+<a href="/writeups/appsheet-deserialization-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/dark-side-of-bug-hunting"><img src="/img/darkside.jpg" alt="A solitary hacker silhouette at a desk late at night" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-08-05 · Essay · The Human Side of Bug Bounty</p>
+<h3><a href="/writeups/dark-side-of-bug-hunting">The Dark Side of Bug Hunting: A Deep Dive</a></h3>
+<p>Not every bug brings glory — some bring anxiety, betrayal, and burnout. An essay on the parts of bug bounty nobody talks about openly: silent patching, bounty bias, duplicate wars, platform politics, and the psychological toll. First published on Medium.</p>
+<a href="/writeups/dark-side-of-bug-hunting">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>

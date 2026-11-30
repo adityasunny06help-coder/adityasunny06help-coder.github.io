@@ -2,20 +2,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Command Center — Terminal | Aditya Sunny</title>
 <meta name="description" content="Interactive terminal on adityasunny06.cv — run recon command generation, JWT decoding, encoding and more, right in your browser.">
-<link rel="canonical" href="https://adityasunny06.cv/terminal.html"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adityasunny06.cv/terminal"><meta name="robots" content="index, follow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script><meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo">
 <style>@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
-:root{--bg:#0B0C0E;--bg2:#070d12;--panel:rgba(0,255,170,.04);--panel2:rgba(0,255,170,.08);--line:rgba(0,255,170,.16);--text:#eafff5;--muted:#8fb8a8;--acc:#D8FF3E;--acc2:#00cfff;--acc3:#b6ff00;--radius:14px}
+:root{--bg:#04070a;--bg2:#070d12;--panel:rgba(0,255,170,.04);--panel2:rgba(0,255,170,.08);--line:rgba(0,255,170,.16);--text:#eafff5;--muted:#8fb8a8;--acc:#00ff9d;--acc2:#00cfff;--acc3:#b6ff00;--radius:14px}
 [data-theme=light]{--bg:#f2f7f4;--bg2:#ffffff;--panel:rgba(0,90,60,.05);--panel2:rgba(0,90,60,.09);--line:rgba(0,90,60,.18);--text:#0a1512;--muted:#47635a;--acc:#009e66;--acc2:#0077aa;--acc3:#5c8a00}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(216,255,62,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(216,255,62,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(0,255,157,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,157,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
 ::selection{background:var(--acc);color:#02120a}
 a{color:inherit;text-decoration:none}
 #bg{position:fixed;inset:0;z-index:-1;opacity:.55}
 #progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:99;width:0}
-.mesh{position:fixed;inset:0;z-index:-3;background:radial-gradient(900px 480px at 12% -5%,rgba(216,255,62,.13),transparent 60%),radial-gradient(900px 520px at 88% 0%,rgba(0,207,255,.11),transparent 60%),radial-gradient(800px 600px at 50% 115%,rgba(182,255,0,.07),transparent 60%)}
+.mesh{position:fixed;inset:0;z-index:-3;background:radial-gradient(900px 480px at 12% -5%,rgba(0,255,157,.13),transparent 60%),radial-gradient(900px 520px at 88% 0%,rgba(0,207,255,.11),transparent 60%),radial-gradient(800px 600px at 50% 115%,rgba(182,255,0,.07),transparent 60%)}
 nav{position:fixed;top:0;left:0;right:0;z-index:60;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:13px 4vw;display:flex;justify-content:space-between;align-items:center}
 .logo{font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:-.02em;font-size:1.05rem}.logo b{color:var(--acc)}
 .logo::before{content:"▣ ";color:var(--acc)}
@@ -34,14 +34,14 @@ h1.display .serif{font-family:Georgia,serif;font-style:italic;font-weight:400}
 .hero-sub{color:var(--muted);font-size:clamp(1.03rem,2.4vw,1.28rem);max-width:720px;margin-top:18px}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .btn{padding:13px 24px;border-radius:10px;font-weight:700;border:1px solid var(--line);background:var(--panel);display:inline-flex;gap:8px;align-items:center;transition:.2s;font-family:"JetBrains Mono",monospace;font-size:.93rem}
-.btn:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 8px 30px rgba(216,255,62,.15)}
-.btn.solid{background:var(--acc);color:#02120a;border:none;box-shadow:0 0 24px rgba(216,255,62,.35)}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 8px 30px rgba(0,255,157,.15)}
+.btn.solid{background:var(--acc);color:#02120a;border:none;box-shadow:0 0 24px rgba(0,255,157,.35)}
 .hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:18px;margin-top:54px}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
 .idcard{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.idcard .ava{width:74px;height:74px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#02120a;box-shadow:0 0 30px rgba(216,255,62,.4)}
+.idcard .ava{width:74px;height:74px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#02120a;box-shadow:0 0 30px rgba(0,255,157,.4)}
 .idcard h3{font-size:1.3rem;margin-top:14px}.idcard p{color:var(--muted);font-size:.94rem}
-.term{background:#050a08;border:1px solid var(--line);border-radius:var(--radius);padding:22px;font-family:"JetBrains Mono",monospace;font-size:.86rem;white-space:pre-wrap;overflow-x:auto;box-shadow:inset 0 0 60px rgba(216,255,62,.05)}
+.term{background:#050a08;border:1px solid var(--line);border-radius:var(--radius);padding:22px;font-family:"JetBrains Mono",monospace;font-size:.86rem;white-space:pre-wrap;overflow-x:auto;box-shadow:inset 0 0 60px rgba(0,255,157,.05)}
 .term{color:#d9ffee}
 .term .d{color:#5f7a6e}.term .a{color:var(--acc)}.term .b{color:var(--acc2)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}
@@ -64,11 +64,11 @@ h2.big .serif{font-family:Georgia,serif;font-style:italic;font-weight:400;color:
 .fbtn.on{background:var(--acc);color:#02120a;border-color:transparent;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .18s,box-shadow .18s,border-color .18s;transform-style:preserve-3d;will-change:transform}
-.card:hover{border-color:var(--acc);box-shadow:0 14px 40px rgba(216,255,62,.13)}
+.card:hover{border-color:var(--acc);box-shadow:0 14px 40px rgba(0,255,157,.13)}
 .card h3{font-size:1.07rem;margin:10px 0 5px}.card p{color:var(--muted);font-size:.93rem}
 .card-top{display:flex;justify-content:space-between;gap:8px}
 .chip{font-size:.7rem;font-family:"JetBrains Mono",monospace;padding:4px 10px;border-radius:6px;border:1px solid var(--line);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.chip.amt{color:var(--acc);border-color:rgba(216,255,62,.4)}
+.chip.amt{color:var(--acc);border-color:rgba(0,255,157,.4)}
 .chip.kind{margin-top:12px;display:inline-block}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:24px}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
@@ -82,7 +82,7 @@ h2.big .serif{font-family:Georgia,serif;font-style:italic;font-weight:400;color:
 .faq details{border-bottom:1px solid var(--line);padding:20px 2px}
 .faq summary{cursor:pointer;font-size:1.15rem;font-weight:700}
 .faq p{color:var(--muted);margin-top:9px;max-width:780px}
-.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 1.2s;box-shadow:0 0 12px rgba(216,255,62,.5)}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 1.2s;box-shadow:0 0 12px rgba(0,255,157,.5)}
 .skill{margin:15px 0}.skill-head{display:flex;justify-content:space-between;font-size:.95rem;font-family:"JetBrains Mono",monospace}
 .reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.show{opacity:1;transform:none}
 .cta{text-align:center;padding:100px 0 20px}
@@ -113,7 +113,7 @@ label{font-size:.87rem;color:var(--muted);display:block;margin:12px 0 5px;font-f
 .shell pre{white-space:pre-wrap;word-break:break-word}
 </style></head><body>
 <nav><a class="logo" href="/">aditya<b>sunny</b>.cv</a><div class="nav-links">
-<a href="/#findings">Findings</a><a href="/blog.html">Writeups</a><a href="/tools.html">Tools</a><a href="/terminal.html">Terminal</a><a href="/#hunter">About</a>
+<a href="/#findings">Findings</a><a href="/blog">Writeups</a><a href="/tools">Tools</a><a href="/terminal">Terminal</a><a href="/#hunter">About</a>
 <button class="iconbtn" id="themeBtn">◐ Theme</button><a class="cta btn solid" style="padding:9px 18px" href="mailto:sr558079@gmail.com">Hire / Contact</a></div></nav><div class="mesh"></div>
 <div class="wrap">
 <header class="hero" style="padding-bottom:16px"><span class="pill"><span class="dot"></span> Browser terminal · sab kuch locally chalta hai</span>
@@ -149,7 +149,7 @@ async function run(raw){
  else if(c==='sha'){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(arg));P([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''))}
  else if(c==='pass'){const n=Math.min(64,Math.max(8,parseInt(arg)||20));const ch='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*()-_=+';const a=new Uint32Array(n);crypto.getRandomValues(a);P([...a].map(x=>ch[x%ch.length]).join(''))}
  else if(c==='uuid')P(crypto.randomUUID());
- else if(c==='open'){const m={tools:'/tools.html',blog:'/blog.html',home:'/',github:'https://github.com/adityasunny06help-coder',linkedin:'https://www.linkedin.com/in/aadityasunny06'};if(m[arg]){P('Opening '+arg+' ...');window.open(m[arg],arg==='github'||arg==='linkedin'?'_blank':'_self')}else P('Pages: tools, blog, home, github, linkedin')}
+ else if(c==='open'){const m={tools:'/tools',blog:'/blog',home:'/',github:'https://github.com/adityasunny06help-coder',linkedin:'https://www.linkedin.com/in/aadityasunny06'};if(m[arg]){P('Opening '+arg+' ...');window.open(m[arg],arg==='github'||arg==='linkedin'?'_blank':'_self')}else P('Pages: tools, blog, home, github, linkedin')}
  else if(c==='clear'){out.textContent=''}
  else if(c==='sudo')P('Nice try. 😄 Ye terminal sandbox hai — sudo yaha sirf joke hai.');
  else P('Command nahi mila: '+c+' — "help" type karo.');

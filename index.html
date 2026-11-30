@@ -7,8 +7,8 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Aditay Kumar (Aditya Sunny) — Cybersecurity Researcher"><meta property="og:description" content="$10,000+ in bounties · Hall of Fame: Dell, Meta, Samsung, Adobe · CERT-In registered disclosure."><meta property="og:url" content="https://adityasunny06.cv/">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Aditay Kumar (Aditya Sunny)"><meta name="twitter:description" content="Cybersecurity researcher & bug bounty hunter — findings, writeups, free tools.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
-<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo">
+<!-- GA_MEASUREMENT_ID -->
+<!-- GOOGLE_SITE_VERIFICATION -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aditay Kumar","alternateName":"Aditya Sunny","url":"https://adityasunny06.cv/","jobTitle":"Cybersecurity Researcher","email":"mailto:sr558079@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Arwal","addressRegion":"Bihar","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/aadityasunny06","https://github.com/adityasunny06help-coder","https://adityasunny06.medium.com","https://hackerone.com/adityasunny_06","https://bugcrowd.com/adityasunny06"]}</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap');
@@ -144,14 +144,13 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 .now-grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:900px){.now-grid{grid-template-columns:repeat(3,1fr)}}
 .xbar{height:6px;background:var(--raise2);border-radius:99px;overflow:hidden;margin-top:7px}.xbar i{display:block;height:100%;width:0;background:var(--acc);transition:width 1.2s}
 .xskill{margin:13px 0}.xskill .xh{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted)}
-.wthumb{width:86px;height:54px;object-fit:cover;border-radius:9px;border:1px solid var(--line);flex:none}@media(max-width:640px){.wthumb{width:64px;height:44px}}
 </style></head>
 <body>
 <div class="grain"></div><div id="spot"></div><div id="progress"></div>
 <header class="bar"><div class="bar-in">
 <a class="logo" href="/">adityasunny<span>.cv</span></a>
 <nav class="links">
-<a href="#findings" data-spy="findings">Findings</a><a href="#writeups" data-spy="writeups">Writeups</a><a href="/tools.html">Tools</a><a href="/terminal.html">Terminal</a><a href="#about" data-spy="about">About</a>
+<a href="#findings" data-spy="findings">Findings</a><a href="#writeups" data-spy="writeups">Writeups</a><a href="/tools">Tools</a><a href="/terminal">Terminal</a><a href="#about" data-spy="about">About</a>
 <a class="cta-mini" href="mailto:sr558079@gmail.com">Get in touch</a>
 </nav></div></header>
 <div class="wrap">
@@ -231,45 +230,44 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:70px 0 40px;pos
 <section id="oss" class="reveal">
 <div class="sec-head"><span class="no">03</span><h2>Open <em>source</em></h2></div>
 <p class="lead">Advisories that maintainers accepted, fixed and published — the open-source half of my work, separate from the bounty platforms.</p>
-<div class="rows" style="margin-top:22px"><a class="wrow" href="/blog.html"><span class="wt">Tandoor Recipes — 11 advisories, all fixed in 2.7.5</span><span class="wm">GitHub · Published</span><span class="wa">↗</span></a>
-<a class="wrow" href="/blog.html"><span class="wt">Eclipse Jetty — GHSA-453j (7.5) + GHSA-7hxj accepted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a>
-<a class="wrow" href="/blog.html"><span class="wt">Directus — GHSA-m6fh, fixed in v12.7.0</span><span class="wm">GitHub · Fixed</span><span class="wa">↗</span></a>
-<a class="wrow" href="/blog.html"><span class="wt">node-opcua — GHSA-h7jw, fix released v2.187.30</span><span class="wm">GitHub · Fixed</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/microsoft-openvmm-netvsp.html"><img class="wthumb" src="/img/vm.jpg" alt="" loading="lazy"><span class="wt">Microsoft OpenVMM — issue #4715, fix PR #4722 merged</span><span class="wm">GitHub · Merged</span><span class="wa">↗</span></a>
-<a class="wrow" href="/blog.html"><span class="wt">Bolt CMS — two advisories accepted, my patches submitted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a>
-<a class="wrow" href="/blog.html"><span class="wt">Wekan · nektos/act · FOG — advisories published</span><span class="wm">GitHub · Published</span><span class="wa">↗</span></a>
-<a class="wrow" href="/blog.html"><span class="wt">GROWI · SuiteCRM · ArcadeDB · EspoCRM · Group-Office — confirmed / accepted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a></div>
+<div class="rows" style="margin-top:22px"><a class="wrow" href="/blog"><span class="wt">Tandoor Recipes — 11 advisories, all fixed in 2.7.5</span><span class="wm">GitHub · Published</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog"><span class="wt">Eclipse Jetty — GHSA-453j (7.5) + GHSA-7hxj accepted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog"><span class="wt">Directus — GHSA-m6fh, fixed in v12.7.0</span><span class="wm">GitHub · Fixed</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog"><span class="wt">node-opcua — GHSA-h7jw, fix released v2.187.30</span><span class="wm">GitHub · Fixed</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/microsoft-openvmm-netvsp"><span class="wt">Microsoft OpenVMM — issue #4715, fix PR #4722 merged</span><span class="wm">GitHub · Merged</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog"><span class="wt">Bolt CMS — two advisories accepted, my patches submitted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog"><span class="wt">Wekan · nektos/act · FOG — advisories published</span><span class="wm">GitHub · Published</span><span class="wa">↗</span></a>
+<a class="wrow" href="/blog"><span class="wt">GROWI · SuiteCRM · ArcadeDB · EspoCRM · Group-Office — confirmed / accepted</span><span class="wm">GitHub · Accepted</span><span class="wa">↗</span></a></div>
 </section>
 
 <section id="writeups" class="reveal">
 <div class="sec-head"><span class="no">04</span><h2>Write<em>ups</em></h2></div>
 <input class="search" id="wsearch" type="search" placeholder="Search writeups…" aria-label="Search writeups">
-<div class="rows"><a class="wrow" href="/writeups/adobe-race-condition.html"><img class="wthumb" src="/img/race.jpg" alt="" loading="lazy"><span class="wt">Race condition in Adobe's membership benefits — multiple LinkedIn Premium coupons</span><span class="wm">Intigriti · Race Condition</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/pine-labs-idor.html"><img class="wthumb" src="/img/idor.jpg" alt="" loading="lazy"><span class="wt">IDOR in a payments platform's merchant transaction API</span><span class="wm">YesWeHack · IDOR</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/bseb-certin-disclosure.html"><img class="wthumb" src="/img/privacy.jpg" alt="" loading="lazy"><span class="wt">BSEB admit-card PII disclosure — the CERT-In report</span><span class="wm">CERT-In · PII / IDOR</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/meta-admin-removal.html"><img class="wthumb" src="/img/social.jpg" alt="" loading="lazy"><span class="wt">Removing a Meta page admin without permission</span><span class="wm">Meta · Access Control</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/shop-apotheke-account-takeover.html"><img class="wthumb" src="/img/pharmacy.jpg" alt="" loading="lazy"><span class="wt">Account takeover at Shop Apotheke via a deep link</span><span class="wm">Intigriti · ATO</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/abb-nextjs-auth-bypass.html"><img class="wthumb" src="/img/codeauth.jpg" alt="" loading="lazy"><span class="wt">Auth bypass in ABB's Next.js Server Actions</span><span class="wm">HackerOne · Auth Bypass</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/napkin-account-takeover.html"><img class="wthumb" src="/img/ato.jpg" alt="" loading="lazy"><span class="wt">Napkin AI account takeover via an insecure cookie</span><span class="wm">HackerOne · ATO</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/dell-order-without-payment.html"><img class="wthumb" src="/img/payment.jpg" alt="" loading="lazy"><span class="wt">A Dell order confirmed without payment</span><span class="wm">Bugcrowd · Business Logic</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/viator-session-token-exfiltration.html"><img class="wthumb" src="/img/travel.jpg" alt="" loading="lazy"><span class="wt">Viator session-token exfiltration via deep links</span><span class="wm">Bugcrowd · Token Leak</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/linktree-cicd-takeover.html"><img class="wthumb" src="/img/cicd.jpg" alt="" loading="lazy"><span class="wt">Linktree CI/CD takeover from a leaked API key</span><span class="wm">Bugcrowd · CI/CD</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/adamnetworks-host-header-and-key.html"><img class="wthumb" src="/img/network.jpg" alt="" loading="lazy"><span class="wt">ADAMnetworks: a world-readable key & a poisoned Host header</span><span class="wm">HackerOne · Two findings</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/tandoor-advisories.html"><img class="wthumb" src="/img/opensource.jpg" alt="" loading="lazy"><span class="wt">Eleven Tandoor advisories, one fix release</span><span class="wm">GitHub · Open Source</span><span class="wa">↗</span></a>
-<a class="wrow" href="/writeups/microsoft-openvmm-netvsp.html"><span class="wt">Crashing Microsoft's OpenVMM with a malformed VM packet</span><span class="wm">MSRC · Hyper-V</span><span class="wa">↗</span></a></div>
-<p style="margin-top:18px"><a class="btn" href="/blog.html">All writeups on the blog <span class="arr">↗</span></a></p>
+<div class="rows"><a class="wrow" href="/writeups/pine-labs-idor"><span class="wt">IDOR in Pine Labs' merchant transaction API</span><span class="wm">YesWeHack · IDOR</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/bseb-certin-disclosure"><span class="wt">BSEB admit-card PII disclosure — the CERT-In report</span><span class="wm">CERT-In · PII / IDOR</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/meta-admin-removal"><span class="wt">Removing a Meta page admin without permission</span><span class="wm">Meta · Access Control</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/shop-apotheke-account-takeover"><span class="wt">Account takeover at Shop Apotheke via a deep link</span><span class="wm">Intigriti · ATO</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/abb-nextjs-auth-bypass"><span class="wt">Auth bypass in ABB's Next.js Server Actions</span><span class="wm">HackerOne · Auth Bypass</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/napkin-account-takeover"><span class="wt">Napkin AI account takeover via an insecure cookie</span><span class="wm">HackerOne · ATO</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/dell-order-without-payment"><span class="wt">A Dell order confirmed without payment</span><span class="wm">Bugcrowd · Business Logic</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/viator-session-token-exfiltration"><span class="wt">Viator session-token exfiltration via deep links</span><span class="wm">Bugcrowd · Token Leak</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/linktree-cicd-takeover"><span class="wt">Linktree CI/CD takeover from a leaked API key</span><span class="wm">Bugcrowd · CI/CD</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/adamnetworks-host-header-and-key"><span class="wt">ADAMnetworks: a world-readable key & a poisoned Host header</span><span class="wm">HackerOne · Two findings</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/tandoor-advisories"><span class="wt">Eleven Tandoor advisories, one fix release</span><span class="wm">GitHub · Open Source</span><span class="wa">↗</span></a>
+<a class="wrow" href="/writeups/microsoft-openvmm-netvsp"><span class="wt">Crashing Microsoft's OpenVMM with a malformed VM packet</span><span class="wm">MSRC · Hyper-V</span><span class="wa">↗</span></a></div>
+<p style="margin-top:18px"><a class="btn" href="/blog">All writeups on the blog <span class="arr">↗</span></a></p>
 </section>
 
 <section id="tools" class="reveal">
 <div class="sec-head"><span class="no">05</span><h2>Free <em>tools</em></h2></div>
 <p class="lead">The tools I use, rebuilt for the browser. They run 100% on your device — nothing you type is sent anywhere.</p>
 <div class="bento" style="margin-top:24px">
-<a class="tool" href="/tools.html#cvss"><div class="ti">🎯</div><h3>CVSS 3.1 Calculator</h3><p>Score any vulnerability interactively — vector, score and severity, live.</p><span class="go">OPEN TOOL ↗</span></a>
-<a class="tool" href="/tools.html#recon"><div class="ti">🛰️</div><h3>Recon Command Generator</h3><p>One domain in — my full ProjectDiscovery pipeline out, ready to copy.</p><span class="go">OPEN TOOL ↗</span></a>
-<a class="tool" href="/tools.html#jwt"><div class="ti">🔑</div><h3>JWT Decoder</h3><p>Paste a token, read its header and payload instantly.</p><span class="go">OPEN TOOL ↗</span></a>
-<a class="tool" href="/tools.html#enc"><div class="ti">🔐</div><h3>Encoder Toolkit</h3><p>Base64 and URL encode/decode plus SHA-256 hashing.</p><span class="go">OPEN TOOL ↗</span></a>
-<a class="tool" href="/tools.html#pass"><div class="ti">🎲</div><h3>Password Generator</h3><p>Crypto-random passwords and UUIDs, generated on-device.</p><span class="go">OPEN TOOL ↗</span></a>
-<a class="tool" href="/terminal.html"><div class="ti">💻</div><h3>Command Center</h3><p>A working terminal in the browser — try <span class="mono">recon example.com</span>.</p><span class="go">OPEN TERMINAL ↗</span></a>
+<a class="tool" href="/tools#cvss"><div class="ti">🎯</div><h3>CVSS 3.1 Calculator</h3><p>Score any vulnerability interactively — vector, score and severity, live.</p><span class="go">OPEN TOOL ↗</span></a>
+<a class="tool" href="/tools#recon"><div class="ti">🛰️</div><h3>Recon Command Generator</h3><p>One domain in — my full ProjectDiscovery pipeline out, ready to copy.</p><span class="go">OPEN TOOL ↗</span></a>
+<a class="tool" href="/tools#jwt"><div class="ti">🔑</div><h3>JWT Decoder</h3><p>Paste a token, read its header and payload instantly.</p><span class="go">OPEN TOOL ↗</span></a>
+<a class="tool" href="/tools#enc"><div class="ti">🔐</div><h3>Encoder Toolkit</h3><p>Base64 and URL encode/decode plus SHA-256 hashing.</p><span class="go">OPEN TOOL ↗</span></a>
+<a class="tool" href="/tools#pass"><div class="ti">🎲</div><h3>Password Generator</h3><p>Crypto-random passwords and UUIDs, generated on-device.</p><span class="go">OPEN TOOL ↗</span></a>
+<a class="tool" href="/terminal"><div class="ti">💻</div><h3>Command Center</h3><p>A working terminal in the browser — try <span class="mono">recon example.com</span>.</p><span class="go">OPEN TERMINAL ↗</span></a>
 </div>
 </section>
 
