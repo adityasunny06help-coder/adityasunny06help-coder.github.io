@@ -28,4 +28,5 @@
 <url><loc>https://adityasunny06.cv/writeups/google-drive-keyword-side-channel</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/dark-side-of-bug-hunting</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/jetty-ghsa-453j</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
