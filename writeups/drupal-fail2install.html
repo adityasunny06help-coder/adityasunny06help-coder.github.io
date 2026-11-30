@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#0B0C0E">
 <title>Fail2Install: Drupal&#x27;s Installer Is Back From the Dead — and Attackers Know It — Aditya Sunny</title>
 <meta name="description" content="CVE-2026-132165 &#x27;Fail2Install&#x27; lets an unauthenticated attacker reopen Drupal&#x27;s installer on a live site by exhausting database connections — full mechanism, affected versions (SA-CORE-2026-017), the follow-on CVE-2026-136716, exploitation timeline, and the checks to run today. Researched from the Drupal advisory, Searchlight Cyber&#x27;s original write-up and independent reproductions.">
-<link rel="canonical" href="https://adityasunny06.cv/writeups/drupal-fail2install.html">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/drupal-fail2install">
 <meta property="og:type" content="article"><meta property="og:title" content="Fail2Install: Drupal&#x27;s Installer Is Back From the Dead — and Attackers Know It">
 <meta property="og:description" content="CVE-2026-132165 &#x27;Fail2Install&#x27; lets an unauthenticated attacker reopen Drupal&#x27;s installer on a live site by exhausting database connections — full mechanism, affected versions (SA-CORE-2026-017), the follow-on CVE-2026-136716, exploitation timeline, and the checks to run today. Researched from the Drupal advisory, Searchlight Cyber&#x27;s original write-up and independent reproductions.">
 <meta property="og:image" content="https://adityasunny06.cv/img/fail2install.jpg">
@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Fail2Install: Drupal's Installer Is Back From the Dead \u2014 and Attackers Know It", "description": "CVE-2026-132165 'Fail2Install' lets an unauthenticated attacker reopen Drupal's installer on a live site by exhausting database connections \u2014 full mechanism, affected versions (SA-CORE-2026-017), the follow-on CVE-2026-136716, exploitation timeline, and the checks to run today. Researched from the Drupal advisory, Searchlight Cyber's original write-up and independent reproductions.", "image": "https://adityasunny06.cv/img/fail2install.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-11-30", "mainEntityOfPage": "https://adityasunny06.cv/writeups/drupal-fail2install.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Fail2Install: Drupal's Installer Is Back From the Dead \u2014 and Attackers Know It", "description": "CVE-2026-132165 'Fail2Install' lets an unauthenticated attacker reopen Drupal's installer on a live site by exhausting database connections \u2014 full mechanism, affected versions (SA-CORE-2026-017), the follow-on CVE-2026-136716, exploitation timeline, and the checks to run today. Researched from the Drupal advisory, Searchlight Cyber's original write-up and independent reproductions.", "image": "https://adityasunny06.cv/img/fail2install.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-11-30", "mainEntityOfPage": "https://adityasunny06.cv/writeups/drupal-fail2install"}</script>
 <style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 </style></head>
 <body>
 <header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
-<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
 <main class="wrap">
 <p class="kick">Trending · CVE-2026-132165 · Researched Deep-Dive</p>
 <h1>The setup wizard you finished years ago <em>just reopened</em></h1>
@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h2>The hunter's takeaway</h2>
 <p>Fail2Install is a state-machine bug wearing a race condition's clothes. The installer asked the environment "am I installed?" at the exact moment the environment couldn't answer — and treated silence as "no". The same question audits every system I touch: <b>when a dependency fails, what does your application believe about itself — and who profits from that belief?</b> Add the empty-catch pattern to your grep list: a <code>catch</code> block that swallows errors next to a security decision is a finding waiting for its CVE.</p>
 <p style="color:var(--muted);font-size:.88rem">Sources (researched 30 Nov 2026): Drupal SA-CORE-2026-017 and SA-CORE-2026-019 (drupal.org); Searchlight Cyber, "Fail2Install" original research (slcyber.io); StepSecurity's independent reproduction and exposure analysis; NVD entry for CVE-2026-132165 including the CISA KEV listing. Where sources disagreed (CVSS, CWE), both values are reported above.</p>
-<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
 </main>
-<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>

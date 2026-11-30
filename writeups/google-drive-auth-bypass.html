@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#0B0C0E">
 <title>Google Drive Auth Bypass: View-Only Folder Sharing Leaked Form Responses ($5,000 Bug) — Aditya Sunny</title>
 <meta name="description" content="A view-only shared Google Drive folder quietly included a form&#x27;s private response CSV in its &#x27;Download All&#x27; zip — an authorization bypass in plain sight. A writeup of the $5,000 Google VRP bug discovered by researcher Andrew Sirkin.">
-<link rel="canonical" href="https://adityasunny06.cv/writeups/google-drive-auth-bypass.html">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/google-drive-auth-bypass">
 <meta property="og:type" content="article"><meta property="og:title" content="Google Drive Auth Bypass: View-Only Folder Sharing Leaked Form Responses ($5,000 Bug)">
 <meta property="og:description" content="A view-only shared Google Drive folder quietly included a form&#x27;s private response CSV in its &#x27;Download All&#x27; zip — an authorization bypass in plain sight. A writeup of the $5,000 Google VRP bug discovered by researcher Andrew Sirkin.">
 <meta property="og:image" content="https://adityasunny06.cv/img/drive.jpg">
@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Google Drive Auth Bypass: View-Only Folder Sharing Leaked Form Responses ($5,000 Bug)", "description": "A view-only shared Google Drive folder quietly included a form's private response CSV in its 'Download All' zip \u2014 an authorization bypass in plain sight. A writeup of the $5,000 Google VRP bug discovered by researcher Andrew Sirkin.", "image": "https://adityasunny06.cv/img/drive.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2025-07-17", "mainEntityOfPage": "https://adityasunny06.cv/writeups/google-drive-auth-bypass.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Google Drive Auth Bypass: View-Only Folder Sharing Leaked Form Responses ($5,000 Bug)", "description": "A view-only shared Google Drive folder quietly included a form's private response CSV in its 'Download All' zip \u2014 an authorization bypass in plain sight. A writeup of the $5,000 Google VRP bug discovered by researcher Andrew Sirkin.", "image": "https://adityasunny06.cv/img/drive.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2025-07-17", "mainEntityOfPage": "https://adityasunny06.cv/writeups/google-drive-auth-bypass"}</script>
 <style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 </style></head>
 <body>
 <header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
-<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
 <main class="wrap">
 <p class="kick">Google VRP · Auth Bypass · Writeup</p>
 <h1>View-only on the surface, <em>everything in the zip</em></h1>
@@ -106,7 +106,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <li><b>For hunters:</b> look beyond the UI — what the user sees is not always what the server sends. Test bulk actions (download, zip, export), test auto-generated content, and revisit basic products: even Google Drive hides edge cases in plain sight.</li>
 </ul>
 <p>No complex payloads, no token hijacking — just a zip file revealing more than it should. The best vulnerabilities are often hidden in the mundane.</p>
-<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
 </main>
-<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>

@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#0B0C0E">
 <title>$10,000 Google Bug Bounty: How a Deserialization RCE in AppSheet Could Have Led to Remote Code Execution — Aditya Sunny</title>
 <meta name="description" content="Google&#x27;s no-code platform AppSheet had a deserialization flaw in its Automation webhook feature: a crafted JSON body with .NET type information executed arbitrary PowerShell on the backend. Reported to Google VRP in September 2022, patched, $10,000 bounty. Case study written by Aditya Sunny. First published on Medium.">
-<link rel="canonical" href="https://adityasunny06.cv/writeups/appsheet-deserialization-rce.html">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/appsheet-deserialization-rce">
 <meta property="og:type" content="article"><meta property="og:title" content="$10,000 Google Bug Bounty: How a Deserialization RCE in AppSheet Could Have Led to Remote Code Execution">
 <meta property="og:description" content="Google&#x27;s no-code platform AppSheet had a deserialization flaw in its Automation webhook feature: a crafted JSON body with .NET type information executed arbitrary PowerShell on the backend. Reported to Google VRP in September 2022, patched, $10,000 bounty. Case study written by Aditya Sunny. First published on Medium.">
 <meta property="og:image" content="https://adityasunny06.cv/img/appsheet.jpg">
@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "$10,000 Google Bug Bounty: How a Deserialization RCE in AppSheet Could Have Led to Remote Code Execution", "description": "Google's no-code platform AppSheet had a deserialization flaw in its Automation webhook feature: a crafted JSON body with .NET type information executed arbitrary PowerShell on the backend. Reported to Google VRP in September 2022, patched, $10,000 bounty. Case study written by Aditya Sunny. First published on Medium.", "image": "https://adityasunny06.cv/img/appsheet.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2025-08-10", "mainEntityOfPage": "https://adityasunny06.cv/writeups/appsheet-deserialization-rce.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "$10,000 Google Bug Bounty: How a Deserialization RCE in AppSheet Could Have Led to Remote Code Execution", "description": "Google's no-code platform AppSheet had a deserialization flaw in its Automation webhook feature: a crafted JSON body with .NET type information executed arbitrary PowerShell on the backend. Reported to Google VRP in September 2022, patched, $10,000 bounty. Case study written by Aditya Sunny. First published on Medium.", "image": "https://adityasunny06.cv/img/appsheet.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2025-08-10", "mainEntityOfPage": "https://adityasunny06.cv/writeups/appsheet-deserialization-rce"}</script>
 <style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 </style></head>
 <body>
 <header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
-<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
 <main class="wrap">
 <p class="kick">Google VRP · Case Study · Deserialization RCE · Written by Aditya Sunny</p>
 <h1>No-code platform, <em>full server control</em></h1>
@@ -104,7 +104,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <p>Google enforced <b>type whitelisting</b> in deserialization, sanitized automation payloads, and prevented automation from spawning system processes. For developers, the rules are evergreen: never deserialize untrusted data; use safe serialization formats (JSON without polymorphic type binding); validate input in automation and custom-workflow features; and log and monitor outbound requests from backend processes. For bug hunters: explore automation and customization features — they are often overlooked; test server-side parsing of client-controlled input; in .NET apps, always check for object injection in JSON/XML; and chain with SSRF, RCE, or privilege escalation for higher impact.</p>
 <p>No-code does not mean no-risk. A single deserialization flaw turned a harmless automation bot into a remote control for the servers behind it — and responsible disclosure turned a potential global threat into a $10,000 success story.</p>
 <p style="color:var(--muted);font-size:.88rem">Originally published on <a href="https://adityasunny06.medium.com/10-000-google-bug-bounty-how-a-deserialization-rce-in-appsheet-could-have-led-to-remote-code-955b0a2e840b">Medium</a> (Aug 10, 2025).</p>
-<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
 </main>
-<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
