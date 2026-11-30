@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>The Dark Side of Bug Hunting: A Deep Dive — Aditya Sunny</title>
+<meta name="description" content="Not every bug brings glory — some bring anxiety, betrayal, and burnout. An essay on the parts of bug bounty nobody talks about openly: silent patching, bounty bias, duplicate wars, platform politics, and the psychological toll. First published on Medium.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/dark-side-of-bug-hunting.html">
+<meta property="og:type" content="article"><meta property="og:title" content="The Dark Side of Bug Hunting: A Deep Dive">
+<meta property="og:description" content="Not every bug brings glory — some bring anxiety, betrayal, and burnout. An essay on the parts of bug bounty nobody talks about openly: silent patching, bounty bias, duplicate wars, platform politics, and the psychological toll. First published on Medium.">
+<meta property="og:image" content="https://adityasunny06.cv/img/darkside.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Dark Side of Bug Hunting: A Deep Dive", "description": "Not every bug brings glory \u2014 some bring anxiety, betrayal, and burnout. An essay on the parts of bug bounty nobody talks about openly: silent patching, bounty bias, duplicate wars, platform politics, and the psychological toll. First published on Medium.", "image": "https://adityasunny06.cv/img/darkside.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2025-08-05", "mainEntityOfPage": "https://adityasunny06.cv/writeups/dark-side-of-bug-hunting.html"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Essay · Bug Bounty Culture · Opinion</p>
+<h1>Not every bug brings glory — <em>some bring burnout</em></h1>
+<div class="meta"><span class="pill">Type: Essay</span><span class="pill">Topic: The Human Side of Bug Bounty</span><span class="pill">First published: Medium, Aug 5, 2025</span></div>
+<img class="hero" src="/img/darkside.jpg" alt="A solitary hacker silhouette at a desk late at night" loading="eager">
+<p class="cap">Behind every Hall of Fame entry is a story nobody posts about.</p>
+<div class="tldr"><b>TL;DR —</b> Bug bounty hunting has a reputation for being exciting, prestigious, and profitable — a direct path to wealth, recognition, and impact. Beneath that glamorous surface lies a world of hidden dangers, emotional tolls, and ethical gray zones. This essay explores the dark side of bug hunting — the parts no one talks about openly — through the patterns and confessions shared across the researcher community.</div>
+<h2>1. The psychological toll: burnout, obsession, and dopamine drought</h2>
+<p>Bug bounty can become addictive — and not in a good way. Every valid report releases a dopamine hit. But when reports go ignored, or worse, are silently patched with no credit, that high vanishes. TomNomNom, a popular figure in the hacking community, has openly talked about the mental strain of constantly pushing for impact and perfection — and many top researchers take long breaks due to burnout, or quit entirely.</p>
+<p>The symptoms are familiar to anyone who has hunted seriously: constantly checking email for bounty updates; fear of missing a new scope; extreme disappointment over duplicates or N/A responses; losing sleep while chasing a valid bug. As one hunter put it: <i>"Every time I was rejected for a duplicate, it felt like I wasn't good enough. It started messing with my head."</i></p>
+<h2>2. Silent patching and stolen credit</h2>
+<p>You find a bug. You report it. They fix it… and never respond. Or worse, they say "Not Applicable" and then roll out a patch the next week. In one case from the community, a hacker submitted a high-impact bug to a crypto exchange; it was marked "informational". Weeks later, the company quietly released a patch — the exact bug fixed — with no bounty and no thanks, and the researcher later saw the same issue surface in their internal changelog.</p>
+<h2>3. Bounty bias and favoritism</h2>
+<p>Some platforms and companies clearly favor certain researchers — giving them early access, better communication, or higher bounties for similar bugs. One account tells of a researcher from India who found a bug in a well-known e-commerce company and was awarded $100; another researcher, from a Western country, submitted a nearly identical bug the following week and received $1,000. <i>"Same bug, same endpoint. But their name was more famous."</i> It creates resentment, discouragement, and division in the community.</p>
+<h2>4. Public shaming and retaliation</h2>
+<p>Some companies do not take reports kindly. Instead of gratitude, a researcher might face legal threats, takedown notices, smear campaigns, or having their accounts reported as malicious. In one shared case, a researcher posted a proof-of-concept on Twitter after the bug was patched; the company retaliated by reporting his GitHub and Twitter for malware distribution, and he temporarily lost access to both.</p>
+<h2>5. Duplicate wars and race conditions</h2>
+<p>In popular programs, you are not just hunting bugs — you are racing thousands of other hunters, and often the internal security team too. Some researchers script "endpoint watchers" that detect changes in JavaScript, reverse-engineer them quickly, and submit bugs within minutes. The result: your valid report is a duplicate, and your long research earns zero bounty.</p>
+<h2>6. Platform politics and bias</h2>
+<p>Bug bounty platforms are businesses, and they protect their customers first — even when that means devaluing your report. There are cases where severity is downplayed to avoid high payouts, scope is shrunk after submission, and reports are ignored until the researcher escalates publicly. Some platforms are known for inconsistent triage; others, for outright ghosting researchers.</p>
+<h2>7. Ethical gray areas</h2>
+<p>What if you find a bug outside scope? Or one that impacts user privacy but is not technically exploitable? The questions every hunter eventually faces: Should I go public? Should I wait until they fix it? Should I sell it privately? Some turn to gray or black markets — not for profit, but out of sheer frustration and betrayal.</p>
+<h2>8. Emotional isolation</h2>
+<p>Most bug bounty hunters work alone. There is no team, no HR, no support group — and that isolation can be dangerous. Faced with repeated rejection, legal threats, and lack of recognition, many suffer in silence. <i>"I once found a life-changing bug. It got patched silently. I didn't touch my laptop for a month after that."</i></p>
+<h2>Confessions from the field</h2>
+<ul>
+<li><i>"I was addicted to bounties. I spent nights scanning scopes, skipping meals, ignoring friends. I became a machine."</i></li>
+<li><i>"I once copied a bug from a leaked report, modified the payload, and submitted it. I got $5,000. But the guilt hasn't left me."</i></li>
+<li><i>"I reported a bug to a company. They didn't reply. I followed up three times. They patched it quietly. No bounty. No credit. I quit bug hunting that day."</i></li>
+</ul>
+<h2>Conclusion: a double-edged sword</h2>
+<p>Bug hunting is a powerful force — it has protected millions of users and turned ethical hackers into heroes. But behind every Hall of Fame is a story of rejection, betrayal, or burnout. If you are a bug hunter: take care of your mental health, don't chase only the money, build your community, and know when to step back. And if you are a company: respect your researchers, communicate transparently, and never forget the human behind the report.</p>
+<p style="color:var(--muted);font-size:.88rem">Originally published on <a href="https://adityasunny06.medium.com/%EF%B8%8F-the-dark-side-of-bug-hunting-a-deep-dive-2c7429ab88f9">Medium</a> (Aug 5, 2025).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

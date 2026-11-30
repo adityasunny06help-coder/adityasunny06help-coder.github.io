@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>I Leaked Keywords from Google Drive with a Tiny Side-Channel ($5,000 Bounty) — Aditya Sunny</title>
+<meta name="description" content="A classic XS-Search: frame counting on drive.google.com/drive/search leaked whether a query returned results — and since Drive indexes document contents, that one bit per keyword reveals what a target&#x27;s private files are about. Google VRP, $5,000, fix shipped. First published on Medium.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/google-drive-keyword-side-channel.html">
+<meta property="og:type" content="article"><meta property="og:title" content="I Leaked Keywords from Google Drive with a Tiny Side-Channel ($5,000 Bounty)">
+<meta property="og:description" content="A classic XS-Search: frame counting on drive.google.com/drive/search leaked whether a query returned results — and since Drive indexes document contents, that one bit per keyword reveals what a target&#x27;s private files are about. Google VRP, $5,000, fix shipped. First published on Medium.">
+<meta property="og:image" content="https://adityasunny06.cv/img/sidechannel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "I Leaked Keywords from Google Drive with a Tiny Side-Channel ($5,000 Bounty)", "description": "A classic XS-Search: frame counting on drive.google.com/drive/search leaked whether a query returned results \u2014 and since Drive indexes document contents, that one bit per keyword reveals what a target's private files are about. Google VRP, $5,000, fix shipped. First published on Medium.", "image": "https://adityasunny06.cv/img/sidechannel.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2025-08-22", "mainEntityOfPage": "https://adityasunny06.cv/writeups/google-drive-keyword-side-channel.html"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Google VRP · XS-Search / XS-Leak · $5,000</p>
+<h1>Guessing what's inside your Drive — <em>without ever opening it</em></h1>
+<div class="meta"><span class="pill">Program: Google VRP</span><span class="pill">Reward: $5,000</span><span class="pill">Class: XS-Search (frame counting)</span><span class="pill">Status: Fixed (Nov 2, 2024)</span></div>
+<img class="hero" src="/img/sidechannel.jpg" alt="Timing waveforms over a dark cloud of files" loading="eager">
+<p class="cap">One bit per query. A dictionary of queries later, it's a topic map of someone's private Drive.</p>
+<div class="tldr"><b>TL;DR —</b> A classic <b>XS-Search</b> (cross-site search) via <b>frame counting</b> on <code>drive.google.com/drive/search</code> leaked whether a query returned results. Because Google Drive indexes <b>document contents</b>, probing a keyword list effectively reveals whether a target's files contain those keywords. Reported via Google VRP — triaged Jul 15, 2024, accepted Jul 18, 2024, fixed Nov 2, 2024 — reward <b>$5,000</b>. Root cause: observable differences in page load/paint behavior between "no results" and "has results".</div>
+<h2>Background: what is XS-Search?</h2>
+<p>XS-Search is a family of cross-origin side-channel techniques where an attacker page triggers a victim's authenticated search on another origin and then <b>infers</b> the result from timing or behavior differences — without ever reading the response directly. The same-origin policy stays intact; what leaks is a signal: layout shifts, frame renders, redirects, cache behavior. In this case, the Google Drive search results page rendered slightly differently depending on whether the query matched files, and those differences were visible to an off-origin attacker through frame counting and paint cadence on an embedded or popped window.</p>
+<h2>How the leak works</h2>
+<ol>
+<li>The attacker tricks a logged-in target into visiting an attacker page.</li>
+<li>The page triggers Drive search navigations for chosen keywords — cross-origin, no reads.</li>
+<li>The attacker measures frame counts / paint cadence during page startup.</li>
+<li>The measurements for "results" vs "no results" separate cleanly → <b>presence inference</b> for that keyword.</li>
+<li>Repeat across a keyword list to leak topics.</li>
+</ol>
+<p>The search page's UI components — filters, grid/list, placeholders — produce a distinct paint profile when results exist. By measuring paint/frame events during load (for example via <code>requestAnimationFrame</code> races and observable loading behavior, all within permitted bounds), the two cases can be classified. No SOP break is involved at any point.</p>
+<h2>The proof of concept</h2>
+<p>I built two artifacts for the report: <code>frames-vis.png</code>, a visualization comparing frame counts for "results" vs "no results", and <code>demo.html</code>, a repro that probes a keyword list and classifies presence. The high-level method: prepare two calibration queries — one that definitely matches a file in the Drive and one that definitely doesn't; measure frames during startup for each; plot the distributions and you will see separable clusters; pick a threshold (or a tiny classifier); then run the dictionary — sensitive terms, project names, codenames — through it. In my testing the demo worked reliably across devices and networks, over both Ethernet and Wi-Fi, though thresholds need calibration per environment.</p>
+<h2>Why Drive makes this powerful</h2>
+<p>Drive automatically indexes file titles <i>and</i> document contents (Docs, PDFs, and more). A keyword-presence oracle therefore lets an attacker detect whether a user has documents about specific people, companies, or projects; probe for sensitive terms (invoices, credential-related keywords, internal codenames); and map topic interests or ongoing investigations. A single yes/no bit looks harmless — but single-bit leaks compound: hundreds of probed terms approach meaningful disclosure. That makes this a strong reconnaissance primitive for targeted phishing, negotiation intelligence, or competitor insight.</p>
+<h2>Timeline</h2>
+<table>
+<tr><th>Event</th><th>Date</th></tr>
+<tr><td>Triaged (Google VRP)</td><td>Jul 15, 2024</td></tr>
+<tr><td>Accepted</td><td>Jul 18, 2024</td></tr>
+<tr><td>Fixed</td><td>Nov 2, 2024</td></tr>
+<tr><td>Reward</td><td>$5,000</td></tr>
+</table>
+<p>Google adjusted the rendering so the observable differences were no longer a dependable signal.</p>
+<h2>Mitigations</h2>
+<ul>
+<li><b>For product teams:</b> normalize rendering paths for result/no-result states to reduce paint and timing differentials; add loading shims or constant-time UI states until results resolve; consider COOP/COEP and permission policies that reduce embeddability where feasible; keep investing in XS-Leak hardening (timing fuzzing, budget-based timers, layout isolation).</li>
+<li><b>For users:</b> prefer containerized profiles or separate browsers for sensitive sessions; use tracker mitigations and hardened browser settings; avoid visiting unknown pages while logged into high-value accounts.</li>
+</ul>
+<h2>Lessons learned</h2>
+<ul>
+<li>Even mature applications can leak through micro-UI differences.</li>
+<li>Binary oracles are underrated — scaled probing turns yes/no answers into rich disclosure.</li>
+<li>Repros that include visualizations, like frame distributions, make the case clear for triage.</li>
+</ul>
+<p>This research was submitted to Google VRP, handled responsibly, and fixed by Google before publication — the goal is awareness and better defenses, not exploitation.</p>
+<p style="color:var(--muted);font-size:.88rem">Originally published on <a href="https://adityasunny06.medium.com/i-leaked-keywords-from-google-drive-with-a-tiny-side-channel-5-000-bounty-480ab5b97bf5">Medium</a> (Aug 22, 2025).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

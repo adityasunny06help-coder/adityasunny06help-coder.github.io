@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>XSS in Google IDX Workstation → RCE: $22,500 Bounty — Aditya Sunny</title>
+<meta name="description" content="A postMessage origin-validation flaw in Google&#x27;s IDX cloud workstation let an attacker relay arbitrary messages into a victim&#x27;s workspace — XSS that escalated to remote code execution and leaked gcloud tokens with full cloud-platform scope. Google VRP, accepted and fixed, $22,500.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/google-idx-xss-rce.html">
+<meta property="og:type" content="article"><meta property="og:title" content="XSS in Google IDX Workstation → RCE: $22,500 Bounty">
+<meta property="og:description" content="A postMessage origin-validation flaw in Google&#x27;s IDX cloud workstation let an attacker relay arbitrary messages into a victim&#x27;s workspace — XSS that escalated to remote code execution and leaked gcloud tokens with full cloud-platform scope. Google VRP, accepted and fixed, $22,500.">
+<meta property="og:image" content="https://adityasunny06.cv/img/idx.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "XSS in Google IDX Workstation \u2192 RCE: $22,500 Bounty", "description": "A postMessage origin-validation flaw in Google's IDX cloud workstation let an attacker relay arbitrary messages into a victim's workspace \u2014 XSS that escalated to remote code execution and leaked gcloud tokens with full cloud-platform scope. Google VRP, accepted and fixed, $22,500.", "image": "https://adityasunny06.cv/img/idx.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2025-09-09", "mainEntityOfPage": "https://adityasunny06.cv/writeups/google-idx-xss-rce.html"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Google VRP · XSS → RCE · Accepted & Fixed</p>
+<h1>A cloud IDE, a trusted iframe, <em>and full RCE</em></h1>
+<div class="meta"><span class="pill">Platform: Google VRP</span><span class="pill">Class: XSS → RCE</span><span class="pill">Status: Accepted & Fixed</span><span class="pill">Reward: $22,500</span></div>
+<img class="hero" src="/img/idx.jpg" alt="Cloud code editor with a glowing injected script thread" loading="eager">
+<p class="cap">One attacker-controlled origin parameter turned a victim's cloud workstation into the attacker's shell.</p>
+<div class="tldr"><b>TL;DR —</b> In Google's IDX Workstation (<code>*.cloudworkstations.dev</code>), the <code>webWorkerExtensionHostIframe.html</code> page took its trusted <code>parentOrigin</code> from a URL parameter. By controlling that value, an attacker could relay arbitrary <code>postMessage</code> traffic into a victim's workstation, execute arbitrary JavaScript in the workspace, escalate to remote code execution, and reach <b>gcloud tokens with full <code>cloud-platform</code> scope</b>. Reported to Google VRP — accepted, fixed, and rewarded <b>$22,500</b>.</div>
+<h2>Background</h2>
+<p>Cloud development environments are powerful — a full IDE, terminal and cloud credentials living in a browser tab. That power cuts both ways: if script execution inside the workstation's origin can be hijacked, the attacker inherits everything the workstation can do. This vulnerability in Google's IDX Workstation did exactly that, and it echoes a past GitLab XSS → RCE issue built on the same pattern.</p>
+<p>One precondition mattered: the attacker had to know the victim's IDX workstation subdomain. The article notes two realistic leak channels — <b>Referer headers</b> sent to third-party domains (for example <code>open-vsx.org</code>), and <b>unencrypted DNS queries</b> observable on the same network.</p>
+<h2>The vulnerability</h2>
+<p>The root cause was <b>postMessage origin validation</b> in <code>webWorkerExtensionHostIframe.html</code>. The page derived the origin it trusted from the URL itself:</p>
+<pre>const parentOrigin = searchParams.get('parentOrigin') || window.origin;
+
+self.onmessage = (event) =&gt; {
+  if (event.origin !== parentOrigin) return;
+  worker.postMessage(event.data, event.ports);
+}</pre>
+<p>Because <code>parentOrigin</code> came from a search parameter, an attacker could set it to an origin they controlled. The check then passed for attacker messages, and the iframe relayed arbitrary postMessages — including binary data converted to hex — straight into the worker. That relay is the XSS primitive: script execution inside the victim's workstation context.</p>
+<h2>How it was found — exploitation steps</h2>
+<ol>
+<li><b>Identify the victim's subdomain.</b> Create a workstation, copy the "Share Preview Link", and remove the <code>9000-</code> prefix to reveal the IDX domain structure.</li>
+<li><b>Set up the attacker's workstation</b> the same way — own preview link, prefix removed.</li>
+<li><b>Prepare the malicious scripts:</b> <code>script1.js</code> pointing at the victim domain, <code>script2.js</code> pointing at <code>script1.js</code>, and <code>xss.ipynb</code> pointing at <code>script2.js</code>.</li>
+<li><b>Upload the IPython notebook</b> (<code>xss.ipynb</code>) to the attacker's workstation and note the file path.</li>
+<li><b>Host the exploit page</b> — <code>exploit.html</code> with the proper variables filled in — and send the link to the victim.</li>
+<li><b>Victim interaction:</b> the victim clicks, and the attacker can read local files (for example <code>/etc/passwd</code>) — with escalation to RCE from there.</li>
+</ol>
+<h2>How XSS escalates to RCE</h2>
+<ol>
+<li>The attacker creates the XSS in <code>*.cloudworkstations.googleusercontent.com</code>.</li>
+<li>A login CSRF logs the victim into the attacker's IDX workstation.</li>
+<li>Using the XSS, the attacker iframes the victim's IDX subdomain.</li>
+<li>Forged postMessages execute JavaScript in the victim's workspace.</li>
+<li>The result: full access to files, commands, and GCP tokens.</li>
+</ol>
+<h2>Impact</h2>
+<ul>
+<li>Arbitrary JavaScript execution in a victim's IDX workstation.</li>
+<li>Remote code execution inside the cloud dev environment.</li>
+<li>Leakage of <b>gcloud tokens with full <code>cloud-platform</code> scope</b> — potential compromise of the victim's Google Cloud projects.</li>
+</ul>
+<h2>The fix, and the lesson</h2>
+<p>The deeper root cause was architectural: the iframe was hosted on the <b>same origin</b> as the main Code OSS UI. The fix direction is the one GitLab and Microsoft use — host <code>webWorkerExtensionHostIframe.html</code> on a <b>separate origin</b>, validate <code>postMessage</code> origins strictly and never from attacker-controllable input, and avoid leaking workstation subdomains through referers or unencrypted DNS. Small origin-handling mistakes in cloud IDEs don't stay small — they become RCE and token theft.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

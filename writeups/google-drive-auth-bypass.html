@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Google Drive Auth Bypass: View-Only Folder Sharing Leaked Form Responses ($5,000 Bug) — Aditya Sunny</title>
+<meta name="description" content="A view-only shared Google Drive folder quietly included a form&#x27;s private response CSV in its &#x27;Download All&#x27; zip — an authorization bypass in plain sight. A writeup of the $5,000 Google VRP bug discovered by researcher Andrew Sirkin.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/google-drive-auth-bypass.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Google Drive Auth Bypass: View-Only Folder Sharing Leaked Form Responses ($5,000 Bug)">
+<meta property="og:description" content="A view-only shared Google Drive folder quietly included a form&#x27;s private response CSV in its &#x27;Download All&#x27; zip — an authorization bypass in plain sight. A writeup of the $5,000 Google VRP bug discovered by researcher Andrew Sirkin.">
+<meta property="og:image" content="https://adityasunny06.cv/img/drive.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Google Drive Auth Bypass: View-Only Folder Sharing Leaked Form Responses ($5,000 Bug)", "description": "A view-only shared Google Drive folder quietly included a form's private response CSV in its 'Download All' zip \u2014 an authorization bypass in plain sight. A writeup of the $5,000 Google VRP bug discovered by researcher Andrew Sirkin.", "image": "https://adityasunny06.cv/img/drive.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2025-07-17", "mainEntityOfPage": "https://adityasunny06.cv/writeups/google-drive-auth-bypass.html"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Google VRP · Auth Bypass · Writeup</p>
+<h1>View-only on the surface, <em>everything in the zip</em></h1>
+<div class="meta"><span class="pill">Platform: Google VRP</span><span class="pill">Class: Authorization Bypass</span><span class="pill">Status: Fixed</span><span class="pill">Reward: $5,000 (to the reporter)</span></div>
+<img class="hero" src="/img/drive.jpg" alt="Shared cloud folder spilling hidden documents and a spreadsheet" loading="eager">
+<p class="cap">The UI showed a form. The download quietly included every response it had ever collected.</p>
+<div class="tldr"><b>TL;DR —</b> When a Google Form lives inside a shared Drive folder, its responses are stored alongside it as a CSV that never appears in the Drive UI. Share that folder with <b>view-only</b> access and a recipient could still use "Download All", unzip the archive, and find a second zip containing the form's <b>complete response data</b>. The bug — discovered and responsibly disclosed by researcher <b>Andrew Sirkin</b> — earned a <b>$5,000</b> reward under Google's Vulnerability Reward Program. This is my writeup of how it worked and why it matters.</div>
+<h2>Background</h2>
+<p>Folder sharing is how teams collaborate: drop files in a folder, share it once, done. The mental model is that a "Viewer" sees what you see — the files listed in the folder. But Google Forms complicate that picture. When a form is created and saved inside a shared folder, its responses are internally stored alongside the form as a CSV. That response file is not shown in the Drive UI — yet, as this bug showed, hidden from the interface is not the same as protected.</p>
+<h2>The vulnerability</h2>
+<p>Even with view-only permissions on the folder, a recipient could:</p>
+<ol>
+<li>Download the entire folder as a zip.</li>
+<li>Unzip it.</li>
+<li>Find a <b>second zipped file</b> containing the form's responses.</li>
+<li>Extract the CSV with the complete form submission data.</li>
+</ol>
+<p>That is unauthorized access to private data that was never meant to be shared — an authorization bypass created by how batch downloads package a folder's contents.</p>
+<h2>Reproduction steps (PoC)</h2>
+<ol>
+<li>Create a folder on Google Drive.</li>
+<li>Inside it, create a Google Form (and a Google Doc, just for demonstration).</li>
+<li>Submit some test data into the form.</li>
+<li>Share the folder with "Viewer" access.</li>
+<li>On the recipient side, choose "Download All" — a zip of the whole folder comes down.</li>
+<li>Inside that zip sits another archive, <code>yourformname.zip</code>. Extract it to reveal the CSV of form responses.</li>
+</ol>
+<h2>Why it happened</h2>
+<p>Three behaviours combined badly: Drive's batch download assumes everything in a shared folder is intended for download; Forms automatically store responses in associated CSV files; and those response files, while invisible in the UI, were included in a "Download All". The result was privilege escalation via zip packaging — view access to a container silently became read access to internal, auto-generated files inside it.</p>
+<h2>Impact — the real-world scenarios</h2>
+<ul>
+<li><b>Education:</b> teachers sharing forms for feedback or quizzes could unknowingly expose student data.</li>
+<li><b>HR and recruitment:</b> application forms collect resumes, phone numbers and private responses — all reachable through a shared link.</li>
+<li><b>Startups and enterprises:</b> internal surveys and polls downloadable by unintended recipients.</li>
+</ul>
+<p>Email addresses, employee feedback, customer complaints — all accessible without ever being explicitly granted that access.</p>
+<h2>Google's response</h2>
+<p>After submission to the VRP, the issue was acknowledged and triaged, marked as a security misconfiguration / auth bypass, and assigned a <b>$5,000</b> bounty to the reporter. Kudos to Andrew Sirkin for the discovery, and to Google for handling it responsibly.</p>
+<h2>Lessons</h2>
+<ul>
+<li><b>For platforms:</b> view access to a folder must never imply consent to download internal auto-generated files; form responses should be excluded from downloads unless access is explicitly granted.</li>
+<li><b>For users:</b> avoid storing forms and sensitive data in shared folders, prefer individual file sharing when privacy matters, and double-check what "Download All" actually includes.</li>
+<li><b>For hunters:</b> look beyond the UI — what the user sees is not always what the server sends. Test bulk actions (download, zip, export), test auto-generated content, and revisit basic products: even Google Drive hides edge cases in plain sight.</li>
+</ul>
+<p>No complex payloads, no token hijacking — just a zip file revealing more than it should. The best vulnerabilities are often hidden in the mundane.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

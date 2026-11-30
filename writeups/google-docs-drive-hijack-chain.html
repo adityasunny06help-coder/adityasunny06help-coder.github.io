@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>A Chain of Google Docs Flaws Leads to One-Click Drive Folder/File Hijack — $4,133.70 — Aditya Sunny</title>
+<meta name="description" content="Six small, individually harmless behaviors across Google Slides, YouTube and Docs chained into a one-click attack: a victim clicks &#x27;Send&#x27; and an attacker becomes Editor on their private Drive file or folder. Google VRP, $4,133.70. Original reporter: Rebane; report written by Aditya Sunny. First published on Medium.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/google-docs-drive-hijack-chain.html">
+<meta property="og:type" content="article"><meta property="og:title" content="A Chain of Google Docs Flaws Leads to One-Click Drive Folder/File Hijack — $4,133.70">
+<meta property="og:description" content="Six small, individually harmless behaviors across Google Slides, YouTube and Docs chained into a one-click attack: a victim clicks &#x27;Send&#x27; and an attacker becomes Editor on their private Drive file or folder. Google VRP, $4,133.70. Original reporter: Rebane; report written by Aditya Sunny. First published on Medium.">
+<meta property="og:image" content="https://adityasunny06.cv/img/docs.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A Chain of Google Docs Flaws Leads to One-Click Drive Folder/File Hijack \u2014 $4,133.70", "description": "Six small, individually harmless behaviors across Google Slides, YouTube and Docs chained into a one-click attack: a victim clicks 'Send' and an attacker becomes Editor on their private Drive file or folder. Google VRP, $4,133.70. Original reporter: Rebane; report written by Aditya Sunny. First published on Medium.", "image": "https://adityasunny06.cv/img/docs.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2025-10-07", "mainEntityOfPage": "https://adityasunny06.cv/writeups/google-docs-drive-hijack-chain.html"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Google VRP · Bug Chain · Original Reporter: Rebane · Report Writer: Aditya Sunny</p>
+<h1>Six small flaws, <em>one click</em>, your Drive is theirs</h1>
+<div class="meta"><span class="pill">Program: Google VRP</span><span class="pill">Reward: $4,133.70</span><span class="pill">Status: Triaged → Accepted → Fixed</span><span class="pill">Original reporter: Rebane</span><span class="pill">Report writer: Aditya Sunny</span></div>
+<img class="hero" src="/img/docs.jpg" alt="Chain of documents and folders with one glowing weak link" loading="eager">
+<p class="cap">No single step looks dangerous. The chain is the vulnerability.</p>
+<div class="tldr"><b>TL;DR —</b> An attacker could craft a Google Slides presentation that tricks a viewer into granting <b>Editor</b> access to a private Google Drive file or folder with a single click. No one flaw does it alone — the chain combines a loosely validated Slides video embed, redirect behavior, a framable Docs page, a pre-filled share dialog, a legacy URL format, and UI masking. <b>Attribution:</b> the original reporter of this vulnerability is <b>Rebane</b>; this report/write-up is by <b>Aditya Sunny</b>. Google VRP — triaged, accepted, fixed — reward <b>$4,133.70</b>. This post explains the issue for defenders and intentionally includes no working exploit code.</div>
+<h2>The six links in the chain</h2>
+<ol>
+<li><b>Slides embeds YouTube videos using a video ID that wasn't strictly validated</b> — opening a path-traversal possibility in how the embed URL gets built.</li>
+<li><b>YouTube/account redirects can be chained</b> to reach certain Google URLs.</li>
+<li><b>A specific Drive page</b> — <code>docs.google.com/file/d/{ID}/edit</code> — could be framed and still displayed the real <b>Share</b> dialog.</li>
+<li><b>A <code>userstoinvite</code> query parameter pre-filled the share dialog</b>, so the user only needed to click <b>Send</b>.</li>
+<li><b>A legacy <code>/a/...</code> URL format</b> bypassed redirect blocks.</li>
+<li><b>Slide transitions and layered iframes masked the dialog</b>, exposing only the "Send" button.</li>
+</ol>
+<p><b>Result:</b> the victim clicks "Send" → the attacker becomes <b>Editor</b> on the targeted file or folder.</p>
+<h2>Why it works, in plain terms</h2>
+<p>Slides uses a YouTube "video ID" to build an embed URL; if IDs are not checked strictly, the embed can point at other YouTube paths. YouTube and account subdomains can redirect browsers to other Google pages via <code>next</code>/<code>continue</code> parameters, which lets an attacker move the browser from a YouTube frame into a Docs page. Certain Docs file pages still show the genuine Share dialog inside an iframe, and a URL parameter like <code>userstoinvite=</code> pre-fills that dialog — reducing the victim's part to a single click. Legacy URL formats dodge "permission denied" checks during redirects, and UI tricks (auto-advance, fades, overlapping frames) hide everything except the Send button, making the click far more likely.</p>
+<h2>Impact</h2>
+<ul>
+<li><b>Editor access</b> means read/write/delete/share privileges — a major escalation when granted to an attacker.</li>
+<li>The attack is <b>social-engineering friendly</b>: one button click by the target is enough.</li>
+<li>Because the chain uses normal product features combined in an unexpected way, it slips past many single-defense checks.</li>
+</ul>
+<h2>How it was verified — safely</h2>
+<p>The original write-up documents a defensive reproduction method using only the researcher's own test accounts: create two accounts you own (an "attacker-test" and a "victim-test"), keep the target file private, then check each link independently — whether Slides accepts non-standard video IDs, whether the Docs file page shows a usable Share dialog inside an iframe, whether <code>userstoinvite</code> pre-fills the dialog, and whether the redirect chain (YouTube → accounts → Docs, sometimes via a legacy <code>/a/</code> path) lands on a framed page with an active share dialog. During testing, log browser network traffic (redirects and iframe sources), console framing warnings, and Drive audit entries showing invites or permission changes. <b>Never test against accounts, files, or organizations you do not own or lack explicit permission to test.</b></p>
+<h2>Mitigations</h2>
+<ul>
+<li><b>Immediate:</b> disable the <code>userstoinvite</code> GET behavior and require explicit UI actions for inviting users; never show permission dialogs when the page is inside a frame; strictly validate video IDs and reject anything containing path characters.</li>
+<li><b>Short term:</b> require re-authentication for redirects landing on permission-changing pages; add server checks blocking cross-origin redirect chains that reach privileged pages.</li>
+<li><b>Medium term:</b> host permission UI on a separate, dedicated origin; harden CSP and <code>X-Frame-Options</code>; remove privileged actions triggered by GET parameters.</li>
+</ul>
+<h2>Detection ideas for defenders</h2>
+<ul>
+<li>Alert when logs show <code>userstoinvite</code> in a URL.</li>
+<li>Alert when an Editor grant is created right after a user opened a published Slide link.</li>
+<li>Flag requests to <code>docs.google.com/file/d/*/edit</code> whose referer is <code>youtube.com</code> or <code>accounts.youtube.com</code>.</li>
+<li>Forensics: Drive audit entries showing unexpected Editor additions to external emails, and browser telemetry showing nested iframe chains across YouTube/account subdomains.</li>
+</ul>
+<p>A chain of permissive behaviors across Slides, YouTube, and Docs once allowed a convincing single-click Drive hijack — fixed after responsible disclosure. <b>Credit where due: the vulnerability was originally reported by Rebane; I (Aditya Sunny) wrote this report.</b></p>
+<p style="color:var(--muted);font-size:.88rem">Originally published on <a href="https://adityasunny06.medium.com/a-chain-of-google-docs-flaws-leads-to-one-click-drive-folder-file-hijack-4-133-70-060a3108769e">Medium</a> (Oct 7, 2025).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
