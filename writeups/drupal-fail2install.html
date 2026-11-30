@@ -3,17 +3,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0C0E">
 <title>Fail2Install: Drupal&#x27;s Installer Is Back From the Dead — and Attackers Know It — Aditya Sunny</title>
-<meta name="description" content="CVE-2026-132165 &#x27;Fail2Install&#x27; (CVSS 9.8) lets an unauthenticated attacker reopen the installer on a live Drupal site and take it over. CISA put it in the KEV catalog on 24 November with a three-day federal deadline. What it is, why it works, and what to do today.">
+<meta name="description" content="CVE-2026-132165 &#x27;Fail2Install&#x27; lets an unauthenticated attacker reopen Drupal&#x27;s installer on a live site by exhausting database connections — full mechanism, affected versions (SA-CORE-2026-017), the follow-on CVE-2026-136716, exploitation timeline, and the checks to run today. Researched from the Drupal advisory, Searchlight Cyber&#x27;s original write-up and independent reproductions.">
 <link rel="canonical" href="https://adityasunny06.cv/writeups/drupal-fail2install.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Fail2Install: Drupal&#x27;s Installer Is Back From the Dead — and Attackers Know It">
-<meta property="og:description" content="CVE-2026-132165 &#x27;Fail2Install&#x27; (CVSS 9.8) lets an unauthenticated attacker reopen the installer on a live Drupal site and take it over. CISA put it in the KEV catalog on 24 November with a three-day federal deadline. What it is, why it works, and what to do today.">
+<meta property="og:description" content="CVE-2026-132165 &#x27;Fail2Install&#x27; lets an unauthenticated attacker reopen Drupal&#x27;s installer on a live site by exhausting database connections — full mechanism, affected versions (SA-CORE-2026-017), the follow-on CVE-2026-136716, exploitation timeline, and the checks to run today. Researched from the Drupal advisory, Searchlight Cyber&#x27;s original write-up and independent reproductions.">
 <meta property="og:image" content="https://adityasunny06.cv/img/fail2install.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Fail2Install: Drupal's Installer Is Back From the Dead \u2014 and Attackers Know It", "description": "CVE-2026-132165 'Fail2Install' (CVSS 9.8) lets an unauthenticated attacker reopen the installer on a live Drupal site and take it over. CISA put it in the KEV catalog on 24 November with a three-day federal deadline. What it is, why it works, and what to do today.", "image": "https://adityasunny06.cv/img/fail2install.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-11-30", "mainEntityOfPage": "https://adityasunny06.cv/writeups/drupal-fail2install.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Fail2Install: Drupal's Installer Is Back From the Dead \u2014 and Attackers Know It", "description": "CVE-2026-132165 'Fail2Install' lets an unauthenticated attacker reopen Drupal's installer on a live site by exhausting database connections \u2014 full mechanism, affected versions (SA-CORE-2026-017), the follow-on CVE-2026-136716, exploitation timeline, and the checks to run today. Researched from the Drupal advisory, Searchlight Cyber's original write-up and independent reproductions.", "image": "https://adityasunny06.cv/img/fail2install.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-11-30", "mainEntityOfPage": "https://adityasunny06.cv/writeups/drupal-fail2install.html"}</script>
 <style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -62,48 +62,67 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
 <nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog.html">Blog</a><a href="/tools.html">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
 <main class="wrap">
-<p class="kick">Trending · CVE-2026-132165 · CISA KEV</p>
+<p class="kick">Trending · CVE-2026-132165 · Researched Deep-Dive</p>
 <h1>The setup wizard you finished years ago <em>just reopened</em></h1>
-<div class="meta"><span class="pill">Topic: Trending this week</span><span class="pill">CVE: CVE-2026-132165</span><span class="pill">CVSS: 9.8 · Critical</span><span class="pill">Status: Actively exploited · CISA KEV</span></div>
+<div class="meta"><span class="pill">Topic: Trending this week</span><span class="pill">CVE: CVE-2026-132165</span><span class="pill">Advisory: SA-CORE-2026-017</span><span class="pill">Status: Exploited in the wild · CISA KEV</span></div>
 <img class="hero" src="/img/fail2install.jpg" alt="A website installer screen reopening in the dark" loading="eager">
-<p class="cap">Every CMS has a door marked 'installation'. Fail2Install is what happens when that door unlocks itself.</p>
-<div class="tldr"><b>TL;DR —</b> A critical flaw in <b>Drupal core</b>, tracked as <b>CVE-2026-132165</b> and nicknamed <b>Fail2Install</b>, allows an <b>unauthenticated</b> attacker to force a live site's <b>installer to become available again</b> — by exhausting server resources — and then run it to take over the site and execute code. CVSS <b>9.8</b>. CISA added it to the Known Exploited Vulnerabilities (KEV) catalog on <b>24 November 2026</b> and gave US federal agencies until <b>27 November</b> to remediate — a three-day deadline that tells you exactly how serious active exploitation is.</div>
-<h2>Why this is the week's biggest story</h2>
-<p>Security weeks have themes, and this week's theme is <i>code you already trust</i>: a hijacked experimentation script served malware from 178 organisations' websites, a password manager disclosed a breach through a hijacked developer account — and a CMS installer, the most trusted screen of all, turned back into an attack surface. Fail2Install leads the week because of three properties defenders hate in combination: <b>unauthenticated</b>, <b>actively exploited</b>, and <b>full site takeover</b> as the payoff.</p>
-<h2>How the attack works</h2>
-<p>When you install Drupal, a web-based installer creates the database, the configuration and the first administrator account. After installation, that installer is supposed to be dead — the site must never offer it again, because whoever runs it owns the site.</p>
-<p>Fail2Install breaks the "never again" part. Reporting on the flaw describes the trigger as <b>resource exhaustion</b>: by driving the server into an exhausted state, an attacker can make a live, fully-installed site fall back into a condition where the installer is reachable — and the installer, doing exactly what it was designed to do, lets its visitor set up the site: new configuration, new admin, attacker's rules. From there, code execution on the server is a formality.</p>
-<p>The general class is older than this CVE and worth learning, because it recurs across CMSs and frameworks:</p>
+<p class="cap">The installer never left your server. Fail2Install is the story of how it learned to wake up.</p>
+<div class="tldr"><b>TL;DR —</b> Drupal core's installer (<code>core/install.php</code>) decides "is this site installed?" by asking the database — and when the database can't answer, it guesses <b>"not installed"</b>. An unauthenticated attacker who transiently exhausts database connections (or TCP ports, or file descriptors) can make a live site present the installer's <b>database-configuration form</b>, repoint the site at an attacker database, and become user 1 — or get direct code execution via a SQLite file planted as a <code>.php</code>. Drupal's advisory is <b>SA-CORE-2026-017</b> (18 Nov 2026); exploitation on live sites was reported from <b>19 Nov, 19:00 UTC</b>. A follow-on flaw (<b>CVE-2026-136716</b>, SA-CORE-2026-019) means the truly safe floor today is <b>10.6.23 / 11.3.23 / 11.4.14, plus running update.php</b>.</div>
+<h2>Why this leads the week</h2>
+<p>Three properties defenders hate in combination: <b>unauthenticated</b>, <b>exploited within about a day of the patch</b>, and <b>full site takeover</b> as the payoff. CISA added the CVE to its Known Exploited Vulnerabilities catalog on 24 November with a federal remediation deadline of 27 November — three days — and a second, related CVE joined it on 27 November with a 30 November deadline. StepSecurity's Shodan-based estimate on 26 November counted roughly <b>55,800 exposed Drupal services, about 31,500 on affected branches</b> and some 15,000 on end-of-life Drupal 8/9 that will never be patched.</p>
+<h2>The mechanism: FAIL → FAIL → SUCCESS</h2>
+<p>Drupal's own advisory is deliberately terse — the installer can be used "under specific conditions" to attempt a reinstall, leading to takeover or RCE. The mechanism below comes from <b>Searchlight Cyber's original research</b> (which named the bug "Fail2Install") and was independently reproduced by StepSecurity.</p>
+<p>The decision lives in <code>install_begin_request()</code> in <code>core/includes/install.core.inc</code>. The installer file stays on disk after installation, and three sequential database operations in a single request each fail <i>open</i>:</p>
+<ol>
+<li><b>FAIL 1 — verify database settings.</b> <code>install_verify_database_settings()</code> connects using <code>settings.php</code>. If the connection throws, it records "not verified" — but execution <b>continues</b>. A busy database is indistinguishable from an unconfigured one.</li>
+<li><b>FAIL 2 — the anti-reinstall guard.</b> <code>install_verify_database_ready()</code> defaults <code>$existing_install = FALSE</code>, then checks whether Drupal's tables exist inside a <code>try</code> with an <b>empty catch</b> — commented, in effect, "the database might not be set up yet". Any error leaves the guard convinced there is no existing install, and the <code>AlreadyInstalledException</code> is never thrown.</li>
+<li><b>SUCCESS — the requirements check.</b> A later connection attempt succeeds. No "requirements problem" page appears — and because settings were never verified, the installer proceeds as a fresh install and serves the <b>"Database configuration" form</b> to an anonymous visitor.</li>
+</ol>
+<h3>How the attacker forces the failures</h3>
+<p>The transient failures are manufactured with resource exhaustion, tuned per stack:</p>
 <ul>
-<li><b>Install/reinstall endpoints that check state indirectly</b> — "is there a settings file? is the DB reachable?" — instead of a hard, irreversible "installed" flag.</li>
-<li><b>Failure modes that fail open:</b> when a dependency (database, cache, filesystem) is exhausted or unreachable, the application guesses "not installed yet" instead of "something is wrong".</li>
-<li><b>Setup code shipped to production forever:</b> the installer remains in the codebase for the site's entire life, one logic slip away from resurrection.</li>
+<li><b>Apache + PostgreSQL (easiest):</b> PostgreSQL's default 100 connections (97 usable) against Apache's 150 workers — slow, connection-holding requests fill every slot, then release at the right moment.</li>
+<li><b>Apache + MySQL:</b> MySQL's 151-connection default is beaten by making each request hold <b>two</b> connections — a <code>Referer</code> header with a raw <code>0xFF</code> byte breaks the watchdog log insert, and Drupal's logger retries on a second connection.</li>
+<li><b>PHP-FPM:</b> database slots can't be filled (few workers), so the target is <b>TCP source ports</b> — 28,232 ephemeral ports held in TIME_WAIT exhaust at roughly 471 new connections per second.</li>
+<li>File-descriptor exhaustion (EMFILE) is the fourth route, and the one the research started from.</li>
 </ul>
-<h2>Impact</h2>
+<h3>From the form to takeover — two endings</h3>
 <ul>
-<li><b>Complete site takeover</b> — new administrator, attacker-controlled configuration.</li>
-<li><b>Remote code execution</b> on the web server follows from controlling the install.</li>
-<li><b>Everything the site holds</b> — user databases, credentials, content — plus the site's reputation as a malware/watering-hole platform for its visitors.</li>
-<li>Drupal powers government, university and enterprise sites worldwide; the exposed population is exactly the kind attackers scan for first.</li>
+<li><b>Repoint and own:</b> submit attacker-controlled database settings; the installer writes them into <code>settings.php</code> (pre-patch it would even <code>chmod</code> a read-only settings.php writable when it could), the site now boots from the attacker's database, and the attacker completes "installation" — creating the <b>user 1 administrator account</b>.</li>
+<li><b>Direct RCE:</b> choose SQLite with a database path ending in <code>.php</code> inside the web root, put PHP code in the site name (stored into that file), then request it through a <code>/core/…</code> PATH_INFO path that slips past the stock <code>.htaccess</code> rule. Notably, that .htaccess weakness is <b>unchanged in the fixed releases</b> — the patch closes installer re-entry, not execution of an already-planted file.</li>
 </ul>
-<h2>The timeline that matters</h2>
+<h2>Versions: affected, fixed, and the follow-on trap</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Advisory</td><td>SA-CORE-2026-017 — 18 November 2026</td></tr>
+<tr><td>Affected</td><td>Drupal &lt; 10.6.22; 11.0–11.3.21; 11.4.0–11.4.12 (per the advisory). Searchlight's testing also demonstrated 8.9/9.x; Drupal 7 and pre-8.9 fail closed. Branches 11.2.x and below, 10.5.x and below, and Drupal 8/9 are end-of-life with <b>no fix coming</b>.</td></tr>
+<tr><td>Fixed for this CVE</td><td>10.6.22 · 11.3.22 · 11.4.13 (18 Nov 2026)</td></tr>
+<tr><td>Follow-on</td><td><b>SA-CORE-2026-019 / CVE-2026-136716 (25 Nov)</b> — sites in unusual or incomplete install states remained takeover-able after the first fix, also exploited. <b>Current minimum safe: 10.6.23 / 11.3.23 / 11.4.14 + run update.php.</b></td></tr>
+<tr><td>Discovery</td><td>Credited to <b>Anthropic's OSS Scanner</b>; Searchlight Cyber found it independently, named it, and states its own report was a duplicate — a useful reminder that even the naming rights went to the second finder.</td></tr>
+</table>
+<h2>Scoring — an honest disagreement</h2>
+<p>You will see two numbers for this CVE, and both are "official": <b>NVD rates it 9.8</b> (attack complexity Low), while <b>Drupal's CNA scoring is 8.1</b> with attack complexity <b>High</b> — the entire gap is how hard the timing/exhaustion dance is judged to be. Drupal's own scale calls it "Highly critical, 20/25". The weakness class is likewise recorded two ways: <b>CWE-306</b> (missing authentication for a critical function) in the CVE record, and <b>CWE-636</b> (not failing securely) in the KEV entry. The second CWE is the more instructive one: this bug is, at heart, a system that <b>fails open</b>.</p>
+<h2>Exploitation timeline</h2>
 <table>
 <tr><th>Date</th><th>Event</th></tr>
-<tr><td>24 Nov 2026</td><td>CISA adds CVE-2026-132165 to the KEV catalog — exploitation confirmed in the wild</td></tr>
-<tr><td>27 Nov 2026</td><td>Federal agencies' remediation deadline under the KEV listing (three days — unusually short)</td></tr>
-<tr><td>This week</td><td>Fail2Install leads multiple weekly threat roundups as the top patching priority</td></tr>
+<tr><td>18 Nov 2026</td><td>SA-CORE-2026-017 published; fixed releases ship</td></tr>
+<tr><td>19 Nov, 19:00 UTC</td><td>Drupal reports exploitation attempts against live sites — roughly a day after the patch</td></tr>
+<tr><td>24 Nov 2026</td><td>Searchlight's public write-up; CISA adds CVE-2026-132165 to KEV (due 27 Nov, with forensic triage under BOD 26-04)</td></tr>
+<tr><td>25 Nov 2026</td><td>Follow-on SA-CORE-2026-019 / CVE-2026-136716</td></tr>
+<tr><td>27 Nov 2026</td><td>Follow-on CVE added to KEV (due 30 Nov)</td></tr>
 </table>
-<h2>What to do if you run Drupal</h2>
+<p>One honesty note: neither Drupal nor CISA has published an actor, a victim count, or IOCs. Claims circulating in aggregator posts about observed webshell campaigns go beyond what primary sources support; the post-exploitation picture below is from Drupal's own compromise guidance and testing, not from a documented victim.</p>
+<h2>If you run Drupal: patch, then hunt</h2>
 <ol>
-<li><b>Patch to the fixed Drupal core release now</b> — KEV-listed and exploited means "this week" is already late; today is the schedule.</li>
-<li><b>Check for compromise before you patch.</b> A patch closes the door; it does not evict anyone who already walked in. Review admin accounts, recent configuration changes and file integrity, especially anything touching the installer paths.</li>
-<li><b>Block the installer at the edge</b> as defence in depth: installation/setup routes should not be publicly reachable on a production site, patched or not.</li>
-<li><b>Watch resource-exhaustion signals.</b> The trigger involves driving the server into exhaustion — unexplained load spikes on a Drupal property are now an incident signal, not just an ops nuisance.</li>
-<li><b>Fail closed in your own code:</b> if your application has any setup state, an error must mean "stop", never "start over".</li>
+<li><b>Upgrade to 10.6.23 / 11.3.23 / 11.4.14 (or later) and run update.php.</b> Patching to the first fix alone is no longer the finish line.</li>
+<li><b>Check for compromise BEFORE running the update</b> — Drupal warns the update erases installer-state signals. Look for: installer POST requests with redirects and large responses in logs; bursts of database-refusal errors; <code>install_task</code> not "done" or a recent <code>install_time</code>; <b>user 1's name, email or password changed</b>; new or promoted admin accounts; <code>settings.php</code> modification time or hash-salt changes; PHP files inside upload directories — including files that begin with "SQLite format 3".</li>
+<li><b>Block the installer at the edge</b> as permanent defence in depth: <code>/core/install.php</code> should return 403/404 on any production site (vhost-level rules; verify path variants too).</li>
+<li><b>Make settings.php and the sites directory read-only</b> to the web user, and keep code directories non-writable by the web server — several exploit paths die on exactly this.</li>
+<li><b>If you find signs of compromise:</b> patching does not clean a site. Drupal's testing showed a planted backdoor and an attacker admin could survive both the update and a user-1 password reset. Rebuild from a pre-attack backup and rotate database credentials and keys.</li>
 </ol>
 <h2>The hunter's takeaway</h2>
-<p>For researchers, Fail2Install is a reminder that the highest-value bugs are often <i>state-machine</i> bugs, not input bugs. The installer was not "vulnerable" in the classic sense — under resource pressure, the application's idea of its own state diverged from reality, and the attacker lived in the gap. When you audit any application, ask the Fail2Install question: <b>what does this system believe about itself when its dependencies start failing — and who benefits from that belief?</b></p>
-<p style="color:var(--muted);font-size:.88rem">Sources: CISA KEV listing for CVE-2026-132165; weekly threat reporting from CybersecurityOS and DIESEC (27–29 Nov 2026). Facts checked against multiple reports; exploitation mechanics described at the level those reports support.</p>
+<p>Fail2Install is a state-machine bug wearing a race condition's clothes. The installer asked the environment "am I installed?" at the exact moment the environment couldn't answer — and treated silence as "no". The same question audits every system I touch: <b>when a dependency fails, what does your application believe about itself — and who profits from that belief?</b> Add the empty-catch pattern to your grep list: a <code>catch</code> block that swallows errors next to a security decision is a finding waiting for its CVE.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 30 Nov 2026): Drupal SA-CORE-2026-017 and SA-CORE-2026-019 (drupal.org); Searchlight Cyber, "Fail2Install" original research (slcyber.io); StepSecurity's independent reproduction and exposure analysis; NVD entry for CVE-2026-132165 including the CISA KEV listing. Where sources disagreed (CVSS, CWE), both values are reported above.</p>
 <div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog.html">writeups</a>.</p></div>
 </main>
 <footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog.html">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
