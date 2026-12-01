@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Directus: The Delete Event That Skipped the Permission Check — a WebSocket Oracle on a Hidden Field — Aditya Sunny</title>
+<meta name="description" content="Directus&#x27;s WebSocket subscriptions let a low-privileged user filter on the hidden &#x27;accountability&#x27; field and read exact counts when an admin deleted a flow — a check the REST API enforced with a 403. Accepted by the maintainer, fixed in 12.7.0. GHSA-m6fh-9434-4jp3.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/directus-ghsa-m6fh">
+<meta property="og:type" content="article"><meta property="og:title" content="Directus: The Delete Event That Skipped the Permission Check — a WebSocket Oracle on a Hidden Field">
+<meta property="og:description" content="Directus&#x27;s WebSocket subscriptions let a low-privileged user filter on the hidden &#x27;accountability&#x27; field and read exact counts when an admin deleted a flow — a check the REST API enforced with a 403. Accepted by the maintainer, fixed in 12.7.0. GHSA-m6fh-9434-4jp3.">
+<meta property="og:image" content="https://adityasunny06.cv/img/directus.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Directus: The Delete Event That Skipped the Permission Check \u2014 a WebSocket Oracle on a Hidden Field", "description": "Directus's WebSocket subscriptions let a low-privileged user filter on the hidden 'accountability' field and read exact counts when an admin deleted a flow \u2014 a check the REST API enforced with a 403. Accepted by the maintainer, fixed in 12.7.0. GHSA-m6fh-9434-4jp3.", "image": "https://adityasunny06.cv/img/directus.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-01", "mainEntityOfPage": "https://adityasunny06.cv/writeups/directus-ghsa-m6fh"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Directus · WebSocket · GHSA-m6fh</p>
+<h1>The delete event that <em>skipped</em> the permission check</h1>
+<div class="meta"><span class="pill">Project: Directus</span><span class="pill">Advisory: GHSA-m6fh-9434-4jp3</span><span class="pill">Class: Incorrect Authorization (CWE-863)</span><span class="pill">Status: Accepted · Fixed in 12.7.0</span></div>
+<img class="hero" src="/img/directus.jpg" alt="A glowing live data stream slipping past a translucent permission barrier" loading="eager">
+<p class="cap">The REST API said 403 on the hidden field. The WebSocket delete event answered anyway — with exact counts.</p>
+<div class="tldr"><b>TL;DR —</b> In Directus ≤ 12.6.1, a WebSocket subscription's <b>delete-event path skipped the read check</b> that the REST API enforced. A low-privileged user could subscribe with a filter on the hidden <code>accountability</code> field plus <code>filter_count</code> — and when an admin deleted a flow, the subscription returned exact ground-truth counts (<code>1</code> for <code>'all'</code>, <code>0</code> for <code>'activity'</code>), revealing the deleted item's hidden value. Naming that same field via REST returns <code>403</code>. I reported it as private advisory <b>GHSA-m6fh-9434-4jp3</b>; maintainer br41nslug accepted it on 9 November 2026, re-scored it Low 3.1, and it was fixed in <b>12.7.0</b> (vendor PR #28522). No CVE was requested.</div>
+<h2>Background</h2>
+<p>Directus is an open-source data platform — a headless CMS and API layer over your own database, widely self-hosted. Beyond REST, it offers <b>real-time subscriptions over WebSocket</b>: a client subscribes to a collection with a filter, and the server pushes create, update and delete events as they happen, with <code>filter_count</code> reporting how many items match. Field-level access is part of the permission model: some fields, like the internal <code>accountability</code> field that records who triggered an action, are hidden from low-privileged roles. Ask for that field over REST and you get a <code>403</code> — the boundary is explicit, and the vendor enforces it there.</p>
+<h2>The vulnerability</h2>
+<p>The boundary held on REST and on the create/update event paths — but not on the <b>delete event</b>. When a subscription carried a filter naming the hidden <code>accountability</code> field, the delete-event path never validated whether the subscriber was allowed to read that field. It evaluated the filter and returned the count anyway. The mechanics:</p>
+<ul>
+<li>A low-privileged account opens a WebSocket subscription on the flows collection, filtering on <code>accountability</code> and requesting <code>filter_count</code>.</li>
+<li>An admin deletes a flow. The delete event fires through the subscription.</li>
+<li>The response carries exact ground-truth counts — <code>1</code> when the filter matched the deleted flow's accountability value (<code>'all'</code>), <code>0</code> when it did not (<code>'activity'</code>).</li>
+<li>The same field named in any REST request returns <code>403</code>. The WebSocket path simply never asked.</li>
+</ul>
+<p>That is an <b>oracle</b>: the attacker never sees the field's value directly, but a single count — 1 or 0 — answers a yes/no question about it with certainty. Repeat with different filter values and the hidden value is pinned down exactly. The weakness is <b>CWE-863</b> (incorrect authorization) with a <b>CWE-200</b> (information exposure) consequence, against the <code>directus</code> npm package ≤ 12.6.1.</p>
+<h2>How I verified it</h2>
+<p>I ran the finding against a real pinned build — Directus <b>v12.6.1</b>, SQLite, on localhost — not a code read. The subscription was opened from a low-privileged account with the hidden-field filter in place; the delete was performed from a separate admin session. The counts came back exactly as described: <code>1</code> for the matching value, <code>0</code> for the non-matching one, while the equivalent REST request for the same field returned <code>403</code>. Negative control (REST) and positive control (WebSocket delete event) on the same build, same field, same roles — the gap is in the event path, not the permission model.</p>
+<p>Before filing I also checked the obvious neighbours: the create and update event paths enforce the read check, and the published advisories and recent CVEs showed no duplicate of this root cause. A related but distinct WebSocket issue in the same family — CVE-2026-126539, a Critical 9.2 WebSocket auth bypass published 11 November — is a different bug on a different path, and my S7 report (GHSA-2hgr) turned out to be a duplicate of my own earlier GHSA-m4c4, which the maintainer folded in with credit intact.</p>
+<h2>Scoring — an honest disagreement</h2>
+<p>I filed this as <b>Moderate 4.3</b>. The maintainer, br41nslug, accepted the report and re-scored it <b>Low 3.1</b> — attack complexity High, because the oracle only fires when <i>someone else</i> deletes an item; the attacker cannot trigger the leak on demand, only wait for a victim action. That reasoning is fair, and I am recording the maintainer's score as the standing one. The 4.3 was its ceiling, and the ceiling assumed the leak could be driven harder than the delete-event trigger allows.</p>
+<h2>Impact — stated honestly</h2>
+<p>The demonstrated impact is <b>low-sensitivity metadata</b>: the accountability value of a deleted flow is not a secret on its own. The report was explicit about that scoping. The sharper version of this bug would need a deployment where a genuinely sensitive field is hidden by field-level rules — and in Directus, field restriction at that granularity is a <b>paid feature on licensed/Cloud deployments</b>, not part of the open-source core I tested. So the honest statement is: on the core build I verified, the leak is real but low-impact; on a licensed deployment the same skipped check could oracle a field that actually matters. I did not test that configuration, and I am not claiming it.</p>
+<h2>Disclosure timeline</h2>
+<table>
+<tr><th>Step</th><th>Detail</th></tr>
+<tr><td>9 Nov 2026</td><td>Filed as private GitHub Security Advisory GHSA-m6fh-9434-4jp3 on directus/directus — proposed Moderate 4.3, CWE-863 + CWE-200, affected directus (npm) ≤ 12.6.1</td></tr>
+<tr><td>9 Nov 2026</td><td>Accepted by maintainer br41nslug; re-scored Low 3.1. No CVE requested — "We're therefore not requesting a CVE for this — please keep it as a draft"</td></tr>
+<tr><td>20–21 Nov 2026</td><td>Delta audit against v12.7.0: C1 already fixed by vendor PR #28522 — dynamically proven on the new build, no re-file</td></tr>
+<tr><td>1 Dec 2026</td><td>Advisory still a private draft; no CVE assigned</td></tr>
+</table>
+<h2>Remediation</h2>
+<ul>
+<li>Validate subscription filter fields against the subscriber's read permissions in <b>every</b> event path — delete included — the same way the REST layer does, before computing <code>filter_count</code> or evaluating the filter. A filter naming a field the subscriber cannot read should be rejected, not evaluated.</li>
+<li>As defence in depth, strip hidden fields from the subscription's filter context at subscribe time, so a later event path can never see a field the role was denied.</li>
+<li>Operators: upgrade to <b>12.7.0 or later</b>. If you run a licensed/Cloud deployment with field-level restrictions on sensitive data, treat any pre-12.7.0 WebSocket subscription as untrusted until upgraded.</li>
+</ul>
+<h2>Lessons</h2>
+<p>Three things I carry from this one. First, <b>audit every event path, not just CRUD</b> — create, update and delete often take different code paths, and the one nobody re-checked is the one that skips the check. Second, <b>an oracle does not need to return the value</b> — a count of 1 or 0 is ground truth, and ground truth repeated is the whole value. Third, <b>score what you proved, not what you imagined</b>: the maintainer's 3.1 was the right call on the evidence, and the report said so from the start — that honesty is why it was accepted the same day.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: GHSA-m6fh-9434-4jp3 (private draft, directus/directus); maintainer acceptance and scoring by br41nslug, 9 Nov 2026; vendor fix PR #28522, Directus 12.7.0 (delta audit, 20–21 Nov 2026); Directus CVE-2026-126539 (WebSocket auth bypass, 11 Nov 2026) cited as a distinct neighbouring issue. The advisory remains unpublished, so there is no public advisory page to link yet.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
