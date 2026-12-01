@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Math.random() Gave Away the Admin Key: Rejetto HFS Session Forgery to RCE — Aditya Sunny</title>
+<meta name="description" content="CVE-2026-61500: Rejetto HFS 3.0.0–3.2.0 signed its session cookies with a key drawn from JavaScript&#x27;s Math.random() — and leaked the same generator&#x27;s outputs to unauthenticated logins. Recover the PRNG state, forge an admin cookie, run code. Found by Anthropic&#x27;s Mythos AI, exploited within a day of the write-up, and added to CISA KEV on 30 Nov 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/rejetto-hfs-math-random">
+<meta property="og:type" content="article"><meta property="og:title" content="Math.random() Gave Away the Admin Key: Rejetto HFS Session Forgery to RCE">
+<meta property="og:description" content="CVE-2026-61500: Rejetto HFS 3.0.0–3.2.0 signed its session cookies with a key drawn from JavaScript&#x27;s Math.random() — and leaked the same generator&#x27;s outputs to unauthenticated logins. Recover the PRNG state, forge an admin cookie, run code. Found by Anthropic&#x27;s Mythos AI, exploited within a day of the write-up, and added to CISA KEV on 30 Nov 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/rejetto-hfs-math-random.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Math.random() Gave Away the Admin Key: Rejetto HFS Session Forgery to RCE", "description": "CVE-2026-61500: Rejetto HFS 3.0.0\u20133.2.0 signed its session cookies with a key drawn from JavaScript's Math.random() \u2014 and leaked the same generator's outputs to unauthenticated logins. Recover the PRNG state, forge an admin cookie, run code. Found by Anthropic's Mythos AI, exploited within a day of the write-up, and added to CISA KEV on 30 Nov 2026.", "image": "https://adityasunny06.cv/img/rejetto-hfs-math-random.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-01", "mainEntityOfPage": "https://adityasunny06.cv/writeups/rejetto-hfs-math-random"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · CVE-2026-61500 · Researched Deep-Dive</p>
+<h1>Your session key was <em>never random</em></h1>
+<div class="meta"><span class="pill">Topic: Trending this week</span><span class="pill">CVE: CVE-2026-61500</span><span class="pill">Advisory: VulnCheck · Horizon3.ai</span><span class="pill">Status: Exploited in the wild · CISA KEV</span></div>
+<img class="hero" src="/img/rejetto-hfs-math-random.jpg" alt="A file server in a dark room, random numbers dissolving into a forged golden admin key" loading="eager">
+<p class="cap">The key to the admin account was hiding in the login responses all along — printed by the server itself.</p>
+<div class="tldr"><b>TL;DR —</b> Rejetto HTTP File Server (HFS) <b>3.0.0–3.2.0</b> derived its session-cookie signing key from JavaScript's <code>Math.random()</code> — a non-cryptographic generator — and then <b>leaked raw outputs of that same generator to unauthenticated clients</b> during login. An attacker collects a handful of login responses, reconstructs the V8 PRNG state with an SMT solver, rewinds it to the key generated at server startup, and forges a valid <b>administrator session cookie</b> — no password, no user interaction. Admin access means code execution through HFS's built-in <code>server_code</code> feature. Fixed in <b>3.2.1 (13 July 2026)</b>; CISA added it to KEV on <b>30 November 2026</b>, with a federal remediation deadline of <b>3 December</b>.</div>
+<h2>Why this leads the week</h2>
+<p>Three things make this one the story of the day. First, the <b>timeline compression</b>: Horizon3.ai published the research on 30 September 2026 and VulnCheck's honeypots were already seeing exploitation attempts the next day — and within two days a real threat actor, tracked by GreyNoise as <b>GT13</b>, had turned a compromised HFS box into a relay for attacks on <b>22 organisations'</b> Check Point security management servers. Second, the <b>discovery itself</b>: the flaw was found by Anthropic's <b>Mythos</b> AI model under Project Glasswing, working with Horizon3.ai researcher Zach Hanley — the model spotted the weak generator <i>and</i> the separate leak that made it exploitable, then built a working Z3-based proof of concept. Third, it is a <b>textbook crypto failure</b> with a one-line fix that went unpatched on live servers for months: the patch shipped in July, the write-up landed in September, and CISA still had to list it in November because exposed servers were still running the vulnerable builds.</p>
+<h2>The mechanism: a key you can rewind</h2>
+<p>HFS 3.x is a TypeScript/Node.js rewrite of the classic file server, built on the <b>Koa</b> web framework. Session cookies are signed with <b>keygrip</b>, and the signing key is supposed to be a secret. Here is how that secret was born, per Horizon3.ai's original write-up:</p>
+<ol>
+<li><b>The key is Math.random().</b> When the <code>COOKIE_SIGN_KEYS</code> environment variable is unset — the default — HFS generates its Koa session-signing key with <code>randomId(30)</code>, which is built from <code>Math.random().toString(36)</code>. Exactly three consecutive <code>Math.random()</code> outputs are consumed at process startup to make the key. The code even carries a comment that "randomness at start gives some extra security" — the intent was security, the primitive was not.</li>
+<li><b>Math.random() is reversible.</b> In V8, <code>Math.random()</code> is the <b>xorshift128+</b> algorithm: fast, statistically distributed, and <i>fully invertible</i>. Given enough consecutive outputs, the internal 128-bit state can be reconstructed — and then stepped <b>backwards</b> deterministically to earlier outputs, including the three consumed at startup.</li>
+<li><b>The server hands you the outputs.</b> The unauthenticated SRP login handshake (<code>loginSrp1</code>) sets <code>sid = Math.random()</code> and stores it in the session. koa-session cookies are base64 JSON — <b>signed, not encrypted</b> — so anyone who receives one can decode it and read the exact 52-bit double. Reaching the leak needs only a valid login-enabled username; no password. Each login attempt harvests one more consecutive output.</li>
+<li><b>Rewind and forge.</b> Feed roughly 3–5 consecutive doubles (the public exploit sampled 12) into the <b>Z3 SMT solver</b>, recover the xorshift128+ state, step it backwards to the startup key, and verify each candidate for free against the HMAC of your own legitimately issued cookie. Then mint a session <code>{username:'admin', ts:now, allow_session_ip_change:true}</code> — the last field neuters the IP binding — and sign it with the recovered key.</li>
+<li><b>Admin means code execution.</b> HFS's admin API exposes the documented <code>server_code</code> configuration feature, which runs arbitrary server-side JavaScript. The forged cookie walks straight into it.</li>
+</ol>
+<p>The elegant part, and the reason Horizon3's researchers flagged it, is that neither half is fatal alone: a weak generator you cannot observe is hard to exploit, and a leaked PRNG output is harmless if the key came from a secure source. The bug is the <b>chain</b> — and Mythos found both halves and the link between them without being told to look for either.</p>
+<h2>Versions: affected, fixed, and the five siblings</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Advisory</td><td>VulnCheck advisory, 13 July 2026 (CNA); NVD record published the same day</td></tr>
+<tr><td>Affected</td><td>Rejetto HFS <b>3.0.0–3.2.0</b> (CPE: &ge; 3.0.0, &lt; 3.2.1). HFS 2.x is a separate Delphi codebase and is <b>not</b> affected by this CVE — though it has its own history (see below).</td></tr>
+<tr><td>Fixed</td><td><b>3.2.1</b> (13 July 2026, 15:31 UTC). Latest stable at the time of writing: <b>3.4.2</b> (24 Nov 2026).</td></tr>
+<tr><td>The five siblings</td><td>3.2.1 fixed <b>six</b> CVEs at once, all credited to the same researcher: <b>CVE-2026-61501</b> stored XSS in the admin log viewer (6.1 / 5.3); <b>CVE-2026-61502</b> CSRF via GET requests (4.3 / 5.1); <b>CVE-2026-61503</b> username enumeration via login response differences (5.3 / 6.9, CWE-204); <b>CVE-2026-61504</b> stored XSS via file names in the basic listing (5.1, CWE-79); <b>CVE-2026-61505</b> path traversal via the <code>lang</code> parameter, limited JSON file read (6.9, CWE-22). Scores are VulnCheck's; where two are shown, 3.1 first, then 4.0.</td></tr>
+<tr><td>Discovery</td><td><b>Zach Hanley (@hacks_zach)</b>, Horizon3.ai, in collaboration with Claude and Anthropic Research (Project Glasswing / Mythos). CVE reserved 10 July 2026.</td></tr>
+</table>
+<h2>Scoring — an honest disagreement</h2>
+<p>You will see two numbers for this CVE, and both come from the same source: VulnCheck, as CNA, scores it <b>9.8 under CVSS 3.1</b> and <b>9.3 under CVSS 4.0</b> (vector <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</code>). The weakness is <b>CWE-338</b> (use of a cryptographically weak PRNG). <b>NVD has not assessed the record</b> — it is still marked "Undergoing Enrichment" — so there is no NIST score to disagree with yet. EPSS (FIRST) put the 30-day exploitation probability at <b>2.27%</b> as of 30 November 2026. The honest reading: the score is as high as it gets either way; the argument is only about which decimal it wears.</p>
+<h2>Exploitation timeline — and the GT13 campaign</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>10 Jul 2026</td><td>CVE-2026-61500 reserved, following discovery by Zach Hanley with Anthropic's Mythos</td></tr>
+<tr><td>13 Jul 2026, 15:31 UTC</td><td>HFS <b>3.2.1</b> ships; six CVEs published; VulnCheck advisory live</td></tr>
+<tr><td>26 Sep 2026</td><td>Public proof-of-concept repo created by Alejandro Ramos (aramosf)</td></tr>
+<tr><td>30 Sep 2026, 10:00 UTC</td><td>Horizon3.ai publishes the full write-up and PoC video</td></tr>
+<tr><td>1 Oct 2026</td><td>VulnCheck Canary honeypots detect exploitation attempts — a China Telecom IP probing Canary deployments in Japan and the US; described at the time as small-scale reconnaissance</td></tr>
+<tr><td>2 Oct 2026, 13:17 UTC</td><td><b>GT13</b> (GreyNoise) begins exploiting a real, unpatched HFS server via <code>loginSrp1</code>; by <b>13:19:37 UTC</b> — about two minutes later — forged admin cookies are in use</td></tr>
+<tr><td>5 Oct 2026</td><td>GT13 appends its own SSH key to <code>/root/.ssh/authorized_keys</code> on the HFS box — persistent root</td></tr>
+<tr><td>8 Oct 2026</td><td>Attacker automation checks in with <code>uname -a; df -h / | tail -1; whoami</code></td></tr>
+<tr><td>19–20 Oct 2026</td><td>HFS box rebuilt as an operational relay ("hop"): Chisel reverse proxy, exfiltration server, tooling installed</td></tr>
+<tr><td>20–26 Oct 2026</td><td>From the relay, <b>100+ management tasks</b> launched against Check Point Security Management Servers via CVE-2026-16232 — firewall database and Internal CA copied, a certificate minted, security policies unloaded</td></tr>
+<tr><td>26 Oct 2026</td><td>Bulk certificate task issued to <b>24 Check Point servers at 22 organisations</b> across finance, energy, government, transport, mining, engineering and manufacturing</td></tr>
+<tr><td>2 Nov 2026</td><td>GT13 patches <i>its own</i> hop against CVE-2026-98432 (Linux IPv4 use-after-free) with nftables — to keep other attackers out. GreyNoise's visibility ends here; the campaign is expected to continue</td></tr>
+<tr><td>30 Nov 2026</td><td><b>CISA adds CVE-2026-61500 to KEV</b> — federal remediation due <b>3 Dec 2026</b> under BOD 26-04. Ransomware use: not known. No actor named.</td></tr>
+</table>
+<p>Three honesty notes. First, "exploited within a day of disclosure" is about the <b>write-up</b> (30 Sep → 1 Oct), not the fix: the patch had been available for about <b>80 days</b> before the first detected exploitation, so this is a patching failure as much as a disclosure story. Second, <b>exposure counts disagree by method</b>: VulnCheck Target Intelligence counted roughly <b>~100 internet-facing HFS 3.x instances</b>; a VulnCheck Censys query found around <b>680 potentially vulnerable instances</b>; Bitsight Groma counted <b>898 observations</b> of the whole HFS family (including 2.x) over the prior 30 days. No single number authoritatively counts vulnerable 3.0.0–3.2.0 hosts — treat each as a different lens, not a contradiction. Third, no victim count and no named actor have been published; the 22 GT13 victim organisations were notified directly or through government partners and CERTs.</p>
+<h2>If you run HFS: patch, then hunt</h2>
+<ol>
+<li><b>Upgrade to 3.2.1 at minimum — ideally 3.4.2, the current stable.</b> The signing key is generated at process startup, so the upgrade (and restart) also retires the old key.</li>
+<li><b>Do not expose HFS to the internet if you can avoid it.</b> Put it behind a VPN or authenticated reverse proxy; the vulnerable builds are trivially fingerprinted by their <code>HFS</code> server header and default landing page.</li>
+<li><b>Hunt for the GT13 pattern in logs:</b> bursts of <code>loginSrp1</code> POSTs from one source, followed by admin API calls with <b>no prior successful login</b> from that source — a forged cookie leaves exactly that signature. Also check for new admin accounts, <code>server_code</code> or middleware-hook changes, and SSH keys in <code>authorized_keys</code> you did not add.</li>
+<li><b>If you find signs of compromise, patching is not cleanup.</b> GT13 kept root via SSH after the initial exploit; rebuild the host from a known-good image and rotate credentials and keys.</li>
+<li><b>Fix the other five CVEs by the same upgrade</b> — 3.2.1 closes the XSS, CSRF, enumeration and traversal siblings too.</li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>Two lessons, one old and one new. The old one: <b>randomness is a security boundary</b>. <code>Math.random()</code> is fine for shuffling a playlist; the moment it touches a signing key, a token, or a session, it is a finding — and if the same generator's outputs are observable anywhere else in the app, the finding is exploitable. Grep your own codebases for <code>Math.random</code>, <code>random()</code> and <code>rand()</code> near anything that signs, seeds, or authenticates. The new one: the <b>disclosure-to-exploitation window has collapsed to about a day</b> — and the actor that moved fastest was itself running an automated pipeline, likely LLM-assisted. The patch had been out for 80 days; the servers that fell were the ones still running July's vulnerable build in October. In 2026, "patch within the quarter" is no longer a patching strategy. It is a hope.</p>
+<p>One footnote for context: this is the <b>second</b> HFS flaw to reach active exploitation — CVE-2024-23692, an unauthenticated template injection in the 2.x Delphi codebase, was weaponised in July 2024 to deliver crypto miners, trojans and the HATVIBE malware. Small file servers in office corners keep getting treated as harmless. Attackers disagree.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 1 Dec 2026): Horizon3.ai, "Anthropic Mythos Finds Rejetto HFS RCE" (original research, Zach Hanley); VulnCheck advisory for CVE-2026-61500 (CNA); NVD entry for CVE-2026-61500 (incl. CISA KEV listing, due 3 Dec 2026); CISA alert, 30 Nov 2026; Rejetto HFS release v3.2.1 (GitHub); GreyNoise, "An Active Intrusion Campaign Against Check Point Security Management Servers" (GT13); The Hacker News, 5 Oct 2026. Where sources disagreed (CVSS versions, exposure counts), both values are reported above. The same KEV update also added CVE-2026-125160 (TYPO3 CMS, TYPO3-CORE-SA-2026-029, CVSS 4.0 6.3).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
