@@ -192,6 +192,11 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/rejetto-hfs-math-random">Math.random() Gave Away the Admin Key: Rejetto HFS Session Forgery to RCE</a></h3>
 <p>CVE-2026-61500: Rejetto HFS 3.0.0–3.2.0 signed its session cookies with a key drawn from JavaScript&#x27;s Math.random() — and leaked the same generator&#x27;s outputs to unauthenticated logins. Recover the PRNG state, forge an admin cookie, run code. Found by Anthropic&#x27;s Mythos AI, exploited within a day of the write-up, and added to CISA KEV on 30 Nov 2026.</p>
 <a href="/writeups/rejetto-hfs-math-random">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/directus-ghsa-m6fh"><img src="/img/directus.jpg" alt="A glowing live data stream slipping past a translucent permission barrier" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-01 · Directus · GHSA-m6fh-9434-4jp3</p>
+<h3><a href="/writeups/directus-ghsa-m6fh">Directus: The Delete Event That Skipped the Permission Check — a WebSocket Oracle on a Hidden Field</a></h3>
+<p>Directus&#x27;s WebSocket subscriptions let a low-privileged user filter on the hidden &#x27;accountability&#x27; field and read exact counts when an admin deleted a flow — a check the REST API enforced with a 403. Accepted by the maintainer, fixed in 12.7.0. GHSA-m6fh-9434-4jp3.</p>
+<a href="/writeups/directus-ghsa-m6fh">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
