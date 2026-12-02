@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>node-opcua: The User Default That Overruled Every Role — Aditya Sunny</title>
+<meta name="description" content="In node-opcua ≤ 2.187.29, DefaultUserRolePermissions was read before DefaultRolePermissions — so a user-specific default overruled the role default for every session, including anonymous ones. Accepted by maintainer erossignon, fixed in 2.187.30. GHSA-h7jw-6655-p6rh.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw">
+<meta property="og:type" content="article"><meta property="og:title" content="node-opcua: The User Default That Overruled Every Role">
+<meta property="og:description" content="In node-opcua ≤ 2.187.29, DefaultUserRolePermissions was read before DefaultRolePermissions — so a user-specific default overruled the role default for every session, including anonymous ones. Accepted by maintainer erossignon, fixed in 2.187.30. GHSA-h7jw-6655-p6rh.">
+<meta property="og:image" content="https://adityasunny06.cv/img/network.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "node-opcua: The User Default That Overruled Every Role", "description": "In node-opcua \u2264 2.187.29, DefaultUserRolePermissions was read before DefaultRolePermissions \u2014 so a user-specific default overruled the role default for every session, including anonymous ones. Accepted by maintainer erossignon, fixed in 2.187.30. GHSA-h7jw-6655-p6rh.", "image": "https://adityasunny06.cv/img/network.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-02", "mainEntityOfPage": "https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">GitHub Advisory · OPC UA · GHSA-h7jw</p>
+<h1>The user default that <em>overruled</em> every role</h1>
+<div class="meta"><span class="pill">Project: node-opcua</span><span class="pill">Advisory: GHSA-h7jw-6655-p6rh</span><span class="pill">Class: Incorrect Authorization (CWE-863)</span><span class="pill">Status: Accepted · Fixed in 2.187.30</span></div>
+<img class="hero" src="/img/network.jpg" alt="Industrial network of glowing OPC UA nodes with one permission gate standing open" loading="eager">
+<p class="cap">The user default was read first and won for every session — the role default never got a say.</p>
+<div class="tldr"><b>TL;DR —</b> In node-opcua ≤ 2.187.29, when a namespace declared <b>both</b> <code>DefaultRolePermissions</code> (the role-based default) and <code>DefaultUserRolePermissions</code> (the user-specific default), the runtime read the user default <b>first</b> and let it win for <b>every session</b> — without ever checking which user the session belonged to. An anonymous client could write to a variable the operator's role policy said was browse-only. I reported it as private advisory <b>GHSA-h7jw-6655-p6rh</b>; maintainer erossignon accepted it on 17 November 2026, re-scored it Low 3.7, and the fix shipped the same day in <b>2.187.30</b>. No CVE has been assigned yet.</div>
+<h2>Background</h2>
+<p>node-opcua is the OPC UA implementation for TypeScript and Node.js — the stack that lets factories, plants and industrial systems expose sensors, actuators and controllers over the OPC UA protocol. In OPC UA, <b>RolePermissions</b> decide what a role may do to a node: read, write, call methods. A namespace can declare defaults so an operator does not have to set permissions node by node:</p>
+<ul>
+<li><code>DefaultRolePermissions</code> — the default for a <b>role</b> (Operator, Engineer, Anonymous…).</li>
+<li><code>DefaultUserRolePermissions</code> — the default for a <b>specific user</b>, overriding the role default for that user.</li>
+</ul>
+<p>The contract is obvious: the user-specific default should only apply to <i>that user</i>. Everyone else falls back to the role default. The enforcement path in <code>packages/node-opcua-address-space/api/session_context.ts</code> — <code>getDefaultUserRolePermissionsOnNamespace</code> — broke that contract.</p>
+<h2>The vulnerability</h2>
+<p>The function resolved the namespace default by reading <code>DefaultUserRolePermissions</code> <b>before</b> <code>DefaultRolePermissions</code>, and returned the user default whenever it carried a value — with no check of the session's user identity. The code even says so in a comment: <i>"DefaultUserRolePermissions is the user-specific policy and wins when it carries a value."</i> The same precedence existed in the compact store implementation (<code>packages/node-opcua-address-space-store/source/views/store_permissions.ts</code>, <code>#readMetadata</code>, line 267). Its result feeds <code>getPermissions()</code> for all Read/Write/Call/Browse/History decisions — so in any deployment whose nodeset declares both defaults, the user default silently became the default for <b>everyone</b>, including anonymous sessions, and the role default the operator had carefully set was never evaluated.</p>
+<p>The bug is <b>CWE-863</b> (incorrect authorization): a precedence error in the permission-resolution order, not a missing check. It only fires when both defaults are declared on the same namespace — which is exactly why it survived so long. No node-opcua API writes <code>DefaultUserRolePermissions</code> and the standard nodesets do not set it; only a companion nodeset that declares both triggers the wrong order. That scoping is also why the maintainer scored it Low — see below.</p>
+<h2>How I verified it</h2>
+<p>This came out of a systematic audit of node-opcua pinned at <b>v2.187.27 @ f1c5b0e8 (13 November 2026)</b>. Twelve candidates were examined (C1–C12): C1–C10 and C12 were all <b>refuted</b>, several of them dynamically, and C6 (a role-policy override producing empty roles) was <b>by-design</b> and never filed. Only C11 survived — the one reported here — and it was proven end-to-end over the wire: a real <code>OPCUAServer</code> plus the project's own client over <code>opc.tcp</code>, on the published 2.187.27 build.</p>
+<p>The test variable carried <code>accessLevel = CurrentRead | CurrentWrite</code> and <b>no</b> per-node RolePermissions, so only the namespace default governed it. The namespace declared a restrictive role policy and a permissive user policy:</p>
+<pre>DefaultRolePermissions     = [{ Anonymous: Browse }]
+DefaultUserRolePermissions = [{ Anonymous: Browse | Read | Write | Call }]</pre>
+<ul>
+<li><b>Anonymous Read → <code>Good</code>; anonymous Write → <code>Good</code>.</b> Per the declared role policy, both should have been <code>BadUserAccessDenied</code>.</li>
+<li><b>Discrimination step A</b> — user default narrowed to <code>[{ Anonymous: Read }]</code>: anonymous Read → <code>Good</code>, Write → <code>BadUserAccessDenied</code>. Anonymous access tracked the user default bit-for-bit, ruling out a generic unresolved-permission fail-open.</li>
+<li><b>Discrimination step B</b> — user default cleared to <code>[]</code>: anonymous Read/Write → <code>BadUserAccessDenied</code>. The restrictive role default governed again. Causality is pinned on the <code>DefaultUserRolePermissions</code> value.</li>
+<li><b>Controls, same harness, all passing:</b> the anchor configuration (<code>setDefaultRolePermissions</code> + <code>setNamespaceMetaData</code>) correctly denied anonymous Write/Call and allowed the named Operator role; per-node RolePermissions denied a viewer and allowed the operator; writing the <code>RolePermissions</code> attribute as a low-privilege user was denied.</li>
+</ul>
+<p>One honest limit, stated in the report itself: the store/compact backend was <b>not</b> separately exercised over the wire — it shares the identical precedence in code, but the dynamic proof covers the classic backend. The precondition also matters: both defaults must be declared, and the user default must be more permissive for a role the attacker holds (for anonymous attackers, an Anonymous entry in the user default).</p>
+<h2>Scoring — an honest disagreement</h2>
+<p>I filed this as <b>Moderate 4.8</b> (<code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N</code>). The maintainer re-scored it <b>Low 3.7</b> — <code>CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N</code>. His reasoning is fair and I record his score as the standing one: the bug needs a companion nodeset that declares both defaults (attack complexity High, and a low-privileged session plus a victim interaction in the scoring), and in the standard configuration there is nothing to trigger it. The 4.8 was the ceiling if both defaults were commonly declared; the evidence says they are not. Score what you proved.</p>
+<h2>Do not confuse this with CVE-2026-95860</h2>
+<p>The same audit area already produced a much bigger finding: <b>CVE-2026-95860</b> (GHSA-xggf-m53x-jc3f, Critical 9.1, fixed in 2.180.0), where a namespace <code>DefaultRolePermissions</code> was ignored entirely — the enforcement path read a null and failed open, so an anonymous client could write variables and call methods the operator believed were locked down. That is the <b>anchor</b> finding; this report is its <b>follow-on</b>. The anchor was "the default is never read"; C11 is "the wrong default is read first". Different root cause, different advisory, different fix — and a reminder that a fix in an authorization path deserves a second look at the neighbouring lines, because the next precedence bug is usually one function away.</p>
+<h2>Disclosure timeline</h2>
+<table>
+<tr><th>Step</th><th>Detail</th></tr>
+<tr><td>13 Nov 2026</td><td>Audit pinned at v2.187.27 @ f1c5b0e8; C11 found, 11 other candidates refuted or by-design</td></tr>
+<tr><td>16 Nov 2026</td><td>Filed as private GitHub Security Advisory GHSA-h7jw-6655-p6rh — proposed Moderate 4.8, CWE-863, affected &ge;2.42.0, &le;2.187.29</td></tr>
+<tr><td>17 Nov 2026</td><td>Accepted by maintainer erossignon — bug confirmed exactly as reported; re-scored Low 3.7; fix released in <b>2.187.30</b> (npm timestamp 17 Nov 2026, 17:20 UTC); advisory text reformatted by the maintainer, reporter credit kept</td></tr>
+<tr><td>17–24 Nov 2026</td><td>7-day review window for the reporter to check the edited advisory text; the maintainer then requests a CVE</td></tr>
+<tr><td>2 Dec 2026</td><td>No CVE assigned yet; advisory still a private draft</td></tr>
+</table>
+<h2>Remediation</h2>
+<ul>
+<li><b>Operators: upgrade to 2.187.30 or later</b> (<code>npm install node-opcua@2.187.30</code> — same for <code>node-opcua-address-space</code> and <code>node-opcua-server</code>). The fix resolves the role default first, with the user default applying only when no role default exists.</li>
+<li><b>Check your nodesets.</b> If a companion nodeset in your deployment declares <code>DefaultUserRolePermissions</code>, audit what it grants — on any version below 2.187.30 it was silently applying to every session, not just the named user.</li>
+<li><b>For framework authors:</b> permission resolution with two defaults needs an explicit precedence test per identity — "read A, fall back to B" is only correct if the fallback is gated on the identity A was meant for. A unit test with an anonymous session against a namespace declaring both defaults would have caught this.</li>
+</ul>
+<h2>Lessons</h2>
+<p>Three things I carry from this one. First, <b>audit the fix's neighbours</b> — C11 lived one function away from the CVE-2026-95860 fix, in the same permission-resolution code, and a second pass over that file found it. Second, <b>precedence is a vulnerability class</b>: no check was missing here, the order was wrong, and order bugs survive review because each line looks correct in isolation. Third, <b>refutation is the work</b> — eleven of twelve candidates died in this audit, several only after dynamic testing, and the one that survived was worth filing precisely because the other eleven were killed properly.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: GHSA-h7jw-6655-p6rh (private draft, node-opcua/node-opcua) and its filed report draft; maintainer acceptance, re-scoring and fix confirmation by erossignon, 17 Nov 2026; npm registry release timestamps — 2.187.30 published 17 Nov 2026 17:20 UTC, 2.187.29 on 16 Nov 2026, 2.180.0 on 3 Sep 2026 (verified 2 Dec 2026); CVE-2026-95860 / GHSA-xggf-m53x-jc3f cited as the distinct anchor finding. The advisory remains unpublished, so there is no public advisory page or CVE to link yet.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
