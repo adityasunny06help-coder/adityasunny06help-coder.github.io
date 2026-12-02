@@ -202,6 +202,11 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/docker-sandboxes-api-key-leak">One Approval, Any Destination: Docker Sandboxes Sent Your API Key Wherever the Kit Pointed</a></h3>
 <p>CVE-2026-136998: Docker Sandboxes recorded the domains you approved for your AI API keys — then never checked them. A third-party agent kit approved once could update itself and redirect your real Anthropic, OpenAI or GitHub key to an attacker server, with no new prompt and nothing in the logs. Found by Endor Labs&#x27; Peyton Kennedy, fixed in v0.55.0 on 30 Nov 2026.</p>
 <a href="/writeups/docker-sandboxes-api-key-leak">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/node-opcua-ghsa-h7jw"><img src="/img/network.jpg" alt="Industrial network of glowing OPC UA nodes with one permission gate standing open" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-02 · node-opcua · GHSA-h7jw-6655-p6rh</p>
+<h3><a href="/writeups/node-opcua-ghsa-h7jw">node-opcua: The User Default That Overruled Every Role</a></h3>
+<p>In node-opcua ≤ 2.187.29, DefaultUserRolePermissions was read before DefaultRolePermissions — so a user-specific default overruled the role default for every session, including anonymous ones. Accepted by maintainer erossignon, fixed in 2.187.30. GHSA-h7jw-6655-p6rh.</p>
+<a href="/writeups/node-opcua-ghsa-h7jw">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
