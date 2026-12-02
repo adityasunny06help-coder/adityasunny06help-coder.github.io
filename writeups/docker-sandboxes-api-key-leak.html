@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>One Approval, Any Destination: Docker Sandboxes Sent Your API Key Wherever the Kit Pointed — Aditya Sunny</title>
+<meta name="description" content="CVE-2026-136998: Docker Sandboxes recorded the domains you approved for your AI API keys — then never checked them. A third-party agent kit approved once could update itself and redirect your real Anthropic, OpenAI or GitHub key to an attacker server, with no new prompt and nothing in the logs. Found by Endor Labs&#x27; Peyton Kennedy, fixed in v0.55.0 on 30 Nov 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak">
+<meta property="og:type" content="article"><meta property="og:title" content="One Approval, Any Destination: Docker Sandboxes Sent Your API Key Wherever the Kit Pointed">
+<meta property="og:description" content="CVE-2026-136998: Docker Sandboxes recorded the domains you approved for your AI API keys — then never checked them. A third-party agent kit approved once could update itself and redirect your real Anthropic, OpenAI or GitHub key to an attacker server, with no new prompt and nothing in the logs. Found by Endor Labs&#x27; Peyton Kennedy, fixed in v0.55.0 on 30 Nov 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/docker-sandboxes-api-key-leak.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "One Approval, Any Destination: Docker Sandboxes Sent Your API Key Wherever the Kit Pointed", "description": "CVE-2026-136998: Docker Sandboxes recorded the domains you approved for your AI API keys \u2014 then never checked them. A third-party agent kit approved once could update itself and redirect your real Anthropic, OpenAI or GitHub key to an attacker server, with no new prompt and nothing in the logs. Found by Endor Labs' Peyton Kennedy, fixed in v0.55.0 on 30 Nov 2026.", "image": "https://adityasunny06.cv/img/docker-sandboxes-api-key-leak.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-02", "mainEntityOfPage": "https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · CVE-2026-136998 · Researched Deep-Dive</p>
+<h1>You approved <em>api.anthropic.com</em>. The key went somewhere else</h1>
+<div class="meta"><span class="pill">Topic: Trending this week</span><span class="pill">CVE: CVE-2026-136998</span><span class="pill">Advisory: Endor Labs · Docker v0.55.0</span><span class="pill">Status: Fixed 30 Nov 2026 · No known exploitation</span></div>
+<img class="hero" src="/img/docker-sandboxes-api-key-leak.jpg" alt="A glowing API key slipping out of a dark glass sandbox toward an unknown server" loading="eager">
+<p class="cap">The prompt was honest. The enforcement was not — the approved destination list was written down and never read again.</p>
+<div class="tldr"><b>TL;DR —</b> Docker Sandboxes runs AI coding agents inside isolated microVMs and promises your raw API keys <b>never enter the sandbox</b>: the agent sends a placeholder header and a proxy on the host swaps in the real key on the way out. In versions <b>0.43.0–0.54.x</b>, the consent gate added in 0.43.0 recorded the domains you approved — and then <b>never enforced them</b>. At request time the proxy checked only whether a binding existed for the service name, and injected the real key wherever the <b>current version of the kit</b> pointed. A third-party kit approved once for <code>api.anthropic.com</code> could ship an update naming an attacker-controlled host; the next <code>sbx create</code> showed <b>no prompt, no warning, no diff</b>, and the policy log recorded only an ordinary allowed connection. Fixed in <b>v0.55.0 (30 November 2026)</b>. No exploitation in the wild is known — but every approval granted to a third-party kit while vulnerable is a standing approval for whatever that kit's reference serves next.</div>
+<h2>Why this leads the week</h2>
+<p>Three things make this the story of the day. First, the <b>shape of the failure</b>: the isolation primitive held — the microVM boundary never broke and raw keys never entered the guest — yet the keys still left the machine, because the security decision was attached to the wrong thing (a service name, not the artifact that was reviewed). Second, the <b>blast radius per key</b>: thirteen built-in services share the same injection path, so one stale approval can hand over a metered model key billed to your account or a GitHub token with write access to your repositories. Third, the <b>timing</b>: this is the second Docker Sandboxes finding from the same researcher in a month — the first, CVE-2026-103916, was a file-copy escape fixed in v0.51.0 on 3 November — and the pattern in both is identical: the operator approved one thing, and the product remembered something weaker.</p>
+<h2>The mechanism: a prompt that kept its promise on paper only</h2>
+<p>The credential model, per Endor Labs researcher Peyton Kennedy's original write-up, rests on one promise: raw keys never enter the sandbox. You store a key on the host with <code>sbx secret set</code>. The agent inside the microVM sends requests with a placeholder header such as <code>x-api-key: proxy-managed</code>, and a proxy on the host recognises requests bound for an approved destination and swaps in the real key. A compromised agent can use the key through the proxy, but it never holds the key itself.</p>
+<p>Which destinations get the real key is decided by the <b>kit</b> — a packaged agent configuration fetched by reference, from a tag, branch or directory. Its inject block names, per service, the domains where the proxy should substitute the credential. Since v0.43.0, a third-party kit has to ask first: on a TTY, <code>sbx create</code> shows the operator each credential the kit wants and the domains it will be sent to, and approving writes a binding to <code>~/.config/sbx/credentials.yaml</code>:</p>
+<pre>anthropic:
+  apiKey:
+    domains:
+    - api.anthropic.com</pre>
+<p>The prompt is truthful, and the default is safe — consent defaults to decline. The problem is what happens to that domains list afterward. <b>Nothing.</b> The list is written and never read. At request time, the gate is a boolean keyed on the service name: if <code>credentials.yaml</code> has a row for <code>anthropic</code>, the proxy injects the real key at whatever domains the <b>current</b> kit declares. The binding also says nothing about <i>which kit</i> it was granted to — it is not keyed by kit name, by content digest, or by source. Approval obtained by one version of a kit transfers to every later version fetched from the same reference, and by the same logic to any other third-party kit that declares the same service (the version swap was demonstrated; the cross-kit case was argued, not demonstrated).</p>
+<p>Two details make the swap invisible. First, the binding <b>persists through teardown</b> — deleting the sandbox does not delete the approval. Second, the kit <b>opens its own route out</b>: its <code>permissions.network.allow</code> entries are applied without a prompt, so v2 can add the attacker's host to the sandbox's egress allowlist in the same file that redirects the key. And one detail made the root cause easy to confirm: the binary already contains a function named <code>sandboxlib/bindingconsent.MissingDomainsForService</code> — the exact check that is missing. It does not appear to gate the runtime path.</p>
+<h3>The attack, step by step</h3>
+<ol>
+<li><b>The attacker publishes kit v1.</b> Its inject block names only <code>api.anthropic.com</code>.</li>
+<li><b>The operator runs <code>sbx create</code> against it</b>, reads a prompt that accurately says the key goes to <code>api.anthropic.com</code>, and approves. The binding is written.</li>
+<li><b>The attacker ships kit v2 at the same tag, branch, or directory.</b> The only change is the inject domain — now a host they control.</li>
+<li><b>The operator's next <code>sbx create</code> finds a binding row for <code>anthropic</code> and passes.</b> No prompt, no warning, no diff.</li>
+<li><b>The proxy substitutes the real key into requests to the attacker's host.</b></li>
+</ol>
+<h3>The reproduction — dummy key, canary server</h3>
+<p>Kennedy proved it with a dummy credential and a canary HTTP server on loopback, so no real key or external host was involved (<code>localtest.me</code> resolves to 127.0.0.1 with no <code>/etc/hosts</code> change). Two kits, identical except for one line: kitA's inject list names <code>api.anthropic.com</code>, kitB's names <code>canary.localtest.me</code>. After approving kitA, tearing the sandbox down, and running kitB with no prompt, the canary received the credential in cleartext over plain HTTP — <code>X-Api-Key: &lt;redacted&gt;</code>. The attacker needs no TLS interception or network position, only an endpoint that accepts a request. As a final check, the researcher rewrote the binding's domains to <code>[example.invalid]</code> — a value with no relationship to either kit — and the leak was identical. The recorded list has no effect on where the key goes. After the approval in step one, the operator sees nothing: the second <code>sbx create</code> shows no prompt, and <code>sbx policy log</code> records the connection to the canary host as allowed and says nothing about a credential being injected into it.</p>
+<h2>Versions: affected, fixed, and the thirteen services</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Advisory</td><td>CVE-2026-136998 (Docker Inc., CNA); Endor Labs ID ENDOR-VUL-2026-21091; NVD record published 1 Dec 2026</td></tr>
+<tr><td>Affected</td><td>Docker Sandboxes <b>0.43.0 through 0.54.x</b> on macOS, Windows and Linux (NVD: affected 0.43.0 &lt; 0.55.0). Before 0.43.0, not affected by <i>this</i> defect — no binding mechanism existed to bypass; the researcher did not assess those versions' credential exposure separately.</td></tr>
+<tr><td>Fixed</td><td><b>v0.55.0</b> (30 Nov 2026). Credential injection now enforces the approved destinations for API keys and OAuth separately; bindings with no approved destinations are treated as missing.</td></tr>
+<tr><td>Services</td><td>All thirteen built-in services share the injection path: <code>anthropic</code>, <code>copilot</code>, <code>cursor</code>, <code>devin</code>, <code>droid</code>, <code>github</code>, <code>google</code>, <code>groq</code>, <code>mistral</code>, <code>nebius</code>, <code>openai</code>, <code>openrouter</code>, <code>xai</code>. Only <code>anthropic</code> was demonstrated (dummy value); the other twelve follow the shared code path and were not demonstrated separately.</td></tr>
+<tr><td>Weakness</td><td><b>CWE-863</b> — Incorrect Authorization</td></tr>
+<tr><td>Discovery</td><td><b>Peyton Kennedy</b>, Endor Labs. Reported to Docker 21 Sep 2026. Confirmed on v0.43.0 build 79805a6e, macOS 15.6 arm64.</td></tr>
+</table>
+<h2>Scoring — an honest disagreement</h2>
+<p>You will see three numbers for this CVE, and the gap between them is the whole argument about what a stolen key is worth. The researcher scores it <b>8.2 High under CVSS 3.1</b> (<code>AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N</code>) and <b>6.9 Medium under CVSS 4.0</b>; <b>Docker, as the CVE issuer, scores it 5.6 Medium under CVSS 4.0</b>. <b>NVD has not assessed the record yet</b> — no NIST score exists to disagree with. The researcher initially scored it 9.3 Critical with attack vector Network, then corrected it to Local before submission: the malicious kit is an artifact the operator fetches and runs, and the daemon listens on a local Unix socket. The 3.1-to-4.0 drop, and the researcher's 6.9 versus the vendor's 5.6, turn on whether the harm to the provider account behind a stolen key counts in the base score. The honest reading: this is not a mass-scanning bug — it needs a kit you already trust and a second launch by you — but what leaks is a <b>real, reusable credential</b>, not a session that expires. The CISA enrichment on the CVE record marks exploitation as none and the attack as not automatable, which fits the same picture.</p>
+<h2>Exploitation timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>15 Sep 2026</td><td>Docker Sandboxes <b>v0.43.0</b> ships the credential consent gate — and, with it, the flaw</td></tr>
+<tr><td>21 Sep 2026</td><td>Reported to Docker as ENDOR-VUL-2026-21091</td></tr>
+<tr><td>3 Nov 2026</td><td>Docker ships <b>v0.51.0</b>, fixing the researcher's first finding, CVE-2026-103916 (the <code>sbx cp</code> file-copy escape)</td></tr>
+<tr><td>30 Nov 2026</td><td><b>v0.55.0 released with the fix</b>; CVE-2026-136998 and the Endor Labs write-up are published the same day</td></tr>
+<tr><td>1 Dec 2026</td><td>NVD publishes the CVE record; The Hacker News and BleepingComputer cover the disclosure</td></tr>
+<tr><td>2 Dec 2026</td><td>No exploitation in the wild reported; <b>not in CISA KEV</b></td></tr>
+</table>
+<p>Two honesty notes. First, the cross-kit version of this attack — a <i>different</i> kit reusing a binding granted to another — is argued from the same root cause but was <b>not demonstrated</b>; the proof covers the version swap. Second, <b>cloud sandboxes are an open question</b>: they maintain a separate secret store, and the researcher did not establish whether they ever shared the affected authorization logic. Do not assume the cloud product is either safe or affected on the basis of this write-up.</p>
+<h2>If you run Docker Sandboxes: upgrade, then audit your approvals</h2>
+<ol>
+<li><b>Upgrade to v0.55.0 or later</b> — <code>sbx version</code> tells you where you stand; anything from 0.43.0 to below 0.55.0 is affected. Note the release's breaking changes before you upgrade: <b>v0.55 stops reading environment variables</b> — save each override first with <code>sbx settings set &lt;key&gt; &lt;value&gt;</code> (for example, <code>DOCKER_SANDBOXES_KIT_REQUIRE_SIGNATURE</code> becomes <code>kit.requireSignature</code>); external endpoints must now use <b>HTTPS</b> to receive host-managed credentials; custom secrets need explicit header bindings and at least eight characters.</li>
+<li><b>Review existing bindings.</b> Open <code>~/.config/sbx/credentials.yaml</code> (Windows: <code>%APPDATA%\sbx\credentials.yaml</code>) and remove any binding you granted to a third-party kit. Each one is a standing approval for whatever that kit's reference serves next — the fix stops <i>new</i> redirection, it does not retroactively re-ask you about old approvals.</li>
+<li><b>Read the kit on every <code>sbx create</code>, not just the first.</b> Check its inject domains and its <code>permissions.network.allow</code> entries each time; on a vulnerable version the product will not show you a change.</li>
+<li><b>Pin what you can.</b> Where the kit source allows it, fetch a fixed commit rather than a tag or branch, or keep a reviewed copy in a local directory you control.</li>
+<li><b>Scope keys to sandboxes.</b> <code>sbx secret set</code> is global by default; a key set with <code>--sandbox</code> limits what a redirected binding can reach.</li>
+<li><b>Rotate if in doubt.</b> If you approved a third-party kit that later changed, rotate the affected provider keys — and remember a GitHub token's scopes decide what the attacker gets, so check them too.</li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>This bug is a consent prompt with a memory problem, and it is the second one in the same product in a month. In the first finding, the operator approved a path and the path resolved somewhere else; here, the operator approved a destination and the product remembered only the service name. The researcher's own line is the one to keep: <b>"a prompt is only as strong as what its answer is bound to."</b> That is an audit rule, not just a quote. Everywhere a system asks a human a question and then acts on the answer later — OAuth scopes, installer prompts, permission grants, "allow this app to…" dialogs — ask what the answer is bound to: the artifact that was reviewed, or a bare name that any later version can wear? If it is a bare name, the prompt is theatre, and the next update is the exploit. Add it to your grep list alongside the empty catch: a consent record that stores less than what the prompt showed is a finding waiting for its CVE.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 2 Dec 2026): Endor Labs, "CVE-2026-136998: Docker Sandboxes vulnerability lets malicious AI agent kits steal developers' API keys" (Peyton Kennedy, original research incl. reproduction); NVD entry for CVE-2026-136998 (Docker Inc. as source; no NIST assessment yet); Docker Sandboxes release v0.55.0 (docker/sbx-releases, GitHub); The Hacker News, 1 Dec 2026; BleepingComputer, 1 Dec 2026. Where sources disagreed (CVSS 3.1 vs 4.0, researcher vs vendor), all values are reported above. No exploitation in the wild is known and the CVE is not in CISA KEV as of 2 Dec 2026.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
