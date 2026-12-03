@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Bolt CMS: Two Unauthenticated Holes in 6.1.10 — a Blind SQLi and a Thumbnail That Escaped the Install — Aditya Sunny</title>
+<meta name="description" content="In Bolt CMS 6.1.10, the unauthenticated order parameter on listing pages concatenates text after the first dot straight into ORDER BY — a boolean oracle over the whole database (GHSA-5q63-44x3-r86m, High 8.2). The thumbnail endpoint&#x27;s location parameter walks one directory above the install (GHSA-j3xw-5xp6-jhrv, 5.3). Both filed 23 Nov 2026; fix patches submitted, awaiting the maintainer.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/bolt-cms-blind-sqli-traversal">
+<meta property="og:type" content="article"><meta property="og:title" content="Bolt CMS: Two Unauthenticated Holes in 6.1.10 — a Blind SQLi and a Thumbnail That Escaped the Install">
+<meta property="og:description" content="In Bolt CMS 6.1.10, the unauthenticated order parameter on listing pages concatenates text after the first dot straight into ORDER BY — a boolean oracle over the whole database (GHSA-5q63-44x3-r86m, High 8.2). The thumbnail endpoint&#x27;s location parameter walks one directory above the install (GHSA-j3xw-5xp6-jhrv, 5.3). Both filed 23 Nov 2026; fix patches submitted, awaiting the maintainer.">
+<meta property="og:image" content="https://adityasunny06.cv/img/opensource.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Bolt CMS: Two Unauthenticated Holes in 6.1.10 \u2014 a Blind SQLi and a Thumbnail That Escaped the Install", "description": "In Bolt CMS 6.1.10, the unauthenticated order parameter on listing pages concatenates text after the first dot straight into ORDER BY \u2014 a boolean oracle over the whole database (GHSA-5q63-44x3-r86m, High 8.2). The thumbnail endpoint's location parameter walks one directory above the install (GHSA-j3xw-5xp6-jhrv, 5.3). Both filed 23 Nov 2026; fix patches submitted, awaiting the maintainer.", "image": "https://adityasunny06.cv/img/opensource.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-03", "mainEntityOfPage": "https://adityasunny06.cv/writeups/bolt-cms-blind-sqli-traversal"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">GitHub Advisory · Bolt CMS · GHSA-5q63 · GHSA-j3xw</p>
+<h1>The sort order that <em>queried the database</em> — and the thumbnail that walked upstairs</h1>
+<div class="meta"><span class="pill">Project: Bolt CMS 6.1.10</span><span class="pill">Advisories: GHSA-5q63-44x3-r86m · GHSA-j3xw-5xp6-jhrv</span><span class="pill">Class: SQL Injection (CWE-89) · Path Traversal (CWE-22)</span><span class="pill">Status: Credit accepted · Patches submitted, awaiting merge</span></div>
+<img class="hero" src="/img/opensource.jpg" alt="A CMS listing page spilling glowing database rows, beside a thumbnail image climbing out of its folder" loading="eager">
+<p class="cap">The sort parameter decided the order of the page — and, with a CASE WHEN, the contents of the database.</p>
+<div class="tldr"><b>TL;DR —</b> Bolt CMS 6.1.10 has two unauthenticated holes on its public frontend. <b>First</b>, the <code>order</code> parameter on listing pages (<code>/{contentType}?order=...</code>) concatenates the text after the first dot verbatim into <code>ORDER BY</code> — so a stranger can run a boolean oracle over the whole database with a <code>CASE WHEN EXISTS</code> payload. I reported it as <b>GHSA-5q63-44x3-r86m</b> (High 8.2, CWE-89). <b>Second</b>, the thumbnail endpoint takes a <code>location</code> value from the URL with no allowlist, and <code>location=..</code> moves the thumbnail base to the parent directory of the install — unauthenticated reads of image files outside the project root. I reported it as <b>GHSA-j3xw-5xp6-jhrv</b> (Moderate 5.3, CWE-22). Both were filed 23 November 2026, reporter credit accepted on both; the maintainer asked me to submit fix patches, which I did on 24 November. As of 3 December 2026, 6.1.10 is still the latest release, both advisories are still private drafts in triage, and no CVE has been assigned to either.</div>
+<h2>Background</h2>
+<p>Bolt CMS is an open-source content management system built on Symfony (<code>bolt/core</code> on GitHub, Composer package). It had already shipped a batch of eight security advisories in July–September 2026 — including <b>CVE-2026-77378</b> (SQL injection in <code>ListFormatHelper</code>, fixed in 6.1.4), <b>CVE-2026-77380</b> (SSRF via unchecked redirects) and <b>CVE-2026-77377</b> (SSRF). That batch is what made Bolt a legitimate audit target: the vendor demonstrably treats query-construction injection as a security boundary, and the project takes private reports through GitHub Security Advisories.</p>
+<p>The audit was pinned at <b>6.1.10</b>, the latest stable at the time (tag commit <code>601133ab</code>, released 24 October 2026) — and it is still the latest stable today, 3 December 2026. Step zero was reading Bolt's linked AI policy page in full: it asks for human review of contributions and no autonomous submissions, but it does <b>not</b> mandate AI disclosure — so the audit proceeded, and every finding below was verified over real HTTP against a stock local build (<code>php -S 127.0.0.1:8091</code>) before filing. Ten other candidates were examined and refuted on 6.1.10; only the two below survived.</p>
+<h2>Finding 1 — Unauthenticated blind SQL injection via the <code>order</code> parameter (High 8.2)</h2>
+<p>Frontend listing pages accept an <code>order</code> query parameter. In <code>src/Storage/Directive/OrderDirective.php::setOrderBy()</code>, the taxonomy branch splits the order value on the first <code>.</code>, allowlist-checks only the part <i>before</i> the dot (against the configured taxonomy slugs), and concatenates the part <i>after</i> the dot verbatim into the query:</p>
+<pre>$query-&gt;getQueryBuilder()
+    -&gt;leftJoin('content.taxonomies', $taxonomy)
+    -&gt;andWhere($taxonomy . '.type = :' . $taxonomySlug)
+    -&gt;setParameter($taxonomySlug, $order)
+    -&gt;addOrderBy($taxonomy . '.' . $field, $direction); // $field = raw text after the first '.'</pre>
+<p>Doctrine's <code>ORDER BY</code> grammar accepts arithmetic and <code>CASE WHEN</code> expressions in that position, so a boolean condition — including <code>EXISTS</code> subqueries over any entity — controls the sort direction. The parameter is reachable without any login: <code>src/Controller/Frontend/ListingController.php::parseQueryParams()</code> passes <code>order</code> straight into <code>Storage\Query::getContent()</code> and on into <code>OrderDirective</code>.</p>
+<h3>How I verified it</h3>
+<p>The fixture data had 10 published <code>entries</code> (ids 20–37). Controls first: <code>GET /entries</code> returned 200 in default order; <code>GET /entries?order=categories.slug</code> returned 200 (legitimate taxonomy ordering works); <code>GET /entries?order=categories.slug+1</code> returned 200 — arithmetic after the dot parses, confirming the injection point. Then the oracle payload (URL-encoded; raw form shown):</p>
+<pre>order=categories.slug*0+(CASE WHEN EXISTS(SELECT u.id FROM Bolt\Entity\User u WHERE u.username='admin') THEN content.id ELSE -content.id END)</pre>
+<table>
+<tr><th>Condition</th><th>First record on page 1</th><th>Response</th></tr>
+<tr><td>TRUE (<code>username='admin'</code>)</td><td>Lowest-id entry, id 20 — “This is a record in the &quot;Entries&quot; ContentType”</td><td>200, 10331 bytes</td></tr>
+<tr><td>FALSE (<code>username='definitely-not-a-user-xyz'</code>)</td><td>Highest-id entry, id 37 — “Molestiae et rem.”</td><td>200, 10418 bytes</td></tr>
+<tr><td>TRUE, repeated</td><td>Same first record, id 20</td><td>200, 10331 bytes — byte-identical, deterministic</td></tr>
+</table>
+<p>The oracle reads whatever condition it is given: <code>u.username LIKE 'a%'</code> sorted TRUE, <code>LIKE 'z%'</code> sorted FALSE; <code>LENGTH(u.username) &gt; 3</code> sorted TRUE and <code>&gt; 10</code> sorted FALSE for the admin user (an unscoped <code>LENGTH &gt; 10</code> reads TRUE because the fixture user <code>john_editor</code> has 11 characters — the oracle answers the condition supplied, nothing else). I re-ran the TRUE/FALSE pair a second time and got byte-identical results, ruling out flaky ordering.</p>
+<p><b>Impact:</b> blind boolean exfiltration of the entire database, one bit per request — usernames, emails, password hashes, draft/unpublished content, configuration. No authentication, no user interaction. There is no write primitive (a DQL <code>ORDER BY</code> cannot stack an UPDATE or DELETE), which is why Integrity is None and the score is High rather than Critical.</p>
+<p><b>Why this boundary counts:</b> the vendor already fixed SQL injection through query construction in this same layer — CVE-2026-77378 / GHSA-r7h9-qx4h-77j5 (<code>ListFormatHelper</code>, fixed 6.1.4). That was a different sink (the authenticated <code>/async/select-options</code> endpoint) and a different root cause (interpolated slug, not an unvalidated ORDER BY fragment), so this is not a duplicate — but it proves the vendor recognises the boundary this finding crosses. A duplicate sweep of all eight published advisories and the 6.1.4–6.1.8 changelogs found no mention of <code>OrderDirective</code>, listing <code>order</code>, or taxonomy ordering.</p>
+<h2>Finding 2 — Unauthenticated path traversal in the thumbnail <code>location</code> parameter (Moderate 5.3)</h2>
+<p>The unauthenticated thumbnail endpoint <code>/thumbs/{paramString}/{filename}</code> takes a <code>location</code> value from the 5th <code>×</code>-segment of the URL paramString and uses it verbatim as the filesystem base for the requested image. In <code>src/Controller/ImageController.php::parseParameters()</code>:</p>
+<pre>if (isset($raw[4])) {
+    $this-&gt;parameters['fit'] = $this-&gt;parseFit($raw[3]);
+    $this-&gt;parameters['location'] = $raw[4];   // verbatim, no allowlist
+}</pre>
+<p><code>src/Configuration/PathResolver.php::resolve()</code> then resolves relative values against the project root (absolute paths as-is) and canonicalises <code>..</code> — so <code>location=..</code> moves the thumbnail base to the parent directory of the Bolt installation.</p>
+<h3>How I verified it</h3>
+<p>I placed a red 4×4 PNG marker (<code>probe-marker2.png</code>, 94 bytes) in the parent directory of the project root — outside the Bolt install, not under <code>public/files</code> — and requested it over plain HTTP with no authentication:</p>
+<pre>GET /thumbs/100×100×80×crop×../probe-marker2.png
+→ 200, 334 bytes, valid 100×100 PNG — center pixel pure red (R=255 G=0 B=0)</pre>
+<p>The served thumbnail's center pixel matched the parent-directory marker exactly, and the thumbnail cache (<code>var/cache/thumbnails/probe-marker2.png/&lt;hash&gt;</code>, 334 bytes) confirmed the server had read and processed the out-of-root file. Negative control: a nonexistent location served the controller's error image instead of content. Positive control: an in-root marker under <code>public/files/</code> thumbnailed normally.</p>
+<p><b>Honest scope limit:</b> the traversal reaches exactly one level up. <code>location=../..</code> cannot be expressed — the <code>/</code> breaks the URL segment structure and returns the error image — and <code>../</code> inside the filename also returns the error image. Impact is limited to image files (Glide serves gif/png/jpg/jpeg/svg/avif/webp only) located in the parent directory of the installation — on a typical install that directory may hold other sites' files, backups, or uploaded images. Confidentiality only; no write primitive.</p>
+<h2>Scoring — an honest read</h2>
+<ul>
+<li><b>F1 — High 8.2</b> (<code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:L</code>, CWE-89), as filed. Unauthenticated and low-complexity, but blind (one bit per request) and read-only, so it stops short of Critical. No maintainer re-score has been published yet — both advisories are still private drafts in triage.</li>
+<li><b>F2 — Moderate 5.3</b> (<code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code>, CWE-22), as filed. Unauthenticated and trivial to trigger, but capped at one directory up and image files only.</li>
+</ul>
+<h2>Disclosure timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>23 Nov 2026</td><td>Audit pinned at 6.1.10 @ <code>601133ab</code>; both findings verified over real HTTP; filed via GitHub private advisories — <b>GHSA-5q63-44x3-r86m</b> (F1) and <b>GHSA-j3xw-5xp6-jhrv</b> (F2); reporter credit accepted on both</td></tr>
+<tr><td>24 Nov 2026, 02:05 IST</td><td>Maintainer <b>Bob van de Vijver</b> replied on both advisories: “Thank you for your report. Can you fix up the formatting and submit a patch to the temporary private fork?”</td></tr>
+<tr><td>24 Nov 2026, 02:41–02:44 IST</td><td>I reviewed both patches, fixed the advisory formatting, and submitted them to the private forks — SQLi: <code>bolt/core-ghsa-5q63-44x3-r86m</code> commit <code>04978c0</code>, PR #1 (<code>OrderDirective.php</code>); traversal: <code>bolt/core-ghsa-j3xw-5xp6-jhrv</code> commit <code>a4a853a</code>, PR #1 (<code>ImageController.php</code>) — with confirmation comments on both advisories</td></tr>
+<tr><td>1 Dec 2026</td><td>Re-check: 6.1.10 still the latest stable; zero commits since 23 Nov; no new published advisories; patches still awaiting merge</td></tr>
+<tr><td>3 Dec 2026</td><td>Releases page re-checked: <b>6.1.10 still the latest release</b>; both advisories remain private drafts; <b>no CVE assigned yet</b> to either finding</td></tr>
+</table>
+<h2>Remediation</h2>
+<ul>
+<li><b>Operators: no patched release exists yet.</b> 6.1.10 is still the latest release as of 3 December 2026, so there is nothing to upgrade to — watch for the maintainer's release merging the two patch PRs. As an interim measure, a reverse proxy or WAF rule can reject <code>order</code> values containing SQL keywords or expression characters on listing pages, and <code>/thumbs</code> requests whose paramString contains <code>..</code> — interim only, not a substitute for the fix.</li>
+<li><b>The submitted fixes:</b> in the taxonomy branch of <code>OrderDirective</code>, allowlist <code>$field</code> against the <code>Taxonomy</code> entity's real sortable fields (<code>slug</code>, <code>name</code>, <code>sortorder</code>) and reject anything else through the existing warning path, instead of concatenating it into <code>addOrderBy()</code>. In <code>ImageController::parseParameters()</code>, allowlist <code>location</code> against the configured thumbnail locations, and after resolving, enforce that the resulting base stays within the project root (canonicalise + prefix check) so <code>..</code> and absolute paths can never escape it. Every other <code>addOrderBy()</code> call that embeds request-derived text deserves the same allowlist treatment.</li>
+</ul>
+<h2>What I did not file</h2>
+<p>Ten candidates died in this audit and were never filed: Relation API draft leak, the <code>ListFormatHelper</code> family, upload/embed SSRF, open-redirect siblings, search XSS, <code>findAdjacentBy</code>, <code>searchNaive</code>, preview secret, the upload RCE chain, and SVG <code>?path=</code> traversal — all verified clean or refuted on 6.1.10. One candidate remains open and <b>unfiled</b>: a possible login open-redirect regression (GHSA-xr6g / CVE-2026-77376) — the 6.1.4 fix may be a no-op in default configuration because the Symfony domain regexps it relies on are never configured. The static chain checks out, but the live login POST probe was halted before it ran, so it stays unverified and unfiled until a dynamic test confirms it. And for completeness: <code>order=nonexistent.slug</code> returns a 500 from an unrelated Twig error — an artifact of the invalid order path, not a finding.</p>
+<h2>Lessons</h2>
+<p>Three things I carry from this one. First, <b>a sort parameter is SQL</b> — <code>ORDER BY</code> is a query-construction sink like any other, and allowlisting only the prefix before the dot while concatenating the rest is the same bug wearing a seatbelt on one half of the input. Second, <b>audit the fix's neighbours</b>: the vendor had just patched SQL injection in <code>ListFormatHelper</code> in the same query layer, and the next injection lived one sink away, in the frontend listing path nobody re-checked. Third, <b>a thumbnail endpoint is a file-read endpoint</b> — any parameter that chooses the base directory is a traversal candidate, even when the value looks like a harmless label such as <code>location</code>.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: GHSA-5q63-44x3-r86m and GHSA-j3xw-5xp6-jhrv (private drafts, bolt/core) and their filed report drafts — both verified over real HTTP on Bolt 6.1.10 @ 601133ab, 23 Nov 2026; maintainer reply and patch submission, 24 Nov 2026 (Bob van de Vijver); CVE-2026-77378 / GHSA-r7h9-qx4h-77j5 (NVD, published 19 Nov 2026) as the vendor-recognised boundary; bolt/core releases page, checked 3 Dec 2026 (6.1.10 still latest); BATCH-230 re-check, 1 Dec 2026. Both advisories remain unpublished, so there is no public advisory page or CVE to link yet.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
