@@ -207,6 +207,11 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/node-opcua-ghsa-h7jw">node-opcua: The User Default That Overruled Every Role</a></h3>
 <p>In node-opcua ≤ 2.187.29, DefaultUserRolePermissions was read before DefaultRolePermissions — so a user-specific default overruled the role default for every session, including anonymous ones. Accepted by maintainer erossignon, fixed in 2.187.30. GHSA-h7jw-6655-p6rh.</p>
 <a href="/writeups/node-opcua-ghsa-h7jw">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/wp-rocket-rce"><img src="/img/wp-rocket-rce.jpg" alt="A glowing lime beacon bending from a browser window into a dark server rack, a file slipping out of the cache" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-03 · Trending this week · CVE-2026-125812</p>
+<h3><a href="/writeups/wp-rocket-rce">WP Rocket: The Speed Plugin That Let Anyone Write PHP Onto 5.5 Million Sites</a></h3>
+<p>CVE-2026-125812 is an unauthenticated RCE in WP Rocket before 3.24.2: a path traversal in the rocket_beacon measurement flow lets a stranger make your site fetch attacker code and save it as a .php file. First exploitation 25 Nov 2026, tens of thousands of automated attempts the next day — and updating does not remove files already planted. Researched from WP Media&#x27;s advisory, Patchstack&#x27;s attack analysis and Ostorlab&#x27;s patch-diff reproduction.</p>
+<a href="/writeups/wp-rocket-rce">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
