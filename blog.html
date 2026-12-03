@@ -212,6 +212,11 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/wp-rocket-rce">WP Rocket: The Speed Plugin That Let Anyone Write PHP Onto 5.5 Million Sites</a></h3>
 <p>CVE-2026-125812 is an unauthenticated RCE in WP Rocket before 3.24.2: a path traversal in the rocket_beacon measurement flow lets a stranger make your site fetch attacker code and save it as a .php file. First exploitation 25 Nov 2026, tens of thousands of automated attempts the next day — and updating does not remove files already planted. Researched from WP Media&#x27;s advisory, Patchstack&#x27;s attack analysis and Ostorlab&#x27;s patch-diff reproduction.</p>
 <a href="/writeups/wp-rocket-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/bolt-cms-blind-sqli-traversal"><img src="/img/opensource.jpg" alt="A CMS listing page spilling glowing database rows, beside a thumbnail image climbing out of its folder" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-03 · Bolt CMS 6.1.10 · GHSA-5q63-44x3-r86m · GHSA-j3xw-5xp6-jhrv</p>
+<h3><a href="/writeups/bolt-cms-blind-sqli-traversal">Bolt CMS: Two Unauthenticated Holes in 6.1.10 — a Blind SQLi and a Thumbnail That Escaped the Install</a></h3>
+<p>In Bolt CMS 6.1.10, the unauthenticated order parameter on listing pages concatenates text after the first dot straight into ORDER BY — a boolean oracle over the whole database (GHSA-5q63-44x3-r86m, High 8.2). The thumbnail endpoint&#x27;s location parameter walks one directory above the install (GHSA-j3xw-5xp6-jhrv, 5.3). Both filed 23 Nov 2026; fix patches submitted, awaiting the maintainer.</p>
+<a href="/writeups/bolt-cms-blind-sqli-traversal">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
