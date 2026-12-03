@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>WP Rocket: The Speed Plugin That Let Anyone Write PHP Onto 5.5 Million Sites — Aditya Sunny</title>
+<meta name="description" content="CVE-2026-125812 is an unauthenticated RCE in WP Rocket before 3.24.2: a path traversal in the rocket_beacon measurement flow lets a stranger make your site fetch attacker code and save it as a .php file. First exploitation 25 Nov 2026, tens of thousands of automated attempts the next day — and updating does not remove files already planted. Researched from WP Media&#x27;s advisory, Patchstack&#x27;s attack analysis and Ostorlab&#x27;s patch-diff reproduction.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/wp-rocket-rce">
+<meta property="og:type" content="article"><meta property="og:title" content="WP Rocket: The Speed Plugin That Let Anyone Write PHP Onto 5.5 Million Sites">
+<meta property="og:description" content="CVE-2026-125812 is an unauthenticated RCE in WP Rocket before 3.24.2: a path traversal in the rocket_beacon measurement flow lets a stranger make your site fetch attacker code and save it as a .php file. First exploitation 25 Nov 2026, tens of thousands of automated attempts the next day — and updating does not remove files already planted. Researched from WP Media&#x27;s advisory, Patchstack&#x27;s attack analysis and Ostorlab&#x27;s patch-diff reproduction.">
+<meta property="og:image" content="https://adityasunny06.cv/img/wp-rocket-rce.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WP Rocket: The Speed Plugin That Let Anyone Write PHP Onto 5.5 Million Sites", "description": "CVE-2026-125812 is an unauthenticated RCE in WP Rocket before 3.24.2: a path traversal in the rocket_beacon measurement flow lets a stranger make your site fetch attacker code and save it as a .php file. First exploitation 25 Nov 2026, tens of thousands of automated attempts the next day \u2014 and updating does not remove files already planted. Researched from WP Media's advisory, Patchstack's attack analysis and Ostorlab's patch-diff reproduction.", "image": "https://adityasunny06.cv/img/wp-rocket-rce.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-03", "mainEntityOfPage": "https://adityasunny06.cv/writeups/wp-rocket-rce"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · CVE-2026-125812 · Researched Deep-Dive</p>
+<h1>The speed beacon that <em>wrote the attackers' PHP</em></h1>
+<div class="meta"><span class="pill">Topic: Trending this week</span><span class="pill">CVE: CVE-2026-125812</span><span class="pill">CVSS: 9.8 Critical</span><span class="pill">Status: Actively exploited · Not in CISA KEV</span></div>
+<img class="hero" src="/img/wp-rocket-rce.jpg" alt="A glowing lime beacon bending from a browser window into a dark server rack, a file slipping out of the cache" loading="eager">
+<p class="cap">The plugin measured your pages to make them faster. Attackers measured it back — and it filed their code for them.</p>
+<div class="tldr"><b>TL;DR —</b> WP Rocket runs a small script in every visitor's browser that measures the page and reports back to a public endpoint, <code>action=rocket_beacon</code> on <code>admin-ajax.php</code>. The plugin trusts the URLs in that report — and before <b>3.24.2</b> it turned them into file paths by plain string concatenation, with no check that the result stayed inside its cache directory. An unauthenticated attacker can send a forged report whose URL walks up the tree (<code>../../</code>) and ends in <code>.php</code>, so the site <b>downloads attacker-controlled content and saves it as an executable PHP file</b>. No login, no account, no page edit. Patchstack recorded the first exploitation attempt on <b>25 November 2026, 15:27:11 UTC</b>; by the next day it was automated mass exploitation. The fix is <b>3.24.2 (19 Nov 2026)</b> — but the update <b>does not remove files an attacker already planted</b>.</div>
+<h2>Why this leads the week</h2>
+<p>Three properties defenders hate in combination, again: <b>unauthenticated</b>, <b>mass-automated within a day of the first attempt</b>, and <b>full code execution</b> as the payoff — on a plugin WP Media says runs on <b>more than 5.5 million WordPress sites</b> (Ostorlab cites 5.6M+; both figures are the vendor's own, from different pages). The vulnerable features are off by default, which is the only thing keeping this from being worse — but both are exactly the switches performance-tuned sites turn on: <b>LazyLoad for CSS background images</b> and <b>Self-host Google Fonts</b> ("Host Fonts Locally"). And unlike the Drupal Fail2Install story last week, there is a genuinely strange twist here: despite confirmed in-the-wild exploitation, <b>CISA has not put this CVE in its Known Exploited Vulnerabilities catalog</b> as of the 27 November catalog version. Exploited in the wild, yes; KEV-listed, no. Both facts are true at once, and the post says so plainly below.</p>
+<h2>The mechanism: a beacon, a path, a PHP file</h2>
+<p>The root cause is not a clever bypass. It is a missing containment check, found by reading the patch — Ostorlab's analysis works from the public <code>v3.24.1...v3.24.2</code> diff, and Patchstack's researcher Dave Jong describes the same flow from the disclosure side. The chain has four links:</p>
+<ol>
+<li><b>The beacon.</b> WP Rocket injects a measurement script into visitors' browsers. It reports page data to a public WordPress AJAX handler — <code>POST /wp-admin/admin-ajax.php</code> with <code>action=rocket_beacon</code>. The endpoint has to stay public for the feature to work, so locking down <code>wp-admin</code> or adding a login wall does nothing here.</li>
+<li><b>The path builder.</b> When the report names a stylesheet or font URL, the plugin decides where to cache it with <code>FilesystemCache::generate_path()</code> (<code>inc/Engine/Common/Cache/FilesystemCache.php</code>, lines 225–238 in 3.24.1). It trims slashes off the ends of the URL path and <b>concatenates it onto a fixed cache root and host directory</b> — and never resolves <code>..</code> segments or checks the final path:</li>
+</ol>
+<pre>return $root_path . $parsed_url_host . '/' . $parsed_url_path;</pre>
+<p>A path such as <code>../../wp-content/uploads/shell.php</code> keeps its dot segments — <code>trim()</code> only strips slashes at the two ends — so the concatenated destination resolves <b>outside</b> <code>wp-content/cache/background-css/</code>. Nothing in the function requires the final segment to end in <code>.css</code>, and nothing rejects a <code>.php</code>, <code>.phtml</code> or <code>.phar</code> suffix.</p>
+<ol start="3">
+<li><b>The write.</b> <code>Subscriber::generate_css_file()</code> builds the destination with <code>generate_path()</code>, and <code>FilesystemCache::set()</code> writes the fetched, processed stylesheet there. The Self-Host Google Fonts path has the same shape (<code>inc/Engine/Media/Fonts/Filesystem.php</code>, lines 97–114): the font URL path is appended to the fonts directory and the downloaded body is written to the result, with no normalisation, no extension check and no containment comparison. Attackers use <b>both feature paths, sometimes in one request</b>, so whichever feature a site has enabled, one of them fires.</li>
+<li><b>The execution.</b> The attacker requests the written file at its public URL, and the web server executes the PHP — as the web-server user. From there it is the usual cascade: read <code>wp-config.php</code>, reuse the database credentials, create an administrator account, modify plugin and theme files.</li>
+</ol>
+<p>One precision matters: without a writable destination under a directory the web server serves, the flaw is still a path traversal but not code execution — and a failed attempt can still <b>overwrite an existing file</b> the process can write. The RCE rating assumes the normal Apache / nginx + PHP-FPM setup, where PHP files in reachable directories execute.</p>
+<h3>Why the fix works</h3>
+<p>Version 3.24.2 replaces the concatenation with normalisation, validation and a containment check. The new <code>generate_path()</code> roots the path at <code>/</code> before calling <code>rocket_realpath()</code> — so a <code>..</code> segment clamps at the host directory instead of climbing out of it — then <code>is_valid_path()</code> requires the final name to match <code>.css</code> or <code>.css.json</code> and rejects executable inner extensions, and <code>is_inside_root()</code> compares the resolved path against the resolved host directory, so even a symlink cannot escape. The fonts code gained <code>get_local_font_path()</code>: a strict character allowlist, a font-extension requirement, a containment check, and a check that the downloaded bytes start with a real WOFF2/WOFF/TTF/OTF/EOT signature — so an HTML or PHP body is no longer stored as a font. The changelog describes all of it in one line: <i>"Security: Improve validation of cached CSS, font and preconnect files"</i> — no CVE named, no severity stated.</p>
+<h2>Versions: affected, fixed, and the range disagreement</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>CVE / weakness</td><td><b>CVE-2026-125812</b> — CWE-22, Improper Limitation of a Pathname to a Restricted Directory. Patchstack and WP Media describe the end effect as unauthenticated RCE, because the traversal is the means by which attacker PHP lands somewhere it will run.</td></tr>
+<tr><td>Affected — vendor</td><td>WP Rocket <b>3.15 through 3.24.1</b>, per WP Media's own security advisory. The range starts at 3.15 because that is when LazyLoad for CSS background images arrived (31 Aug 2023).</td></tr>
+<tr><td>Affected — CNA / NVD</td><td><b>All versions before 3.24.2</b>, per Patchstack (the CNA) and the CVE record. The two ranges disagree; the vendor's is the narrower, feature-gated one. Both are reported here — if you run anything below 3.24.2, update regardless.</td></tr>
+<tr><td>Exploitable only when</td><td>At least one of the two features is on: <b>LazyLoad for CSS background images</b> or <b>Self-host Google Fonts</b>. Both ship off by default. A site with both off is not remotely exploitable through this chain even on an affected version.</td></tr>
+<tr><td>Fixed</td><td><b>3.24.2</b>, released 19 November 2026. <b>3.24.3</b> followed on 26 November and also includes the fix.</td></tr>
+<tr><td>CVSS</td><td><b>9.8 Critical</b> — <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code>, scored by Patchstack as CNA. NVD carries only the CNA score, so there is no second score to disagree with here. EPSS 7.32% (94.5th percentile).</td></tr>
+<tr><td>Discovery</td><td>Reported <b>4 November 2026</b> to Patchstack by researcher <b>Vorelito</b> through its bug bounty program; analysis published by Patchstack researcher <b>Dave Jong</b>.</td></tr>
+</table>
+<h2>Scoring — the honest disagreements</h2>
+<p>There is no CVSS fight on this one — 9.8 is the only score, from the CNA. The disagreements are elsewhere, and all three are worth naming:</p>
+<ul>
+<li><b>Traversal or RCE?</b> NVD files the root cause as CWE-22 path traversal; Patchstack and the vendor call the end effect unauthenticated RCE. Both are right: the traversal is the bug, the PHP write is the impact. Rate the impact, name the mechanism.</li>
+<li><b>KEV: exploited but not listed.</b> CISA's Vulnrichment SSVC assessment (25 Nov) records exploitation as "none" — but it is dated <b>before</b> the first Patchstack-observed attempt that same day, and the KEV catalog (checked through version 2026.11.27) still does not list the CVE. Do not treat "not in KEV" as "not exploited": Patchstack's telemetry and Wordfence's independent blocks say otherwise. KEV status can change on any catalog update.</li>
+<li><b>Public PoC: unverified.</b> No public proof of concept was published as of 28–30 November (Ostorlab, zerohunt). One tracker reported on 1 December that a PoC repository had appeared on GitHub — <b>I could not verify that</b>, so this post does not claim a public exploit exists. It does not need one: mass automated exploitation is already documented.</li>
+</ul>
+<h2>Exploitation timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>4 Nov 2026</td><td>Reported to Patchstack by researcher Vorelito</td></tr>
+<tr><td>19 Nov 2026</td><td>WP Rocket 3.24.2 released with the validation changes</td></tr>
+<tr><td>23 Nov 2026</td><td>Patchstack publishes the vulnerability database entry</td></tr>
+<tr><td>25 Nov 2026</td><td>CVE record published (CNA 12:09 UTC, NVD 13:17 UTC); <b>first exploitation attempt observed by Patchstack, 15:27:11 UTC</b> — six days after the fix, against the public beacon endpoint</td></tr>
+<tr><td>26 Nov 2026</td><td>Automated campaigns: <b>tens of thousands of blocked attempts in one day</b>; WP Rocket 3.24.3 released</td></tr>
+<tr><td>27 Nov 2026</td><td>Patchstack publishes its active-attack analysis with source IPs and detection guidance</td></tr>
+<tr><td>30 Nov – 1 Dec 2026</td><td>BleepingComputer and The Hacker News report the campaign; Wordfence says it blocked 135 attacks in 24 hours</td></tr>
+</table>
+<h2>What the attacks look like</h2>
+<p>Patchstack's telemetry is unusually concrete. The first attacker worked <b>by hand</b> — trying a payload against a few sites, then retrying with encoded variants when blocked — and within a day the activity was fully automated. Several independent operators are active; one cluster sent byte-identical requests from four residential IP addresses, a sign of a rotating proxy pool. The ten most active addresses accounted for roughly <b>half of all blocked attempts</b> since 25 November:</p>
+<pre>103.235.74.71  (5,352) · 157.245.122.230 (5,003) · 152.89.170.194 (3,455)
+180.232.236.101 (2,288) · 103.235.74.72  (1,950) · 201.79.120.217 (1,938)
+112.78.154.32  (1,876) · 167.71.75.155  (1,600) · 43.163.8.253  (1,326)
+51.79.199.209  (1,018)</pre>
+<p>Payloads are hosted on bare IP addresses, wildcard DNS names such as <code>nip.io</code>, temporary <code>trycloudflare.com</code> tunnels, and other WordPress sites that are likely already compromised. Some attackers first probe whether a site is vulnerable without revealing their own server. Patchstack had a mitigation rule live <b>more than two days before the first attack arrived</b> — the rule, not the patch, was the early shield for its users.</p>
+<h2>If you run WP Rocket: update, then hunt</h2>
+<p>Updating is step one, not the finish line. Patchstack's warning is blunt and worth quoting whole: <i>"The update stops new attacks, but it does not remove files an attacker already planted."</i></p>
+<ol>
+<li><b>Update to 3.24.2 or later</b> (Plugins → WP Rocket → Update now), then purge the cache. If the licence has expired, WP Media ships a free helper plugin (<code>wp-rocket-mitigate-cve-2026-125812</code>) that switches both features off across sites — apply it while you arrange the renewal.</li>
+<li><b>If you cannot update yet, turn both features off now</b> — WP Rocket → Page Optimization → Image &amp; Media (Media tab before 3.24): LazyLoad for CSS background images <b>off</b>, Self-host Google Fonts <b>off</b>. The vendor says this mitigates the documented attack paths immediately.</li>
+<li><b>Search for planted files before you trust the update.</b> Patchstack's indicators: <code>rocket_beacon</code> requests from clients that never loaded the page they report on; outbound requests from the web server to unfamiliar hosts, <code>nip.io</code> names or <code>trycloudflare.com</code> tunnels; unexpected PHP files — often <code>wp-media-*.php</code> — in <code>wp-content/wp-rocket-config/</code>, <code>wp-content/uploads/</code> or directly in <code>wp-content/</code>. Also sweep the cache tree itself: <code>find wp-content/cache -type f -name '*.php' -print</code> should print nothing on a clean site.</li>
+<li><b>If you find a file, keep a copy, remove it, then rotate.</b> Rotate the database and authentication secrets in <code>wp-config.php</code>, and review administrator accounts and scheduled tasks — a write that succeeded may have been used to change other files.</li>
+<li><b>A <code>rocket_beacon</code> request alone is not proof of attack.</b> The measurement script reports legitimately as part of its function; the suspicious pattern is a client reporting on a page it never loaded, or reporting full URLs where WP Rocket expects bare domains.</li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>This bug is a reminder that <b>a performance feature is an unauthenticated input channel</b>. The beacon endpoint exists so a stranger's browser can tell your server how fast a page was — and because the endpoint must be public, anything it accepts is attacker input, full stop. The code then did the oldest unsafe thing in web security: it turned a URL into a filesystem path by concatenation and trusted that the result stayed where it was told to. Every audit checklist already has this pattern — "URL path → file path, is there a containment check?" — and it keeps paying because the pattern keeps appearing in new clothes: this time inside a cache warmer, last week inside an installer, next time inside whatever optimisation feature ships next. When you audit a plugin, follow the data a stranger can send, not the data a logged-in admin can send. The stranger's path is the one that matters, and here it led straight to a PHP file with the server's own pen.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 3 Dec 2026): WP Media, "WP Rocket security advisory and mitigation steps for CVE-2026-125812" (vendor advisory, read in full); Patchstack, "Critical WP Rocket RCE (CVE-2026-125812) Under Active Attack" (27 Nov 2026, Dave Jong — original disclosure/attack analysis, read in full); Ostorlab, "WP Rocket Path Traversal RCE, Fixed in 3.24.2" (26 Nov 2026 — independent patch-diff reproduction, read in full); CVE-2026-125812 record via NVD/CNA mirrors (CVSS 9.8, CWE-22, published 25 Nov 2026; CVE.org page itself was cookie-walled); BleepingComputer (30 Nov 2026) and The Hacker News (1 Dec 2026, incl. Wordfence's 135 blocked attacks). Where sources disagreed (vendor 3.15–3.24.1 vs CNA &lt;3.24.2; install base 5.5M+ vs 5.6M+), both values are reported above. Not in CISA KEV as of catalog version 2026.11.27. No public PoC verified as of 3 Dec 2026; no victim count or named victim has been published by any primary source.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
