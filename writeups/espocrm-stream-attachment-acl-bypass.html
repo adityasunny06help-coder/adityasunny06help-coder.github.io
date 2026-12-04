@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>EspoCRM: The Download That Forgot the Stream Check — Aditya Sunny</title>
+<meta name="description" content="EspoCRM&#x27;s stream permission hides a record&#x27;s posts from users who can read the record — but the attachment download checked read, not stream. Two advisories, GHSA-v6ch-8fwv-584r and GHSA-fr83-4xmw-qxc8, both Moderate 4.3, verified on 10.1.3.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/espocrm-stream-attachment-acl-bypass">
+<meta property="og:type" content="article"><meta property="og:title" content="EspoCRM: The Download That Forgot the Stream Check">
+<meta property="og:description" content="EspoCRM&#x27;s stream permission hides a record&#x27;s posts from users who can read the record — but the attachment download checked read, not stream. Two advisories, GHSA-v6ch-8fwv-584r and GHSA-fr83-4xmw-qxc8, both Moderate 4.3, verified on 10.1.3.">
+<meta property="og:image" content="https://adityasunny06.cv/img/espocrm.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "EspoCRM: The Download That Forgot the Stream Check", "description": "EspoCRM's stream permission hides a record's posts from users who can read the record \u2014 but the attachment download checked read, not stream. Two advisories, GHSA-v6ch-8fwv-584r and GHSA-fr83-4xmw-qxc8, both Moderate 4.3, verified on 10.1.3.", "image": "https://adityasunny06.cv/img/espocrm.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-04", "mainEntityOfPage": "https://adityasunny06.cv/writeups/espocrm-stream-attachment-acl-bypass"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">EspoCRM · Broken Access Control · GHSA-v6ch / GHSA-fr83</p>
+<h1>The download that <em>forgot</em> the stream check</h1>
+<div class="meta"><span class="pill">Project: EspoCRM</span><span class="pill">Advisories: GHSA-v6ch-8fwv-584r + GHSA-fr83-4xmw-qxc8</span><span class="pill">Class: Missing Authorization (CWE-862/863)</span><span class="pill">Status: Filed · Triage · 10.1.3</span></div>
+<img class="hero" src="/img/espocrm.jpg" alt="A locked stream of documents with one file slipping through a gap in the wall" loading="eager">
+<p class="cap">The note was 403. The listing was 403. The download was 200 — with the file.</p>
+<div class="tldr"><b>TL;DR —</b> EspoCRM separates <b>read</b> from <b>stream</b>: a role can let a user read a record while explicitly denying them its stream — the posts, comments and files the team shares about that record. Every surface that serves stream content enforced the stream check — except the attachment download. A user with <code>read=all, stream=no</code> got <code>403</code> on the note, <code>403</code> on the stream, <code>403</code> on the attachment listing — and <code>200</code> with the full file from the download endpoint. I reported it twice: once for internal users (<b>GHSA-v6ch-8fwv-584r</b>) and once for portal users (<b>GHSA-fr83-4xmw-qxc8</b>), both Moderate 4.3, both dynamically verified on EspoCRM <b>10.1.3</b>.</div>
+<h2>Background</h2>
+<p>EspoCRM is an open-source CRM — companies run it to track accounts, contacts, deals and the conversations around them. Each record carries a <b>stream</b>: a timeline of posts, status changes and notes, often with files attached — quotes, contracts, screenshots, internal documents. EspoCRM's permission model treats stream as a <b>separate permission from read</b>, precisely so an administrator can say: this user may see the account, but not the conversation about it. A role can grant <code>Account read=all</code> while setting <code>stream=no</code>. Portal roles do the same for external users — customers who can read their own account but must not see the internal stream.</p>
+<p>That separation is the boundary this finding crosses. And the vendor enforces it almost everywhere: the note read, the stream read, the stream-attachment listing all check stream. The download path was the one surface that checked <b>read</b> instead.</p>
+<h2>The vulnerability</h2>
+<p>Two access checkers sit side by side in the codebase, and they disagree about which permission a download needs:</p>
+<ul>
+<li>The <b>note</b> checker — <code>Espo\Classes\Acl\Note\AccessChecker::checkEntityRead</code> — returns <code>checkEntityStream($user, $parent)</code> for notes with a parent record. No stream access, no note.</li>
+<li>The <b>stream attachment listing</b> — <code>Espo\Tools\Stream\RecordService::findAttachments</code> — requires <code>ACTION_STREAM</code> on the parent record.</li>
+<li>The <b>attachment download</b> checker — <code>Espo\Classes\Acl\Attachment\AccessChecker::checkEntityReadNoteParent</code> — falls through to <code>checkEntity($user, $parent)</code>, whose default action is <b>READ</b>. Read access is enough; stream is never asked about.</li>
+</ul>
+<p>The download entry points rely solely on that checker: the <code>/?entryPoint=download</code> entry point, the <code>GET /api/v1/Attachment/file/{id}</code> API, and the generic Attachment record read. The same method also evaluates the note's <code>targetType</code> — teams, users, portals — <b>before</b> the parent check, so a post addressed to a team is downloadable by any member of that team even when they have no access to the parent record at all.</p>
+<p>The portal side mirrors the bug exactly. <code>Espo\Classes\AclPortal\Attachment\AccessChecker</code> falls through to a read check where <code>AclPortal\Note\AccessChecker</code> requires parent stream — so a portal user with <code>read=account, stream=no</code> downloads stream-post attachments the same way, and a post targeted at a portal is downloadable by <b>any member of that portal</b>, even one whose account has nothing to do with the parent record.</p>
+<h2>How I verified it</h2>
+<p>I ran the finding against a real install — EspoCRM <b>10.1.3</b> (official release package, commit <code>2ff6e1fb</code>), PHP 8.3, MariaDB — with a two-user fixture, negative controls first:</p>
+<ul>
+<li><b>Control 0</b> — as user B2 (role: Account <code>read=all</code>, <code>stream=no</code>), <code>GET /api/v1/Account/[id]</code> → <code>200</code>. Read works as configured.</li>
+<li><b>Control 1</b> — <code>GET /api/v1/Account/[id]/stream</code> → <code>403</code>. No stream access.</li>
+<li><b>Control 2</b> — <code>GET /api/v1/Note/[noteId]</code> → <code>403</code>. B2 cannot read the post itself.</li>
+<li><b>Control 3</b> — <code>GET /api/v1/Account/[id]/streamAttachments</code> → <code>403</code>. B2 cannot even list the stream's attachments.</li>
+<li><b>Test A1</b> — <code>GET /?entryPoint=download&amp;id=[attachmentId]</code> → <code>200</code>, full file contents, including the marker <code>C2-STREAM-SECRET-MARKER-A-9F27KQ</code>.</li>
+<li><b>Test A2</b> — <code>GET /api/v1/Attachment/file/[attachmentId]</code> → <code>200</code>, same marker.</li>
+<li><b>Positive control</b> — as admin, the same download returns <code>200</code> with the same marker. The path serves the file; only the stream check is missing for B2.</li>
+</ul>
+<p><b>Variant B (targetType first):</b> a second post on the same account, addressed to a team containing B2, also downloaded <code>200</code> — while the note itself stayed <code>403</code>. Team membership alone opened the file.</p>
+<p>The portal twin (C4) got the same treatment with a three-portal-user fixture: the victim portal user got <code>403</code> on the stream, the note and the listing, and <code>200</code> with the marker on <code>GET /api/v1/portal-access/{portalId}/Attachment/file/{id}</code>. A portal user from a <b>different account</b> in the same portal downloaded the portal-targeted variant too (<code>200</code>); a user from a different portal got <code>403</code>. Portal membership was the only gate. The <code>Download</code> entry points return <code>401</code> for portal users, so the portal API route is the vector there — I probed and recorded the non-paths rather than assuming them.</p>
+<p>I also confirmed C2 identically on <b>9.3.11</b> — the attachment checker is byte-identical between the two versions — and ran a duplicate sweep across all 41 published EspoCRM advisories. The nearest neighbours are different code paths: CVE-2026-109957 (Import endpoint accepting a caller-controlled attachment ID), CVE-2026-75505 (Mass Update attachment read) and CVE-2026-46694 (portal user reading internal stream notes via the Note path). A third candidate in the same audit, an export-path leak, turned out to be no leak at all — the data was already visible on a plain record read — so it was dropped, not filed.</p>
+<h2>Impact — stated honestly</h2>
+<p>The demonstrated impact is <b>confidentiality of stream attachments</b>: any authenticated user who can read a record but is explicitly denied its stream can download every file attached to stream posts on that record. Stream posts routinely carry the files a team shares about a record — quotes, contracts, screenshots, internal documents — and the attachment ID is the only secret, disclosed by any surface the user <i>can</i> reach. The portal variant is sharper: a customer of one account downloading files posted on another account's record, as long as the post was addressed to their portal. What it is <i>not</i>: a write, a broader record-access gain, or an unauthenticated issue — the attacker must already be able to read the record (or, in the portal variant, belong to the targeted portal). Moderate 4.3, not higher, and the reports say so.</p>
+<h2>Disclosure timeline</h2>
+<table>
+<tr><th>Step</th><th>Detail</th></tr>
+<tr><td>17 Nov 2026</td><td>EspoCRM SECURITY.md read; GitHub private vulnerability reporting chosen as the route</td></tr>
+<tr><td>18 Nov 2026 ~03:56 IST</td><td>C2 filed as private advisory GHSA-v6ch-8fwv-584r (internal users) — proposed Moderate 4.3, CWE-862/863, affected ≤ 10.1.3; reporter credit accepted</td></tr>
+<tr><td>18 Nov 2026 ~07:50 IST</td><td>C4 filed as private advisory GHSA-fr83-4xmw-qxc8 (portal users) — proposed Moderate 4.3, CWE-862/863; evidence logs attached as advisory comment; reporter credit accepted as Aditay Kumar</td></tr>
+<tr><td>18 Nov 2026</td><td>Same audit's first finding (C1, direct Note read skipping a field filter) found already fixed upstream in 10.0.7 — published as GHSA-mr36-xx82-qf6h / CVE-2026-109959, credited to Wenhao Wu; never filed by me</td></tr>
+<tr><td>4 Dec 2026</td><td>Both advisories remain private drafts in Triage; no CVE assigned yet, no fix in any release up to and including 10.1.3 at last check</td></tr>
+</table>
+<h2>Remediation</h2>
+<ul>
+<li>In <code>Attachment\AccessChecker::checkEntityReadNoteParent</code>, when the note has a parent record, require parent <b>stream</b> access (<code>checkEntityStream</code>) instead of the default read check — matching the Note checker. Same change in the portal twin (<code>AclPortal\Attachment\AccessChecker</code>).</li>
+<li>Evaluate the parent check <b>before</b> (or in addition to) the <code>targetType</code> short-circuits, so a targeted post on a restricted parent cannot be downloaded by team, user or portal targets who lack parent access.</li>
+<li>Operators: until a fixed release lands, treat stream attachments as readable by anyone who can read the parent record (or, for portal-targeted posts, by any member of the targeted portal) — do not rely on <code>stream=no</code> to protect files.</li>
+</ul>
+<h2>Lessons</h2>
+<p>Three things I carry from this one. First, <b>a permission model is only as strong as its least-checked path</b> — EspoCRM enforced stream on the note, the stream and the listing, and the one path nobody re-checked was the download. Second, <b>twins travel together</b>: when the internal checker has the bug, the portal checker — written as a mirror — almost certainly has it too, with a worse attacker population (external customers instead of employees). Third, <b>file the negative results too, in your own notes</b>: the refuted export candidate and the probed non-paths (401 entry points, 403 lists) are what make the filed claim trustworthy — the report says exactly where the boundary holds, not just where it breaks.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: GHSA-v6ch-8fwv-584r and GHSA-fr83-4xmw-qxc8 (private drafts, espocrm/espocrm, filed 18 Nov 2026); dynamic verification on EspoCRM 10.1.3 (commit 2ff6e1fb) and 9.3.11, evidence logs evidence-c2-dynamic-v10.1.3.log, evidence-c2-dynamic-v9.3.11.log, evidence-c4-dynamic-v10.1.3.log, evidence-c4x-dynamic-v10.1.3.log; sibling advisories CVE-2026-109957 (GHSA-5729-xq64-4h22), CVE-2026-75505 (GHSA-24pg-2q7q-m5p6), CVE-2026-46694 (GHSA-cg9f-34hj-p238) and CVE-2026-109959 (GHSA-mr36-xx82-qf6h) cited from the duplicate sweep. Both advisories remain unpublished, so there is no public advisory page to link yet.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
