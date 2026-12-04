@@ -217,6 +217,11 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/bolt-cms-blind-sqli-traversal">Bolt CMS: Two Unauthenticated Holes in 6.1.10 — a Blind SQLi and a Thumbnail That Escaped the Install</a></h3>
 <p>In Bolt CMS 6.1.10, the unauthenticated order parameter on listing pages concatenates text after the first dot straight into ORDER BY — a boolean oracle over the whole database (GHSA-5q63-44x3-r86m, High 8.2). The thumbnail endpoint&#x27;s location parameter walks one directory above the install (GHSA-j3xw-5xp6-jhrv, 5.3). Both filed 23 Nov 2026; fix patches submitted, awaiting the maintainer.</p>
 <a href="/writeups/bolt-cms-blind-sqli-traversal">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/acronis-backup-cve-2026-87887"><img src="/img/acronis-backup-cve-2026-87887.jpg" alt="A hosting control panel with glowing server racks behind it, a lime padlock hanging open as data files slip through a broken authorization gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-04 · Trending today · CVE-2026-87887</p>
+<h3><a href="/writeups/acronis-backup-cve-2026-87887">Acronis Backup: The Unauthenticated Leak That Hit CISA&#x27;s KEV the Same Day It Was Disclosed</a></h3>
+<p>CVE-2026-87887 is an incorrect-authorization flaw (CWE-863, CVSS 7.5) in the Acronis Backup plugin for cPanel &amp; WHM and the Plesk extension: a remote attacker with no login can read sensitive information off a hosting server. Acronis confirmed limited, targeted in-the-wild exploitation on 3 Dec 2026 — and CISA added it to the Known Exploited Vulnerabilities catalog the same day, with a 17 Dec remediation deadline. The catch: version 1.9.4 has no fixed build yet, so those servers must downgrade to 1.9.3 first.</p>
+<a href="/writeups/acronis-backup-cve-2026-87887">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
