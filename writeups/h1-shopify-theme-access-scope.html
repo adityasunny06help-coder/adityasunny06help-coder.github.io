@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Shopify Theme Access: The Theme-Only Key That Could Also Read Staff PII — Aditya Sunny</title>
+<meta name="description" content="Beginner breakdown of HackerOne report #3576972 (Shopify, disclosed 4 Dec 2026): a Theme Access password documented as theme-only also carried read_users, exposing staff names, emails and phone numbers via the Admin API GraphQL.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-shopify-theme-access-scope">
+<meta property="og:type" content="article"><meta property="og:title" content="Shopify Theme Access: The Theme-Only Key That Could Also Read Staff PII">
+<meta property="og:description" content="Beginner breakdown of HackerOne report #3576972 (Shopify, disclosed 4 Dec 2026): a Theme Access password documented as theme-only also carried read_users, exposing staff names, emails and phone numbers via the Admin API GraphQL.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-shopify-theme-access.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Shopify Theme Access: The Theme-Only Key That Could Also Read Staff PII", "description": "Beginner breakdown of HackerOne report #3576972 (Shopify, disclosed 4 Dec 2026): a Theme Access password documented as theme-only also carried read_users, exposing staff names, emails and phone numbers via the Admin API GraphQL.", "image": "https://adityasunny06.cv/img/h1-shopify-theme-access.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-05", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-shopify-theme-access-scope"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Shopify · Access Control</p>
+<h1>A key for the theme room that <em>also opened</em> the staff directory</h1>
+<div class="meta"><span class="pill">Program: Shopify</span><span class="pill">Class: Improper Access Control</span><span class="pill">Severity: Low</span><span class="pill">HackerOne #3576972</span></div>
+<img class="hero" src="/img/h1-shopify-theme-access.jpg" alt="A glowing key card with too many permission rings opening extra doors" loading="eager">
+<p class="cap">When a credential's real permissions are wider than its documented promise, the documentation is the bug report waiting to be written.</p>
+<div class="tldr"><b>TL;DR —</b> Shopify's Theme Access feature issues a password that is documented to grant <i>only</i> write access to themes. A researcher checked what the password actually grants and found three scopes instead of one — including <code>read_users</code> — then used the Admin API's GraphQL endpoint to read staff members' names, email addresses and phone numbers. Shopify rated it Low, disclosed the report on 4 December 2026 (HackerOne #3576972), and now blocks those staff-member queries for Theme Access passwords. Bounty amount was not shown in the public summary.</div>
+<h2>What the bug was</h2>
+<p>Theme Access exists so a shop owner can invite an outside developer to work on the store's look — its theme files — and nothing else. The developer receives a password (a token with the prefix <code>shptka_</code>) and the documentation promises it is scoped to themes only. In practice the issued password carried <code>read_themes</code>, <code>write_themes</code> <b>and</b> <code>read_users</code>. That third scope is the finding: it reaches the personal data of every staff member on the store. Shopify's own summary confirms the data returned included staff names, emails and phone numbers, and that the fix blocks the demonstrated staff-member queries for these passwords.</p>
+<p>The impact is bounded — the attacker must first be invited, so this is a trusted-but-narrow party seeing data they were never meant to see, not an anonymous internet attacker. That is exactly why it is Low severity and still a real bug: least privilege is a promise, and the promise was broken.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Read the promise.</b> The feature documentation states the password grants only theme write access. A specific, testable claim.</li>
+<li><b>Ask the token what it can do.</b> Using a store they controlled and a password issued to their own email, the researcher sent a GraphQL introspection-style query asking for the current app installation's access scopes. The response listed three scopes, and the <code>read_users</code> entry even described the PII categories it reaches: names, emails, phone numbers.</li>
+<li><b>Prove it with data, on their own store.</b> A second GraphQL query for staff members returned real staff records — the scope was not decorative, it worked.</li>
+<li><b>Report the mismatch.</b> Documentation says one scope, token carries three, extra scope returns PII. Clean, undeniable, reproducible.</li>
+</ol>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> this is <i>excessive privilege / improper access control</i>. A token, key or account is given more permission than its job needs. Nothing is "hacked" in the movie sense — the system willingly hands over the data because the permission check passes. The failure happened when the credential was created, not when it was used.</p>
+<p><b>The signal to look for:</b> any feature whose docs say "only", "limited to" or "restricted" is making a claim you can test. Delegated access — collaborator invites, developer tokens, app passwords, API keys for one narrow job — is where over-broad grants hide. If the platform offers any way to view a token's scopes or permissions, compare that list against the documented promise before you test anything else.</p>
+<p><b>Where to practice legally:</b> PortSwigger Web Security Academy's access-control labs teach exactly this permission-boundary thinking for free. Then apply it only inside programs that invite you: create your own store/test tenant, invite your own second account, and audit what that invitation really grants — the same setup this researcher used.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Issue delegated credentials with the smallest scope set that works — here, theme scopes only, never <code>read_users</code>.</li>
+<li>Treat documentation as a contract: add automated tests that assert a token's granted scopes equal the documented scopes.</li>
+<li>Server-side, block sensitive resources (staff PII) for narrow credential types even if a stray scope slips through — which is the layer Shopify describes adding.</li>
+</ul>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3576972, "Theme Access passwords could read staff-member PII through the Admin API" — Shopify program, disclosed 4 Dec 2026, Low severity, weakness: Improper Access Control. Original report: <a href="https://hackerone.com/reports/3576972">hackerone.com/reports/3576972</a>. The researcher's handle is not shown in the publicly readable summary of this report; credit belongs to the reporter of #3576972. This post is an original beginner-oriented summary written for learning — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

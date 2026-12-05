@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>HackerOne&#x27;s Own SSRF Filter, Bypassed by an Old IPv6 Notation — Aditya Sunny</title>
+<meta name="description" content="Beginner breakdown of HackerOne report #4133874 by aidenh1 (disclosed 1 Dec 2026, $200): the private_address_check gem&#x27;s deny-list missed IPv4-compatible IPv6 addresses (::A.B.C.D), so a private target could be written in a form the SSRF check did not recognise. CVE-2026-72916.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-ssrf-ipv6-private-address-bypass">
+<meta property="og:type" content="article"><meta property="og:title" content="HackerOne&#x27;s Own SSRF Filter, Bypassed by an Old IPv6 Notation">
+<meta property="og:description" content="Beginner breakdown of HackerOne report #4133874 by aidenh1 (disclosed 1 Dec 2026, $200): the private_address_check gem&#x27;s deny-list missed IPv4-compatible IPv6 addresses (::A.B.C.D), so a private target could be written in a form the SSRF check did not recognise. CVE-2026-72916.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-ssrf-ipv6-bypass.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "HackerOne's Own SSRF Filter, Bypassed by an Old IPv6 Notation", "description": "Beginner breakdown of HackerOne report #4133874 by aidenh1 (disclosed 1 Dec 2026, $200): the private_address_check gem's deny-list missed IPv4-compatible IPv6 addresses (::A.B.C.D), so a private target could be written in a form the SSRF check did not recognise. CVE-2026-72916.", "image": "https://adityasunny06.cv/img/h1-ssrf-ipv6-bypass.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-05", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-ssrf-ipv6-private-address-bypass"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · HackerOne · SSRF</p>
+<h1>The guard checked the address — <em>just not in this spelling</em></h1>
+<div class="meta"><span class="pill">Program: HackerOne</span><span class="pill">Class: SSRF (protection bypass)</span><span class="pill">Severity: Low</span><span class="pill">HackerOne #4133874</span></div>
+<img class="hero" src="/img/h1-ssrf-ipv6-bypass.jpg" alt="A request arrow bending around a shield through a disguised side tunnel" loading="eager">
+<p class="cap">A deny-list is only as strong as the number of ways an address can be written.</p>
+<div class="tldr"><b>TL;DR —</b> HackerOne uses a small Ruby library, <code>private_address_check</code>, whose whole job is to stop server-side requests from reaching private/internal IP addresses — a core SSRF defence. Researcher <b>aidenh1</b> found the deny-list did not cover the IPv4-compatible IPv6 notation, where an IPv4 address is written inside an IPv6 wrapper (the <code>::A.B.C.D</code> form). The CIDR validation logic simply did not recognise that spelling as the private address it was. The report did not demonstrate exploitable impact against HackerOne's own assets, and HackerOne says so plainly — but it still paid a discretionary $200 bounty, shipped defense-in-depth improvements, and the issue carries CVE-2026-72916. Disclosed 1 December 2026.</div>
+<h2>What the bug was</h2>
+<p>SSRF defences usually work as a gate: before the server fetches a user-supplied URL, resolve the host, check the resulting IP against a deny-list of private/reserved ranges, and refuse if it matches. That design has a permanent enemy — <b>the same address can be written many ways</b>. IPv6 transition notations are a classic example: an IPv4 address can be embedded inside an IPv6 address. The IPv4-compatible form writes the familiar dotted address after a double colon. To a human, and to the eventual network stack, it is the same private target. To this gem's CIDR check, it was an address that matched no deny rule, so it passed.</p>
+<p>Honesty matters here, and the original disclosure is a model of it: a bypass of a <i>check</i> is not automatically a working SSRF against a <i>product</i>. The researcher did not show the bypass being used to reach an internal HackerOne service, and HackerOne states that a proof of concept with exploitable impact remains the standard for regular bounty eligibility. The value of the report is that a widely-reused safety component had a hole in it — fixing the component protects every application that depends on it.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Audit the guard, not just the app.</b> Instead of hunting for an SSRF endpoint first, read the library whose job is to prevent SSRF and enumerate what it blocks.</li>
+<li><b>Build the spelling list.</b> List the notations an IP address can take — plain IPv4, IPv6, mapped and compatible forms, and other encodings — and test each private target in each spelling against the checker.</li>
+<li><b>Find the gap.</b> The IPv4-compatible IPv6 form was not covered by the CIDR logic and was not blocked.</li>
+<li><b>Report the component truthfully.</b> Claim exactly what was proven — a protection bypass in the gem — and no more. The program rewarded the honesty with a discretionary bounty and process improvements.</li>
+</ol>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>SSRF (Server-Side Request Forgery)</i> means tricking a server into making a request to a place it should not go — usually an internal service only reachable from inside the network. This report is about the <i>shield</i> against SSRF failing: the shield compared the address in one format while the network understood another. Whenever a security check and the thing it protects parse the same input differently, that gap is called a parser differential, and it is one of the most reliable bug patterns in all of security.</p>
+<p><b>The signal to look for:</b> any validation that works from a list — deny-lists of IPs, file extensions, hostnames, content types. Ask: "how many other spellings of the same thing exist, and does the checker normalise before comparing?" If the checker compares the raw text but the system acts on the interpreted value, you have a hypothesis worth testing in a lab.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy's SSRF labs include exactly this theme — bypassing IP filters with alternative address representations — in a safe environment. Reading small, single-purpose security libraries (like this gem) is also superb beginner training: the code is short, the job is clear, and every missed case is a lesson.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Normalise before you check: parse the address into its canonical numeric form — unwrapping IPv4-compatible and IPv4-mapped IPv6 forms — and run the deny-list against that, never against the raw string.</li>
+<li>Prefer allow-lists of destinations where the design permits; where deny-lists are unavoidable, test them against every documented address notation.</li>
+<li>Defence in depth, as HackerOne describes adopting: even a correct checker should not be the only barrier between a URL parameter and the internal network.</li>
+</ul>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4133874, "SSRF Protection Bypass via IPv4-Compatible IPv6 Addresses in private_address_check" — reported by <a href="https://hackerone.com/aidenh1">aidenh1</a> to HackerOne, reported 21 Oct 2026, disclosed 1 Dec 2026, Low severity, weakness: Server-Side Request Forgery, bounty $200 (discretionary), CVE-2026-72916. Original report: <a href="https://hackerone.com/reports/4133874">hackerone.com/reports/4133874</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
