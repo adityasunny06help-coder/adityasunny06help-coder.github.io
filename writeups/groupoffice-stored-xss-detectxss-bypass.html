@@ -5,7 +5,7 @@
 <title>Group-Office: The Regex Gate That Couldn&#x27;t See Past a Quoted &gt; — Aditya Sunny</title>
 <meta name="description" content="Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted &gt; hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.">
 <link rel="canonical" href="https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass">
-<meta property="og:type" content="article"><meta property="og:title" content="Group-Office: The Regex Gate That Couldn't See Past a Quoted >">
+<meta property="og:type" content="article"><meta property="og:title" content="Group-Office: The Regex Gate That Couldn&#x27;t See Past a Quoted &gt;">
 <meta property="og:description" content="Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted &gt; hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.">
 <meta property="og:image" content="https://adityasunny06.cv/img/groupoffice.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Group-Office: The Regex Gate That Couldn't See Past a Quoted >", "description": "Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted > hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.", "image": "https://adityasunny06.cv/img/groupoffice.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-05", "mainEntityOfPage": "https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Group-Office: The Regex Gate That Couldn't See Past a Quoted >", "description": "Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted > hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.", "image": "https://adityasunny06.cv/img/groupoffice.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-05", "mainEntityOfPage": "https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Group-Office stored XSS flaw?", "acceptedAnswer": {"@type": "Answer", "text": "In Group-Office 26.0.62, the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields \u2014 and a quoted greater-than character hides an event handler from it, so a stored payload executes in the victim's browser."}}, {"@type": "Question", "name": "How severe is it?", "acceptedAnswer": {"@type": "Answer", "text": "GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP. The maintainer accepted the report and made a fix on 24 Nov 2026; no CVE had been assigned at the time of writing."}}, {"@type": "Question", "name": "What is the hunter's lesson?", "acceptedAnswer": {"@type": "Answer", "text": "Regex-based XSS filters are a single point of failure: one quoting edge case defeats the whole gate. Test the filter with quoted, encoded and nested variants \u2014 not just the naive payload."}}]}</script>
 <style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -44,6 +44,19 @@ td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var
 .cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
 .cta h3{margin-top:0}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
 </style></head>
 <body>
 <header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
@@ -53,7 +66,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h1>The regex gate that couldn&#x27;t see past a <em>quoted &gt;</em></h1>
 <div class="meta"><span class="pill">Project: Group-Office</span><span class="pill">Advisory: GHSA-84jx-57pp-6f5f</span><span class="pill">Class: Stored XSS (CWE-79)</span><span class="pill">Status: Accepted · Fix made · 26.0.62</span></div>
 <img class="hero" src="/img/groupoffice.jpg" alt="An office collaboration dashboard with a contact record detail panel, a glowing HTML form field, and a script tag slipping through a cracked regex filter gate" loading="eager">
-<p class="cap">The naive payload was rejected. The same handler, hidden behind one quoted character, sailed through — and executed in the admin&#x27;s browser.</p>
+<p class="cap">The naive payload was rejected. The same handler, hidden behind one quoted character, sailed through — and executed in the admin's browser.</p>
 <div class="tldr"><b>TL;DR —</b> Group-Office&#x27;s HTML-type custom fields are protected by exactly one server-side check: a regular-expression detector, <code>StringUtil::detectXSS()</code>. Its event-handler pattern cannot cross a <code>&gt;</code> character, so a handler hidden behind a quoted attribute value that contains <code>&gt;</code> is invisible to it. A low-privileged user could store <code>&lt;img alt=&#x22;&gt;&#x22; onerror=&#x22;alert(1)&#x22; src=x&gt;</code> in a shared contact&#x27;s custom field, and it executed in the browser of anyone — typically an administrator — who opened the record. Filed as <b>GHSA-84jx-57pp-6f5f</b> (Moderate 5.4, CWE-79), verified end-to-end over HTTP on Group-Office <b>26.0.62</b>, accepted by maintainer Merijn Schering the same day.</div>
 <h2>Background</h2>
 <p>Group-Office is an open-source groupware and CRM platform — address books, calendars, email, projects and files for teams that self-host. Administrators can define <b>custom fields</b> on entities like contacts, and one of the field types is <b>HTML</b>: a rich-text value the detail view renders as actual HTML. That is a deliberate feature — a formatted note on a contact — which means the server has to decide, on save, what HTML is safe and what is a script. Get that decision wrong and a field meant for formatting becomes a stored XSS primitive aimed at whoever opens the record next.</p>

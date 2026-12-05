@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Mitel MiCollab MISA-2026-0015: Actively Exploited, No Patch, No CVE — What to Do Tonight — Aditya Sunny</title>
+<meta name="description" content="Mitel advisory MISA-2026-0015 (2 Dec 2026) says new MiCollab and MiVoice Business SVI vulnerabilities are being actively exploited — with no patch and no CVE IDs yet. Even MiCollab 10.3.0.18, the build carrying the November patch, is affected. Mitigation is hardening only (KB000129466). This post separates the December flaws from the November campaign (MISA-2026-0012, five CVEs, KEV 25 Nov).">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/mitel-micollab-misa-2026-0015">
+<meta property="og:type" content="article"><meta property="og:title" content="Mitel MiCollab MISA-2026-0015: Actively Exploited, No Patch, No CVE — What to Do Tonight">
+<meta property="og:description" content="Mitel advisory MISA-2026-0015 (2 Dec 2026) says new MiCollab and MiVoice Business SVI vulnerabilities are being actively exploited — with no patch and no CVE IDs yet. Even MiCollab 10.3.0.18, the build carrying the November patch, is affected. Mitigation is hardening only (KB000129466). This post separates the December flaws from the November campaign (MISA-2026-0012, five CVEs, KEV 25 Nov).">
+<meta property="og:image" content="https://adityasunny06.cv/img/mitel-micollab-misa-2026-0015.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Mitel MiCollab MISA-2026-0015: Actively Exploited, No Patch, No CVE \u2014 What to Do Tonight", "description": "Mitel advisory MISA-2026-0015 (2 Dec 2026) says new MiCollab and MiVoice Business SVI vulnerabilities are being actively exploited \u2014 with no patch and no CVE IDs yet. Even MiCollab 10.3.0.18, the build carrying the November patch, is affected. Mitigation is hardening only (KB000129466). This post separates the December flaws from the November campaign (MISA-2026-0012, five CVEs, KEV 25 Nov).", "image": "https://adityasunny06.cv/img/mitel-micollab-misa-2026-0015.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-05", "mainEntityOfPage": "https://adityasunny06.cv/writeups/mitel-micollab-misa-2026-0015"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is MISA-2026-0015?", "acceptedAnswer": {"@type": "Answer", "text": "Mitel's 2 Dec 2026 security advisory stating that new vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) are being actively exploited. No CVE IDs, CWE, vulnerable component or CVSS have been published for these flaws, and no patch exists yet \u2014 only hardening guidance (KB000129466)."}}, {"@type": "Question", "name": "Are the December flaws the same as the November MiCollab flaws?", "acceptedAnswer": {"@type": "Answer", "text": "No. The November flaws are MISA-2026-0012 (five CVEs: CVE-2026-133275/133303/133311/133323/133324, all in the AWV component, added to CISA KEV 25 Nov 2026). The December flaws are new, separate, and still unpatched \u2014 even MiCollab 10.3.0.18, which carries the November patch, is affected."}}, {"@type": "Question", "name": "What should MiCollab admins do right now?", "acceptedAnswer": {"@type": "Answer", "text": "Update to MiCollab 10.3 (10.3.0.18) and apply the November patch, then apply the MISA-2026-0015 hardening scripts (KB000129466) \u2014 expecting service impact. Cut internet exposure where possible, hunt for web shells under /pictures/ and requests to /awcuser/cgi-bin/, and rotate the LDAP connector credentials."}}, {"@type": "Question", "name": "Is there a patch or a CVE for the December flaws?", "acceptedAnswer": {"@type": "Answer", "text": "Not as of 5 Dec 2026. Mitel says security updates are in development and will be released through Mitel Security Advisories as soon as they are available. No CVE IDs have been assigned yet."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · MISA-2026-0015 · Researched Deep-Dive</p>
+<h1>Exploited today, <em>patched</em> someday — the worst kind of advisory</h1>
+<div class="meta"><span class="pill">Topic: Trending today</span><span class="pill">Advisory: MISA-2026-0015</span><span class="pill">Severity: Critical · no CVE yet</span><span class="pill">Status: Actively exploited · no patch</span></div>
+<img class="hero" src="/img/mitel-micollab-misa-2026-0015.jpg" alt="A corporate phone system at night with one handset off the hook and a glowing wire" loading="eager">
+<p class="cap">No CVE number, no patch, no indicators — just a vendor saying 'they are already inside'.</p>
+<div class="tldr"><b>TL;DR —</b> On 2 Dec 2026, Mitel published <b>MISA-2026-0015</b>: new vulnerabilities in <b>MiCollab</b> and <b>MiVoice Business Solution Virtual Instance (MiVB SVI)</b> are <b>being actively exploited</b> — and there is <b>no patch, no CVE ID, no CWE and no CVSS</b> yet. Even MiCollab <b>10.3.0.18</b>, the build that carries the November patch, is still affected. The only defence Mitel offers is hardening guidance and scripts (<b>KB000129466</b>), which Mitel itself warns are service-impacting. This is the hardest kind of advisory to act on, so this post does the most important job first: it separates the December flaws from the November campaign, because mixing them up is the mistake half the internet is making right now.</div>
+<h2>Why this leads the day</h2>
+<p>Every other post today has a CVE number, a score and a patch. This one has none of those — and that is exactly why it matters. A phone system is not a website: MiCollab is the corporate phone, conferencing and messaging platform, and it stores LDAP credentials that can open the domain controller. The November campaign proved the impact in a real incident: an attacker went from a version check to root in under 30 minutes, then used MiCollab's stored LDAP connector credentials to log in to a domain controller 32 minutes in. The December advisory says the same class of attack is happening again, against flaws nobody has named yet. When there is no patch, the only variables you control are exposure, hardening and detection — and the clock is already running. (For the "exploited within a day" pattern, see <a href="/writeups/teamcity-cve-2026-136858">TeamCity CVE-2026-136858</a>; for a KEV entry with a patch that needs a downgrade, <a href="/writeups/acronis-backup-cve-2026-87887">Acronis CVE-2026-87887</a>.)</p>
+<h2>The mechanism: unknown for December — documented for November</h2>
+<p><b>MISA-2026-0015 (December): UNKNOWN.</b> Mitel has not said which component is broken, what kind of bug it is, or whether an attacker needs a login. Treat any claimed mechanism for the December flaws as unverified.</p>
+<p><b>MISA-2026-0012 (November) — the documented campaign:</b> all five flaws sit in the Audio, Web and Video Conferencing (AWV) component and are all exploitable <b>without any login</b>. Chained together, an attacker bypasses AWV authentication, uploads files, and plants a web shell that runs commands on the server. The worst flaw, CVE-2026-133323, is blind OS command injection — the server runs the attacker's commands because it does not clean up a request parameter.</p>
+<p><b>What the November attack looked like (Accenture APEX Labs, real victim):</b> version check at T+0 → auth bypass at T+1 min → two file uploads at T+9 min → first command through the web shell at T+12 min → root within 30 min → MiCollab's stored LDAP connector credentials used to log in to a domain controller at T+32 min → Kerberoasting, credential harvesting from file shares → backup and database servers reached, databases dumped around T+20–23 hours. The actor filtered its web-shell requests out of local logs and system logs were reset during privilege escalation — so local logs cannot prove a server is clean; check upstream proxy and WAF logs and disk images. Accenture assesses with high confidence that exploitation began <i>before</i> Mitel's 16 Nov advisory, and a second victim's server had a persistent HTTPS channel to the same actor infrastructure since 9 Nov. The actor is unattributed, assessed as a broader data-theft extortion campaign.</p>
+<h2>Versions: two campaigns, do not mix them up</h2>
+<table>
+<tr><th>Campaign</th><th>Detail</th></tr>
+<tr><td>December — MISA-2026-0015 (2 Dec 2026)</td><td>MiCollab <b>10.3 (10.3.0.18) and earlier</b>; MiVB SVI <b>R2.1.0.9-2 and earlier</b>. No CVE IDs, no patch. Mitigation: KB000129466 hardening only.</td></tr>
+<tr><td>November — MISA-2026-0012 (16 Nov 2026)</td><td>Five CVEs, all AWV, all unauthenticated: CVE-2026-133275 (5.3) · CVE-2026-133303 (Mitel 9.0 / NVD 9.8) · CVE-2026-133311 (5.9) · CVE-2026-133323 (Mitel 10.0 / NVD 9.8) · CVE-2026-133324 (5.3). Fixed by the patch for MiCollab 10.3 (10.3.0.18) via KB000129195. CISA KEV 25 Nov 2026 — due 28 Nov, except CVE-2026-133311 due <b>9 Dec 2026</b>.</td></tr>
+</table>
+<p>The "9 Dec 2026" KEV due date belongs to CVE-2026-133311 — the November campaign — <b>not</b> to MISA-2026-0015. The new December flaws have no KEV entry at all yet. Also note the score disagreement on the November CVEs: Mitel scores CVE-2026-133323 at 10.0 and CVE-2026-133303 at 9.0, while NVD's primary assessment scores both at 9.8. Both are recorded; the other three match Mitel's numbers.</p>
+<h2>Scoring — an honest disagreement</h2>
+<p>There is no score to disagree about for the December flaws — Mitel rates MISA-2026-0015 "Critical" overall and publishes nothing else. The absence of a CVSS is itself information: without a CVE, there is no severity to argue about, no scanner signature to wait for, and no "we will patch in the next window" to hide behind. The November campaign's scores (above) are the closest available proxy for impact, and they are the reason the December advisory must be treated as critical even without a number attached.</p>
+<h2>Exploitation timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>9 Nov 2026</td><td>Second victim's MiCollab server begins persistent HTTPS channel to actor infrastructure 204.76.203.204 (Accenture)</td></tr>
+<tr><td>Before 23:00 UTC, 15 Nov 2026</td><td>Web shell activity at confirmed victim — exploitation pre-dates disclosure</td></tr>
+<tr><td>16 Nov 2026</td><td>Mitel publishes MISA-2026-0012 (five AWV flaws, patch via KB000129195)</td></tr>
+<tr><td>24 Nov 2026</td><td>MISA-2026-0012 rev 2.0 — CVE numbers added</td></tr>
+<tr><td>25 Nov 2026</td><td>CISA adds all five November CVEs to KEV (due 28 Nov; CVE-2026-133311 due 9 Dec)</td></tr>
+<tr><td>26 Nov 2026</td><td>Accenture APEX Labs publishes its incident report</td></tr>
+<tr><td>1 Dec 2026</td><td>Dutch NCSC-NL raises advisory NCSC-2026-0514 to High/High: active exploitation of CVE-2026-133323 observed; signals already-updated systems may also be compromised</td></tr>
+<tr><td>2 Dec 2026</td><td><b>Mitel publishes MISA-2026-0015</b> — NEW actively exploited flaws, no patch, hardening only (KB000129466)</td></tr>
+<tr><td>3 Dec 2026</td><td>NHS England Digital alert CC-4908 on the activity (reported second-hand; not independently verified)</td></tr>
+</table>
+<p><b>What to hunt for — November IOCs only:</b> web shell at <code>/pictures/*/shell.asp?c=&lt;command&gt;</code> (shell.jsp also tried); requests to <code>/awcuser/cgi-bin/</code> in proxy/web logs; actor IPs <code>204.76.203.204</code> and <code>204.76.203.216</code>; domain <code>204-76-203-204.sslip.io</code>; exfil path <code>/bkup/</code> (HTTP PUT, returns 201); Cloudflare tunnel <code>freeware-peter-desktop-parker.trycloudflare.com</code>. Mitel has published <b>no IOCs for MISA-2026-0015</b>. Do not present November IOCs as December IOCs.</p>
+<h2>If you run MiCollab: harden tonight, hunt like you are already breached</h2>
+<ol>
+<li><b>Update to MiCollab 10.3 (10.3.0.18)</b> and apply the November patch (KB000129195) — still required, but <b>not sufficient on its own</b> for the December flaws.</li>
+<li><b>Apply the MISA-2026-0015 hardening</b> (KB000129466) now; expect service impact — plan for it. The KB sits behind Mitel's customer login, so its contents could not be verified first-hand; what is verified is that it is configuration guidance and scripts to restrict access to the affected services.</li>
+<li><b>Cut internet exposure</b> of MiCollab/MiVB SVI where possible; restrict AWV access from untrusted networks.</li>
+<li><b>Assume compromise even if patched:</b> hunt for web shells under <code>/pictures/</code> and requests to <code>/awcuser/cgi-bin/</code>; check proxy/WAF logs (local logs may have been scrubbed); rotate the LDAP connector account credentials and Kerberoastable service-account passwords.</li>
+<li><b>Watch for Mitel security updates</b> — patches for MISA-2026-0015 are "in development".</li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>The December advisory is a masterclass in what to do when the vendor gives you almost nothing: you do not wait for a CVE number to start. The November incident report is the playbook — same product, same attacker behaviour, same 30-minute path to root — and the hardening scripts are the patch until a patch exists. The deeper lesson is about <i>stored credentials</i>: MiCollab held LDAP connector credentials that opened the domain controller. Every product that stores another system's credentials is a bridge, and bridges get burned first. When you audit, list what credentials each system holds for other systems — that list is the real blast radius, and it is almost never in the architecture diagram.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>actively exploited zero-day with no patch</i> — a "zero-day" means the vendor knew about it for zero days before attackers used it (or, here, the flaw is being exploited while the fix is still being written). The November flaws were mostly <i>command injection</i> and <i>authentication bypass</i>: the server ran attacker commands because it did not clean up a request parameter, and let attackers in without a login.</p>
+<p><b>The signal to look for:</b> vendor advisories that say "actively exploited" with no CVE attached. That phrase is the strongest signal in security writing — it means the vendor has evidence, not a theory. The second signal is the timeline: exploitation <i>before</i> the advisory means patching alone is not enough; you must also hunt for the web shells already planted.</p>
+<p><b>Where to practice legally:</b> you cannot practice on Mitel — it is commercial, closed software. Practice the <i>skills</i> instead: read the Accenture incident report end to end and trace the attack timeline; learn log-hunting with a SIEM lab (Security Onion or Wazuh) using sample logs; and study command injection on PortSwigger Academy's OS command injection labs, where the same bug class is taught on apps built for learning.</p>
+<h2>FAQs</h2>
+<p><b>We already applied the November patch — are we safe from the December flaws?</b><br>No. Mitel says even MiCollab 10.3.0.18, which carries the November patch, is affected by the new flaws. Apply the KB000129466 hardening as well.</p>
+<p><b>Why is there no CVE number?</b><br>CVE IDs are assigned through a process that takes time; Mitel published the advisory first because exploitation was already happening. IDs may appear later — check Mitel's advisory page for updates.</p>
+<p><b>What is the 9 December KEV deadline I keep seeing?</b><br>It belongs to CVE-2026-133311 from the <i>November</i> campaign, not to the December flaws. The December flaws have no KEV entry yet.</p>
+<p><b>How do I know if we were already breached?</b><br>Hunt for the November IOCs (web shell under /pictures/, requests to /awcuser/cgi-bin/, the two actor IPs) in proxy/WAF logs — not just local logs, which the attacker scrubbed in the documented incident. If in doubt, rotate the LDAP connector credentials and treat the server as compromised until proven otherwise.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 5 Dec 2026): Mitel MISA-2026-0015 and MISA-2026-0012 (primary advisories); Accenture APEX Labs, "When patch day comes too late: MiCollab flaws exploited before disclosure" (incident report); Rescana (November campaign analysis); SecurityOnline.info, 3 Dec 2026; NCSC-NL advisory NCSC-2026-0514. KB000129466 contents could not be read first-hand (behind Mitel's customer login); the NHS England alert CC-4908 is reported second-hand only. November IOCs are labelled as November-only in this post.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
