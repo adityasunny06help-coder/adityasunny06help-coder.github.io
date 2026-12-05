@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Group-Office: The Regex Gate That Couldn&#x27;t See Past a Quoted &gt; — Aditya Sunny</title>
+<meta name="description" content="Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted &gt; hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass">
+<meta property="og:type" content="article"><meta property="og:title" content="Group-Office: The Regex Gate That Couldn't See Past a Quoted >">
+<meta property="og:description" content="Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted &gt; hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.">
+<meta property="og:image" content="https://adityasunny06.cv/img/groupoffice.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Group-Office: The Regex Gate That Couldn't See Past a Quoted >", "description": "Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted > hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.", "image": "https://adityasunny06.cv/img/groupoffice.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-05", "mainEntityOfPage": "https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Group-Office · Stored XSS · GHSA-84jx-57pp-6f5f</p>
+<h1>The regex gate that couldn&#x27;t see past a <em>quoted &gt;</em></h1>
+<div class="meta"><span class="pill">Project: Group-Office</span><span class="pill">Advisory: GHSA-84jx-57pp-6f5f</span><span class="pill">Class: Stored XSS (CWE-79)</span><span class="pill">Status: Accepted · Fix made · 26.0.62</span></div>
+<img class="hero" src="/img/groupoffice.jpg" alt="An office collaboration dashboard with a contact record detail panel, a glowing HTML form field, and a script tag slipping through a cracked regex filter gate" loading="eager">
+<p class="cap">The naive payload was rejected. The same handler, hidden behind one quoted character, sailed through — and executed in the admin&#x27;s browser.</p>
+<div class="tldr"><b>TL;DR —</b> Group-Office&#x27;s HTML-type custom fields are protected by exactly one server-side check: a regular-expression detector, <code>StringUtil::detectXSS()</code>. Its event-handler pattern cannot cross a <code>&gt;</code> character, so a handler hidden behind a quoted attribute value that contains <code>&gt;</code> is invisible to it. A low-privileged user could store <code>&lt;img alt=&#x22;&gt;&#x22; onerror=&#x22;alert(1)&#x22; src=x&gt;</code> in a shared contact&#x27;s custom field, and it executed in the browser of anyone — typically an administrator — who opened the record. Filed as <b>GHSA-84jx-57pp-6f5f</b> (Moderate 5.4, CWE-79), verified end-to-end over HTTP on Group-Office <b>26.0.62</b>, accepted by maintainer Merijn Schering the same day.</div>
+<h2>Background</h2>
+<p>Group-Office is an open-source groupware and CRM platform — address books, calendars, email, projects and files for teams that self-host. Administrators can define <b>custom fields</b> on entities like contacts, and one of the field types is <b>HTML</b>: a rich-text value the detail view renders as actual HTML. That is a deliberate feature — a formatted note on a contact — which means the server has to decide, on save, what HTML is safe and what is a script. Get that decision wrong and a field meant for formatting becomes a stored XSS primitive aimed at whoever opens the record next.</p>
+<p>The vendor had already fought this battle once. A sibling vulnerability, <b>CVE-2026-125389 / GHSA-52gw-p4j3-v53c</b>, showed the same payload shape passing the sanitizers on the email viewer — and the vendor fixed it properly, rewriting <code>sanitizeHtml()</code> and <code>filterXSS()</code> on top of DOM parsing. But the fix replaced two of the three defences. The third — <code>detectXSS()</code> — stayed a regex. On surfaces where the sanitizers run first (email, comments, notes), the regex is defence-in-depth. For HTML custom fields, it is the <b>only</b> defence. That is the surface this finding covers.</p>
+<h2>The vulnerability</h2>
+<p>Three pieces of code, and the gap between them:</p>
+<ul>
+<li><b>The gate</b> — <code>go/core/customfield/Html.php :: validate()</code> rejects a value only if <code>StringUtil::detectXSS()</code> matches it, with the vendor&#x27;s own error: <i>&#x22;You&#x27;re not allowed to put scripts in customFields&#x22;</i>. No sanitization is applied to the value at any point — it is stored verbatim.</li>
+<li><b>The blind spot</b> — <code>detectXSS()</code>&#x27;s event-handler pattern operates on <code>[^&gt;]+</code> tag spans: it cannot see past a <code>&gt;</code> character. Put a <code>&gt;</code> inside a quoted attribute value <i>before</i> the handler, and the pattern&#x27;s span ends at the quote — the handler is never reached:</li>
+</ul>
+<pre>&lt;img alt="&gt;" onerror="alert(1)" src=x&gt;</pre>
+<ul>
+<li><b>The render</b> — <code>go/core/views/extjs3/customfields/type/Html.js :: renderDetailView()</code> returns the value <b>raw</b> (<code>return value;</code>), inserted into the detail panel as HTML. The sibling <code>Text</code> type encodes its value via <code>go.util.textToHtml</code>. HTML fields do not.</li>
+</ul>
+<p>The vendor&#x27;s own validation error defines the boundary here: scripts are not allowed in custom fields, and <code>detectXSS()</code> is the mechanism meant to enforce it. The vendor had also already accepted this exact payload shape as a stored-XSS vulnerability in CVE-2026-125389 — the fix just didn&#x27;t reach this surface. A regex cannot parse HTML; a quoted <code>&gt;</code> is the oldest proof of that.</p>
+<h2>How I verified it</h2>
+<p>I ran the finding against the real thing — the official Group-Office <b>26.0.62</b> release (tag commit <code>b85a79a4cff278e3b6d2ea039509888a60491985</code>, released 23 Nov 2026; note that v26.1.2 exists but is a marked <b>prerelease</b>, not the stable pin), PHP 8.4 + MariaDB 10.11 — with an installer admin, a low-privileged user (<code>author1</code>, Everyone + Internal groups, no admin rights), and an admin-defined HTML custom field (<code>richNote</code>) on Contact in a shared address book:</p>
+<ul>
+<li><b>Attack</b> — as <code>author1</code>, JMAP <code>Contact/set</code> create in the shared address book with <code>customFields.richNote = &lt;img alt=&#x22;&gt;&#x22; onerror=&#x22;alert(1)&#x22; src=x&gt;</code> → <b>created (id 3)</b>; the database row holds the payload verbatim, and an admin <code>Contact/get</code> returns it verbatim.</li>
+<li><b>Negative control</b> — the same call with the naive payload <code>&lt;img src=x onerror=&#x22;alert(1)&#x22;&gt;</code> → <b>notCreated</b>, with the vendor&#x27;s validation error on <code>customFields.richNote</code>. The gate works for the naive payload — proving the bypass is the quoted-<code>&gt;</code> parser differential, not a disabled check.</li>
+<li><b>Positive control</b> — a benign value, <code>&lt;p&gt;Hello &lt;b&gt;world&lt;/b&gt;&lt;/p&gt;</code>, stored normally (id 4); <code>author1</code>&#x27;s ordinary contact create/read flows work.</li>
+<li><b>Standalone battery</b> — at the pin, <code>detectXSS()</code> detects the naive payload and passes the quoted-<code>&gt;</code> variants (single-quote and handler-last included), while the DOM-based sanitizers showed no executable survivor across a 34-payload battery.</li>
+</ul>
+<p>The same audit re-checked all six in-window CVE families at the pin — TemplateParser eval RCE (CVE-2026-63011), the sanitizeHtml stored XSS (CVE-2026-125389), download.php authz (CVE-2026-125388), the advancedQueryData SQLi (CVE-2026-27832), TNEF zip injection (CVE-2026-27947) and WOPI SSRF (CVE-2026-25511) — and found them all fixed or generalised. The custom-field gate was the one surface the CVE-2026-125389 fix had not covered. The duplicate sweep also confirmed no published advisory covers custom fields or <code>detectXSS()</code> as a standalone gate: related, an incomplete-fix sibling — not a duplicate.</p>
+<h2>Impact — stated honestly</h2>
+<p>A low-privileged authenticated user can store a script payload in an HTML custom field of a shared entity (for example a Contact in a shared address book); it executes in the browser of any user — typically an administrator — who opens the entity&#x27;s detail view, in that user&#x27;s session, with no click required beyond opening the record. That is session hijacking, action forgery and data theft against the most privileged users of the instance, delivered by a colleague&#x27;s contact card. Moderate 5.4 (CVSS 3.1 <code>AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N</code>) — it needs a low-privileged account and a victim opening the record, and the vendor&#x27;s own triage agreed with that framing. What it is <i>not</i>: unauthenticated, or a write beyond the victim&#x27;s session.</p>
+<h2>Disclosure timeline</h2>
+<table>
+<tr><th>Step</th><th>Detail</th></tr>
+<tr><td>24 Nov 2026 ~06:52 IST</td><td>Finding verified end-to-end on Group-Office 26.0.62 (latest stable); duplicate sweep across the six in-window CVE families complete</td></tr>
+<tr><td>24 Nov 2026 ~06:55 IST</td><td>Filed via GitHub private vulnerability reporting — GHSA-84jx-57pp-6f5f, proposed Moderate 5.4, CWE-79, evidence attached; reporter credit accepted</td></tr>
+<tr><td>24 Nov 2026 ~15:08 IST</td><td>Maintainer Merijn Schering accepted the report: &#x22;Accepted&#x22; + &#x22;Thanks, I&#x27;ve made a fix for it.&#x22;</td></tr>
+<tr><td>26 Nov – 3 Dec 2026</td><td>Release train continued after the report — v26.0.63 (26 Nov), v26.0.65 (1 Dec), v26.0.66 (3 Dec, latest at writing). Operators should run the latest release.</td></tr>
+<tr><td>5 Dec 2026</td><td>Advisory is public on GitHub; no CVE assigned yet at the time of writing</td></tr>
+</table>
+<h2>Remediation</h2>
+<ul>
+<li>Run HTML custom-field values through the same DOM-based <code>StringUtil::removeActiveContent()</code> on save — or reject when <code>removeActiveContent($value) !== $value</code> — instead of relying on the regex detector. That is the fix the vendor already applied to the sibling surfaces; the custom-field gate just needed the same treatment.</li>
+<li>Longer term, retire <code>detectXSS()</code> as a security gate anywhere it is the only defence. A regex can approximate a blacklist; it cannot parse HTML, and every parser differential — quoted <code>&gt;</code>, entity encoding, nested quotes — is a bypass waiting for a payload.</li>
+<li>Operators: until the fix is confirmed in your release, treat HTML custom fields as an untrusted-content surface — restrict who can create them, and review values stored in shared entities.</li>
+</ul>
+<h2>Lessons</h2>
+<p>Three things I carry from this one. First, <b>a fix has a blast radius, and the blast radius is the finding</b>: when a vendor rewrites two of three defences, audit the third — the surface the fix didn&#x27;t touch is exactly where the old bug still lives. Second, <b>one gate is no gate</b>: validation that only rejects is weaker than sanitization that transforms; a value stored verbatim and rendered raw needs a parser, not a pattern. Third, <b>negative controls are the report</b>: the naive payload being rejected is what proves the bypass is a parser differential and not a broken or disabled check — without that control, the finding reads as &#x22;XSS in a field&#x22;; with it, it reads as the precise hole it is.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: <a href="https://github.com/Intermesh/groupoffice/security/advisories/GHSA-84jx-57pp-6f5f">GHSA-84jx-57pp-6f5f</a> (public advisory, Intermesh/groupoffice, filed 24 Nov 2026); dynamic verification on Group-Office 26.0.62 (commit b85a79a4cff278e3b6d2ea039509888a60491985), evidence batteries evidence/battery-cf-xss.txt and evidence/battery-sanitize.txt; sibling advisory CVE-2026-125389 / GHSA-52gw-p4j3-v53c cited from the duplicate sweep. No CVE had been assigned to this advisory at the time of writing (5 Dec 2026).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
