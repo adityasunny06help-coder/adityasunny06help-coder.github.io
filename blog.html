@@ -237,11 +237,6 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/teamcity-cve-2026-136858">TeamCity: The Build Agent That Wasn&#x27;t — a 9.1 Auth Bypass Exploited Within a Day</a></h3>
 <p>CVE-2026-136858 is an authentication bypass in JetBrains TeamCity On-Premises agent registration (CWE-639, CVSS 9.1): an unauthenticated attacker who can reach the server can claim an existing build agent&#x27;s identity with the wrong token, displace it, and intercept its builds and secrets. All on-premises versions are affected; fixed in 2026.1.7, 2026.2.3 and 2026.3. watchTowr saw exploitation attempts one day after disclosure.</p>
 <a href="/writeups/teamcity-cve-2026-136858">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/groupoffice-stored-xss-detectxss-bypass"><img src="/img/groupoffice.jpg" alt="An office collaboration dashboard with a contact record detail panel, a glowing HTML form field, and a script tag slipping through a cracked regex filter gate" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Group-Office · GHSA-84jx-57pp-6f5f</p>
-<h3><a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Group-Office: The Regex Gate That Couldn&#x27;t See Past a Quoted &gt;</a></h3>
-<p>Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted &gt; hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.</p>
-<a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Read the full writeup →</a></div></article>
 <article class="post"><a href="/writeups/h1-shopify-theme-access-scope"><img src="/img/h1-shopify-theme-access.jpg" alt="A glowing key card with too many permission rings opening extra doors" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-05 · Shopify · Improper Access Control</p>
 <h3><a href="/writeups/h1-shopify-theme-access-scope">Shopify Theme Access: The Theme-Only Key That Could Also Read Staff PII</a></h3>
@@ -267,6 +262,41 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/h1-mariadb-grant-option-enumeration">MariaDB: The Account That Could List Every Database — and Read None of Them</a></h3>
 <p>Beginner breakdown of HackerOne report #3908287 (MariaDB, disclosed 4 Dec 2026): an account holding only GRANT OPTION could enumerate all database names via SHOW DATABASES and information_schema.SCHEMATA — an incomplete fix of MDEV-37951. Low severity, information disclosure.</p>
 <a href="/writeups/h1-mariadb-grant-option-enumeration">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/groupoffice-stored-xss-detectxss-bypass"><img src="/img/groupoffice.jpg" alt="An office collaboration dashboard with a contact record detail panel, a glowing HTML form field, and a script tag slipping through a cracked regex filter gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Group-Office · GHSA-84jx-57pp-6f5f</p>
+<h3><a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Group-Office: The Regex Gate That Couldn&#x27;t See Past a Quoted &gt;</a></h3>
+<p>Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted &gt; hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.</p>
+<a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/pingidm-cve-2026-80325"><img src="/img/pingidm-cve-2026-80325.jpg" alt="A dark identity vault with glowing ID cards slipping through a cracked permission gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-80325 + CVE-2026-80326</p>
+<h3><a href="/writeups/pingidm-cve-2026-80325">CVE-2026-80325 &amp; CVE-2026-80326: PingIDM&#x27;s 9.3 Flaws That Turn Any Login Into Server Control</a></h3>
+<p>CVE-2026-80325 and CVE-2026-80326 are 9.3-rated flaws in PingIDM (CVSS 4.0; NVD scores 9.9 and 8.8 on CVSS 3.1) that let a low-privilege logged-in user run scripts on the identity server and bypass field-level access controls. Added to CISA KEV on 4 Dec 2026, due 7 Dec. Affected: PingIDM 7.0–8.1.1; fixed in 8.1.2 / 8.0.3 / 7.5.4 — but upgrading alone is not enough, a config change is required.</p>
+<a href="/writeups/pingidm-cve-2026-80325">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/vbulletin-cve-2026-137330"><img src="/img/vbulletin-cve-2026-137330.jpg" alt="An old internet forum at night with a glowing message bubble cracking open" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-137330</p>
+<h3><a href="/writeups/vbulletin-cve-2026-137330">CVE-2026-137330 vBulletin2Shell: One Guest Post That Runs Any Command on Your Forum</a></h3>
+<p>CVE-2026-137330 (&#x27;vBulletin2Shell&#x27;) is an unauthenticated PHP object injection RCE in vBulletin (CVSS 3.1 9.8 / CVSS 4.0 9.3): one POST to the content editor preview runs OS commands as the web-server user. Fixed in 6.2.2 / 6.2.3 / 6.2.4 Patch Level 1 (19 Nov 2026); public PoC 1 Dec; exploit attempts within 26 hours.</p>
+<a href="/writeups/vbulletin-cve-2026-137330">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/codesys-cve-2026-127148"><img src="/img/codesys-cve-2026-127148.jpg" alt="An industrial factory floor at night with a PLC control panel glowing green" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-127148</p>
+<h3><a href="/writeups/codesys-cve-2026-127148">CVE-2026-127148 PLC2SHELL: No Login, No Password — Code Execution on 10 Million Controllers</a></h3>
+<p>CVE-2026-127148 (&#x27;PLC2SHELL&#x27;) is an unauthenticated RCE in the CODESYS Control runtime (CVSS 3.1 9.8, CWE-787 out-of-bounds write): one crafted online-protocol packet runs code on the controller. Fixed in 3.5.22.50 (30 Nov 2026); Linux runtimes wait for 4.24.0.0 (planned Dec 2026). Found by Felix Eberstaller, Limes Security.</p>
+<a href="/writeups/codesys-cve-2026-127148">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/linux-netfilter-cve-2026-139281"><img src="/img/linux-netfilter-cve-2026-139281.jpg" alt="A tall firewall wall of glowing network packets with fragmented data slipping through a gap" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-139281</p>
+<h3><a href="/writeups/linux-netfilter-cve-2026-139281">CVE-2026-139281: The Nearly 21-Year-Old Linux Kernel Bug That Lets IPv6 Traffic Slip Past Firewalls</a></h3>
+<p>CVE-2026-139281 is a Linux kernel Netfilter flaw (CVSS 3.1 9.1 Critical per kernel.org/Red Hat; Canonical scores 6.9 on CVSS 4.0): a one-byte offset variable wraps past 255, so fragmented IPv6 packets get misclassified and firewall rules bypassed. The bug shipped in Linux 2.6.15 (Jan 2006). Fixed kernels: 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6, 7.4-rc1.</p>
+<a href="/writeups/linux-netfilter-cve-2026-139281">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/mitel-micollab-misa-2026-0015"><img src="/img/mitel-micollab-misa-2026-0015.jpg" alt="A corporate phone system at night with one handset off the hook and a glowing wire" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · MISA-2026-0015</p>
+<h3><a href="/writeups/mitel-micollab-misa-2026-0015">Mitel MiCollab MISA-2026-0015: Actively Exploited, No Patch, No CVE — What to Do Tonight</a></h3>
+<p>Mitel advisory MISA-2026-0015 (2 Dec 2026) says new MiCollab and MiVoice Business SVI vulnerabilities are being actively exploited — with no patch and no CVE IDs yet. Even MiCollab 10.3.0.18, the build carrying the November patch, is affected. Mitigation is hardening only (KB000129466). This post separates the December flaws from the November campaign (MISA-2026-0012, five CVEs, KEV 25 Nov).</p>
+<a href="/writeups/mitel-micollab-misa-2026-0015">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/veeam-spc-cve-2026-58072"><img src="/img/veeam-spc-cve-2026-58072.jpg" alt="A backup data center at night with a vault door open and a forged key card floating" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-58073 + CVE-2026-58072</p>
+<h3><a href="/writeups/veeam-spc-cve-2026-58072">CVE-2026-58073 &amp; CVE-2026-58072: Veeam&#x27;s Backup Console Hands Attackers the Keys — and the Patch Doesn&#x27;t Take Them Back</a></h3>
+<p>CVE-2026-58073 (9.5) and CVE-2026-58072 (9.0) in Veeam Service Provider Console let an unauthenticated attacker impersonate a backup agent, steal its certificate, and write files on the management server — RCE. Fixed in 9.3.0.35057 (4 Aug 2026); Canada&#x27;s Cyber Centre confirmed in-the-wild exploitation on 2 Dec 2026. The upgrade does not revoke pre-patch certificates.</p>
+<a href="/writeups/veeam-spc-cve-2026-58072">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
