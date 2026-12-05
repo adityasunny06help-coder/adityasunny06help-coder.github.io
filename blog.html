@@ -232,16 +232,41 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/azure-apim-cve-2026-139934">Azure API Management: The 9.8 Flaw That Emptied the Credential Vault Before the Fix Landed</a></h3>
 <p>CVE-2026-139934 is an incorrect-authorization flaw (CWE-863, CVSS 9.8) in Azure API Management Classic tiers: an unauthenticated attacker could run admin operations — including secrets management — against an affected instance. Microsoft found it on 18 Nov and closed the hole on 19 Nov, but the fix does not invalidate anything already taken. CISA added it to KEV on 4 Dec, due 7 Dec. If you run a Classic tier, rotation is the whole job.</p>
 <a href="/writeups/azure-apim-cve-2026-139934">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/groupoffice-stored-xss-detectxss-bypass"><img src="/img/groupoffice.jpg" alt="Group-Office stored XSS writeup" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Group-Office · GHSA-84jx-57pp-6f5f</p>
-<h3><a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Group-Office: The Regex Gate That Couldn&#x27;t See Past a Quoted &gt;</a></h3>
-<p>Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted &gt; hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.</p>
-<a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Read the full writeup →</a></div></article>
 <article class="post"><a href="/writeups/teamcity-cve-2026-136858"><img src="/img/teamcity-cve-2026-136858.jpg" alt="A dark CI/CD control room where an impostor worker with a glowing lime badge takes the place of a real build agent on a pipeline of artifacts and secret keys" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-136858</p>
 <h3><a href="/writeups/teamcity-cve-2026-136858">TeamCity: The Build Agent That Wasn&#x27;t — a 9.1 Auth Bypass Exploited Within a Day</a></h3>
 <p>CVE-2026-136858 is an authentication bypass in JetBrains TeamCity On-Premises agent registration (CWE-639, CVSS 9.1): an unauthenticated attacker who can reach the server can claim an existing build agent&#x27;s identity with the wrong token, displace it, and intercept its builds and secrets. All on-premises versions are affected; fixed in 2026.1.7, 2026.2.3 and 2026.3. watchTowr saw exploitation attempts one day after disclosure.</p>
 <a href="/writeups/teamcity-cve-2026-136858">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/groupoffice-stored-xss-detectxss-bypass"><img src="/img/groupoffice.jpg" alt="An office collaboration dashboard with a contact record detail panel, a glowing HTML form field, and a script tag slipping through a cracked regex filter gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Group-Office · GHSA-84jx-57pp-6f5f</p>
+<h3><a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Group-Office: The Regex Gate That Couldn&#x27;t See Past a Quoted &gt;</a></h3>
+<p>Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted &gt; hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.</p>
+<a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-shopify-theme-access-scope"><img src="/img/h1-shopify-theme-access.jpg" alt="A glowing key card with too many permission rings opening extra doors" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Shopify · Improper Access Control</p>
+<h3><a href="/writeups/h1-shopify-theme-access-scope">Shopify Theme Access: The Theme-Only Key That Could Also Read Staff PII</a></h3>
+<p>Beginner breakdown of HackerOne report #3576972 (Shopify, disclosed 4 Dec 2026): a Theme Access password documented as theme-only also carried read_users, exposing staff names, emails and phone numbers via the Admin API GraphQL.</p>
+<a href="/writeups/h1-shopify-theme-access-scope">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-solidus-address-password-takeover"><img src="/img/h1-solidus-admin-password.jpg" alt="An admin address form with a hidden glowing extra field sliding in" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Solidus · Incorrect Authorization</p>
+<h3><a href="/writeups/h1-solidus-address-password-takeover">Solidus: The Address Form That Could Reset an Admin&#x27;s Password</a></h3>
+<p>Beginner breakdown of HackerOne report #4180053 by fiskekutteren (Solidus, disclosed 4 Dec 2026): solidus_admin&#x27;s address-save action accepted password fields without the update_password permission check, letting user managers set an administrator&#x27;s password. Medium 6.6.</p>
+<a href="/writeups/h1-solidus-address-password-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-solidus-variant-price-swap"><img src="/img/h1-solidus-variant-price.jpg" alt="A shopping cart swapping a small cheap box for a large expensive one at the same price tag" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Solidus · Business Logic / Price Tampering</p>
+<h3><a href="/writeups/h1-solidus-variant-price-swap">Solidus: Buy the Expensive Variant at the Cheap Price — the Fix That Only Patched One Door</a></h3>
+<p>Beginner breakdown of HackerOne report #4179257 (Solidus, disclosed 4 Dec 2026): the API fix for variant price-swapping left the default storefront cart open, so a guest could swap a cheap cart item for an expensive variant and check out at the cheap price. Medium.</p>
+<a href="/writeups/h1-solidus-variant-price-swap">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-ssrf-ipv6-private-address-bypass"><img src="/img/h1-ssrf-ipv6-bypass.jpg" alt="A request arrow bending around a shield through a disguised side tunnel" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · HackerOne · SSRF (protection bypass)</p>
+<h3><a href="/writeups/h1-ssrf-ipv6-private-address-bypass">HackerOne&#x27;s Own SSRF Filter, Bypassed by an Old IPv6 Notation</a></h3>
+<p>Beginner breakdown of HackerOne report #4133874 by aidenh1 (disclosed 1 Dec 2026, $200): the private_address_check gem&#x27;s deny-list missed IPv4-compatible IPv6 addresses (::A.B.C.D), so a private target could be written in a form the SSRF check did not recognise. CVE-2026-72916.</p>
+<a href="/writeups/h1-ssrf-ipv6-private-address-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-mariadb-grant-option-enumeration"><img src="/img/h1-mariadb-show-databases.jpg" alt="Rows of database vault doors whose names are visible to a very small key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · MariaDB · Information Disclosure</p>
+<h3><a href="/writeups/h1-mariadb-grant-option-enumeration">MariaDB: The Account That Could List Every Database — and Read None of Them</a></h3>
+<p>Beginner breakdown of HackerOne report #3908287 (MariaDB, disclosed 4 Dec 2026): an account holding only GRANT OPTION could enumerate all database names via SHOW DATABASES and information_schema.SCHEMATA — an incomplete fix of MDEV-37951. Low severity, information disclosure.</p>
+<a href="/writeups/h1-mariadb-grant-option-enumeration">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
