@@ -36,4 +36,6 @@
 <url><loc>https://adityasunny06.cv/writeups/wp-rocket-rce</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/bolt-cms-blind-sqli-traversal</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/espocrm-stream-attachment-acl-bypass</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/azure-apim-cve-2026-139934</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
