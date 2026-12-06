@@ -337,6 +337,31 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/kitchenowl-household-recipe-search-idor">KitchenOwl: The Search Bar That Served Every Household&#x27;s Private Recipes</a></h3>
 <p>KitchenOwl v0.8.1: a discarded SQLAlchemy filter() result meant the household recipe search returned every household&#x27;s PRIVATE recipes in full — description, ingredients, tags. Issue #1216, Moderate 4.3, verified end-to-end over HTTP, fixed in PR #1224.</p>
 <a href="/writeups/kitchenowl-household-recipe-search-idor">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-e2ee-metadata-idor"><img src="/img/h1-nextcloud-e2ee-idor.jpg" alt="Nested folder frames with one glowing lime frame slipping out of the stack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Nextcloud · IDOR</p>
+<h3><a href="/writeups/h1-nextcloud-e2ee-metadata-idor">IDOR in Nextcloud: One Share Link Read Any E2EE Folder&#x27;s Metadata</a></h3>
+<p>IDOR in Nextcloud&#x27;s end-to-end encryption app: the v1 metadata read accepted a share token for any file ID the owner owns, skipping the v2 share-binding and password checks. Report #4084889 by jakubk, disclosed 6 Dec 2026, Low severity.</p>
+<a href="/writeups/h1-nextcloud-e2ee-metadata-idor">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-gatherpress-meeting-url"><img src="/img/h1-wordpress-gatherpress.jpg" alt="A grid of event dots with one glowing lime node connected by a line escaping the grid" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · WordPress · Improper Access Control</p>
+<h3><a href="/writeups/h1-wordpress-gatherpress-meeting-url">Improper Access Control in WordPress GatherPress: Private Meeting Links in the Public REST API</a></h3>
+<p>Improper access control in WordPress GatherPress 0.35.3: the raw meta key gatherpress_online_event_link was registered show_in_rest, so an unauthenticated REST request returned the private meeting URL. Report #4032763 by 0xbs0d27, High 7.8, disclosed 5 Dec 2026.</p>
+<a href="/writeups/h1-wordpress-gatherpress-meeting-url">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-curl-hsts-use-after-free"><img src="/img/h1-curl-hsts-uaf.jpg" alt="Stacked memory blocks with one lime-outlined block sliding out of alignment" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · curl · Use After Free</p>
+<h3><a href="/writeups/h1-curl-hsts-use-after-free">Use After Free in curl: A Re-entrant HSTS Callback Crashes the Cache Save</a></h3>
+<p>Use after free in curl 8.18.0: an HSTS write callback that re-enters libcurl on a second handle sharing the same HSTS cache corrupts the cache save. Report #4265852 by imattas, Low severity, disclosed 5 Dec 2026.</p>
+<a href="/writeups/h1-curl-hsts-use-after-free">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-phpbb-csrf-held-messages"><img src="/img/h1-phpbb-csrf.jpg" alt="A stack of message cards with a glowing lime arrow crossing the frame" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · phpBB · CSRF</p>
+<h3><a href="/writeups/h1-phpbb-csrf-held-messages">CSRF in phpBB: One GET Request Released Every Held Private Message</a></h3>
+<p>CSRF in phpBB: the private-message view accepted release=1 over a plain GET with no form token, so a crafted link could force a victim&#x27;s held messages out of hold. Report #3894647 by dogeshark, Medium, disclosed 4 Dec 2026.</p>
+<a href="/writeups/h1-phpbb-csrf-held-messages">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nodejs-json-parse-wrong-keys"><img src="/img/h1-nodejs-json-parse.jpg" alt="A grid of key blocks with one glowing lime block sitting in the wrong slot" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Node.js · MAID · CWE-471</p>
+<h3><a href="/writeups/h1-nodejs-json-parse-wrong-keys">Node.js JSON.parse Bug: One Request&#x27;s Parse Corrupts the Next Request&#x27;s Keys</a></h3>
+<p>JSON.parse in Node.js 24+ silently returns wrong object keys: a V8 fast-path bug mixes raw and decoded key lengths, and one request&#x27;s parse corrupts later parses in the same isolate. Report #3799145 by 3zrv, Medium, disclosed 3 Dec 2026.</p>
+<a href="/writeups/h1-nodejs-json-parse-wrong-keys">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
