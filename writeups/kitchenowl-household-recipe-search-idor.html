@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>KitchenOwl: The Search Bar That Served Every Household&#x27;s Private Recipes — Aditya Sunny</title>
+<meta name="description" content="KitchenOwl v0.8.1: a discarded SQLAlchemy filter() result meant the household recipe search returned every household&#x27;s PRIVATE recipes in full — description, ingredients, tags. Issue #1216, Moderate 4.3, verified end-to-end over HTTP, fixed in PR #1224.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor">
+<meta property="og:type" content="article"><meta property="og:title" content="KitchenOwl: The Search Bar That Served Every Household&#x27;s Private Recipes">
+<meta property="og:description" content="KitchenOwl v0.8.1: a discarded SQLAlchemy filter() result meant the household recipe search returned every household&#x27;s PRIVATE recipes in full — description, ingredients, tags. Issue #1216, Moderate 4.3, verified end-to-end over HTTP, fixed in PR #1224.">
+<meta property="og:image" content="https://adityasunny06.cv/img/kitchenowl.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "KitchenOwl: The Search Bar That Served Every Household's Private Recipes", "description": "KitchenOwl v0.8.1: a discarded SQLAlchemy filter() result meant the household recipe search returned every household's PRIVATE recipes in full \u2014 description, ingredients, tags. Issue #1216, Moderate 4.3, verified end-to-end over HTTP, fixed in PR #1224.", "image": "https://adityasunny06.cv/img/kitchenowl.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the KitchenOwl bug?", "acceptedAnswer": {"@type": "Answer", "text": "In KitchenOwl v0.8.1, the household recipe search endpoint returned name-matching recipes from every household on the server \u2014 including PRIVATE recipes, in full \u2014 because Recipe.search_name() discarded the result of its SQLAlchemy household filter. The direct recipe endpoint correctly returned 403 for the same recipes."}}, {"@type": "Question", "name": "How severe was it?", "acceptedAnswer": {"@type": "Answer", "text": "Moderate 4.3 (CVSS 3.1 AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N). Any authenticated user of an instance could read any other household's private recipes by searching for part of a name; no admin rights or special tooling were needed."}}, {"@type": "Question", "name": "Was it fixed, and is there a CVE?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, fixed: maintainer TomBursch merged PR #1224, 'Fix: recipe search access control', on 13 November 2026, closing issue #1216. No CVE had been assigned at the time of writing (6 Dec 2026)."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">GitHub · IDOR · Issue #1216</p>
+<h1>One missing <em>=</em>, every household's private recipes</h1>
+<div class="meta"><span class="pill">Project: KitchenOwl</span><span class="pill">Class: IDOR / Broken Access Control</span><span class="pill">Status: Fixed · PR #1224</span><span class="pill">CVSS 4.3 Moderate</span></div>
+<img class="hero" src="/img/kitchenowl.jpg" alt="A dark recipe app screen with a search bar and a private recipe card glowing red as it crosses into another household&#x27;s kitchen" loading="eager">
+<p class="cap">Direct access said 403. The search endpoint said: here is everything.</p>
+<div class="tldr"><b>TL;DR —</b> KitchenOwl is a self-hosted recipe manager where households keep their recipes — including <b>private</b> ones. In <b>v0.8.1</b>, <code>GET /api/household/{household_id}/recipe/search?query=…</code> was supposed to search only the household in the URL. Instead it returned name-matching recipes from <b>every household on the server, at every visibility — including PRIVATE recipes, serialized in full</b> (name, description, ingredients with amounts, tags, photo). The cause was a single discarded return value: <code>Recipe.search_name()</code> called <code>query.filter(...)</code> without assigning the result, and SQLAlchemy queries are immutable — so the household filter simply never applied. Filed as <b>GitHub issue #1216</b> (Moderate <b>4.3</b>, CWE-862/639/200), verified end-to-end over HTTP with two real accounts and two households, and fixed by the maintainer in <b>PR #1224</b> on 13 November 2026. No CVE had been assigned at the time of writing.</div>
+<h2>Background</h2>
+<p>KitchenOwl is an open-source, self-hosted recipe and household manager: families and flatmates run their own instance, create a household, and store recipes, shopping lists and meal plans in it. The unit of privacy is the <b>household</b>. A recipe can be <b>private</b> — visible only inside its own household — or public. That boundary is the product's core promise: your family's recipes are yours, and another household on the same server cannot see them. Every endpoint that serves a recipe is supposed to enforce it, and the direct one does: <code>GET /api/recipe/{id}</code> for another household's private recipe returns <b>403</b>. The search endpoint did not.</p>
+<p>That asymmetry is what makes this finding worth a writeup. It is the same shape as the classic IDOR (for the textbook version, see <a href="/writeups/pine-labs-idor">the payments-platform IDOR</a>), but the mechanism is not a missing check — it is a check that was <i>written and then thrown away</i> by the language's own semantics. The code looks correct on a skim. It is not.</p>
+<h2>The vulnerability</h2>
+<p><code>Recipe.search_name()</code> in <code>backend/app/models/recipe.py</code> (v0.8.1, lines 266–281) was meant to scope the search two ways:</p>
+<pre>if household_id is not None:
+    query.filter(
+        cls.household_id == household_id,
+    )
+else:
+    query = query.filter(cls.visibility == RecipeVisibility.PUBLIC)</pre>
+<p>The bug is in the first branch. SQLAlchemy <code>Query</code> objects are <b>immutable</b>: <code>query.filter(...)</code> returns a <i>new</i> query and leaves the original untouched. The household branch calls <code>filter()</code> and <b>discards the result</b> — so it applies <i>no</i> filter at all: neither the household restriction nor a visibility restriction. All downstream matching clauses are then applied to the completely unscoped query. The <code>else</code> branch — the global search — assigns its filter correctly (<code>query = query.filter(...)</code>), which is why the global search endpoint stayed PUBLIC-only and the bug hid: the pattern was right in one branch and wrong in the other, in the same function.</p>
+<p>Two details made the leak total rather than partial. First, the caller — <code>searchRecipeInHouseholdByName</code> in <code>backend/app/controller/recipe/recipe_controller.py</code> — is correctly gated by <code>@authorize_household()</code> for the household in the path, so the endpoint <i>looks</i> properly authorized; the gate checks that you belong to <i>a</i> household, and the query then silently searches <i>all</i> of them. Second, matches are serialized with <code>obj_to_full_dict()</code> — the full recipe, not a summary — and the <code>only_ids=true</code> variant returns matching recipe IDs, so even partial name knowledge is enough to enumerate. For comparison, the sibling <code>Item.search_name()</code> applies its household filter correctly in every branch. The one-line fix is exactly what it looks like:</p>
+<pre>if household_id is not None:
+    query = query.filter(cls.household_id == household_id)</pre>
+<h2>How I verified it</h2>
+<p>I ran the finding against the real thing — the pinned <b>v0.8.1</b> release code, a real Flask app with SQLite, two non-admin users and two households. Victim V (household B) created a PRIVATE recipe <code>VICTIM-PRIVATE-RECIPE-9271</code> with description <code>SECRET-DESC-9271</code>. Attacker U belonged only to household A:</p>
+<ul>
+<li><b>Direct access, negative control</b> — <code>GET /api/recipe/&lt;private id&gt;</code> as U → <b>403</b>. The direct endpoint enforces the boundary; the finding is specific to search.</li>
+<li><b>Global search, negative control</b> — <code>GET /api/recipe/search?query=VICTIM-PRIVATE-RECIPE-9271</code> as U → recipe <b>absent</b>. The global branch's PUBLIC-only filter works, as the code reading predicted.</li>
+<li><b>Own household, positive control</b> — <code>GET /api/household/&lt;A&gt;/recipe/search?query=ATTACKER-OWN-RECIPE-9271</code> as U → U's own recipe returned. Legitimate use works; the endpoint is not broken in general, only unscoped.</li>
+<li><b>The attack</b> — <code>GET /api/household/&lt;A&gt;/recipe/search?query=VICTIM-PRIVATE-RECIPE-9271</code> as U → <b>200, V's PRIVATE recipe returned in full</b>, including <code>"description": "SECRET-DESC-9271"</code>, its items and tags.</li>
+<li><b>Enumeration</b> — <code>GET /api/household/&lt;A&gt;/recipe/search?query=VICTIM&amp;only_ids=true</code> as U → both of V's recipe IDs (private <i>and</i> public) returned. A substring is enough to list a household's recipes.</li>
+<li><b>Sanity control</b> — as V, the same household search returns V's private recipe, as intended.</li>
+</ul>
+<p>The differential is the report: the same recipe, the same server, 403 on the direct endpoint and a full 200 through search. The harness ran twice with identical results (7/7 checks passing in each run). Only my own two test accounts and my own test recipes were involved — no other household's real data was ever read.</p>
+<h2>Impact — stated honestly</h2>
+<p>Any authenticated user of a KitchenOwl instance could read the full content — name, description/instructions, ingredients and amounts, tags — of every other household's <b>private</b> recipes, defeating the household privacy boundary that the direct endpoints enforce. Only name knowledge is needed, and substring/fuzzy matching plus the ID-listing mode make discovery easy: searching common dish names surfaces other households' recipes. Recipes are the core private content households keep in KitchenOwl, and the same data correctly requires household membership everywhere else in the API. Moderate 4.3 (CVSS 3.1 <code>AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N</code>) — it needs a logged-in account on the instance, and it is read-only: no data is modified, and no unauthenticated access is involved. What it is <i>not</i>: a remote unauthenticated leak, or a write primitive.</p>
+<h2>Disclosure timeline</h2>
+<table>
+<tr><th>Step</th><th>Detail</th></tr>
+<tr><td>9 Nov 2026</td><td>Finding verified end-to-end on KitchenOwl v0.8.1 (latest stable); duplicate sweep complete — no published advisory covers this surface</td></tr>
+<tr><td>10 Nov 2026</td><td>Filed as <b>public GitHub issue #1216</b> — private vulnerability reporting was not enabled on the repo (the advisory form returned 404), so filing followed the project's own established practice: its previous CVEs (e.g. CVE-2026-101033, CVE-2026-111899) also came via public issues. Proposed Moderate 4.3, CWE-862/639/200, credit Aditay Kumar</td></tr>
+<tr><td>13 Nov 2026</td><td>Maintainer TomBursch merged <b>PR #1224, “Fix: recipe search access control”</b>; issue #1216 closed</td></tr>
+<tr><td>25 Nov 2026</td><td>Repo moved to TomBursch/kitchenowl (from the old ThomDietrich path); issue and fix confirmed at the new location</td></tr>
+<tr><td>6 Dec 2026</td><td>No CVE assigned to this issue at the time of writing; prior KitchenOwl CVEs arrived later via VulnCheck as CNA</td></tr>
+</table>
+<h2>Remediation</h2>
+<ul>
+<li><b>The fix (shipped):</b> assign the filtered query — <code>query = query.filter(cls.household_id == household_id)</code>. One character of difference (<code>=</code>), the whole boundary. Operators: run a release containing PR #1224.</li>
+<li><b>For developers:</b> treat ORM query builders as immutable by default — <code>filter()</code>, <code>order_by()</code> and friends return new queries in SQLAlchemy, and a bare call with no assignment is a silent no-op. Linters can flag expression statements whose value is discarded; a security review should treat every unassigned builder call in an authorization path as a suspect.</li>
+<li><b>For auditors:</b> when a codebase scopes queries by tenant in two branches, test <i>both</i> branches — the branch that looks like the other one is exactly where the copy error hides. And always test search/list endpoints separately from direct-object endpoints: the direct endpoint returning 403 proves nothing about the search endpoint.</li>
+</ul>
+<h2>Lessons</h2>
+<p>Three things I carry from this one. First, <b>the scariest bugs compile and pass review</b>: the filter call was present, the intent was obvious, the sibling function did it right — and the query still returned everything, because the language silently discards an unused return value. Read the code as the runtime reads it, not as the author meant it. Second, <b>test the boundary, not the feature</b>: the endpoint worked perfectly for its owner's own recipes, which is exactly why it shipped — the failure only appears when you search for someone else's data from your own household. The two-account differential (my recipe works, your private recipe also works) is the test. Third, <b>negative controls are the report</b>: the direct endpoint's 403 and the global search's PUBLIC-only behaviour are what prove the household search is the hole, and not a generally open API. Without them this reads as “search returns recipes”; with them it reads as a precise scoping failure with a one-line fix.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>IDOR / broken access control (CWE-862, CWE-639)</i> — the server checks <i>who you are</i> (you are logged in, you belong to a household) but forgets to check <i>whose data this is</i> on one particular endpoint. The search endpoint asked “does this user belong to the household in the URL?” and then searched all households anyway.</p>
+<p><b>How a hunter finds the signal:</b> in any multi-tenant app, do the same action twice — once for your own data, once for another tenant's data — and compare. Here the signal was the pair: direct recipe URL → 403, search for the same recipe → 200 with full content. Two accounts, two households, one search box. In bug bounty, the recipe version of this is any “search within my team/workspace/org” feature: the scoping filter is the thing to test, and the test is always “can I see the other tenant's private item through the list/search path when the direct path says no?”</p>
+<p><b>Where to practice legally:</b> PortSwigger Web Security Academy's access-control labs (IDOR/BOLA) teach exactly this two-account differential for free, and OWASP Juice Shop has broken-access-control challenges in the same shape. Practice on your own instances and lab apps — never on another household's real data.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: <a href="https://github.com/TomBursch/kitchenowl/issues/1216">GitHub issue #1216</a> (TomBursch/kitchenowl, filed 10 Nov 2026, reporter Aditay Kumar); <a href="https://github.com/TomBursch/kitchenowl/pull/1224">PR #1224 “Fix: recipe search access control”</a> (merged 13 Nov 2026); dynamic verification on KitchenOwl v0.8.1, evidence harness cve-all-repos/kitchenowl/poc/test_k1_differential.py (7/7 checks, two runs). No CVE had been assigned to this issue at the time of writing (6 Dec 2026); CVE-2026-101033 and CVE-2026-111899 are different KitchenOwl issues, cited only as the project's public-issue disclosure precedent. (For another household/sharing-boundary finding in the same campaign, see <a href="/writeups/tandoor-advisories">the Tandoor advisories</a>.)</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
