@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Improper Access Control in WordPress GatherPress: Private Meeting Links in the Public REST API — Aditya Sunny</title>
+<meta name="description" content="Improper access control in WordPress GatherPress 0.35.3: the raw meta key gatherpress_online_event_link was registered show_in_rest, so an unauthenticated REST request returned the private meeting URL. Report #4032763 by 0xbs0d27, High 7.8, disclosed 5 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-wordpress-gatherpress-meeting-url">
+<meta property="og:type" content="article"><meta property="og:title" content="Improper Access Control in WordPress GatherPress: Private Meeting Links in the Public REST API">
+<meta property="og:description" content="Improper access control in WordPress GatherPress 0.35.3: the raw meta key gatherpress_online_event_link was registered show_in_rest, so an unauthenticated REST request returned the private meeting URL. Report #4032763 by 0xbs0d27, High 7.8, disclosed 5 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-wordpress-gatherpress.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Improper Access Control in WordPress GatherPress: Private Meeting Links in the Public REST API", "description": "Improper access control in WordPress GatherPress 0.35.3: the raw meta key gatherpress_online_event_link was registered show_in_rest, so an unauthenticated REST request returned the private meeting URL. Report #4032763 by 0xbs0d27, High 7.8, disclosed 5 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-wordpress-gatherpress.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-wordpress-gatherpress-meeting-url"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the GatherPress bug?", "acceptedAnswer": {"@type": "Answer", "text": "GatherPress shows an event's online meeting URL only to users who RSVP'd as attending. That check was applied to the gated REST field meta.online_event_link \u2014 but the underlying raw post-meta key gatherpress_online_event_link was separately registered with show_in_rest set to true, so WordPress included it in the public post response for anyone who could read the post."}}, {"@type": "Question", "name": "Did it need a login?", "acceptedAnswer": {"@type": "Answer", "text": "No. An unauthenticated request to the public REST endpoint for a published event returned the full meeting URL. No login, password cookie, or RSVP was needed."}}, {"@type": "Question", "name": "Was a bounty paid?", "acceptedAnswer": {"@type": "Answer", "text": "No. WordPress staff assessed the real-world impact as negligible for bounty purposes and paid nothing, while still fixing the issue and resolving the report."}}, {"@type": "Question", "name": "How was it fixed?", "acceptedAnswer": {"@type": "Answer", "text": "WordPress staff fixed it in GatherPress pull request #2305 on 17 September 2026 and closed the report the same day. The reporter's suggested fixes included gating the raw meta through the same attending-only check or hiding it from REST entirely."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · WordPress · Improper Access Control</p>
+<h1>The gate said no. <em>The raw meta said yes.</em></h1>
+<div class="meta"><span class="pill">Program: WordPress</span><span class="pill">Class: Improper Access Control</span><span class="pill">Severity: High 7.8</span><span class="pill">HackerOne #4032763</span></div>
+<img class="hero" src="/img/h1-wordpress-gatherpress.jpg" alt="A grid of event dots with one glowing lime node connected by a line escaping the grid" loading="eager">
+<p class="cap">The gated field was empty. The raw field next to it held the whole secret.</p>
+<div class="tldr"><b>TL;DR —</b> GatherPress is the WordPress plugin that runs community events, and it shows an event's online meeting link only to people who RSVP'd as attending. That attending-only check was applied to the gated REST field — but the raw post-meta key holding the <i>same</i> URL was separately registered as visible in REST, so any unauthenticated request for a published event returned the full secret meeting link. Researcher <b>0xbs0d27</b> reported it as <b>HackerOne #4032763</b> (High, 7.8), disclosed <b>5 December 2026</b>. WordPress fixed it (GatherPress PR #2305) but paid no bounty, calling the real-world impact negligible — a useful lesson in how severity and bounty are different numbers.</div>
+<h2>What the bug was</h2>
+<p>Two fields, one secret. GatherPress stores an event's online meeting URL (a Zoom or Google Meet link) as post meta. The intended policy lives in <code>Event::maybe_get_online_event_link()</code>: only attendees get the link, and the REST layer applies it to the gated field <code>meta.online_event_link</code> when preparing responses. But the underlying raw meta key, <code>gatherpress_online_event_link</code>, was separately registered with <code>show_in_rest</code> set to true in the plugin's meta class. That one flag is the whole bug, because of a WordPress platform rule: a meta registration's <code>auth_callback</code> only controls <i>writes</i> — meta marked for REST exposure is included in the public post response for anyone who can read the post. So an unauthenticated <code>GET /wp-json/wp/v2/gatherpress_events/{id}</code> returned a response where the gated field was correctly empty and the raw field next to it held the full secret URL. No login, no password cookie, no RSVP. The report notes this is distinct from an earlier report (#4029867, the password-RSVP issue), and that it affected the GatherPress deployment as run by Meta — for example Groups and events.wordpress.org.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Read the gated field and the raw field side by side.</b> Same secret, two representations, only one of them gated. Whenever a value exists in two places, check both.</li>
+<li><b>Know the platform rule.</b> In WordPress, <code>show_in_rest</code> on meta exposes it on read; <code>auth_callback</code> gates writes. A developer who assumes the callback also gates reads has built exactly this bug.</li>
+<li><b>Test unauthenticated, with no cookies.</b> A private window, no login, one public REST request — then compare the two fields in the same response. The empty gated field next to the full raw field is the proof.</li>
+<li><b>Separate it from the known issue.</b> The researcher checked the earlier #4029867 report and showed this was a different path to a similar outcome — the kind of diligence that keeps a report from being closed as a duplicate.</li>
+</ol>
+<h2>Impact — and the bounty lesson</h2>
+<p>Unauthenticated attackers could obtain private online meeting URLs for published GatherPress events without RSVP'ing, bypassing the product's attending-only disclosure control — which could enable meeting hijacking or eavesdropping wherever a real meeting link was stored in this meta key. And yet the bounty was $0: WordPress staff assessed the real-world impact as negligible for bounty purposes. That is worth sitting with. The severity score (High, 7.8) describes the weakness in the abstract; the bounty describes what the program will pay, and the program's judgement about exploitability and real-world harm can make those two numbers disagree completely. A cleanly proven High can still pay nothing — and it is still worth reporting, fixing, and disclosing. The researcher asked for disclosure on 5 November 2026 to showcase the report in a security research portfolio, which is exactly the right use of a $0 High.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Gate the raw meta through the same attending-only check — for example a <code>show_in_rest</code> get callback that returns <code>maybe_get_online_event_link()</code> — or set <code>show_in_rest</code> to false for the raw key and keep only the gated field public.</li>
+<li>Alternatively, unset or overwrite the raw key for non-privileged readers when preparing the REST response, and add a regression test proving an unauthenticated GET does not include the raw meeting URL. (For a similar 'two representations of the same secret' pattern, see <a href="/writeups/h1-shopify-theme-access-scope">the Shopify theme-access report</a>.)</li>
+<li>The general rule: every representation of a secret needs the same gate. If a value is gated in one field, grep for the same value in every other field, meta key, feed and export — the ungated copy is the finding.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>improper access control</i> — the product had a rule ('only attendees see the meeting link') and enforced it in one place while the same information sat ungated in another. The bug is not a missing check; it is a check that did not cover every copy of the data.</p>
+<p><b>The signal to look for:</b> any secret that appears in more than one field, endpoint or format — a gated field and a raw field, a summary and a full export, a v1 and a v2 API. Test each representation separately, unauthenticated, and compare. In WordPress specifically, audit every <code>register_post_meta</code> call with <code>show_in_rest</code> set and ask what that meta holds.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy's access-control labs and OWASP Juice Shop teach the same 'same data, different gate' shape. Run your own WordPress + GatherPress lab and read the REST responses unauthenticated — never on someone else's live events site. (For another broken-access-control read, see <a href="/writeups/tandoor-advisories">the Tandoor advisories</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4032763, 'Unauthenticated exposure of GatherPress online meeting URL via registered REST post meta (gatherpress_online_event_link)' — reported by <a href="https://hackerone.com/0xbs0d27">0xbs0d27</a> to WordPress, reported 15 Sep 2026, disclosed 5 Dec 2026, High severity (7.8), weakness: Improper Access Control - Generic. No CVE; no bounty was awarded (program assessed real-world impact as negligible). Fixed in GatherPress PR #2305, report closed Resolved 17 Sep 2026. Original report: <a href="https://hackerone.com/reports/4032763">hackerone.com/reports/4032763</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

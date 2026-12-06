@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Use After Free in curl: A Re-entrant HSTS Callback Crashes the Cache Save — Aditya Sunny</title>
+<meta name="description" content="Use after free in curl 8.18.0: an HSTS write callback that re-enters libcurl on a second handle sharing the same HSTS cache corrupts the cache save. Report #4265852 by imattas, Low severity, disclosed 5 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-curl-hsts-use-after-free">
+<meta property="og:type" content="article"><meta property="og:title" content="Use After Free in curl: A Re-entrant HSTS Callback Crashes the Cache Save">
+<meta property="og:description" content="Use after free in curl 8.18.0: an HSTS write callback that re-enters libcurl on a second handle sharing the same HSTS cache corrupts the cache save. Report #4265852 by imattas, Low severity, disclosed 5 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-curl-hsts-uaf.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Use After Free in curl: A Re-entrant HSTS Callback Crashes the Cache Save", "description": "Use after free in curl 8.18.0: an HSTS write callback that re-enters libcurl on a second handle sharing the same HSTS cache corrupts the cache save. Report #4265852 by imattas, Low severity, disclosed 5 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-curl-hsts-uaf.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-curl-hsts-use-after-free"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the curl bug?", "acceptedAnswer": {"@type": "Answer", "text": "A heap use-after-free in libcurl 8.18.0: when an application's HSTS write callback makes further HTTPS requests on a second easy handle that shares the same HSTS cache, the cache can be freed while the first handle's save is still walking it, and cleanup then touches freed memory."}}, {"@type": "Question", "name": "What is the impact?", "acceptedAnswer": {"@type": "Answer", "text": "A conditional denial of service: an application using HSTS callbacks this way can be crashed. The report does not claim memory corruption beyond the crash, and the researcher confirmed the behaviour with AddressSanitizer output."}}, {"@type": "Question", "name": "Was a bounty paid?", "acceptedAnswer": {"@type": "Answer", "text": "No. curl pays no monetary rewards for vulnerabilities, and its policy routes low and medium severity issues to the public GitHub issue tracker instead of private handling on HackerOne. The report was closed as Informative."}}, {"@type": "Question", "name": "Who found it?", "acceptedAnswer": {"@type": "Answer", "text": "Researcher imattas, who notes in the thread that they are a high school student who rushed the report in before the bell \u2014 and then opened the fix pull request themselves (curl PR #24263)."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · curl · Use After Free</p>
+<h1>The callback that <em>freed the cache</em> mid-save</h1>
+<div class="meta"><span class="pill">Program: curl</span><span class="pill">Class: Use After Free</span><span class="pill">Severity: Low · Informative</span><span class="pill">HackerOne #4265852</span></div>
+<img class="hero" src="/img/h1-curl-hsts-uaf.jpg" alt="Stacked memory blocks with one lime-outlined block sliding out of alignment" loading="eager">
+<p class="cap">The cache was being saved. A callback walked back in and rearranged it underneath.</p>
+<div class="tldr"><b>TL;DR —</b> libcurl 8.18.0 has a heap use-after-free in its HSTS cache save: an application's HSTS write callback can re-enter libcurl on a second handle that shares the same HSTS cache, and the callback's requests change the cache while the first handle's save is still walking it — so cleanup touches freed memory. Researcher <b>imattas</b> reported it as <b>HackerOne #4265852</b> (Low severity), disclosed <b>5 December 2026</b>, closed as Informative. curl pays no bounties, and its policy sends low and medium issues to the public GitHub tracker — so the researcher opened the fix pull request themselves.</div>
+<h2>What the bug was</h2>
+<p>HSTS (HTTP Strict Transport Security) is the mechanism by which a site tells a client 'only ever contact me over HTTPS'. libcurl keeps an HSTS cache of such hosts, and applications can share one cache between handles and register a write callback that runs when the cache is saved. The bug is a re-entrancy hole: populate a shared HSTS cache with 10,000 entries, configure an HSTS write callback that performs two HTTPS requests on a second easy handle sharing the cache, and have each response add a new HSTS hostname — then cleaning up the first handle reports a heap-use-after-free in <code>Curl_node_elem()</code> from <code>Curl_hsts_save()</code>. The save walks the cache's nodes; the callback, running mid-walk, re-enters the library on a handle that shares the same cache and mutates it; the structure the save is walking is freed underneath it. Three ingredients, one classic recipe: a callback that can call back in, shared mutable state, and an iteration that assumes the structure will not change.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Treat callbacks as re-entry points.</b> Any callback that can call back into the library while the library is mid-operation is a suspect. The question is always: what shared state does the callback reach, and is something iterating over it right now?</li>
+<li><b>Share the state between handles.</b> A shared HSTS cache is what lets the second handle's requests reach the exact structure the first handle's save is walking. Without sharing, the re-entry is harmless.</li>
+<li><b>Confirm with AddressSanitizer.</b> The report's ASan output pinpoints the freed allocation and the use site — the difference between 'it crashed once' and a proven use-after-free.</li>
+<li><b>Follow the program's process.</b> curl's disclosure procedure asks for low and medium issues on the public GitHub tracker, with a pull request if possible. The researcher did both — report first, then PR #24263.</li>
+</ol>
+<h2>Impact — stated honestly</h2>
+<p>An application can be crashed through callback-driven re-entry into libcurl, a conditional denial of service. 'Conditional' matters: the crash needs an application that uses HSTS write callbacks and shares an HSTS cache between handles in this pattern — not every curl user. The report claims nothing beyond the crash: no memory corruption beyond the use-after-free, no information disclosure, no remote code execution. That restraint is part of why the report reads well — and a good model for how to report a Low without inflating it.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>The fix is the researcher's own pull request to curl (PR #24263) — applications should pick up a libcurl release containing it.</li>
+<li>Until then: avoid re-entering libcurl from HSTS callbacks on handles that share a cache, or give the callback's handle its own cache.</li>
+<li>The general rule for library authors: a callback must never be able to mutate a structure that the caller is iterating over. Either snapshot before invoking the callback, or forbid re-entry while the walk is in progress. And run AddressSanitizer builds in CI over callback-heavy paths — this class of bug is exactly what ASan exists to catch. (For another library-level flaw found through a disclosed HackerOne report, see <a href="/writeups/h1-ssrf-ipv6-private-address-bypass">the private_address_check SSRF bypass</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>use after free (UAF)</i> — the program frees a piece of memory and then keeps using it, like tearing down a bridge while a car is still crossing it. Here the 'car' is the cache save walking its list of entries, and the 'demolition crew' is a callback that frees the list mid-walk. The result is a crash — and in worse cases, an attacker-controlled read or write.</p>
+<p><b>The signal to look for:</b> a callback plus shared state plus iteration. Whenever you see a library call a user-supplied callback while it holds a data structure, ask: can the callback reach that same structure, and can it change or free it? If yes, you have a hypothesis worth testing under AddressSanitizer.</p>
+<p><b>Where to practice legally:</b> this is a memory-safety story — practise by writing a tiny C program where a callback frees a list mid-iteration and running it under AddressSanitizer to see the report for yourself. For the web side, PortSwigger Academy and HackTheBox teach the same 'shared state + re-entry' thinking in race-condition labs. (For another low-level memory bug writeup, see <a href="/writeups/linux-netfilter-cve-2026-139281">the Linux netfilter bug</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4265852, 'heap-use-after-free in HSTS cache save via reentrant HSTS write callback' — reported by <a href="https://hackerone.com/imattas">imattas</a> to curl, disclosed 5 Dec 2026, Low severity, weakness: Use After Free. Affected version curl 8.18.0. No monetary reward (curl policy); fix pull request curl PR #24263; report closed as Informative. Original report: <a href="https://hackerone.com/reports/4265852">hackerone.com/reports/4265852</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

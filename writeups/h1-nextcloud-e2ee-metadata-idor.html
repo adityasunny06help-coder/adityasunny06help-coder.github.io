@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>IDOR in Nextcloud: One Share Link Read Any E2EE Folder&#x27;s Metadata — Aditya Sunny</title>
+<meta name="description" content="IDOR in Nextcloud&#x27;s end-to-end encryption app: the v1 metadata read accepted a share token for any file ID the owner owns, skipping the v2 share-binding and password checks. Report #4084889 by jakubk, disclosed 6 Dec 2026, Low severity.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-nextcloud-e2ee-metadata-idor">
+<meta property="og:type" content="article"><meta property="og:title" content="IDOR in Nextcloud: One Share Link Read Any E2EE Folder&#x27;s Metadata">
+<meta property="og:description" content="IDOR in Nextcloud&#x27;s end-to-end encryption app: the v1 metadata read accepted a share token for any file ID the owner owns, skipping the v2 share-binding and password checks. Report #4084889 by jakubk, disclosed 6 Dec 2026, Low severity.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-nextcloud-e2ee-idor.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "IDOR in Nextcloud: One Share Link Read Any E2EE Folder's Metadata", "description": "IDOR in Nextcloud's end-to-end encryption app: the v1 metadata read accepted a share token for any file ID the owner owns, skipping the v2 share-binding and password checks. Report #4084889 by jakubk, disclosed 6 Dec 2026, Low severity.", "image": "https://adityasunny06.cv/img/h1-nextcloud-e2ee-idor.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-nextcloud-e2ee-metadata-idor"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the Nextcloud E2EE bug?", "acceptedAnswer": {"@type": "Answer", "text": "In Nextcloud's end_to_end_encryption app, the legacy v1 metadata read accepted a share token for any file ID the account owned, without checking that the file belonged to the share or that a password-protected share had been unlocked. The v2 endpoint enforced both checks. A holder of any public upload link could read the E2EE metadata of any folder the account owned."}}, {"@type": "Question", "name": "What could an attacker actually learn?", "acceptedAnswer": {"@type": "Answer", "text": "The stored metadata blob for each E2EE folder: the recipient list in cleartext (which accounts can open the folder), the file count with per-file IVs and authentication tags, and the ciphertext of filenames and the metadata key. Plaintext filenames and file contents stayed encrypted \u2014 which is why the report scores confidentiality as low rather than high."}}, {"@type": "Question", "name": "How was it fixed?", "acceptedAnswer": {"@type": "Answer", "text": "The fix is to delete the surviving private helper in the v1 metadata controller and route the read through the shared AccessManager checks, exactly as the v2 endpoint already does \u2014 the same change a 2026 commit made to the other five v1 endpoints and missed on this one."}}, {"@type": "Question", "name": "Was a CVE assigned?", "acceptedAnswer": {"@type": "Answer", "text": "No CVE was mentioned in the public report at the time of writing (6 Dec 2026)."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Nextcloud · IDOR</p>
+<h1>One share link, <em>every</em> E2EE folder's metadata</h1>
+<div class="meta"><span class="pill">Program: Nextcloud</span><span class="pill">Class: IDOR</span><span class="pill">Severity: Low</span><span class="pill">HackerOne #4084889</span></div>
+<img class="hero" src="/img/h1-nextcloud-e2ee-idor.jpg" alt="Nested folder frames with one glowing lime frame slipping out of the stack" loading="eager">
+<p class="cap">The v2 endpoint checked the share. The v1 endpoint checked the owner — and stopped there.</p>
+<div class="tldr"><b>TL;DR —</b> Nextcloud's end-to-end encryption app has two metadata readers: a new v2 endpoint and a legacy v1 endpoint for older clients. The v2 read binds a share token to the share it came from — it refuses a file ID outside the shared folder, and refuses a password-protected share whose password was never entered. The v1 read skipped both checks: holding <i>any</i> public upload link from an account let the caller read the end-to-end-encryption metadata of <i>any file ID that account owns</i>. Researcher <b>jakubk</b> reported it as <b>HackerOne #4084889</b> (Low severity), disclosed <b>6 December 2026</b>. What leaks is metadata, not file contents — but for an encryption feature, metadata is the thing that is supposed to stay hidden.</div>
+<h2>What the bug was</h2>
+<p>Nextcloud's <code>end_to_end_encryption</code> app (E2EE) lets a folder owner encrypt a folder end-to-end, so the server never sees plaintext. The folder's metadata — who may open it, how many files it holds, the encrypted names — is stored as a blob per folder, keyed by file ID. Two API generations serve it. The v2 metadata read routes through a shared guard, <code>AccessManager</code>, which does two load-bearing checks: the share password must have been entered, and the requested file ID must belong to the shared folder. The v1 read, kept for older clients, used a private helper in the same file instead — and that helper did neither check. It only verified that the share token carried create permission, then returned the share's owner. Every check after that asked 'does this file belong to the owner?' — which is true for every file the owner owns — instead of 'does this file belong to the share?'</p>
+<p>The whole attack is one GET request: the v1 metadata endpoint with a file ID of the caller's choosing in the path and the link token as a query parameter. The caller needs a logged-in account on the instance plus any public upload link (a file drop) from the target account. That is the designed recipient of such a link — no admin rights, no group rights, no share relationship with the folders being read.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Compare the two generations.</b> When a codebase has a v1 and a v2 of the same feature, read both and diff the checks. The v2 read used <code>AccessManager</code>; the v1 read used a local helper with the same name. Same name, different checks — that is the signal.</li>
+<li><b>Read the commit that was supposed to fix it.</b> Commit <code>a4ccd42</code> (27 August 2026, 'align v1 measures with existing measures on v2 endpoints') converted five of the six v1 endpoints to the shared guard and deleted this exact helper from the sibling locking controller. It left the helper in the metadata controller, serving exactly one caller: the read. The fix's own diff is the map of what was missed.</li>
+<li><b>Check the tests.</b> The commit added 87 lines of tests — but every call passed only the file ID, never the share token, so the share-token branch was never exercised. The tests covered exactly the path where the helper is harmless.</li>
+<li><b>Count the endpoints.</b> A census of all six v1 endpoints shows five converted and one left behind. When a hardening commit says 'all', verify the count — 'five of six' is a finding.</li>
+</ol>
+<h2>Impact — stated honestly</h2>
+<p>For each file ID the caller asks for, the stored v1 metadata blob: the recipient list in cleartext (the <code>sharing</code> section maps each authorised account's uid to its wrapped key, so the uids themselves are readable), the file count with a per-file envelope (IV and authentication tag), and the ciphertext of the filenames and the metadata key. What the attacker does <i>not</i> get: plaintext filenames or file contents — those stay encrypted, keys wrapped to the authorised accounts' public keys. The report scores this honestly as low confidentiality impact, and says so. Two things still matter: enumeration — the file ID is an integer in the path, so one link lets the caller walk IDs and learn which E2EE folders an account has, how big they are, and who can open them, with no lockout (the v1 read carries no brute-force protection, unlike every v2 endpoint) — and the password on a link stops meaning anything on this path, since a password-protected share can be read without the password. E2EE is the one feature whose premise is that the server reveals nothing about a folder to anyone outside its recipient set; the recipient set itself was being handed out.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Delete the surviving private helper and route the v1 read through the shared <code>AccessManager</code> checks, byte-for-byte what the v2 read already does — the report's suggested fix, and the same change the earlier commit made everywhere else.</li>
+<li>Test the branch you hardened: pass the share token in the tests, including a token for a different folder and a password-protected share whose password was never entered.</li>
+<li>When a commit claims to align an old endpoint with a new one, enumerate every endpoint the old version still serves and check each one — the one left behind is the finding. (For another 'one endpoint left behind' shape, see <a href="/writeups/kitchenowl-household-recipe-search-idor">the KitchenOwl household search IDOR</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>IDOR / broken access control</i> — the server checks <i>who you are</i> (logged in, holding a valid link token) but not <i>whose data this is</i> or <i>which share this token belongs to</i>. A token for folder A worked as a key for folders B, C and D, because the check verified the token was real and never asked what it was for. Compare with <a href="/writeups/pine-labs-idor">the payments-platform IDOR</a>, where an ID in the path was trusted the same way.</p>
+<p><b>The signal to look for:</b> two versions of the same endpoint, or two helpers with the same name doing slightly different checks. Whenever a security fix touches 'all' endpoints, count them yourself. And whenever a check verifies ownership ('does this belong to the owner?'), ask whether it should verify membership instead ('does this belong to the share, team or folder in question?').</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy's access-control labs teach the two-account differential for free, and OWASP Juice Shop has broken-access-control challenges in the same shape. Practice on your own Nextcloud instance or lab apps — never on another account's real folders.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4084889, 'end_to_end_encryption: the v1 metadata read accepts a share token for any file ID the owner owns, skipping the v2 share-binding and password checks' — reported by <a href="https://hackerone.com/jakubk">jakubk</a> to Nextcloud, disclosed 6 Dec 2026, Low severity, weakness: Insecure Direct Object Reference (IDOR). No bounty figure or CVE is shown on the public report. Original report: <a href="https://hackerone.com/reports/4084889">hackerone.com/reports/4084889</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

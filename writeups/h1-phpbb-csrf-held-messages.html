@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>CSRF in phpBB: One GET Request Released Every Held Private Message — Aditya Sunny</title>
+<meta name="description" content="CSRF in phpBB: the private-message view accepted release=1 over a plain GET with no form token, so a crafted link could force a victim&#x27;s held messages out of hold. Report #3894647 by dogeshark, Medium, disclosed 4 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-phpbb-csrf-held-messages">
+<meta property="og:type" content="article"><meta property="og:title" content="CSRF in phpBB: One GET Request Released Every Held Private Message">
+<meta property="og:description" content="CSRF in phpBB: the private-message view accepted release=1 over a plain GET with no form token, so a crafted link could force a victim&#x27;s held messages out of hold. Report #3894647 by dogeshark, Medium, disclosed 4 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-phpbb-csrf.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "CSRF in phpBB: One GET Request Released Every Held Private Message", "description": "CSRF in phpBB: the private-message view accepted release=1 over a plain GET with no form token, so a crafted link could force a victim's held messages out of hold. Report #3894647 by dogeshark, Medium, disclosed 4 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-phpbb-csrf.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-phpbb-csrf-held-messages"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the phpBB CSRF bug?", "acceptedAnswer": {"@type": "Answer", "text": "The private-message view accepted the release parameter from GET as well as POST, with no form key, link hash, confirmation box, or POST-only check. Visiting a crafted URL released every held private message of the logged-in victim into normal mailbox processing."}}, {"@type": "Question", "name": "What could the attacker actually do with it?", "acceptedAnswer": {"@type": "Answer", "text": "Released messages are processed through the victim's existing mailbox rules, which can move, mark read, mark important, or delete matching messages \u2014 and if the inbox is full with a delete-older-messages policy, the forced release can delete existing inbox messages."}}, {"@type": "Question", "name": "Why didn't the browser stop it?", "acceptedAnswer": {"@type": "Answer", "text": "SameSite=Lax cookies are still sent on top-level GET navigations, and phpBB's own session cookie does not set a SameSite attribute \u2014 so the victim's browser carried their session to the crafted link automatically."}}, {"@type": "Question", "name": "What was the prerequisite?", "acceptedAnswer": {"@type": "Answer", "text": "The victim had to be a logged-in registered user with private-message access and at least one held message \u2014 which happens naturally when their full-folder action is set to hold new messages. An attacker who can send the victim messages can help create that state."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · phpBB · CSRF</p>
+<h1>A link that <em>emptied your held messages</em></h1>
+<div class="meta"><span class="pill">Program: phpBB</span><span class="pill">Class: CSRF</span><span class="pill">Severity: Medium</span><span class="pill">HackerOne #3894647</span></div>
+<img class="hero" src="/img/h1-phpbb-csrf.jpg" alt="A stack of message cards with a glowing lime arrow crossing the frame" loading="eager">
+<p class="cap">No token, no confirmation, no POST — a plain link did the whole job.</p>
+<div class="tldr"><b>TL;DR —</b> phpBB's private-message view accepted the <code>release</code> parameter from GET as well as POST, with no form token, link hash, confirmation box, or POST-only check. Visiting a crafted link released every held private message of the logged-in victim into normal mailbox processing — where their own rules could move, mark, or delete them. Researcher <b>dogeshark</b> reported it as <b>HackerOne #3894647</b> (Medium severity), disclosed <b>4 December 2026</b>. The researcher notes they manually tested it and used codex to help find it.</div>
+<h2>What the bug was</h2>
+<p>phpBB holds private messages when a recipient's inbox is full, if their full-folder action is set to 'hold new messages'. Those held messages sit in a hold box (folder id -4) until released. The release path lives in the user control panel's private-message view: it reads the <code>release</code> parameter from the request — from GET or POST indiscriminately — and when it is set, <code>place_pm_into_folder()</code> moves every held message for the current user out of the hold box before the normal mailbox rules run. Nothing guards that mutation: no <code>check_form_key()</code>, no <code>check_link_hash()</code>, no <code>confirm_box()</code>, no POST-only condition, no user-intent check of any kind. So a third-party page can top-level-navigate a victim to the private-message URL with the release flag set, and the victim's browser does the rest. Modern browsers default session cookies to <code>SameSite=Lax</code>, which still sends cookies on top-level GET navigations — and phpBB's own session cookie does not set a <code>SameSite</code> attribute at all — so the request arrives fully authenticated.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Audit state-changing parameters in GET-reachable handlers.</b> Any mutation reachable by a plain link is a CSRF candidate. The release parameter changes mailbox state, and it is read from the request without caring about the method.</li>
+<li><b>Check the token.</b> The path has no form key, no link hash, no confirmation box. A state change with no token is not a hardening gap — it is the vulnerability.</li>
+<li><b>Check the cookie.</b> No <code>SameSite</code> attribute on the session cookie, and <code>Lax</code> still sends on top-level navigation, so the browser will happily deliver the victim's session to the crafted link.</li>
+<li><b>Test it with a held message.</b> Set a test account's full-folder action to hold, send it a message, visit the link while logged in, and watch the held message move. The researcher tested it manually — the differential (held before, released after) is the proof.</li>
+</ol>
+<h2>Impact</h2>
+<p>A remote site can force a victim to release every held private message without their consent. Released messages are processed through the victim's existing rules, which can move, mark read, mark important, or delete matching non-staff messages. When the victim's inbox is full and their configured full-folder action deletes older messages, forced release can also cause deletion of existing inbox messages — the attack does not just reveal messages, it can destroy them. And the prerequisite is easy to arrange: an attacker who can send the victim private messages can help create the held state that the attack then releases. (For another state-change-without-a-proper-check read, see <a href="/writeups/h1-solidus-address-password-takeover">the Solidus address-form report</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li>The standard fix for this class: require POST plus a per-form token (<code>check_form_key()</code>) for the release action, or a link hash / confirmation box — a state change must never be triggerable by a plain link.</li>
+<li>Defence in depth: set an explicit <code>SameSite=Lax</code> (or stricter) attribute on the session cookie, so cross-site navigations stop carrying the session by default.</li>
+<li>The general rule: GET requests must be safe — they may read, never change state. Audit every handler that mutates on a GET parameter, and treat each one as a CSRF until a token proves otherwise.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>CSRF (Cross-Site Request Forgery)</i> — a malicious page tricks your browser into making a request to a site where you are logged in, and the site cannot tell the request came from the attacker's page instead of its own. Your browser helpfully attaches your session cookie, and the site obeys. The defence is a token the attacker's page cannot know: a secret the real form includes and the server checks.</p>
+<p><b>The signal to look for:</b> any action that changes something — delete, move, release, update — reachable by a GET request or a form without a token. Open the action, remove the token, replay it from another origin. If it still works, you have CSRF. (For another access-boundary read in the same spirit, see <a href="/writeups/meta-admin-removal">the Meta admin-removal finding</a>.)</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy's CSRF labs are the canonical free classroom for this exact pattern, and OWASP Juice Shop has CSRF challenges too. Practise on your own phpBB install — never by sending crafted links to real users.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3894647, 'Tokenless GET request releases held private messages and applies mailbox rules' — reported by <a href="https://hackerone.com/dogeshark">dogeshark</a> to phpBB, disclosed 4 Dec 2026, Medium severity, weakness: Cross-Site Request Forgery (CSRF). No bounty figure is shown on the public report. Original report: <a href="https://hackerone.com/reports/3894647">hackerone.com/reports/3894647</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

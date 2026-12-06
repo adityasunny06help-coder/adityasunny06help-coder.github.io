@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Node.js JSON.parse Bug: One Request&#x27;s Parse Corrupts the Next Request&#x27;s Keys — Aditya Sunny</title>
+<meta name="description" content="JSON.parse in Node.js 24+ silently returns wrong object keys: a V8 fast-path bug mixes raw and decoded key lengths, and one request&#x27;s parse corrupts later parses in the same isolate. Report #3799145 by 3zrv, Medium, disclosed 3 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-nodejs-json-parse-wrong-keys">
+<meta property="og:type" content="article"><meta property="og:title" content="Node.js JSON.parse Bug: One Request&#x27;s Parse Corrupts the Next Request&#x27;s Keys">
+<meta property="og:description" content="JSON.parse in Node.js 24+ silently returns wrong object keys: a V8 fast-path bug mixes raw and decoded key lengths, and one request&#x27;s parse corrupts later parses in the same isolate. Report #3799145 by 3zrv, Medium, disclosed 3 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-nodejs-json-parse.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Node.js JSON.parse Bug: One Request's Parse Corrupts the Next Request's Keys", "description": "JSON.parse in Node.js 24+ silently returns wrong object keys: a V8 fast-path bug mixes raw and decoded key lengths, and one request's parse corrupts later parses in the same isolate. Report #3799145 by 3zrv, Medium, disclosed 3 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-nodejs-json-parse.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-nodejs-json-parse-wrong-keys"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the Node.js JSON.parse bug?", "acceptedAnswer": {"@type": "Answer", "text": "In V8 13.6 and later (Node.js 24, 25, 26), the JSON parser's fast-keys optimisation compared a key using the raw source position but the decoded length, so escaped keys could match a previously seen backslash key. The parsed object then silently carried the wrong key \u2014 with no error thrown."}}, {"@type": "Question", "name": "Why does one parse corrupt later parses?", "acceptedAnswer": {"@type": "Answer", "text": "V8 caches hidden-class transitions process-globally for the isolate, so a poisoned transition created by one request's parse is reused by later, unrelated parses in the same process \u2014 including other users' requests."}}, {"@type": "Question", "name": "What is the real-world impact?", "acceptedAnswer": {"@type": "Answer", "text": "Integrity, not confidentiality: a guard key can silently vanish (fail-open authorisation), properties can be destroyed when two keys collide, key-name sanitisers can be bypassed, and config merges can be clobbered. The researcher deliberately verified it is memory-safe and not a prototype-pollution vector."}}, {"@type": "Question", "name": "Which versions are affected?", "acceptedAnswer": {"@type": "Answer", "text": "Node.js 24.x, 25.x and 26.x. Node.js 20.x and 22.x are not affected. There is no runtime mitigation and no flag disables the buggy parse optimisation."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Node.js · MAID (CWE-471)</p>
+<h1>The parser that <em>remembered the wrong key</em></h1>
+<div class="meta"><span class="pill">Program: Node.js</span><span class="pill">Class: MAID · CWE-471</span><span class="pill">Severity: Medium</span><span class="pill">HackerOne #3799145</span></div>
+<img class="hero" src="/img/h1-nodejs-json-parse.jpg" alt="A grid of key blocks with one glowing lime block sitting in the wrong slot" loading="eager">
+<p class="cap">The input was correct. The output key was not — and the next parse inherited the mistake.</p>
+<div class="tldr"><b>TL;DR —</b> <code>JSON.parse()</code> in the V8 engine bundled with Node.js can silently return an object whose property keys differ from the input string — with no exception thrown. A regression in V8 13.6 and later (Node.js 24, 25, 26) makes the JSON parser's 'fast iterable keys' optimisation compare a key using the raw source position but the decoded length, so escaped keys collapse onto a previously seen backslash key. And because V8 caches hidden-class transitions process-wide, one request's parse permanently corrupts the keys produced by later, unrelated parses in the same isolate. Researcher <b>3zrv</b> reported it as <b>HackerOne #3799145</b> (Medium severity, CWE-471), disclosed <b>3 December 2026</b>. The impact is integrity, not confidentiality — and the researcher proved the limits carefully instead of inflating them.</div>
+<h2>What the bug was</h2>
+<p>Inside V8's JSON parser, <code>JsonParser::GetKeyChars</code> builds a key from a raw source pointer plus a length — but the pointer aims at the <i>raw</i> (still-escaped) source while the length is the <i>decoded</i> length. For keys without escapes the two agree and nothing goes wrong. For escaped keys they disagree, and the subsequent hidden-class transition comparison runs over the wrong bytes: every single-character escape — tab, newline, form feed, carriage return, backspace, and any unicode escape — collapses to the single byte 0x5C and matches a previously seen backslash key, so the parsed object adopts that key instead of the real one. The minimal demonstration needs no server at all: parse a document whose keys are the carriage-return and form-feed escapes (char codes 13 and 12) — correct. Parse an unrelated document whose keys are carriage-return and a single backslash. Parse the first document again — now the keys come back as 13 and 92: the form-feed key is silently returned as a backslash. On Node 22 the same sequence returns 13 and 12 both times.</p>
+<p>The cross-request part is what turns a parser quirk into a security bug. The hidden-class transition tree is global to the isolate, so a poisoned transition created by one request's parse is reused by later parses in the same process. A remote, unauthenticated attacker who can send JSON request bodies to a service that parses them with <code>JSON.parse()</code> — for example through <code>express.json()</code> — can, with a roughly 14-byte body, persistently corrupt the keys produced for other users' requests in the same V8 isolate.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Test the parser's contract, not just its happy path.</b> Parse documents with escaped keys and compare the output keys byte-for-byte with the input. A parser that silently renames a key is broken by definition — no server, no auth, no network needed.</li>
+<li><b>Test cross-request.</b> Parse a trigger document, then re-parse a canary document and watch the keys change. Same input, different output after another input ran first: state is leaking between parses, and that is the finding.</li>
+<li><b>Read the fast path.</b> The raw-vs-decoded mismatch is visible in the V8 source — <code>GetKeyChars</code>, then the fast transition in <code>JSDataObjectBuilder</code>, then the transition comparison. The code says what the bug is; the reproducer proves it.</li>
+<li><b>Prove the limits before claiming impact.</b> The researcher ran a representation-mismatch matrix, debug-print inspection, a JIT-misoptimisation probe, and a 4.5-million-iteration GC-stress fuzz with zero crashes — establishing that the bug is memory-safe, not type confusion or RCE, and that backslash-free names such as the prototype keys cannot be forged, so this is not a prototype-pollution vector. Honest scoping is what makes the Medium rating credible.</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Fail-open authorisation:</b> a guard such as 'the parsed object has a newline key set to locked' silently stops matching after an attacker's unrelated parse, so the default-allow path wins. <b>Silent property destruction:</b> when a victim object has an escaped key and a real backslash key, they collide and a property and its value are silently destroyed (three keys become two) — reachable cross-request and inside a single document. <b>Key-name sanitiser bypass:</b> a reviver or filter that drops control-character keys sees 92 instead of the real control character, so the payload survives — and across a parser boundary (a raw-passthrough gateway into a correct back-end, database or non-JS service) that is a smuggling primitive. <b>Config-merge clobber:</b> merging user input over defaults lets a unicode-escaped field rename onto a backslash-keyed default and overwrite it. The corruption persists through <code>JSON.stringify</code> and <code>structuredClone</code>. Affected: Node.js 24.x (V8 13.6, Active LTS), 25.x and 26.x; not affected: 20.x and 22.x (V8 12.4 and earlier). There is no runtime mitigation and no flag disables the buggy parse optimisation.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>The real fix is in V8 — upgrade Node.js to a release containing the fixed V8. Services on Node.js 24 and later should treat this as a parser-integrity issue, not a configuration one.</li>
+<li>Until then: treat parsed keys as untrusted input. Re-validate security-relevant keys after parsing instead of trusting that <code>JSON.parse</code> preserved them, and pin services that cannot upgrade to Node.js 22 LTS, where the buggy fast path does not exist.</li>
+<li>The general rule: a parser is a trust boundary. When two components disagree about what a document means — the gateway's parse versus the back-end's, or one request's parse versus the next — the disagreement itself is the vulnerability. Test parsers with escaped, duplicated and edge-case inputs, not just clean ones. (For another library-level flaw found through a disclosed HackerOne report, see <a href="/writeups/h1-ssrf-ipv6-private-address-bypass">the private_address_check SSRF bypass</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>MAID — Modification of Assumed-Immutable Data (CWE-471)</i> — your code assumes the data it parsed faithfully reflects the input, and something changes it behind your back. Here the 'something' is the parser itself: it hands you an object whose keys are not the keys in the document, and it never tells you. The name is jargon, but the idea is simple — if you cannot trust the parser, you cannot trust anything built on the parse.</p>
+<p><b>The signal to look for:</b> the same input producing different output depending on what ran before it. Parse a canary, parse something else, parse the canary again — if the second canary differs from the first, state leaked between parses. That test works for any parser in any language, and it costs five lines.</p>
+<p><b>Where to practice legally:</b> this one is a lab story — run the canary-and-trigger sequence in your own Node.js 24 install and watch the keys change, then run it on Node 22 and watch it stay correct. For the web side, PortSwigger Academy and HackTheBox teach the same 'one request poisons the next' thinking in cache and race-condition labs. (For another Node.js-ecosystem writeup, see <a href="/writeups/node-opcua-ghsa-h7jw">the node-opcua advisory</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3799145, 'JSON.parse() silently returns wrong object keys; one parse corrupts later parses in the same isolate' — reported by <a href="https://hackerone.com/3zrv">3zrv</a> to Node.js, disclosed 3 Dec 2026, Medium severity, weakness: Modification of Assumed-Immutable Data (CWE-471). Affected: Node.js 24.x/25.x/26.x (V8 13.6+); not affected: 20.x/22.x. No CVE or bounty figure is shown on the public report. Original report: <a href="https://hackerone.com/reports/3799145">hackerone.com/reports/3799145</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
