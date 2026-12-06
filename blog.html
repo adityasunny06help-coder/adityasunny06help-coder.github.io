@@ -297,6 +297,41 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/veeam-spc-cve-2026-58072">CVE-2026-58073 &amp; CVE-2026-58072: Veeam&#x27;s Backup Console Hands Attackers the Keys — and the Patch Doesn&#x27;t Take Them Back</a></h3>
 <p>CVE-2026-58073 (9.5) and CVE-2026-58072 (9.0) in Veeam Service Provider Console let an unauthenticated attacker impersonate a backup agent, steal its certificate, and write files on the management server — RCE. Fixed in 9.3.0.35057 (4 Aug 2026); Canada&#x27;s Cyber Centre confirmed in-the-wild exploitation on 2 Dec 2026. The upgrade does not revoke pre-patch certificates.</p>
 <a href="/writeups/veeam-spc-cve-2026-58072">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/hpe-central-cve-2026-137285"><img src="/img/hpe-central-cve-2026-137285.jpg" alt="A dark network diagram where one central hub connects to managed devices and a separate crossed-out node marks the rogue login" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-137285 / CVE-2026-137286</p>
+<h3><a href="/writeups/hpe-central-cve-2026-137285">CVE-2026-137285: HPE Networking Central Hard-Coded Credentials — Two CVSS 10.0 Flaws in One Bulletin</a></h3>
+<p>CVE-2026-137285 and CVE-2026-137286 are hard-coded credential flaws in HPE Networking Central On-Premises (CVSS 10.0): unauthenticated SSH login with full admin control. Affects COP 2.5.8.12 and earlier; fixed in 2.5.8.13 (HPESBNW05189, 1 Dec 2026).</p>
+<a href="/writeups/hpe-central-cve-2026-137285">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/gemini-cli-cve-2026-85259"><img src="/img/gemini-cli-cve-2026-85259.jpg" alt="A dark terminal window with command lines and a glowing arrow showing untrusted issue text reaching the runner" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-85259</p>
+<h3><a href="/writeups/gemini-cli-cve-2026-85259">CVE-2026-85259: Gemini CLI Triage Flaw — How a GitHub Issue Ran Code on the Runner</a></h3>
+<p>CVE-2026-85259 is a code-injection flaw (CVSS 4.0 10.0) in Gemini CLI&#x27;s automated triage workflows and the run-gemini-cli GitHub Action: a crafted GitHub issue could execute commands on the runner. Fix shipped April–May 2026 (gemini-cli 0.39.1, run-gemini-cli 0.1.22) — copied old workflows are still live.</p>
+<a href="/writeups/gemini-cli-cve-2026-85259">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/openemr-exploited"><img src="/img/openemr-exploited.jpg" alt="A dark clinical monitor with a glowing pulse line spiking sharply beside a medical cross" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · OpenEMR</p>
+<h3><a href="/writeups/openemr-exploited">OpenEMR Under Siege: 8 CVEs Exploited in the Wild, Webshell in Under 4 Minutes</a></h3>
+<p>OpenEMR, used by ~100,000 providers, was hit by 1,053 attacks on VulnCheck&#x27;s canaries in Nov 2026 across 8 CVEs (worst 9.9): SQLi, fax-module file read/write and backup command injection. Fix: upgrade to OpenEMR 8.5.0. Exploitation began one day after disclosure.</p>
+<a href="/writeups/openemr-exploited">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/gskill-website-backdoor"><img src="/img/gskill-website-backdoor.jpg" alt="A dark screen with a glowing download arrow pointing into a broken chain of links" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · G.SKILL downloads</p>
+<h3><a href="/writeups/gskill-website-backdoor">G.SKILL Website Hacked: Download Links Swapped to Push a Windows Backdoor</a></h3>
+<p>G.SKILL&#x27;s official website was hacked in Dec 2026: software download links were swapped to point at gskill.cfd, serving a trojanized Twake Desktop installer with a JavaScript backdoor (C2 privatel11ayer.com). No CVE; G.SKILL has not commented publicly.</p>
+<a href="/writeups/gskill-website-backdoor">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/woolworths-breach"><img src="/img/woolworths-breach.jpg" alt="A dark database cylinder with glowing drops leaking from its base" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · Woolworths Group</p>
+<h3><a href="/writeups/woolworths-breach">Woolworths Breach: 14 Million Australian Customer Records Exposed</a></h3>
+<p>Woolworths Group disclosed on 4 Dec 2026 that cyber criminals accessed a customer database holding ~14 million Australian records (names, DOB, addresses, emails, phones, Everyday Rewards numbers). Cards, bank details and passwords not affected. Everyday Rewards app/website restricted.</p>
+<a href="/writeups/woolworths-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/synology-mailplus-cve-2026-13136"><img src="/img/synology-mailplus-cve-2026-13136.jpg" alt="A dark envelope icon beside a server stack with a glowing alert marker" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-13136</p>
+<h3><a href="/writeups/synology-mailplus-cve-2026-13136">CVE-2026-13136: Synology MailPlus Server — CVSS 10.0 Flaw Lets Attackers Read and Write Any File</a></h3>
+<p>CVE-2026-13136 is an incorrect authorization flaw (CVSS 3.1 10.0) in Synology MailPlus Server&#x27;s remote service: remote attackers can read/write arbitrary files and DoS the DSM host. Affects before 4.0.1-21663 / 4.0.1-31663; fixed in those releases (Synology SA_26_11, 3 Dec 2026).</p>
+<a href="/writeups/synology-mailplus-cve-2026-13136">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/shadowcloud-github-c2"><img src="/img/shadowcloud-github-c2.jpg" alt="A dark commit graph with three branches converging into one glowing node and rows of small markers" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · Operation ShadowCloud</p>
+<h3><a href="/writeups/shadowcloud-github-c2">Operation ShadowCloud: 80,409 Espionage Commands Hidden in GitHub Commit History</a></h3>
+<p>Operation ShadowCloud: a Chinese-speaking espionage campaign ran GitHub-based C2 (GitDoor) for 2 years across 23 countries. Apiiro decoded 80,409 commands from public GitHub history (104 repos) on 2 Dec 2026. Kaspersky first documented it 17 Nov 2026. Campaign stayed active after disclosure.</p>
+<a href="/writeups/shadowcloud-github-c2">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
