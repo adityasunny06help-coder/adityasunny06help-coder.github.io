@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>G.SKILL Website Hacked: Download Links Swapped to Push a Windows Backdoor — Aditya Sunny</title>
+<meta name="description" content="G.SKILL&#x27;s official website was hacked in Dec 2026: software download links were swapped to point at gskill.cfd, serving a trojanized Twake Desktop installer with a JavaScript backdoor (C2 privatel11ayer.com). No CVE; G.SKILL has not commented publicly.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/gskill-website-backdoor">
+<meta property="og:type" content="article"><meta property="og:title" content="G.SKILL Website Hacked: Download Links Swapped to Push a Windows Backdoor">
+<meta property="og:description" content="G.SKILL&#x27;s official website was hacked in Dec 2026: software download links were swapped to point at gskill.cfd, serving a trojanized Twake Desktop installer with a JavaScript backdoor (C2 privatel11ayer.com). No CVE; G.SKILL has not commented publicly.">
+<meta property="og:image" content="https://adityasunny06.cv/img/gskill-website-backdoor.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "G.SKILL Website Hacked: Download Links Swapped to Push a Windows Backdoor", "description": "G.SKILL's official website was hacked in Dec 2026: software download links were swapped to point at gskill.cfd, serving a trojanized Twake Desktop installer with a JavaScript backdoor (C2 privatel11ayer.com). No CVE; G.SKILL has not commented publicly.", "image": "https://adityasunny06.cv/img/gskill-website-backdoor.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/gskill-website-backdoor"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened on G.SKILL's website?", "acceptedAnswer": {"@type": "Answer", "text": "Attackers modified software download links on gskill.com so they pointed to an external lookalike domain, gskill.cfd, which served ZIP archives containing a trojanized installer instead of G.SKILL software. BleepingComputer independently confirmed the modified links and the malware on 4 December 2026."}}, {"@type": "Question", "name": "What does the malware do?", "acceptedAnswer": {"@type": "Answer", "text": "The installer drops a trojanized copy of Twake Desktop \u2014 a legitimate, digitally signed app \u2014 with a modified app.asar archive carrying a malicious JavaScript file. It sets itself to run at Windows startup, contacts a command server at privatel11ayer.com about every three minutes, and can run JavaScript and download more malware on command."}}, {"@type": "Question", "name": "Who is affected?", "acceptedAnswer": {"@type": "Answer", "text": "Anyone who downloaded and ran G.SKILL software (Trident/Ripjaws RGB lighting control, mouse and headset drivers) from the modified links. Windows only. It is not known how many people downloaded the files."}}, {"@type": "Question", "name": "Has G.SKILL fixed it?", "acceptedAnswer": {"@type": "Answer", "text": "As of 5 December 2026, G.SKILL had not responded to BleepingComputer or Neowin and had not commented publicly. There is no official word that the links are clean. Do not download software from gskill.com until G.SKILL confirms it."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Supply Chain · Researched Deep-Dive</p>
+<h1>The download button was real. <em>The file was not.</em></h1>
+<div class="meta"><span class="pill">Topic: Trending today</span><span class="pill">Product: G.SKILL downloads</span><span class="pill">Class: Supply-chain / website compromise</span><span class="pill">Status: Unresolved · No vendor statement</span></div>
+<img class="hero" src="/img/gskill-website-backdoor.jpg" alt="A dark screen with a glowing download arrow pointing into a broken chain of links" loading="eager">
+<p class="cap">The malware hid inside a legitimately signed program — Windows saw a trusted signature and let it run.</p>
+<div class="tldr"><b>TL;DR —</b> The official website of <b>G.SKILL</b> — the PC memory and gaming-peripherals maker — was hacked, and its software download links were quietly swapped to point at a lookalike domain, <b>gskill[.]cfd</b>, serving a <b>Windows backdoor</b>. BleepingComputer reported and independently confirmed it on <b>4 December 2026</b>. The malicious downloads pose as G.SKILL's Trident Z Lighting Control software: a ZIP containing an unsigned MSI that installs a <b>trojanized copy of Twake Desktop</b> — a legitimate, digitally signed application — with a modified <code>app.asar</code> archive whose JavaScript runs the backdoor <b>behind a trusted signature</b>. Once installed it starts with Windows, phones home to <b>privatel11ayer[.]com</b> about every three minutes, and can run code and download more malware on command. <b>How the site was compromised, when, and how many people downloaded the files are all unknown. G.SKILL has not commented publicly.</b> There is no CVE — this is a website compromise, not a software vulnerability.</div>
+<h2>Why this leads the day</h2>
+<p>This is the supply-chain attack in its purest form, and the one ordinary users are least equipped to catch. The victim did nothing wrong: they went to the vendor's own website, clicked the vendor's own download button, and installed what the button gave them. The only thing that changed was the destination — <code>gskill.com</code> became <code>gskill.cfd</code> — and the only person who noticed was a reader whose ad-blocker flagged the external domain. Everything downstream of that click was designed to look legitimate: a signed executable, a familiar installer flow, software that launches automatically as if it were the real utility. The attack works because users are trained to trust exactly the signals it abuses — the official site, the signed binary, the familiar brand. It is also a reminder that "supply chain" does not only mean code dependencies: <b>the download page is part of the supply chain</b>. (For the dependency-side version of the same lesson, see <a href="/writeups/cicd-takeover-supply-chain">the CI/CD supply-chain takeover writeup</a> — and for another case where trusted infrastructure was the attack surface, <a href="/writeups/veeam-spc-cve-2026-58072">Veeam CVE-2026-58072/58073</a>.)</p>
+<h2>The mechanism: a signed decoy</h2>
+<p>The infection chain is worth understanding step by step, because each step abuses a trust signal users are taught to rely on:</p>
+<ul>
+<li><b>The swap.</b> Download links on gskill.com were changed to point to <code>gskill[.]cfd</code> instead of G.SKILL's own hosting. The domain was registered <b>1 December 2026</b> through NiceNIC, got a Let's Encrypt certificate the same day, and is hosted at <b>91.219.238[.]66</b> in Hungary. An archived copy of the download page from <b>23 November 2026</b> still shows the files hosted on G.SKILL's own domain — so the swap happened between 23 November and 4 December, and the exact date is unknown.</li>
+<li><b>The delivery.</b> The altered links lead to ZIP archives containing an <b>unsigned MSI installer</b> (about 105MB, per PCMag — the legitimate utilities are about 7MB, 25MB or 63MB depending on the tool). The installer puts its files in a folder named <code>TechMaxliteTechSoft</code> and launches the installed software automatically.</li>
+<li><b>The signed decoy.</b> The sample BleepingComputer analysed posed as <b>Trident Z Lighting Control</b> software. It uses a legitimate, digitally signed executable from <b>Twake Desktop</b>, a real file-sync application. The attackers did not modify the executable — they modified its <code>app.asar</code> archive, the bundle holding its internal JavaScript. The trojanized <code>gui/main.js</code> loads automatically when Twake.exe starts, so the malicious code runs <b>behind a valid signature</b>. Windows sees a signed program; the program runs attacker JavaScript.</li>
+<li><b>The backdoor.</b> Once running, the malware adds itself to Windows startup, contacts its command-and-control server at <b>privatel11ayer[.]com</b> roughly every three minutes, and sends the computer name, Windows username, a victim identifier and what appear to be campaign identifiers (one seen: "gskill03…"). It can execute JavaScript and download and launch additional malware on command. A separate analysis associates the installer with the <b>HijackLoader/GhostPulse</b> loader family — that association is <b>not confirmed by BleepingComputer</b> and is flagged here as unverified.</li>
+<li><b>The discovery.</b> A reader alerted BleepingComputer after the uBlock Origin extension blocked the external domain. Reddit users had separately reported unfamiliar applications appearing in Windows startup after installing G.SKILL lighting software. BleepingComputer independently confirmed the modified links and that the external domain distributes malware.</li>
+</ul>
+<h2>What is known, and what is not</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Compromised</td><td>Download links on <b>gskill.com</b> — pointed to <b>gskill[.]cfd</b> (registered 1 Dec 2026, NiceNIC; hosted 91.219.238[.]66, Hungary).</td></tr>
+<tr><td>Malware</td><td>Trojanized Twake Desktop (signed exe + modified <code>app.asar</code> / <code>gui/main.js</code>); folder <code>TechMaxliteTechSoft</code>; startup persistence; C2 <b>privatel11ayer[.]com</b>, beacon ~3 min.</td></tr>
+<tr><td>Affected downloads</td><td>Trident and Ripjaws RGB lighting control software, plus G.SKILL mouse and headset drivers (per PCMag). Windows only.</td></tr>
+<tr><td>CVE / patch</td><td><b>None.</b> This is a website compromise, not a vulnerability in G.SKILL software. There is no patch — the fix is G.SKILL cleaning its site.</td></tr>
+<tr><td>Vendor response</td><td><b>None publicly as of 5 Dec 2026.</b> G.SKILL did not respond to BleepingComputer or Neowin. No confirmation the links are clean.</td></tr>
+<tr><td>Unknown</td><td>How and when the site was compromised; how many users downloaded the malicious installers; what additional malware may have been deployed. The HijackLoader/GhostPulse association is unverified.</td></tr>
+</table>
+<h2>Exploitation timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>23 Nov 2026</td><td>Archived copy of G.SKILL's download page still shows files hosted on gskill.com — the links were clean at this point.</td></tr>
+<tr><td>1 Dec 2026</td><td><b>gskill[.]cfd registered</b> via NiceNIC; Let's Encrypt certificate issued the same day.</td></tr>
+<tr><td>23 Nov–4 Dec 2026</td><td>Unknown date: download links on gskill.com are modified to point to the lookalike domain.</td></tr>
+<tr><td>4 Dec 2026</td><td><b>BleepingComputer reports and independently confirms</b> the compromise after a reader's tip; Reddit reports of unfamiliar startup apps surface; the domain is flagged on ThreatFox (HijackLoader label) and URLhaus the same day.</td></tr>
+<tr><td>5 Dec 2026</td><td>Coverage spreads (Neowin, Cyware daily brief, WindowsForum). G.SKILL still has not commented. BleepingComputer's advice stands: do not download from the site until it is confirmed clean.</td></tr>
+</table>
+<h2>If you downloaded G.SKILL software recently: check, then clean</h2>
+<ol>
+<li><b>Do not download anything from gskill.com</b> until G.SKILL confirms the site and files are clean. There is no official all-clear as of 5 December.</li>
+<li><b>Check for the infection.</b> Open Task Manager (Ctrl + Shift + Esc) → Startup apps, and look for unfamiliar entries. Search File Explorer for a folder named <code>TechMaxliteTechSoft</code>. Check whether any download you ran came from <code>gskill.cfd</code> rather than <code>gskill.com</code>, and whether the installer was about 105MB (legitimate utilities are ~7/25/63MB).</li>
+<li><b>If you installed the files, treat the computer as compromised.</b> Disconnect it, scan it from clean media, change your passwords from a clean device, and — BleepingComputer's advice — ideally reinstall Windows. A backdoor that can download more malware on command cannot be trusted to have left nothing behind.</li>
+<li><b>Block the infrastructure.</b> Block <code>gskill.cfd</code> and <code>privatel11ayer.com</code> and monitor for connections to them and to 91.219.238[.]66.</li>
+<li><b>For website owners, the lesson is monitoring.</b> The swap was caught by a user's ad-blocker, not by the vendor. Monitor your own download links and file hashes from outside your infrastructure — an external check that your links still point where you think they do would have caught this on day one.</li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>The finding here is not a vulnerability — it is a <b>trust-chain audit</b>, and it is a skill every hunter should practise. Users trust a chain: the domain in the address bar, the brand on the page, the signature on the binary. Each link in that chain can be checked independently, and this attack broke the middle link while leaving the ends intact. The practical audit is simple: download the file, check the domain it actually came from, check the file hash against the vendor's published hash (if one exists — G.SKILL publishes none, which is itself a finding), and check what the installer actually installs. The second lesson is about <b>signed-binary abuse</b>: a valid signature proves the executable was signed by its author, not that the bundle it loads is clean. Electron apps (Twake is one) load JavaScript from an archive next to the binary — modify the archive and the signed binary runs your code. When you assess an application, ask what the signed program <i>loads</i>, not just whether it is signed. And the third lesson is the discovery itself: the person who caught this was not a security team — it was a user whose browser extension blocked a strange domain. <b>Pay attention to the small anomaly.</b> A download that goes to a domain you have never seen is the whole investigation.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The attack, in simple words:</b> <i>supply-chain / website compromise</i>. Instead of hacking your computer, the attackers hacked the website you trust and changed what its download button gives you. The file you install looks like the real software — it even runs inside a genuinely signed program — but it carries a backdoor: a hidden program that phones home every few minutes and lets the attackers run commands on your computer.</p>
+<p><b>How a hunter finds the signal:</b> the signals are all external and checkable without touching the victim's machine: a download link pointing to a domain that is not the vendor's, a domain registered days ago, an installer much larger than the real one, an unsigned installer wrapping a signed program, a new folder and a new startup entry after installation. Any one of these is worth investigating; together they are the finding.</p>
+<p><b>Where to practice legally:</b> set up your own test website with a download page, practise verifying downloads (hashes, signatures, VirusTotal) on your own machine, and study supply-chain cases like this one and the SolarWinds / 3CX compromises. Never test against a real vendor's live site — report what you observe through the vendor's security contact instead.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 6 Dec 2026): BleepingComputer, "G.SKILL website hacked to distribute malware in software downloads" (4 Dec 2026 — primary: independently confirmed modified links and malware, domain registration 1 Dec via NiceNIC, hosting 91.219.238[.]66, Twake Desktop app.asar trojanization, C2 privatel11ayer.com, ~3-minute beacon, TechMaxliteTechSoft folder, no vendor response); Neowin via dev.to summary (Reddit user u/Riftyriftyrift find, Let's Encrypt cert same day, 23 Nov archive); helpdeskgeek (PCMag installer sizes 7/25/63MB vs ~105MB, affected downloads, HijackLoader association — flagged unverified); Cyware daily brief 5 Dec 2026; WindowsForum (hagezi blocklist request, ThreatFox/URLhaus flags). Where sources disagreed or were silent, this post says so: compromise date and victim count unknown; G.SKILL has not commented; the HijackLoader/GhostPulse link is a separate analysis, not BleepingComputer's; no CVE exists.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

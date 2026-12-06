@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Woolworths Breach: 14 Million Australian Customer Records Exposed — Aditya Sunny</title>
+<meta name="description" content="Woolworths Group disclosed on 4 Dec 2026 that cyber criminals accessed a customer database holding ~14 million Australian records (names, DOB, addresses, emails, phones, Everyday Rewards numbers). Cards, bank details and passwords not affected. Everyday Rewards app/website restricted.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/woolworths-breach">
+<meta property="og:type" content="article"><meta property="og:title" content="Woolworths Breach: 14 Million Australian Customer Records Exposed">
+<meta property="og:description" content="Woolworths Group disclosed on 4 Dec 2026 that cyber criminals accessed a customer database holding ~14 million Australian records (names, DOB, addresses, emails, phones, Everyday Rewards numbers). Cards, bank details and passwords not affected. Everyday Rewards app/website restricted.">
+<meta property="og:image" content="https://adityasunny06.cv/img/woolworths-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Woolworths Breach: 14 Million Australian Customer Records Exposed", "description": "Woolworths Group disclosed on 4 Dec 2026 that cyber criminals accessed a customer database holding ~14 million Australian records (names, DOB, addresses, emails, phones, Everyday Rewards numbers). Cards, bank details and passwords not affected. Everyday Rewards app/website restricted.", "image": "https://adityasunny06.cv/img/woolworths-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/woolworths-breach"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at Woolworths?", "acceptedAnswer": {"@type": "Answer", "text": "On 4 December 2026 Woolworths Group disclosed unauthorised access by cyber criminals to a customer database containing approximately 14 million Australian member and customer records. Unusual activity was detected on Thursday night (3 Dec) and the breach was confirmed on Friday morning."}}, {"@type": "Question", "name": "What data was exposed?", "acceptedAnswer": {"@type": "Answer", "text": "First name and surname, date of birth, address, email, phone number and Everyday Rewards card number. Credit card information, bank details, passwords, transaction histories and government-issued ID documents were NOT affected. New Zealand customers were NOT affected."}}, {"@type": "Question", "name": "Does 14 million mean 14 million victims?", "acceptedAnswer": {"@type": "Answer", "text": "No. 14 million is the size of the database. Woolworths says the number of impacted members and customers is still being assessed. Do not report the database size as the victim count."}}, {"@type": "Question", "name": "Who did it?", "acceptedAnswer": {"@type": "Answer", "text": "No threat actor has been named and no known group has claimed the breach as of 4\u20135 December 2026. Woolworths has notified the Australian Cyber Security Centre and the Office of the Australian Information Commissioner."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Data Breach · Researched Deep-Dive</p>
+<h1>14 million records. <em>Half of Australia.</em></h1>
+<div class="meta"><span class="pill">Topic: Trending today</span><span class="pill">Company: Woolworths Group</span><span class="pill">Records: ~14 million</span><span class="pill">Status: Contained · Impact being assessed</span></div>
+<img class="hero" src="/img/woolworths-breach.jpg" alt="A dark database cylinder with glowing drops leaking from its base" loading="eager">
+<p class="cap">14 million is the size of the database — how many people were actually affected is still being assessed.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Woolworths Group</b>, Australia's largest supermarket chain, disclosed on <b>Friday 4 December 2026</b> that cyber criminals gained unauthorised access to a customer database containing approximately <b>14 million Australian member and customer records</b> — roughly half the country's population. The data accessed includes <b>names, dates of birth, addresses, emails, phone numbers and Everyday Rewards card numbers</b>. <b>Credit card information, bank details and passwords were not affected</b>, and New Zealand customers were not affected. Woolworths detected unusual activity on Thursday night, confirmed the breach on Friday morning, <b>contained the database and took it offline</b>, and restricted access to the Everyday Rewards app and website. The number of people actually impacted is <b>still being assessed</b> — 14 million is the database size, not the confirmed victim count. <b>No threat actor has been named and no group has claimed it.</b></div>
+<h2>Why this leads the day</h2>
+<p>Scale is the story, but precision about the scale is the lesson. Fourteen million records in a country of about 27 million people is, as the ABC noted, potentially the largest breach in Australian history — comparable to Latitude Financial in 2023 (~14 million people), MediSecure in 2024 (12.9 million) and Optus in 2022 (10 million). And it is the <b>third major Australian personal-records hack disclosed on 4 December alone</b>, two days after Dan Murphy's confirmed a membership breach. But the number that matters for the people in the database is not 14 million — it is the number Woolworths has not yet published: how many records were actually accessed. A database that <i>holds</i> 14 million records and a breach that <i>exposed</i> 14 million people are two different claims, and Woolworths' own statement is careful to separate them. The data that <i>was</i> accessed — name plus date of birth plus address plus phone plus email — is the exact kit for identity fraud: enough to impersonate, to phish convincingly, to answer "security questions". No passwords were taken, which limits the immediate damage, but the fraud window from this combination lasts years. (For the same "population-scale PII, get the numbers right" discipline, see <a href="/writeups/bseb-certin-disclosure">the BSEB/CERT-In disclosure</a> — and for another platform-scale data exposure, <a href="/writeups/pine-labs-idor">the payments-platform IDOR</a>.)</p>
+<h2>What happened, and what did not</h2>
+<ul>
+<li><b>Detection:</b> Woolworths detected unusual activity on Thursday night (3 December) and confirmed the breach on Friday morning (4 December). The statement went out the same day, with an ASX statement alongside it.</li>
+<li><b>Containment:</b> the customer database "has now been contained and will remain offline until investigations conclude". Access to the Everyday Rewards app and website was restricted as a precaution to protect customer data and rewards points balances. Stores and online shopping continue as usual; customers can still scan their card and earn points (except Bank for Christmas redemption).</li>
+<li><b>Data accessed:</b> first name and surname, date of birth, address, email, phone number, Everyday Rewards card number.</li>
+<li><b>Data NOT affected:</b> credit card information, bank details, passwords, transaction histories, government-issued identity documents (drivers' licences, passports). New Zealand customers not affected.</li>
+<li><b>Notification:</b> Woolworths notified the Australian Cyber Security Centre (ACSC) and the Office of the Australian Information Commissioner (OAIC), and says it is working with them and cybersecurity experts. It says it will provide further updates directly to impacted customers.</li>
+<li><b>Attribution:</b> none. Woolworths' first statement did not name a threat actor, say how the attackers got in, or say when Everyday Rewards would be fully restored. No known cybercriminal group had claimed the breach at the time of writing.</li>
+<li><b>Market reaction:</b> Woolworths shares slumped on the disclosure (Insurance Business Magazine). The company said the breach has not impacted its operations.</li>
+</ul>
+<h2>Why this data combination matters</h2>
+<table>
+<tr><th>Data taken</th><th>What it enables</th></tr>
+<tr><td>Name + date of birth + address</td><td>Identity verification answers; the core of most "prove you are this person" checks. Enough to impersonate a victim to banks, telcos and government services that still use these as identifiers.</td></tr>
+<tr><td>Email + phone number</td><td>Targeted phishing and smishing that can quote the victim's real name, address and loyalty-card details — the messages will look genuine because they are built from genuine data.</td></tr>
+<tr><td>Everyday Rewards card number</td><td>Points theft and loyalty-account takeover attempts; also a stable identifier that links the victim across Woolworths' ecosystem.</td></tr>
+<tr><td>What was NOT taken</td><td>No passwords, no payment data, no ID documents. That removes the two fastest fraud paths (account takeover by credential and direct payment fraud) — but the data taken is enough for the slower, longer-lived one: identity fraud.</td></tr>
+</table>
+<h2>Exploitation timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>2 Dec 2026</td><td>Context: Dan Murphy's confirms a membership breach — two days before Woolworths' disclosure.</td></tr>
+<tr><td>3 Dec 2026 (night)</td><td>Woolworths detects unusual activity on the customer database.</td></tr>
+<tr><td>4 Dec 2026 (morning)</td><td>Breach confirmed. Woolworths publishes its statement and ASX notice: ~14M records in the database, Everyday Rewards restricted, database contained and offline. BleepingComputer, InfoSecurity Magazine, Straits Times and CNA cover it the same day. Woolworths notifies ACSC and OAIC.</td></tr>
+<tr><td>4–5 Dec 2026</td><td>Coverage notes the "third major hack disclosed on 4 Dec" pattern and the ABC comparison with Latitude (2023), MediSecure (2024) and Optus (2022). No actor named; no claim; impacted-customer count still being assessed.</td></tr>
+</table>
+<h2>If you are a Woolworths / Everyday Rewards customer</h2>
+<ol>
+<li><b>Expect phishing that knows your details.</b> The attackers have your name, address, date of birth and loyalty number. Any message that quotes those details to ask you to click a link or share a password is suspect — Woolworths and Everyday Rewards will never ask for your password or ask you to click links and share your data.</li>
+<li><b>Do not reuse the scare to click.</b> Treat every "your Everyday Rewards account" message as untrusted until you verify it by opening the app or site yourself — which is currently restricted, so be extra careful of messages claiming to restore access.</li>
+<li><b>Watch for identity misuse.</b> If you think your identity is being misused, IDCARE (Australia's national identity and cyber support service) takes calls on 1800 595 160, Monday to Friday, 7am–7pm AEST.</li>
+<li><b>No password change is needed for this breach</b> — passwords were not affected. But if you reused a password anywhere else, that is a separate problem worth fixing now.</li>
+<li><b>Wait for Woolworths' direct update</b> on whether you are among the impacted customers; the company says it will update affected customers directly.</li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>The technical detail of this breach is, for now, a black box — no attack vector has been disclosed, and there may never be a public one. The lesson for hunters is therefore not technical but <b>evidentiary</b>: this story is a masterclass in how to read a breach disclosure. Notice what Woolworths' statement does: it states the database size (~14M) and separately states that the impacted count is being assessed — two numbers, not one. It lists exactly which fields were accessed and exactly which were not. It names the regulators notified. It does not name an attacker it does not know. Every one of those choices is a guard against the two errors breach reporting usually makes: inflating the victim count to the database size, and filling the attribution gap with a guess. When you write up a breach — your own finding or someone else's disclosure — copy that discipline: <b>state the size of the population at risk, state the number confirmed affected, and never let the first number stand in for the second.</b> The second lesson is about the data itself: a breach with no passwords and no payment data is still a serious breach, because name + DOB + address + phone is the raw material of identity fraud. Severity is not only about what was taken — it is about what the taken data <i>combines into</i>.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The incident, in simple words:</b> <i>a data breach</i> — criminals got into a database that holds customer details. They did not get passwords or bank details, but they did get the personal details (name, birthday, address, phone, email) that make identity theft and convincing scam messages possible. The company contained the database, took it offline, and told the regulators.</p>
+<p><b>How a hunter reads a breach:</b> a breach disclosure has four questions — what was accessed, how many people, how did they get in, and who did it? Here, only the first two are partly answered. A good hunter notes what is <i>not</i> answered (attack vector, attacker, confirmed victim count) and does not invent it. The skill is reading the statement for what it actually commits to.</p>
+<p><b>Where to practice legally:</b> breach analysis is a reading skill, not a hacking skill — practise by reading real disclosures (Woolworths' own statement is public) and writing a one-page summary that separates confirmed facts from unknowns. For the technical side, PortSwigger Academy's access-control labs teach how the "unauthorised access to a database" class of bug actually happens.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 6 Dec 2026): Woolworths Group official statement, "Woolworths Group Investigating cyber security incident" (4 Dec 2026 — primary: ~14M records, fields accessed/not affected, containment, Everyday Rewards restriction, ACSC + OAIC notification); BleepingComputer, "Woolworths discloses data breach affecting up to 14 million Australians" (4 Dec 2026); InfoSecurity Magazine (4 Dec 2026 — no group has claimed it; 190,000+ employees); The Straits Times (4 Dec 2026 — third major hack disclosed 4 Dec; ~half of Australia's population); Channel News Asia (4 Dec 2026); Insurance Business Magazine (shares slump; Dan Murphy's breach two days earlier); ABC via nacionale.com (Latitude/MediSecure/Optus comparison; IDCARE 1800 595 160). Where sources disagreed or were silent, this post says so: 14M is the database size, not the confirmed victim count; no attack vector, attacker or restoration date has been disclosed; the patient/impacted count is still being assessed.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

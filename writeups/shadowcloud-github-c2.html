@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Operation ShadowCloud: 80,409 Espionage Commands Hidden in GitHub Commit History — Aditya Sunny</title>
+<meta name="description" content="Operation ShadowCloud: a Chinese-speaking espionage campaign ran GitHub-based C2 (GitDoor) for 2 years across 23 countries. Apiiro decoded 80,409 commands from public GitHub history (104 repos) on 2 Dec 2026. Kaspersky first documented it 17 Nov 2026. Campaign stayed active after disclosure.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/shadowcloud-github-c2">
+<meta property="og:type" content="article"><meta property="og:title" content="Operation ShadowCloud: 80,409 Espionage Commands Hidden in GitHub Commit History">
+<meta property="og:description" content="Operation ShadowCloud: a Chinese-speaking espionage campaign ran GitHub-based C2 (GitDoor) for 2 years across 23 countries. Apiiro decoded 80,409 commands from public GitHub history (104 repos) on 2 Dec 2026. Kaspersky first documented it 17 Nov 2026. Campaign stayed active after disclosure.">
+<meta property="og:image" content="https://adityasunny06.cv/img/shadowcloud-github-c2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Operation ShadowCloud: 80,409 Espionage Commands Hidden in GitHub Commit History", "description": "Operation ShadowCloud: a Chinese-speaking espionage campaign ran GitHub-based C2 (GitDoor) for 2 years across 23 countries. Apiiro decoded 80,409 commands from public GitHub history (104 repos) on 2 Dec 2026. Kaspersky first documented it 17 Nov 2026. Campaign stayed active after disclosure.", "image": "https://adityasunny06.cv/img/shadowcloud-github-c2.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/shadowcloud-github-c2"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Operation ShadowCloud?", "acceptedAnswer": {"@type": "Answer", "text": "A cyber espionage campaign, active since November 2024, that used public GitHub repositories as command-and-control infrastructure for the GitDoor backdoor, plus Microsoft cloud services for the GraphDoor backdoor. Kaspersky first documented it on 17 November 2026; Apiiro's follow-up on 2 December 2026 reconstructed its full scale."}}, {"@type": "Question", "name": "How many commands were recovered?", "acceptedAnswer": {"@type": "Answer", "text": "Apiiro decoded 80,409 commands from two years of public GitHub commit history, across 104 operator repositories (92 tied to victim machines) and victims in 23 countries. 2,902 files were exfiltrated; 494 Windows programs were uploaded, 347 of them never seen on VirusTotal."}}, {"@type": "Question", "name": "Who ran it?", "acceptedAnswer": {"@type": "Answer", "text": "Kaspersky has not attributed the campaign to a specific group. Apiiro assesses the operators were based in mainland China (Simplified Chinese, Beijing office hours, China's holiday calendar). Sophos tracks part of it as Bronze Sandcastle / China-based."}}, {"@type": "Question", "name": "Is it over?", "acceptedAnswer": {"@type": "Answer", "text": "No. Activity continued after Kaspersky's 17 November disclosure \u2014 239 commands were queued 23 minutes after publication, and an attack on the Philippines' National Nutrition Council was confirmed as recently as 23 November 2026. GitHub removed all 104 identified repositories by 25 November."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Campaign · Researched Deep-Dive</p>
+<h1>The C2 server was <em>GitHub itself</em></h1>
+<div class="meta"><span class="pill">Topic: Trending today</span><span class="pill">Campaign: Operation ShadowCloud</span><span class="pill">Commands recovered: 80,409</span><span class="pill">Status: Active after disclosure · Repos removed</span></div>
+<img class="hero" src="/img/shadowcloud-github-c2.jpg" alt="A dark commit graph with three branches converging into one glowing node and rows of small markers" loading="eager">
+<p class="cap">The operators deleted every command. GitHub kept the history — and the history kept 80,409 of them.</p>
+<div class="tldr"><b>TL;DR —</b> A Chinese-speaking espionage operation ran its command-and-control through <b>public GitHub repositories for two years</b> — and GitHub's own commit history preserved the evidence. <b>Operation ShadowCloud</b>, first documented by Kaspersky on <b>17 November 2026</b>, used the <b>GitDoor</b> backdoor (GitHub C2) and the <b>GraphDoor</b> backdoor (Microsoft cloud C2) against government targets in Asia and Africa. In a follow-up published <b>2 December 2026</b>, Apiiro decoded <b>80,409 commands</b> from the public commit history of <b>104 operator repositories</b>, linked to victims in <b>23 countries</b>, with <b>2,902 files exfiltrated</b>. The operators wrote in Simplified Chinese and kept Beijing office hours. The campaign <b>stayed active after disclosure</b> — 239 commands were queued 23 minutes after Kaspersky's publication, and an attack was confirmed as recently as <b>23 November</b>. GitHub removed all 104 repositories by 25 November, after Apiiro notified GitHub, Microsoft, the FBI, CISA and national CERTs.</div>
+<h2>Why this leads the day</h2>
+<p>This is the most important campaign story of the year for one reason: <b>the C2 channel was a service every defender already allows</b>. GitHub is not a shady domain on a blocklist — it is where developers work, where CI pulls code, where updates come from. The operators hid their commands in small encrypted files inside public repositories, each file deleted after its contents were read and executed. The deletion was the tradecraft: nothing to find, nothing to block. What they did not account for is that <b>GitHub retains the history of deleted files</b> — and Apiiro read two years of it. The second reason is the target list: a website vendor serving Donald Trump's clubs, a major US industrial union, Taiwan's main opposition party (KMT), the Philippine Coast Guard, Taiwan's ruling DPP and a TPP legislator's office, ministries and political organisations across 23 countries on five continents. The third reason is the discipline: 85% of commands between 8am and 7pm Beijing time, a lunch lull, China's public holidays and official Saturday workdays. This was not a smash-and-grab crew; it was an office. (For the GitHub-abuse angle from the defender's side, see <a href="/writeups/cicd-takeover-supply-chain">the CI/CD supply-chain takeover writeup</a> — and for another case where trusted cloud services became the attack path, <a href="/writeups/google-docs-drive-hijack-chain">the Google Docs/Drive hijack chain</a>.)</p>
+<h2>The mechanism: dead drops in commit history</h2>
+<ul>
+<li><b>GitDoor — GitHub as C2.</b> The backdoor exchanged commands and results through GitHub repositories. Operators posted commands in small encrypted files to the repos; the implant read them, executed them, and the file was deleted. Because GitHub keeps the full history of a repository, the deleted files were recoverable — Apiiro found and decoded <b>80,409 commands</b> from two years of operations.</li>
+<li><b>GraphDoor — Microsoft cloud as C2.</b> A related backdoor used Microsoft cloud services (SharePoint among them) instead of GitHub as its main command channel. Kaspersky's original report also names <b>Ably</b> and <b>MeshCentral</b> (legitimate remote-management software) in the intrusion chain, alongside DLL sideloading and encrypted payloads.</li>
+<li><b>The tooling.</b> Apiiro found <b>494 uploaded Windows programs</b>, 347 of which had never appeared on VirusTotal. The operators also used a Windows kernel exploit for <b>CVE-2026-42980</b> (patched by Microsoft in June 2026), <b>Signal database decryption tools</b>, and PowerShell-based proxy-probing scripts.</li>
+<li><b>The victims.</b> 104 operator repositories, 92 tied to victim machines, victims in 23 countries. Named in reporting: a website vendor serving Donald Trump's clubs, a major US industrial union, Taiwan's KMT and DPP, a TPP legislator's office, the Philippine Coast Guard, and the Philippines' National Nutrition Council (attacked 23 Nov 2026).</li>
+<li><b>The schedule.</b> 85% of all commands were written between 8am and 7pm Beijing time, with a lunch lull and observance of China's holiday calendar and makeup workdays. Apiiro's assessment: operators based in mainland China. Kaspersky has <b>not</b> attributed the activity to a specific actor or group; Sophos calls the cluster "China-based" (Bronze Sandcastle).</li>
+<li><b>The response.</b> Apiiro began notifying GitHub, Microsoft, the FBI, CISA and national incident response teams on 19 November, and CERTs in 17 countries including Taiwan's TWCERT. GitHub removed all 104 repositories by 25 November.</li>
+<li><b>The caveat (Apiiro's own): a command does not prove it was executed.</b> The 80,409 figure is commands <i>sent</i>, recovered from history. Apiiro did not open the private repositories where the malware returned results. Treat the number as the scale of the tasking, not a count of successful operations.</li>
+</ul>
+<h2>What was recovered — the numbers</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Commands decoded</td><td><b>80,409</b> espionage commands from ~2 years of public GitHub commit history</td></tr>
+<tr><td>Operator repositories</td><td><b>104</b> (92 tied to victim machines); all removed by GitHub by 25 Nov 2026</td></tr>
+<tr><td>Countries / victims</td><td><b>23 countries</b>, five continents; government, military, diplomatic and political targets</td></tr>
+<tr><td>Files exfiltrated</td><td><b>2,902</b> distinct files</td></tr>
+<tr><td>Uploaded programs</td><td><b>494</b> Windows programs, <b>347</b> never seen on VirusTotal</td></tr>
+<tr><td>Active since</td><td><b>November 2024</b> (oldest records); still active after 17 Nov 2026 disclosure</td></tr>
+<tr><td>Exploits / tools</td><td>CVE-2026-42980 Windows kernel exploit (patched Jun 2026), Signal DB decryption tools, PowerShell proxy probes</td></tr>
+</table>
+<h2>Exploitation timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>Nov 2024</td><td>Oldest recovered command records — the campaign begins.</td></tr>
+<tr><td>Jun 2026</td><td>Microsoft patches <b>CVE-2026-42980</b>, the Windows kernel flaw the operators used.</td></tr>
+<tr><td>17 Nov 2026</td><td><b>Kaspersky publishes "Operation ShadowCloud: GitDoor"</b> — the first public documentation. 23 minutes later the operators queue <b>239 commands</b>, 188 of them to a KMT computer storing domain policy files, in an attempt to modify group policy and execute programs across 16 party computers.</td></tr>
+<tr><td>19 Nov 2026</td><td>Apiiro begins notifying GitHub, Microsoft, the FBI, CISA and national CERTs.</td></tr>
+<tr><td>23 Nov 2026</td><td>Confirmed attack on the <b>Philippines' National Nutrition Council</b> — the campaign is still active after disclosure.</td></tr>
+<tr><td>25 Nov 2026</td><td>GitHub has removed <b>all 104 identified repositories</b>.</td></tr>
+<tr><td>2 Dec 2026</td><td><b>Apiiro publishes its follow-up</b>: 80,409 commands decoded, 23 countries, 2,902 files exfiltrated. Covered by The Hacker News, CybersecurityNews, Taipei Times and others on 3–4 Dec.</td></tr>
+</table>
+<h2>If you defend a network: hunt for the pattern, not the domain</h2>
+<ol>
+<li><b>Look for the GitDoor pattern, not a GitHub block.</b> Blocking GitHub is not an option for most organisations. Apiiro recommends looking for the pattern on <b>servers, non-engineering workstations and storage appliances</b> — machines that have no business talking to GitHub repositories — then checking for suspicious scheduled tasks.</li>
+<li><b>Audit outbound GitHub traffic by host, not by volume.</b> The C2 hid in normal developer traffic. The signal is <i>which</i> hosts talk to GitHub, and whether those hosts ever should — a domain controller, a file server or a reception PC pulling from a repository is the anomaly.</li>
+<li><b>Check for the tooling markers.</b> DLL sideloading, MeshCentral or other remote-management software on machines that should not have it, PowerShell proxy-probing, and Signal database access outside expected use.</li>
+<li><b>Assume the history is the evidence.</b> If you find a suspicious repository or a deleted file in your own GitHub organisation's history, preserve it before cleanup — the history is where the commands live.</li>
+<li><b>Patch the kernel flaw.</b> CVE-2026-42980 was patched in June 2026. If any host in your fleet is behind on Windows updates, the operators' privilege-escalation path is still open.</li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>The tradecraft lesson is about <b>living off trusted services</b>: the operators did not need bulletproof hosting or a custom C2 protocol — they needed a service the victim's firewall already trusted, and GitHub is trusted everywhere. When you hunt, the question is not "which domains are malicious?" but "which trusted services is this host using, and does it have any business using them?" A domain controller talking to GitHub is the finding, even though GitHub is legitimate. The second lesson is about <b>evidence the attacker cannot delete</b>: the operators deleted every command file, and the platform kept the history anyway. Version control, cloud audit logs, DNS history, certificate transparency — the internet remembers in places attackers forget to check. The best hunting grounds are the append-only records: commit history, CT logs, passive DNS. The third lesson is the schedule: 85% of commands in Beijing office hours, a lunch lull, public holidays. <b>Operators have working hours</b>, and working hours are an indicator — a cluster of activity that follows a country's calendar is a stronger attribution signal than any single IP. And the final lesson is humility: Kaspersky, with the full intrusion set in front of it, did not attribute to a named group. Apiiro assessed a location, not an identity. When the evidence supports a language and a timezone but not a name, say that — and nothing more.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The campaign, in simple words:</b> <i>espionage using a trusted website as a dead drop</i>. Spies hide messages where nobody looks — here, inside public code repositories on GitHub. The infected computer checks the repository for new instructions, runs them, and the spies delete the message. But GitHub keeps a history of everything, so researchers could read two years of deleted messages and reconstruct the whole operation: who was targeted, what was stolen, and when the spies worked.</p>
+<p><b>How a hunter finds the signal:</b> the signal is a <i>wrong-host conversation</i>: a computer that should never talk to GitHub, talking to GitHub. Hunters look for this by listing which machines in a network contact developer services, cloud storage and messaging platforms — and asking "does this machine have a reason to?" The answer is usually obvious once you ask the question.</p>
+<p><b>Where to practice legally:</b> this is a detection story, not an exploitation one — practise by studying the public reports (Kaspersky's and Apiiro's are both public) and by learning to read GitHub commit history and audit logs on your own repositories. For the offensive side, the legal classroom is your own lab: set up a test repo, practise hiding and recovering data in commit history, and learn why "deleted" does not mean "gone".</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 6 Dec 2026): Apiiro, "GitDoor and Operation ShadowCloud" investigation (2 Dec 2026 — primary: 80,409 commands, 104 repos, 23 countries, 2,902 files, 494 programs, Beijing-hours assessment, notifications from 19 Nov, GitHub removals by 25 Nov; read via The Hacker News, CybersecurityNews and Taipei Times' full coverage); Kaspersky, "Operation ShadowCloud: GitDoor" (17 Nov 2026 — first documentation, GitDoor/GraphDoor, SharePoint/Ably/MeshCentral, DLL sideloading, no attribution to a specific group); The Hacker News (4 Dec 2026 — 80,409 commands, Sophos Bronze Sandcastle); CybersecurityNews (targets incl. Trump-clubs vendor, US industrial union, KMT, Philippine Coast Guard); Taipei Times (4 Dec 2026 — 85% Beijing-hours figure, 239 commands 23 minutes after Kaspersky's publication, KMT group-policy attempt); Aviatrix (4 Dec 2026 — CVE-2026-42980, Signal tools, 23 Nov Philippines attack). Where sources disagreed or were limited, this post says so: Kaspersky does not attribute to a named group; Apiiro's command count is commands sent, not proven executed; Apiiro did not open the private result repositories.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
