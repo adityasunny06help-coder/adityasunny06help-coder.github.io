@@ -362,6 +362,41 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/h1-nodejs-json-parse-wrong-keys">Node.js JSON.parse Bug: One Request&#x27;s Parse Corrupts the Next Request&#x27;s Keys</a></h3>
 <p>JSON.parse in Node.js 24+ silently returns wrong object keys: a V8 fast-path bug mixes raw and decoded key lengths, and one request&#x27;s parse corrupts later parses in the same isolate. Report #3799145 by 3zrv, Medium, disclosed 3 Dec 2026.</p>
 <a href="/writeups/h1-nodejs-json-parse-wrong-keys">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/litellm-cve-2026-145672"><img src="/img/litellm-cve-2026-145672.jpg" alt="A dark API gateway with a glowing lime master key slipping out through the gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-145672</p>
+<h3><a href="/writeups/litellm-cve-2026-145672">CVE-2026-145672: LiteLLM Enterprise Proxy Master Key Leak — Unauthenticated File Read, CVSS 10.0</a></h3>
+<p>CVE-2026-145672 is an unauthenticated file read (CWE-73, CVSS 3.1 10.0) in BerriAI LiteLLM Enterprise proxies: a callback parameter lets anyone read /proc/self/environ and steal the master key plus every provider API key. Fixed 27 Oct 2026 in 1.103.10 / 1.104.8 / 1.105.6 / 1.106.5; the CVE record reached NVD on 5–6 Dec 2026.</p>
+<a href="/writeups/litellm-cve-2026-145672">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/entra-device-code-phishing"><img src="/img/entra-device-code-phishing.jpg" alt="A grid of dark devices with one glowing lime rogue device joining the network" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · Device-code phishing</p>
+<h3><a href="/writeups/entra-device-code-phishing">Entra ID Device-Code Phishing: 468 Rogue Devices in 305 Tenants — Password Resets Don&#x27;t Evict Them</a></h3>
+<p>Huntress (3 Dec 2026): a device-code phishing campaign registered 468 rogue Windows devices across 305 organizations in November 2026. Victims approve a code on Microsoft&#x27;s real login page; the attacker registers their own device and gets a Primary Refresh Token that survives password resets. No CVE — this is feature abuse, not a software flaw.</p>
+<a href="/writeups/entra-device-code-phishing">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/geovision-cryptomining"><img src="/img/geovision-cryptomining.jpg" alt="A dark camera dome with glowing lime coin rings circling it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-42369 (likely)</p>
+<h3><a href="/writeups/geovision-cryptomining">CVE-2026-42369: GeoVision Camera Servers Mined Crypto at 13 Organizations</a></h3>
+<p>Huntress (13 Nov 2026): attackers used internet-exposed GeoVision GV-VMS WebCam Server flaws — most likely CVE-2026-42369 (10.0), CVE-2026-7372 or CVE-2026-42370 (9.0) — to get SYSTEM, blind Defender with a vulnerable driver, and install XMRig at 13 organizations. The flaws were patched in April 2026; victims ran a 2024 build.</p>
+<a href="/writeups/geovision-cryptomining">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/mixpanel-second-breach"><img src="/img/mixpanel-second-breach.jpg" alt="Dark analytics bars with one glowing lime bar cracked and leaking" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · Mixpanel breach #2</p>
+<h3><a href="/writeups/mixpanel-second-breach">Mixpanel Second Breach: Third-Party Flaw Hit a Subset of Customers — and Broke Every Export</a></h3>
+<p>Mixpanel (4 Dec 2026): attackers exploited a flaw in third-party open-source software in its web app; unauthorized activity 26 Nov, detected 30 Nov, blocked 1 Dec. Affected customer count and data types are undisclosed. Response: all users signed out, internal credentials rotated, project API secret auth disabled on export/query APIs, all OAuth app access revoked.</p>
+<a href="/writeups/mixpanel-second-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/zimbra-rapid7-part2"><img src="/img/zimbra-rapid7-part2.jpg" alt="A dark calendar grid with one glowing lime meeting card slipping out of the frame" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-137843 + 8 more</p>
+<h3><a href="/writeups/zimbra-rapid7-part2">CVE-2026-137843: Zimbra&#x27;s Hidden Mailbox Grant That Survives a Password Reset</a></h3>
+<p>Rapid7 Part 2 (2 Dec 2026): nine Zimbra flaws — three unauthenticated calendar forgeries, four stored XSS, two mailbox-delegation bugs. Five have no public fix. Worst: CVE-2026-137843 (8.1) lets a script grant loginAs through a legacy handler, and the grant lives in LDAP — password resets don&#x27;t remove it.</p>
+<a href="/writeups/zimbra-rapid7-part2">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/openmage-zero-day"><img src="/img/openmage-zero-day.jpg" alt="A dark storefront shelf with a glowing lime file slipping through a crack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · GHSA-qjwx-wccq-qmj5</p>
+<h3><a href="/writeups/openmage-zero-day">OpenMage Zero-Day (GHSA-qjwx-wccq-qmj5): The Legacy Media API That Wrote a Web Shell</a></h3>
+<p>OpenMage LTS advisory (3 Dec 2026): the legacy media API update() joins a database-stored file name onto the media path without checking for &#x27;..&#x27; and writes caller bytes unchecked — a web shell on a store. Exploited in the wild on 20.19.1. No CVE assigned yet. Fixed in 20.18.6 / 20.19.4 / 21.0.0-beta7.</p>
+<a href="/writeups/openmage-zero-day">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/nable-ncentral-cve-2026-90436"><img src="/img/nable-ncentral-cve-2026-90436.jpg" alt="A dark RMM hub with spokes and one glowing lime rogue node taking over" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-90436</p>
+<h3><a href="/writeups/nable-ncentral-cve-2026-90436">CVE-2026-90436: N-able N-central &#x27;4EverAble2Shell&#x27; — 19 of 21 Mined Servers Were on the Latest Hotfix</a></h3>
+<p>CVE-2026-90436 is an unsafe-reflection flaw (CWE-470, CVSS 9.8) in Apache Axis 1.x inside N-able N-central: unauthenticated root on the RMM server via the Legacy API. 21 production servers mined Monero within hours of the PoC — 19 on Hotfix 2. KEV since 18 Nov 2026. Fix path: HF3/HF4 (2026.4.1.40).</p>
+<a href="/writeups/nable-ncentral-cve-2026-90436">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>

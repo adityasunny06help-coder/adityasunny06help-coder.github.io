@@ -64,4 +64,11 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-hsts-use-after-free</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-phpbb-csrf-held-messages</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-json-parse-wrong-keys</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/litellm-cve-2026-145672</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/entra-device-code-phishing</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/geovision-cryptomining</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/mixpanel-second-breach</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/zimbra-rapid7-part2</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/openmage-zero-day</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/nable-ncentral-cve-2026-90436</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
