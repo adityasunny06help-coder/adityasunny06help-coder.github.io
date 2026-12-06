@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>DoorDash Data Breach: AI-Assisted Cyberattack Stole Customer and Driver Contact Data — Aditya Sunny</title>
+<meta name="description" content="DoorDash disclosed on 3 Dec 2026 that attackers used automated AI tools to exploit a vulnerability and steal user contact data — names, emails, phone numbers and delivery addresses. No passwords or payment cards were taken, and DoorDash has not disclosed how many people are affected or which vulnerability was used.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/doordash-data-breach-ai-attack">
+<meta property="og:type" content="article"><meta property="og:title" content="DoorDash Data Breach: AI-Assisted Cyberattack Stole Customer and Driver Contact Data">
+<meta property="og:description" content="DoorDash disclosed on 3 Dec 2026 that attackers used automated AI tools to exploit a vulnerability and steal user contact data — names, emails, phone numbers and delivery addresses. No passwords or payment cards were taken, and DoorDash has not disclosed how many people are affected or which vulnerability was used.">
+<meta property="og:image" content="https://adityasunny06.cv/img/doordash-data-breach-ai-attack.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DoorDash Data Breach: AI-Assisted Cyberattack Stole Customer and Driver Contact Data", "description": "DoorDash disclosed on 3 Dec 2026 that attackers used automated AI tools to exploit a vulnerability and steal user contact data \u2014 names, emails, phone numbers and delivery addresses. No passwords or payment cards were taken, and DoorDash has not disclosed how many people are affected or which vulnerability was used.", "image": "https://adityasunny06.cv/img/doordash-data-breach-ai-attack.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/doordash-data-breach-ai-attack"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Were passwords or payment cards stolen?", "acceptedAnswer": {"@type": "Answer", "text": "No. DoorDash states explicitly that passwords, payment card information and full bank account information were not accessed, and that users do not need to change passwords. For Dashers, government ID numbers and driver's licence information were also not accessed."}}, {"@type": "Question", "name": "How many people are affected?", "acceptedAnswer": {"@type": "Answer", "text": "DoorDash has not disclosed a victim count, and no news outlet has published one as of 6 Dec 2026. Do not trust any number you see for this breach unless DoorDash itself publishes it."}}, {"@type": "Question", "name": "What did the attackers actually use AI for?", "acceptedAnswer": {"@type": "Answer", "text": "Unknown. DoorDash says only that attackers used 'automated AI tools' to exploit a vulnerability. It has not said which vulnerability, which tools, or whether AI found the flaw or merely automated an attack the attackers already knew how to run."}}, {"@type": "Question", "name": "What should I do if I use DoorDash?", "acceptedAnswer": {"@type": "Answer", "text": "Watch for targeted phishing: attackers now hold real names, phone numbers and delivery addresses, so scam messages will look convincing. Never click links in unexpected DoorDash emails or texts \u2014 open the app directly. DoorDash will never ask for your password or sign-in code."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Data Breach · Researched Deep-Dive</p>
+<h1>AI did the knocking, <em>your address book</em> walked out</h1>
+<div class="meta"><span class="pill">Topic: Trending today</span><span class="pill">Type: Data breach</span><span class="pill">Disclosed: 3 Dec 2026</span><span class="pill">Status: No passwords or cards taken</span></div>
+<img class="hero" src="/img/doordash-data-breach-ai-attack.jpg" alt="A dark delivery phone with a glowing location pin as lime signal arcs leak out of the screen" loading="eager">
+<p class="cap">No passwords, no cards — but names, phones and home addresses are exactly what targeted phishing needs.</p>
+<div class="tldr"><b>TL;DR —</b> <b>DoorDash</b> disclosed on <b>3 December 2026</b> that unauthorised actors used <b>automated AI tools</b> to exploit a vulnerability in its systems and access user information. What was taken: <b>names, email addresses, phone numbers and delivery addresses</b>, plus — for a small subset of Dashers — delivery counts, first-delivery date and some referral bonus amounts. What was <b>not</b> taken: <b>passwords, payment card information, full bank account information</b>, and (for Dashers) government ID and driver's licence numbers. DoorDash has <b>not disclosed how many people are affected, which vulnerability was exploited, or which AI tools were used</b>. Attackers probed DoorDash systems from <b>22 October to 25 November 2026</b>, per the breach-notification letter seen by BleepingComputer. This is a breach, not a CVE — there is no CVE ID for it.</div>
+<h2>Why this leads the day</h2>
+<p>This is one of the first times a major consumer platform has openly blamed an <b>AI-driven attack</b> in its own disclosure — and it lands in a week when the FBI warned that threat groups are using AI penetration-testing tools, and the UK's DWP reported a similar AI-linked incident. The story matters for two reasons. First, the <b>data taken is phishing fuel</b>: names plus phone numbers plus home addresses let an attacker write a delivery scam that sounds like it knows you — and AI can write thousands of those messages, each polished. Second, the <b>disclosure gap is the lesson</b>: DoorDash named neither the vulnerability nor the tooling, so the story is about impact, not root cause. A good security report names the exact flaw; a vague one leaves defenders guessing. (For another contact-data breach from this week, see <a href="/writeups/woolworths-breach">Woolworths — ~14M records</a> — and for the second breach at a data platform in the same week, <a href="/writeups/mixpanel-second-breach">Mixpanel's second breach</a>.)</p>
+<h2>What happened: the mechanism, as far as it is known</h2>
+<ul>
+<li><b>Step 1 — probing.</b> Attackers probed DoorDash systems between <b>22 October and 25 November 2026</b>, according to the breach-notification letter BleepingComputer reviewed. That window does not appear on DoorDash's public Help Center page.</li>
+<li><b>Step 2 — exploitation.</b> DoorDash says the attackers used <b>automated AI tools</b> to exploit a vulnerability and gain access. Which vulnerability, which tools, and when first access happened are all <b>undisclosed</b>.</li>
+<li><b>Step 3 — discovery.</b> DoorDash discovered unauthorised activity in <b>November 2026</b>, shut down access, launched an investigation, patched the affected systems, contacted law enforcement and engaged an independent cybersecurity firm. The exact discovery date is not disclosed.</li>
+<li><b>Step 4 — disclosure.</b> On <b>3 December 2026</b> DoorDash published its Help Center security-incident notice and began notifying affected users by email.</li>
+<li><b>The honest framing.</b> The Register put it well: it is unclear whether attackers used AI to <i>find</i> a previously unknown vulnerability, or simply used AI/automation to <i>carry out</i> an attack they already knew how to do. Do not repeat 'AI hacked DoorDash' as if the AI discovered a zero-day — the public evidence does not say that.</li>
+</ul>
+<h2>What was taken — and what was not</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Data taken (most affected users)</td><td><b>Names, email addresses, phone numbers, delivery addresses / drop-off locations.</b> The exact set varies by person.</td></tr>
+<tr><td>Data taken (small subset of Dashers)</td><td>Number of deliveries completed or assigned, date of first delivery, certain referral bonus amounts.</td></tr>
+<tr><td>NOT taken</td><td><b>Passwords</b> (DoorDash says users do not need to change them), <b>payment card information</b>, <b>full bank account information</b> — note the word 'full'; partial bank details are not addressed, so do not claim 'no bank data at all'. For Dashers: government-issued ID numbers and driver's licence information were not accessed.</td></tr>
+<tr><td>Victim count</td><td><b>Not disclosed.</b> No source gives a number as of 6 Dec 2026.</td></tr>
+<tr><td>Attacker identity / motive</td><td><b>Unknown.</b> DoorDash says it has no evidence of either.</td></tr>
+<tr><td>Geography</td><td>Reported (via Bloomberg, per secondary coverage) as US, Canada, Australia and New Zealand users, with Deliveroo and Wolt said to be unaffected — but The Register's direct question to DoorDash about Deliveroo went unanswered, so treat the Deliveroo/Wolt exclusion as reported, not confirmed on DoorDash's public page.</td></tr>
+</table>
+<h2>Scoring — the honest disagreements</h2>
+<ul>
+<li><b>Disclosure date is 3 December, not 5 December.</b> Some round-ups date this to 5 December; DoorDash's own notice and BleepingComputer's timestamp (3 Dec, 20:08 ET) say 3 December. Use 3 December.</li>
+<li><b>No victim count exists.</b> Any number attached to this breach in a round-up is invented unless DoorDash publishes one. This post states none.</li>
+<li><b>'Second breach in about a year' is unverified.</b> At least one aggregator claims it; no primary source read for this post confirms it. It is not repeated here as fact.</li>
+<li><b>No ransomware link.</b> It is not known whether the attack is ransomware-related. Do not claim it is.</li>
+<li><b>There is no CVE and no CVSS.</b> This is an incident, not a software vulnerability with an assigned ID. Any CVE attached to this story would be invented.</li>
+</ul>
+<h2>Timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>22 Oct 2026</td><td>Attacker probing of DoorDash systems begins (per breach-notification letter).</td></tr>
+<tr><td>Nov 2026</td><td>DoorDash discovers unauthorised activity; shuts down access, launches investigation, patches affected systems.</td></tr>
+<tr><td>25 Nov 2026</td><td>Probing window ends (per notification letter).</td></tr>
+<tr><td>3 Dec 2026</td><td><b>Public disclosure:</b> Help Center security-incident notice published; affected users notified by email. BleepingComputer publishes first report (20:08 ET).</td></tr>
+<tr><td>4 Dec 2026</td><td>The Register, Cybersecurity Dive, WSJ, Cybernews and others cover it.</td></tr>
+<tr><td>6 Dec 2026</td><td>Still no victim count, no vulnerability details, no attacker attribution.</td></tr>
+</table>
+<h2>If you use DoorDash: five things to do</h2>
+<ol>
+<li><b>Do not click links in unexpected 'DoorDash' emails, texts or calls</b> — open the app directly or type help.doordash.com yourself.</li>
+<li><b>Expect phishing that uses your real name, phone and address.</b> Verify any delivery-related message inside the app before acting on it.</li>
+<li><b>No password change is required per DoorDash</b> — but use a strong, unique password plus passkey/MFA anyway; DoorDash's own page recommends 8+ characters, mixed case, letters, numbers and symbols, unique to DoorDash.</li>
+<li><b>DoorDash will never ask for your password or sign-in code.</b> Anyone who does is a scammer.</li>
+<li><b>If unsure, call DoorDash's dedicated line</b> — +1-833-918-5951 (US/Canada toll-free) or +1-214-393-3323 (international), quoting engagement number B177701. Take the number from DoorDash's own page, never from a text or email.</li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>Three lessons. First: <b>AI-assisted attacking is now a disclosure category</b>, not just a hype term — vendors themselves are naming it, and hunters should learn how automated/AI tooling changes recon and exploitation speed. Second: <b>a finding is only as strong as its reproducible root cause.</b> DoorDash disclosed neither the vulnerability nor the tooling, which is why this story is about impact (data taken) rather than a technical root cause — and why it is weaker as a security lesson than a full write-up would be. When you report, name the exact flaw. Third: <b>contact-data breaches still matter.</b> No passwords or cards does not mean 'no impact' — PII enables phishing chains. When scoring, weigh the downstream abuse honestly; do not inflate to 'critical financial theft', and do not dismiss it as 'just emails' either.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> this is not one single CVE — it is a <i>data breach via an exploited (undisclosed) vulnerability</i>. Think of it like this: someone found a weak door in DoorDash's house, used AI tools to check doors quickly, got inside, and copied the address book (contact details). Passwords and bank details were in a separate, stronger safe — the attacker never reached them.</p>
+<p><b>How a hunter finds the signal:</b> DoorDash spotted 'unauthorized activity' in November (anomalous access), and the investigation showed probing had run since 22 October. Detection is the signal: unusual access patterns, not a single alert.</p>
+<p><b>Where to practice legally:</b> PortSwigger Web Security Academy (free), HackTheBox, TryHackMe — and authorised programs on HackerOne/Bugcrowd. Never probe DoorDash or any production app without permission.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 6 Dec 2026): DoorDash Help Center security-incident notice (official disclosure — https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident); BleepingComputer (3 Dec 2026 — saw the breach-notification letter, probing window 22 Oct–25 Nov); The Register (4 Dec 2026 — AI framing, Deliveroo question unanswered); Cybersecurity Dive (FBI AI warning context). Where sources disagreed, this post says so: disclosure is 3 Dec, not 5 Dec; victim count undisclosed; Deliveroo/Wolt exclusion reported via Bloomberg, not confirmed on DoorDash's page; no ransomware link; no CVE exists for this incident.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
