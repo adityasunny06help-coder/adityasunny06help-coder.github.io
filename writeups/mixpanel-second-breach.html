@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Mixpanel Second Breach: Third-Party Flaw Hit a Subset of Customers — and Broke Every Export — Aditya Sunny</title>
+<meta name="description" content="Mixpanel (4 Dec 2026): attackers exploited a flaw in third-party open-source software in its web app; unauthorized activity 26 Nov, detected 30 Nov, blocked 1 Dec. Affected customer count and data types are undisclosed. Response: all users signed out, internal credentials rotated, project API secret auth disabled on export/query APIs, all OAuth app access revoked.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/mixpanel-second-breach">
+<meta property="og:type" content="article"><meta property="og:title" content="Mixpanel Second Breach: Third-Party Flaw Hit a Subset of Customers — and Broke Every Export">
+<meta property="og:description" content="Mixpanel (4 Dec 2026): attackers exploited a flaw in third-party open-source software in its web app; unauthorized activity 26 Nov, detected 30 Nov, blocked 1 Dec. Affected customer count and data types are undisclosed. Response: all users signed out, internal credentials rotated, project API secret auth disabled on export/query APIs, all OAuth app access revoked.">
+<meta property="og:image" content="https://adityasunny06.cv/img/mixpanel-second-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Mixpanel Second Breach: Third-Party Flaw Hit a Subset of Customers \u2014 and Broke Every Export", "description": "Mixpanel (4 Dec 2026): attackers exploited a flaw in third-party open-source software in its web app; unauthorized activity 26 Nov, detected 30 Nov, blocked 1 Dec. Affected customer count and data types are undisclosed. Response: all users signed out, internal credentials rotated, project API secret auth disabled on export/query APIs, all OAuth app access revoked.", "image": "https://adityasunny06.cv/img/mixpanel-second-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/mixpanel-second-breach"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was my Mixpanel data stolen?", "acceptedAnswer": {"@type": "Answer", "text": "Only Mixpanel can tell you \u2014 it emailed affected customers directly starting 4 Dec 2026. Being signed out does not mean you were affected; that was a precaution for everyone. Check for a direct notice, and verify it through Mixpanel's Trust Center, not by clicking email links."}}, {"@type": "Question", "name": "What data was exposed?", "acceptedAnswer": {"@type": "Answer", "text": "Mixpanel has not said. No customer count and no data types have been disclosed as of 5 Dec 2026. Anyone listing specific exposed fields for this incident is guessing."}}, {"@type": "Question", "name": "How is this different from the November 2025 Mixpanel breach?", "acceptedAnswer": {"@type": "Answer", "text": "The 2025 breach came from SMS phishing against an employee (smishing) and exposed names/emails/metadata of some OpenAI API users and CoinTracker users. The 2026 incident came from a flaw in third-party open-source software in Mixpanel's web app \u2014 a completely different root cause."}}, {"@type": "Question", "name": "Why did my Mixpanel exports stop working?", "acceptedAnswer": {"@type": "Answer", "text": "Mixpanel disabled project API secret authentication on its export and query APIs \u2014 they now accept service accounts only. Reconnect your exports with a service account and re-authorize any revoked OAuth apps."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Breach · Researched Deep-Dive</p>
+<h1>Second breach in 13 months — <em>a different door entirely</em></h1>
+<div class="meta"><span class="pill">Topic: Trending today</span><span class="pill">Incident: Mixpanel breach #2</span><span class="pill">CVE: None — vendor incident</span><span class="pill">Status: Contained 1 Dec 2026</span></div>
+<img class="hero" src="/img/mixpanel-second-breach.jpg" alt="Dark analytics bars with one glowing lime bar cracked and leaking" loading="eager">
+<p class="cap">The flaw wasn't in Mixpanel's code. It was in a library inside its web app — and the fix changed the API for everyone.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Mixpanel</b> disclosed a second security breach on <b>4 December 2026</b>: attackers exploited a vulnerability in <b>third-party, open-source software used by Mixpanel's web application</b>. Unauthorized activity ran from <b>26 November</b>, was detected on <b>30 November</b>, and was blocked on <b>1 December</b>. A 'subset of customers' is affected — but Mixpanel has <b>not disclosed how many, which ones, or what data was accessed</b>. The response was sweeping: <b>all users signed out</b>, internal credentials rotated, <b>project API secret authentication disabled on export and query APIs (service accounts only)</b>, all OAuth third-party app access revoked, cached content purged. This is a vendor incident, not a CVE — and the contrast with the first breach is the story: November 2025 was SMS phishing against an employee; December 2026 is a flaw in a library inside the web app.</div>
+<h2>Why this leads the day</h2>
+<p>Two breaches in thirteen months, two completely different root causes — that is why this one matters. The first breach (November 2025) was human: smishing against an employee, a fake login page, a relayed session cookie, and the data of some OpenAI API users and CoinTracker users. The second is structural: a flaw in third-party open-source software that Mixpanel's web app depends on. Fix the phishing and you still get breached through the dependency. The other lesson is in the response: Mixpanel did not just patch — it <b>permanently removed an authentication method</b> (project API secrets on export/query APIs), breaking every integration that used it. That is what an incident-forced security change looks like in the real world. (For another breach where the vendor's statement was the story, see <a href="/writeups/woolworths-breach">the Woolworths breach</a> — and for a vendor website compromise, <a href="/writeups/gskill-website-backdoor">G.SKILL's backdoored downloads</a>.)</p>
+<h2>The mechanism: what is known — and what is not</h2>
+<ul>
+<li><b>Root cause (vendor's words):</b> 'The investigation, which is supported by outside cybersecurity experts, has determined that the issue stemmed from a vulnerability in third-party, open-source software used by our web application, which has since been addressed.'</li>
+<li><b>What was exploited and how: NOT disclosed.</b> Mixpanel has not named the vulnerable component or explained how it was exploited, and declined to answer BleepingComputer's questions on this.</li>
+<li><b>Unverified detail:</b> one newsletter (Bragg's Daily Drop) says Mixpanel's 5 December update 'dates exploitation of a media-upload endpoint to November 26'. That detail does not appear in BleepingComputer's or MalwareTips' reporting of the same update — treat it as <b>unverified, single-secondary-source</b>, not confirmed fact.</li>
+<li><b>Impact:</b> unauthorized access to Mixpanel systems; a subset of customers affected. No ransomware or extortion claim has been reported in connection with this incident.</li>
+<li><b>What data was exposed: NOT disclosed.</b> Mixpanel declined to tell BleepingComputer what data may have been accessed or whether any data was stolen. As of 5 December, no field-by-field scope had been published. This post does not invent a data list.</li>
+</ul>
+<h2>First breach vs second breach</h2>
+<table>
+<tr><th>Item</th><th>November 2025 (first)</th><th>December 2026 (second)</th></tr>
+<tr><td>Cause</td><td>SMS phishing ('smishing') against Mixpanel employees; one employee entered credentials + MFA on a fake login page; attacker relayed the session cookie</td><td>Vulnerability in third-party open-source software used by Mixpanel's web app</td></tr>
+<tr><td>Detected</td><td>8 Nov 2025 (dataset exported 9 Nov)</td><td>30 Nov 2026 (activity began 26 Nov)</td></tr>
+<tr><td>Data exposed</td><td>Known: names, emails, coarse location, OS/browser, referrer sites, org/user IDs of some API users; CoinTracker users also device metadata + limited transaction counts. No passwords, API keys, chats, payment data, gov IDs</td><td>NOT disclosed — unknown</td></tr>
+<tr><td>Known customers hit</td><td>OpenAI (API users only; ChatGPT users unaffected) and CoinTracker, plus others</td><td>'Subset of customers' — names not disclosed</td></tr>
+<tr><td>Disclosure</td><td>Mixpanel notified customers; OpenAI disclosed publicly ~27 Nov 2025</td><td>Trust Center update 4 Dec 2026; BleepingComputer 5 Dec 2026</td></tr>
+<tr><td>Aftermath</td><td>—</td><td>Dec 2025: ShinyHunters extorted PornHub using historical analytics data allegedly stolen from Mixpanel; Mixpanel disputed the data came from its Nov breach</td></tr>
+</table>
+<h2>Scoring — the honest disagreements</h2>
+<ul>
+<li><b>There is no CVE and no score.</b> This is a vendor security incident. Do not assign a CVSS to it, and do not present the 'media-upload endpoint' detail as confirmed — it comes from one newsletter only.</li>
+<li><b>The Trust Center page could not be text-extracted directly</b> on 6 December (JS-rendered, no readable text). Official wording in this post is via BleepingComputer's direct quotation and MalwareTips' summary of the 5 December timeline.</li>
+<li><b>First-breach dates:</b> detection 8 November 2025, dataset export 9 November 2025. Some secondary write-ups say 9 November for detection; 8 November is the detection date.</li>
+<li><b>Number of affected customers and data types (2026 incident): undisclosed as of 5 December 2026</b> — any number seen elsewhere is not from the vendor.</li>
+</ul>
+<h2>Exploitation timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>26 Nov 2026</td><td><b>Unauthorized activity begins</b> (per Mixpanel's 5 Dec timeline, via MalwareTips).</td></tr>
+<tr><td>30 Nov 2026</td><td><b>Suspicious activity detected.</b></td></tr>
+<tr><td>1 Dec 2026</td><td><b>Underlying software issue addressed; attacker access blocked.</b> Mixpanel says it has observed no related unauthorized activity since this date.</td></tr>
+<tr><td>4 Dec 2026</td><td><b>Mixpanel publishes the security update on its Trust Center;</b> begins emailing known affected customers; signs out all users; rotates internal credentials; disables project API secret auth on export/query APIs; revokes OAuth third-party app access; purges cached content.</td></tr>
+<tr><td>5 Dec 2026</td><td>BleepingComputer reports the incident (15:33 EST); story widely picked up — this is why it is trending now.</td></tr>
+</table>
+<h2>If you use Mixpanel: check the notice, migrate the auth</h2>
+<ol>
+<li><b>Check email from Mixpanel</b> (the official notice address published in the Trust Center) — only a direct notice confirms your project was affected; a forced sign-out alone does <b>not</b> mean you were affected.</li>
+<li><b>Migrate export/query API integrations from project API secrets to service accounts;</b> re-authorize any OAuth apps you still need.</li>
+<li><b>Watch for phishing emails asking for passwords or payments</b> — Mixpanel says it will never ask for your password.</li>
+<li><b>Do not click login/reset links in incident emails;</b> open Mixpanel from a bookmark and verify via a known support channel.</li>
+<li><b>If your project was named in a notice,</b> open an incident record, map what data that project collected (including sensitive values in event properties), and involve privacy/legal.</li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>Three lessons. First: <b>supply-chain is the attack surface.</b> The flaw was not in Mixpanel's own code — it was in third-party open-source software inside their web app. Your dependencies <i>are</i> your attack surface; this is why SBOMs and patching libraries matter, and why 'we didn't write that code' is never a defence. Second: <b>vendor-breach blast radius.</b> One analytics vendor's breach exposed its customers' data (OpenAI, CoinTracker in 2025). When you hunt, think about which third parties hold your target's data — the vendor is part of the target. Third: <b>verification discipline.</b> A vendor saying 'subset affected, details undisclosed' is a normal state. A good write-up says what is unknown instead of guessing — and a good hunter reads the response (an auth method permanently removed) as carefully as the intrusion.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>supply-chain / third-party dependency flaw</i> — Mixpanel's web app is built on open-source libraries written by other people. If one of those libraries has a security hole, every app that uses it inherits the hole. The attacker did not need to break Mixpanel's own code; they broke a component Mixpanel trusted.</p>
+<p><b>How a hunter finds the signal:</b> you cannot test a SaaS vendor's production systems without authorization — so the signal here is the disclosure itself. Read the vendor's update, note what is disclosed and what is not, and watch the response: which auth methods get removed, which integrations break, which customers get notified. That is how you learn what the vendor actually found.</p>
+<p><b>Where to practice legally:</b> build a small web app with a few open-source dependencies, run a dependency scanner (npm audit, pip-audit, Dependabot) against it, and fix what it flags. That is the same workflow, on your own code, with permission built in. Never test a SaaS vendor's production systems without authorization.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 6 Dec 2026): BleepingComputer, 'Mixpanel discloses new security breach impacting customers' (5 Dec 2026 — quotes the official Trust Center update; Mixpanel declined to say what data was accessed); MalwareTips (Dec 5 timeline — activity 26 Nov, detected 30 Nov, blocked 1 Dec, response measures); Mixpanel Trust Center updates (official source; page could not be text-extracted on 6 Dec 2026, JS-rendered); BleepingComputer (first breach, Nov 2025 — OpenAI API users, CoinTracker); Daily Drop / Bragg (unverified 'media-upload endpoint' detail only). Where sources disagreed, this post says so: the media-upload detail is single-source and unverified; affected customers and data types are undisclosed; first-breach detection 8 Nov vs 9 Nov in some write-ups.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

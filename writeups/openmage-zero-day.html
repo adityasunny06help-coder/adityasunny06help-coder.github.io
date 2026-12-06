@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>OpenMage Zero-Day (GHSA-qjwx-wccq-qmj5): The Legacy Media API That Wrote a Web Shell — Aditya Sunny</title>
+<meta name="description" content="OpenMage LTS advisory (3 Dec 2026): the legacy media API update() joins a database-stored file name onto the media path without checking for &#x27;..&#x27; and writes caller bytes unchecked — a web shell on a store. Exploited in the wild on 20.19.1. No CVE assigned yet. Fixed in 20.18.6 / 20.19.4 / 21.0.0-beta7.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/openmage-zero-day">
+<meta property="og:type" content="article"><meta property="og:title" content="OpenMage Zero-Day (GHSA-qjwx-wccq-qmj5): The Legacy Media API That Wrote a Web Shell">
+<meta property="og:description" content="OpenMage LTS advisory (3 Dec 2026): the legacy media API update() joins a database-stored file name onto the media path without checking for &#x27;..&#x27; and writes caller bytes unchecked — a web shell on a store. Exploited in the wild on 20.19.1. No CVE assigned yet. Fixed in 20.18.6 / 20.19.4 / 21.0.0-beta7.">
+<meta property="og:image" content="https://adityasunny06.cv/img/openmage-zero-day.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenMage Zero-Day (GHSA-qjwx-wccq-qmj5): The Legacy Media API That Wrote a Web Shell", "description": "OpenMage LTS advisory (3 Dec 2026): the legacy media API update() joins a database-stored file name onto the media path without checking for '..' and writes caller bytes unchecked \u2014 a web shell on a store. Exploited in the wild on 20.19.1. No CVE assigned yet. Fixed in 20.18.6 / 20.19.4 / 21.0.0-beta7.", "image": "https://adityasunny06.cv/img/openmage-zero-day.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/openmage-zero-day"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this affect Magento 2 / Adobe Commerce?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 this is OpenMage LTS (Magento 1 fork) only. Magento 2 is not affected."}}, {"@type": "Question", "name": "Can an unauthenticated attacker exploit it?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 it needs an API role with Catalog > Product > Media > Update, plus a planted gallery row (usually via a separate SQL injection). That is why the base score is 6.6, not 9+."}}, {"@type": "Question", "name": "Why is there no CVE?", "acceptedAnswer": {"@type": "Answer", "text": "None had been assigned as of the advisory (3 Dec 2026) and as of this research (6 Dec 2026). Track it by GHSA-qjwx-wccq-qmj5."}}, {"@type": "Question", "name": "If I upgrade, am I clean?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily \u2014 upgrading closes the hole but does not remove a web shell already dropped. Audit the gallery table for '..' values and hunt for stray PHP files."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · GHSA-qjwx-wccq-qmj5 · Researched Deep-Dive</p>
+<h1>The old API <em>never got the fix its sister did</em></h1>
+<div class="meta"><span class="pill">Topic: Trending today</span><span class="pill">GHSA: GHSA-qjwx-wccq-qmj5</span><span class="pill">CVSS: 6.6 Medium (7.2 chained)</span><span class="pill">Status: Exploited in the wild · No CVE yet</span></div>
+<img class="hero" src="/img/openmage-zero-day.jpg" alt="A dark storefront shelf with a glowing lime file slipping through a crack" loading="eager">
+<p class="cap">A 6.6 that becomes a web shell — because scores describe one bug, and attackers chain two.</p>
+<div class="tldr"><b>TL;DR —</b> <b>OpenMage LTS</b> (the community-maintained Magento 1 fork) published advisory <b>GHSA-qjwx-wccq-qmj5</b> on <b>3 December 2026</b>: the legacy media API <code>update()</code> builds a file path by joining the media base path with a gallery file name stored in the database — <b>without checking for <code>..</code> segments</b> — and writes the caller-supplied bytes as-is, <b>without checking they are actually an image</b>. An API role with Catalog &gt; Product &gt; Media &gt; Update can therefore write arbitrary content to any path the PHP process can write, including the document root — a <b>web shell</b>. The chain was <b>exploited in the wild</b> against a store running <b>20.19.1</b> (SQL injection to seed the gallery row, then a JSON-RPC <code>update</code> call to drop the shell). <b>No CVE has been assigned yet</b> — so it is invisible to NVD, CISA KEV and most scanners. Fixed in <b>20.18.6 / 20.19.4 / 21.0.0-beta7</b>. Reporter and fix author: <b>@hirale</b>.</div>
+<h2>Why this leads the day</h2>
+<p>This is the chaining lesson in its cleanest form: a Medium 6.6 on its own becomes a live web shell when combined with a separate SQL injection — and the severity score describes the single bug, not the chain. It is also the legacy-API lesson: the sister <code>create()</code> method in the same class already validated and re-encoded images; only <code>update()</code> was missed, and an earlier hardening commit ('Prevent path traversal in product image APIs') changed only <code>create()</code>. When a vendor hardens one endpoint, the sibling endpoint is where the bug survives. And the missing CVE is a lesson of its own: exploited-in-the-wild, no KEV entry, scanners blind. GHSA-only tracking is a real gap. (For another 'harmless parameter writes a file' story, see <a href="/writeups/wp-rocket-rce">WP Rocket CVE-2026-125812</a> — and for a CMS installer flaw with the same 'old path, missed check' shape, <a href="/writeups/drupal-fail2install">Drupal Fail2Install CVE-2026-132165</a>.)</p>
+<h2>The mechanism: two preconditions, one web shell</h2>
+<ul>
+<li><b>The flaw.</b> <code>Mage_Catalog_Model_Product_Attribute_Media_Api::update()</code>, reached as <code>catalog_product_attribute_media.update</code> over SOAP, SOAP v2, XML-RPC and JSON-RPC, joins the media base path with the gallery file name from the database without checking for <code>..</code>, and writes caller bytes without validating them as an image. CWE-22 (Path Traversal) + CWE-434 (Unrestricted Upload of File with Dangerous Type).</li>
+<li><b>Precondition 1 — the role.</b> An API user/role with Catalog &gt; Product &gt; Media &gt; Update permission.</li>
+<li><b>Precondition 2 — the planted row.</b> A gallery row whose stored <code>value</code> steps outside the media directory. Normal store paths (admin save, product API, duplicate, import) already reject such values in 20.19.3, so the row must be planted by a separate write to <code>catalog_product_entity_media_gallery</code> — for example a SQL injection elsewhere, a compromised DB account, or a malicious module.</li>
+<li><b>Even without a traversing row,</b> a media-update role can overwrite an existing product image with arbitrary bytes, because content is never validated as an image.</li>
+<li><b>Why the fix missed it:</b> the <code>Varien_Io_File::write()</code> boundary added for GHSA-gc76-8qvx-h92g does not apply here, because <code>update()</code> opens <code>dirname()</code> of the already-traversed path.</li>
+<li><b>The fix:</b> <code>update()</code> now goes through <code>_replaceImageFile()</code>; the gallery file name must pass <code>isValidFile()</code>, stay inside the product media directory and have an image extension; content is written to a temp file, validated and re-encoded by <code>core/file_validator_image</code>, then copied into place. Non-image content is refused; out-of-directory names fault with <code>not_created</code> ('Detected malicious path or filename input.').</li>
+</ul>
+<h2>Versions: affected and fixed</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>ID / weakness</td><td><b>GHSA-qjwx-wccq-qmj5</b> — CWE-22 + CWE-434. <b>No CVE assigned yet</b> (as of 6 Dec 2026): not in NVD or CISA KEV.</td></tr>
+<tr><td>Affected</td><td>OpenMage LTS <b>≤ 20.18.5; 20.19.0–20.19.3; 21.0.0-beta1–21.0.0-beta6</b>. Still present in 20.19.3 and on main at advisory time.</td></tr>
+<tr><td>Fixed</td><td><b>20.18.6, 20.19.4, 21.0.0-beta7.</b> Fix commits 34fcd34177 (20.19.4/main, merged into next for 21.0.0-beta7) and ee79217495 (20.18.6).</td></tr>
+<tr><td>CVSS</td><td><b>6.6 Medium</b> (CVSS 3.1, AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H) per the OpenMage advisory. <b>7.2 High</b> (AC:L) on stores where the attacker already has a way to write to the gallery table (e.g. an unpatched SQL injection).</td></tr>
+<tr><td>KEV / exploitation</td><td><b>Exploited in the wild — confirmed by OpenMage.</b> 'This chain, a SQL injection to seed the gallery row and then a JSON-RPC update call to drop a web shell, was used in the wild against a store running 20.19.1.' Scope: a single compromised store reported; no wider campaign described. No public PoC seen in the sources read — but the advisory itself contains a full PoC (SQL insert + JSON-RPC call, tested on 20.19.3), so exploitation detail is effectively public.</td></tr>
+<tr><td>Discovery</td><td><b>@hirale</b> (reported via GitHub, wrote the fix). Related advisories by the same reporter: GHSA-c6j2-fqrr-hvqp, GHSA-j438-x735-h6j8, GHSA-5fmm-3f76-87r8.</td></tr>
+</table>
+<h2>Scoring — the honest disagreements</h2>
+<ul>
+<li><b>6.6 or 7.2?</b> Both are the advisory's own scores: 6.6 is the base (Attack Complexity High, because two preconditions must hold); 7.2 is the score where a gallery-table write already exists. The chain that was actually exploited in the wild is the 7.2 case.</li>
+<li><b>No CVE does not mean 'not serious'.</b> Exploited in the wild, no KEV entry, scanners blind — track it by GHSA-qjwx-wccq-qmj5 and check again for a CVE before relying on a dashboard.</li>
+<li><b>Advisory date:</b> 3 December 2026 per GBHackers and iFynx; the GHSA page itself as fetched did not display a publication date in the visible text. The in-the-wild attack happened before the advisory on a store running 20.19.1 (exact attack date not stated).</li>
+</ul>
+<h2>Exploitation timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>Before 3 Dec 2026</td><td><b>In-the-wild attack on a store running 20.19.1</b> — SQL injection seeds the gallery row, JSON-RPC <code>update</code> drops a web shell (exact date not stated).</td></tr>
+<tr><td>3 Dec 2026</td><td><b>OpenMage publishes advisory GHSA-qjwx-wccq-qmj5; fixes released</b> (20.18.6, 20.19.4, 21.0.0-beta7).</td></tr>
+<tr><td>4 Dec 2026</td><td>GBHackers / SecurityOnline coverage.</td></tr>
+<tr><td>6 Dec 2026</td><td>Still no CVE assigned; not in NVD or KEV.</td></tr>
+</table>
+<h2>If you run OpenMage: upgrade, then hunt for shells</h2>
+<ol>
+<li><b>Upgrade to 20.18.6, 20.19.4 or 21.0.0-beta7</b> (matching branch).</li>
+<li><b>Workarounds if patching is delayed:</b> block <code>api.php</code> and <code>/api/(soap|v2_soap|xmlrpc|jsonrpc)</code> at the web server if the legacy API is unused; or remove Media &gt; Update from API roles; do not execute PHP under <code>media/</code> (the shipped Apache .htaccess does this; nginx needs an equivalent rule).</li>
+<li><b>Hunt for prior compromise:</b> <code>SELECT value_id, entity_id, value FROM catalog_product_entity_media_gallery WHERE value LIKE '%..%';</code> plus look for unexpected PHP files in the store root and media folders.</li>
+<li><b>Patch any SQL injection</b> — it is the door that seeds the gallery row. <b>Patching does not remove an already-planted web shell.</b></li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>Three lessons. First: <b>severity scores describe the single bug, not the chain.</b> A 6.6 that needs a privileged role and a planted DB row sounds ignorable — until the SQL injection next door supplies the row and the chain becomes a web shell. Score the chain, not just the bug. Second: <b>legacy APIs are prime targets.</b> The new <code>create()</code> path was hardened but the old <code>update()</code> path was missed — when auditing, always test the older or sibling endpoint for the same check. Third: <b>the fix pattern to learn.</b> Validate the resolved path stays inside the intended directory <i>and</i> validate and re-encode the content — either check alone would have stopped only part of this. Defence in depth is not a slogan; it is two checks where one would have failed.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>path traversal (CWE-22) plus unrestricted file upload (CWE-434)</i> — the program builds a file path from a name stored in the database, and nobody checks whether that name contains <code>..</code> (which means 'go up one folder'). With enough <code>..</code> segments, the file lands outside the media folder — in the website's root, where the server runs it as code. And because the bytes are never checked to be an image, the 'image' can be a PHP web shell.</p>
+<p><b>How a hunter finds the signal:</b> find two endpoints that do the same job (here <code>create()</code> and <code>update()</code>), check whether both enforce the same rules, and test the older one with a <code>..</code> in the file name. The pattern — 'new code hardened, old code missed' — repeats across every mature product.</p>
+<p><b>Where to practice legally:</b> install OpenMage LTS in a local lab (it is open source), create a test product and API role, and reproduce the advisory's PoC against your own store. For the traversal class generally, PortSwigger Academy's path traversal labs are free. Never test against a live store you do not own.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 6 Dec 2026): OpenMage GHSA advisory GHSA-qjwx-wccq-qmj5 (primary — mechanism, affected/fixed versions, CVSS 6.6/7.2, exploited in the wild on 20.19.1, fix commits, defender actions); SecurityOnline (4 Dec 2026); GBHackers (4 Dec 2026); iFynx (advisory table cross-check); Undercode News; Hunter Strategy blog. Where sources disagreed, this post says so: no CVE assigned as of 6 Dec 2026; advisory date 3 Dec per secondary coverage (GHSA page shows no date in fetched text); exact attack date unstated.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

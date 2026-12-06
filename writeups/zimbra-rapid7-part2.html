@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>CVE-2026-137843: Zimbra&#x27;s Hidden Mailbox Grant That Survives a Password Reset — Aditya Sunny</title>
+<meta name="description" content="Rapid7 Part 2 (2 Dec 2026): nine Zimbra flaws — three unauthenticated calendar forgeries, four stored XSS, two mailbox-delegation bugs. Five have no public fix. Worst: CVE-2026-137843 (8.1) lets a script grant loginAs through a legacy handler, and the grant lives in LDAP — password resets don&#x27;t remove it.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/zimbra-rapid7-part2">
+<meta property="og:type" content="article"><meta property="og:title" content="CVE-2026-137843: Zimbra&#x27;s Hidden Mailbox Grant That Survives a Password Reset">
+<meta property="og:description" content="Rapid7 Part 2 (2 Dec 2026): nine Zimbra flaws — three unauthenticated calendar forgeries, four stored XSS, two mailbox-delegation bugs. Five have no public fix. Worst: CVE-2026-137843 (8.1) lets a script grant loginAs through a legacy handler, and the grant lives in LDAP — password resets don&#x27;t remove it.">
+<meta property="og:image" content="https://adityasunny06.cv/img/zimbra-rapid7-part2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "CVE-2026-137843: Zimbra's Hidden Mailbox Grant That Survives a Password Reset", "description": "Rapid7 Part 2 (2 Dec 2026): nine Zimbra flaws \u2014 three unauthenticated calendar forgeries, four stored XSS, two mailbox-delegation bugs. Five have no public fix. Worst: CVE-2026-137843 (8.1) lets a script grant loginAs through a legacy handler, and the grant lives in LDAP \u2014 password resets don't remove it.", "image": "https://adityasunny06.cv/img/zimbra-rapid7-part2.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/zimbra-rapid7-part2"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does changing the Zimbra password stop the attacker?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 the loginAs grant is an LDAP access-control entry, not a session. The attacker logs in with their own credentials and opens the victim's mailbox. Only revoking the grant removes it."}}, {"@type": "Question", "name": "Do I need an account to forge someone's calendar?", "acceptedAnswer": {"@type": "Answer", "text": "No. The three calendar flaws need only an email with a forged iCalendar part; Zimbra processes it on delivery. You do need the meeting's UID, organizer and sequence number \u2014 often visible in a legitimate invitation."}}, {"@type": "Question", "name": "Is updating to 10.1.22 enough?", "acceptedAnswer": {"@type": "Answer", "text": "No. 10.1.22 fixes only NGINX proxy flaws. Five of the nine findings (3 calendar + CVE-2026-93648 + CVE-2026-137843) still have no public fix as of 2 Dec 2026."}}, {"@type": "Question", "name": "Can admins see the hidden grant in the web UI?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 Classic's Delegates view showed no results while the grant was active in Rapid7's testing. Only the LDAP/zmprov ACL query reveals it."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · CVE-2026-137843 · Researched Deep-Dive</p>
+<h1>Change the password. <em>The attacker keeps the mailbox.</em></h1>
+<div class="meta"><span class="pill">Topic: Trending today</span><span class="pill">CVE: CVE-2026-137843 + 8 more</span><span class="pill">CVSS: 9.3 Critical (XSS)</span><span class="pill">Status: 5 of 9 have no public fix</span></div>
+<img class="hero" src="/img/zimbra-rapid7-part2.jpg" alt="A dark calendar grid with one glowing lime meeting card slipping out of the frame" loading="eager">
+<p class="cap">The front door was patched. The legacy side door was not — and the grant it creates is invisible in the UI.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Rapid7</b> published Part 2 of its Zimbra research on <b>2 December 2026</b>: <b>nine vulnerabilities</b> in Zimbra Collaboration Suite — three unauthenticated <b>calendar forgeries</b>, four <b>stored XSS</b>, two <b>mailbox-delegation</b> bugs — and <b>five have no public fix</b>. The worst is <b>CVE-2026-137843 (8.1)</b>: Zimbra blocked granting the <code>loginAs</code> right through the modern <code>GrantRightsRequest</code> handler in 10.1.20, but the legacy <code>GrantPermissionRequest</code> handler was never given the same check — so a script running in a victim's webmail session can still grant an attacker <code>loginAs</code>. The grant is stored as a <code>zimbraACE</code> LDAP entry, so <b>changing the victim's password and revoking sessions does not remove it</b>, and Classic's Delegates view does not display it. Researcher: <b>Jonah Burgess (CryptoCat), Rapid7</b>, who has reported 80+ Zimbra flaws since April 2026. Public PoCs exist for all nine.</div>
+<h2>Why this leads the day</h2>
+<p>This is the 'password reset is not containment' lesson in its purest form — and it is also a chaining lesson. One bug class (stored XSS) becomes a persistence primitive through a second bug (broken authorization on a legacy handler). The calendar flaws need no account at all: Zimbra processes calendar data during delivery, before the recipient opens the mail, and never checks that the sender is allowed to act for the organizer named in it. And the disclosure process is a case study in itself: the vendor fixed the front door in 10.1.20 and left the legacy handler open — the exact pattern hunters should test for everywhere. Parts 3 (code execution via document services) and 4 (local privilege escalation to root) are scheduled for 9 and 16 December. (For another mail-platform flaw where the fix had a twist, see <a href="/writeups/synology-mailplus-cve-2026-13136">Synology MailPlus CVE-2026-13136</a> — and for a collaboration-suite flaw disclosed the same week, <a href="/writeups/mitel-micollab-misa-2026-0015">Mitel MiCollab MISA-2026-0015</a>.)</p>
+<h2>The mechanism: three bug families, one chain</h2>
+<ul>
+<li><b>Calendar forgery (CVE-2026-93627 / 93628 / 93629, 5.3 each, no fix).</b> Zimbra processes <code>text/calendar</code> MIME parts <b>during delivery, before the recipient opens the mail</b>. It never checks that the email sender is actually allowed to act for the organizer or attendee named in the calendar data. Root cause: during LMTP delivery the authenticated-account value is null, and <code>hasFullPermission(null)</code> returns true. An unauthenticated outsider who knows an event UID + organizer (+ sequence number) can cancel or modify a meeting, forge someone else's RSVP, or inject a fake meeting under someone else's name (93629 needs automatic invitation insertion on — Rapid7 found it was the default in its test build). No victim action, no account needed. Forged mail sent via an in-domain account through Zimbra's authenticated SMTP can pass SPF/DKIM/DMARC.</li>
+<li><b>Stored XSS (CVE-2026-93647 / 93648 / 93641 / 93642, 9.3 each).</b> HTML smuggled in a sender or organizer address, or a forged share invitation, is rendered unencoded in the Classic or Modern web client. The script runs inside the victim's authenticated webmail origin, so it can read, send and delete mail, install forwarding filters, and call the SOAP API as the victim (ZM_AUTH_TOKEN is HttpOnly, but JS on the origin can still make authenticated requests with the CSRF token). Three of the four are fixed in 10.1.21; <b>CVE-2026-93648 (Organizer Scheduler, Classic Group Calendar) has no public fix</b>.</li>
+<li><b>loginAs persistence (CVE-2026-50054, 8.1, fixed 10.1.20; CVE-2026-137843, 8.1, no fix).</b> Zimbra's <code>loginAs</code> right lets one account open another's mailbox using its own credentials. 10.1.20 blocked granting it via <code>GrantRightsRequest</code>, but the legacy <code>GrantPermissionRequest</code> handler was never given the same check — a script in the victim's webmail session can still grant <code>loginAs</code> to an attacker-controlled local account. The grant is stored as a <code>zimbraACE</code> LDAP entry, so <b>changing the victim's password and revoking sessions does NOT remove it</b>. Classic's Delegates view does not display the grant. Limits: the grant must be created from the mailbox owner's authenticated context, and the grantee must be an existing local account on the same server.</li>
+<li><b>The chain:</b> forged calendar or share email, then stored XSS in the victim's webmail, then the script grants <code>loginAs</code> — and the attacker reads the mailbox forever with their own login.</li>
+</ul>
+<h2>Versions: the nine findings</h2>
+<table>
+<tr><th>CVE</th><th>Finding</th><th>CVSS</th><th>Fixed</th></tr>
+<tr><td>CVE-2026-93627</td><td>Meeting cancellation / modification (iCalendar)</td><td>5.3 Medium</td><td><b>No public fix</b></td></tr>
+<tr><td>CVE-2026-93628</td><td>RSVP status forgery (iCalendar)</td><td>5.3 Medium</td><td><b>No public fix</b></td></tr>
+<tr><td>CVE-2026-93629</td><td>Phantom meeting injection (iCalendar)</td><td>5.3 Medium</td><td><b>No public fix</b></td></tr>
+<tr><td>CVE-2026-93647</td><td>COUNTER address stored XSS (Classic)</td><td>9.3 Critical</td><td>ZCS 10.1.21</td></tr>
+<tr><td>CVE-2026-93648</td><td>Organizer Scheduler stored XSS (Classic, Group Calendar)</td><td>9.3 Critical</td><td><b>No public fix</b></td></tr>
+<tr><td>CVE-2026-93641</td><td>Classic forged-share stored XSS</td><td>9.3 Critical</td><td>ZCS 10.1.21</td></tr>
+<tr><td>CVE-2026-93642</td><td>Modern forged-share stored XSS</td><td>9.3 Critical</td><td>ZCS 10.1.21</td></tr>
+<tr><td>CVE-2026-50054</td><td>Persistent mailbox delegation via GrantRights</td><td>8.1 High (Rapid7)</td><td>ZCS 10.1.20</td></tr>
+<tr><td>CVE-2026-137843</td><td>Legacy GrantPermission bypass (loginAs persistence)</td><td>8.1 High</td><td><b>No public fix</b></td></tr>
+</table>
+<p>Affected versions: CVE records list ZCS <b>10.1.0 through 10.1.21</b> as affected (Scheduler + delegation flaws). Rapid7's tracker also lists <b>10.1.22 as affected</b> for CVE-2026-137843. Zimbra's advisories caution that older unsupported versions often carry the same flaws. CVE-2026-137843 is CWE-863 (Incorrect Authorization) per secondary analysis of the CVE record; CWE values for the calendar and XSS flaws were not stated in the sources read and are not asserted here.</p>
+<h2>Scoring — the honest disagreements</h2>
+<ul>
+<li><b>CVE-2026-50054: 8.1 or 7.1?</b> Rapid7 scores it 8.1; its CNA record scores it 7.1. Both are recorded here.</li>
+<li><b>Disclosure date: 30 November or 2 December?</b> The Rapid7 blog page metadata says published 30 November, but the blog text, disclosure timeline and all press coverage date the disclosure to <b>2 December 2026</b> (the same day ZCS 10.1.22 shipped). This post uses 2 December.</li>
+<li><b>10.1.22 fixes none of the nine.</b> It fixes only five bundled NGINX proxy CVEs (NGINX2Root: CVE-2026-123007, -123633, -113425, -118899, -97629). Do not report 10.1.22 as the fix for this batch.</li>
+<li><b>No attacks using these nine flaws have been reported</b> (Rapid7; The Hacker News). Not in CISA KEV. But public PoCs exist for all nine in Rapid7's GitHub tracker, so the barrier to exploitation is low. Context: a separate Zimbra SNMP command-injection flaw, CVE-2026-73570, <i>was</i> exploited (web shells, mailbox data theft; Microsoft reported 30 September 2026; in KEV since August) and is fixed in 10.1.20 — it is not part of this batch.</li>
+</ul>
+<h2>Exploitation timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>17 Apr 2026</td><td>Rapid7 submits first report (23 vulns, incl. 3 iCalendar + the original loginAs flaw).</td></tr>
+<tr><td>20 Jul 2026</td><td>ZCS 10.1.20 blocks the original GrantRights path (CVE-2026-50054).</td></tr>
+<tr><td>19 Aug 2026</td><td>Rapid7 submits second report (32 findings, incl. 4 XSS + the 10.1.20 bypass).</td></tr>
+<tr><td>8 Sep 2026</td><td>Third report (25 lower-priority findings).</td></tr>
+<tr><td>17–18 Sep 2026</td><td>Zimbra asks for 90 days from the August report; Rapid7 agrees to hold details until 23 Nov 2026.</td></tr>
+<tr><td>24 Sep 2026</td><td>ZCS 10.1.21 fixes CVE-2026-93641, -93642, -93647. Selected findings presented at BruCON ('Signed, Sealed, Compromised').</td></tr>
+<tr><td>14 Oct 2026</td><td>Rapid7 Part 1 published (account/identity flaws).</td></tr>
+<tr><td>2 Dec 2026</td><td><b>ZCS 10.1.22 released — fixes only NGINX proxy CVEs. Rapid7 Part 2 published with full technical details + PoCs.</b></td></tr>
+<tr><td>3 Dec 2026</td><td>CVE-2026-137843 record published.</td></tr>
+<tr><td>9 / 16 Dec 2026</td><td>Parts 3 and 4 scheduled (document services code execution; local privilege escalation to root).</td></tr>
+</table>
+<h2>If you run Zimbra: upgrade, then hunt the grants</h2>
+<ol>
+<li><b>Upgrade to the latest release</b> (10.1.22 closes the NGINX issues; 10.1.21 closed three of the four XSS + the original delegation path) — but upgrading does <b>not</b> remove grants already created.</li>
+<li><b>Hunt stored loginAs grants in LDAP:</b> <code>/opt/zimbra/bin/zmprov -l sa '(zimbraACE=*loginAs)'</code>, inspect each with <code>zmprov -l ga &lt;account&gt; zimbraACE</code>, compare against approved delegations, revoke unauthorized entries (RevokePermissionRequest / RevokeRightsRequest), then re-read the ACL to confirm absence.</li>
+<li><b>Treat a suspected mailbox as an identity incident, not a password ticket:</b> inventory loginAs ACEs + Sieve rules + forwarding + app passwords; revoke sessions; check Sent items.</li>
+<li><b>Compensating controls:</b> webmail behind VPN/allowlist, MFA, monitor <code>/service/soap</code> for grant operations, disable the Classic client if unused, set <code>zimbraPrefCalendarAutoAddInvites</code> to FALSE (blunts phantom meetings only).</li>
+<li><b>Detection:</b> compare RFC From / METHOD / UID / SEQUENCE / ORGANIZER / ATTENDEE on suspicious calendar mail; HTML metacharacters in quoted From (METHOD:COUNTER) or organizer (METHOD:REQUEST) are direct indicators.</li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>Three lessons. First: <b>a password reset is not containment</b> when authorization state (an LDAP ACE, a Sieve rule, an OAuth grant) lives outside the session. Always inventory persistent grants after a mailbox compromise. Second: <b>chaining is the skill, not the single CVE.</b> Stored XSS alone is a 9.3; chained through the legacy grant handler it becomes permanent mailbox access that survives every credential rotation. Third: <b>always test the old/legacy endpoint for the same check.</b> The vendor fixed the front door (GrantRights) and left a legacy handler open — the same pattern repeats in every mature product with two APIs for one operation. When you find a check on the new endpoint, your next test is the old one.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>broken authorization (CWE-863) plus stored cross-site scripting (XSS)</i> — two classes in one post. Stored XSS means attacker-written JavaScript is saved on the server and runs in a victim's browser when they open the mail. Broken authorization means the server lets someone do something they should not be allowed to do — here, grant themselves permanent access to someone else's mailbox through a legacy handler the developers forgot to protect.</p>
+<p><b>How a hunter finds the signal:</b> the calendar flaws need no account — send an email with a forged calendar part and watch the victim's calendar change. For the grant, the signal is the legacy handler: find two endpoints that do the same job (GrantRights and GrantPermission), test the security check on both, and notice when only one has it. That 'same job, different endpoint' test is a reusable technique.</p>
+<p><b>Where to practice legally:</b> set up your own Zimbra test server (the community edition is free for lab use) and reproduce the calendar forgery against your own mailbox. For XSS, PortSwigger Academy's stored-XSS labs teach the same primitive for free. Never test against a mail server you do not own.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 6 Dec 2026): Rapid7 blog, 'Calendar Forgery and Stored XSS in Zimbra, Part 2' (primary — Jonah Burgess; nine findings table, CVSS scored by Rapid7, PoCs, defender actions, Parts 3/4 schedule); The Hacker News (2 Dec 2026); Hive Security (loginAs persistence analysis); SecurityAffairs (table cross-check); dev.to / dohyeontech (CWE-863, CVE-2026-137843 record dates); ctipilot.ch (CVE-2026-50054 CNA score 7.1 vs Rapid7 8.1). NVD pages for the CVEs were linked from the Rapid7 blog but not opened directly in this research pass — CVSS values above are Rapid7's, as published in the blog table. Where sources disagreed, this post says so: 8.1 vs 7.1 for CVE-2026-50054; disclosure 30 Nov metadata vs 2 Dec; 10.1.22 fixes none of the nine.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

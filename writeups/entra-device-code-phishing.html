@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Entra ID Device-Code Phishing: 468 Rogue Devices in 305 Tenants — Password Resets Don&#x27;t Evict Them — Aditya Sunny</title>
+<meta name="description" content="Huntress (3 Dec 2026): a device-code phishing campaign registered 468 rogue Windows devices across 305 organizations in November 2026. Victims approve a code on Microsoft&#x27;s real login page; the attacker registers their own device and gets a Primary Refresh Token that survives password resets. No CVE — this is feature abuse, not a software flaw.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/entra-device-code-phishing">
+<meta property="og:type" content="article"><meta property="og:title" content="Entra ID Device-Code Phishing: 468 Rogue Devices in 305 Tenants — Password Resets Don&#x27;t Evict Them">
+<meta property="og:description" content="Huntress (3 Dec 2026): a device-code phishing campaign registered 468 rogue Windows devices across 305 organizations in November 2026. Victims approve a code on Microsoft&#x27;s real login page; the attacker registers their own device and gets a Primary Refresh Token that survives password resets. No CVE — this is feature abuse, not a software flaw.">
+<meta property="og:image" content="https://adityasunny06.cv/img/entra-device-code-phishing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Entra ID Device-Code Phishing: 468 Rogue Devices in 305 Tenants \u2014 Password Resets Don't Evict Them", "description": "Huntress (3 Dec 2026): a device-code phishing campaign registered 468 rogue Windows devices across 305 organizations in November 2026. Victims approve a code on Microsoft's real login page; the attacker registers their own device and gets a Primary Refresh Token that survives password resets. No CVE \u2014 this is feature abuse, not a software flaw.", "image": "https://adityasunny06.cv/img/entra-device-code-phishing.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-06", "mainEntityOfPage": "https://adityasunny06.cv/writeups/entra-device-code-phishing"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this a bug in Microsoft Entra ID?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 there is no CVE. Attackers abuse the legitimate device-code sign-in flow (designed for devices without keyboards) plus the public ROADtools toolkit to register their own device."}}, {"@type": "Question", "name": "Why doesn't changing the password kick the attacker out?", "acceptedAnswer": {"@type": "Answer", "text": "The rogue device holds a Primary Refresh Token obtained from a phished token, not from the password. Microsoft only invalidates a PRT on password change when the token was obtained with the password. The device itself must be deleted from Entra ID."}}, {"@type": "Question", "name": "How do I spot a rogue device?", "acceptedAnswer": {"@type": "Answer", "text": "Look for names like MH- followed by 16 uppercase hex characters, Windows build 10.0.19041.928 (Windows 10 2004, out of support since 2021), and no hardware identifiers \u2014 on an account that recently had a device-code sign-in."}}, {"@type": "Question", "name": "How many organizations were hit?", "acceptedAnswer": {"@type": "Answer", "text": "Huntress observed 468 rogue registrations across 326 identities in 305 organizations during November 2026 \u2014 but only within the tenants it monitors, so the real total is likely larger. The campaign was still active when Huntress published on 3 Dec 2026."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Entra ID · Campaign Deep-Dive</p>
+<h1>The login was real. <em>So was the takeover.</em></h1>
+<div class="meta"><span class="pill">Topic: Trending today</span><span class="pill">Campaign: Device-code phishing</span><span class="pill">Scale: 468 devices · 305 orgs</span><span class="pill">Status: Active as of 3 Dec 2026</span></div>
+<img class="hero" src="/img/entra-device-code-phishing.jpg" alt="A grid of dark devices with one glowing lime rogue device joining the network" loading="eager">
+<p class="cap">Nothing was patched, nothing was broken — the attack used Microsoft's own sign-in flow exactly as designed.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Huntress</b> (3 December 2026) documented a <b>device-code phishing campaign</b> that registered <b>468 rogue devices across 326 identities in 305 organizations</b> during November 2026 — in Huntress-monitored tenants only, so the real total is larger. The lure is an email posing as an Adobe-protected NDA. The victim enters an attacker-generated code on <b>Microsoft's legitimate sign-in page</b> and approves it. The attacker then registers their own Windows device in the victim's Entra ID tenant (public tooling: <b>ROADtools</b>) and receives a <b>Primary Refresh Token (PRT)</b> — which <b>survives password resets</b>. The rogue device must be deleted first; a password reset alone does nothing. There is <b>no CVE</b>: nothing is broken, the feature is being used exactly as designed, against the wrong person.</div>
+<h2>Why this leads the day</h2>
+<p>This is the campaign every Microsoft 365 defender needs to understand, because it breaks the reflex every incident responder has: 'reset the password, kick them out.' The password is not what keeps the attacker in — a <i>device</i> is. And the device looks legitimate to Entra ID, because Entra ID registered it itself, through its own flow, with a token the victim approved. The campaign also shows how modern phishing works at scale: no fake login page to detect, no malware to detonate, just a real Microsoft page, a real code, and a real approval — followed by automation that turns one approval into persistent access across OneDrive, SharePoint and Exchange. (For another identity-plane story where the fix had a twist, see <a href="/writeups/pingidm-cve-2026-80325">PingIDM CVE-2026-80325</a> — and for a cloud flaw where rotation was the whole job, <a href="/writeups/azure-apim-cve-2026-139934">Azure APIM CVE-2026-139934</a>.)</p>
+<h2>The mechanism: six steps from an email to a permanent device</h2>
+<ul>
+<li><b>Step 1 — the lure.</b> The victim gets an email posing as a non-disclosure agreement (NDA) 'protected' by Adobe, with Microsoft/Adobe branding and a named document sender.</li>
+<li><b>Step 2 — the real login page.</b> The victim is sent to Microsoft's legitimate device-login page and enters an attacker-generated device code, then completes sign-in. Device-code flow exists for devices that cannot type a password (TVs, printers) — here it is abused. Victims saw a CMSI interrupt error code <code>AADSTS50199</code> confirming sign-in to the Authentication Broker app.</li>
+<li><b>Step 3 — token theft.</b> Approving the code hands the attacker valid access and refresh tokens for the Microsoft Authentication Broker application.</li>
+<li><b>Step 4 — rogue device registration.</b> The attacker immediately redeems the token against the device-registration service (ROADtools' <code>roadtx</code> helpers) and registers their own Windows device in the victim's Entra ID tenant.</li>
+<li><b>Step 5 — PRT persistence.</b> The registered device receives a <b>Primary Refresh Token</b>, enabling SSO into the user's Microsoft 365 apps. Microsoft invalidates a PRT on password change only when the token was obtained with the password — here it comes from a phished token, so <b>a password reset does not remove the attacker's access. The rogue device must be deleted.</b></li>
+<li><b>Step 6 — access.</b> The attacker signs into Entra ID and Microsoft Office, then OneDrive, SharePoint and Exchange. Huntress assesses the objective as data theft; it does not state what data was taken. A PRT can also satisfy Conditional Access policies that require a registered device — the rogue device looks 'compliant' to the policy.</li>
+</ul>
+<h2>The fingerprints: how defenders spot the rogue devices</h2>
+<table>
+<tr><th>Signal</th><th>Detail</th></tr>
+<tr><td>Device names</td><td>Mostly <b>MH- + 16 uppercase hex</b> (e.g. MH-51FB898341CEA47A — registered in 24 organizations over 10 days), also DESKTOP- + 8 chars, username+domain names, Device- + 8 hex, and GraphSpy-Device.</td></tr>
+<tr><td>Windows build</td><td>Every MH- registration reported build <b>10.0.19041.928</b> — the default hard-coded in ROADtools (Windows 10 2004, out of servicing since 2021; a legit patched machine would not report it).</td></tr>
+<tr><td>Hardware IDs</td><td><b>None</b> on the rogue devices — a real registered device has them.</td></tr>
+<tr><td>User agents</td><td>Scripted sign-ins as <b>python-requests/2.32.5</b> (Operation A) and 2.34.2 (Operation B); headless Chrome on Linux; Dsreg/10.0 for the ROADtools registrations.</td></tr>
+<tr><td>Scripted sign-in IPs</td><td>Five rotating datacenter IPs, one at a time, switched every few days: 181.214.147.42, 92.62.251.249, 37.252.11.196, 146.103.38.149, 193.109.193.166. 1,186 failed vs 197 successful scripted sign-ins.</td></tr>
+<tr><td>Working pattern</td><td>Attacker appears to work weekdays; very few registrations on weekends. Interactive sign-ins came from residential/callback proxies (DataImpulse, Oxylabs, NodeMaven, IPRoyal, Shifter), mostly US/UK broadband — no IP served more than two victims, so IP blocklists will not stop it.</td></tr>
+</table>
+<h2>Scoring — the honest disagreements</h2>
+<ul>
+<li><b>There is no score, and that is the point.</b> No CVE, no CVSS, no KEV — this is abuse of a legitimate feature. Do not call it a 'Microsoft vulnerability' and do not wait for a patch. The fix is configuration and detection, not an update.</li>
+<li><b>305 organizations is a floor, not a total.</b> That is what Huntress could see in the tenants it monitors. The campaign's real reach is unknown and likely larger.</li>
+<li><b>Attribution is unconfirmed.</b> Huntress grouped the activity into three operations (A: MH- names, high confidence; B: username-named devices, high confidence; C: GraphSpy-named devices, low confidence) and has <b>not</b> tied any of them to a named threat actor. The similarity to Storm-2372's February 2025 device-code phishing is noted, not a definitive attribution — ROADtools and GraphSpy are public tools, so others can produce the same defaults.</li>
+<li><b>What was stolen is unstated.</b> Huntress does not say what data was exfiltrated. Do not invent a data list; the assessed objective is data theft from OneDrive, SharePoint and Exchange.</li>
+</ul>
+<h2>Exploitation timeline</h2>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>7 Oct 2026</td><td>Two leased address blocks (holding two of the scripted sign-in IPs) assigned to the same hosting customer in the same second.</td></tr>
+<tr><td>9 Nov 2026</td><td>That lease ended in the morning; a third IP went into use less than two hours later — the operator rotates infrastructure deliberately.</td></tr>
+<tr><td>Nov 2026</td><td><b>468 rogue registrations across 326 identities in 305 organizations</b> (first two weeks: 276 devices at 168 orgs). Attacker works weekdays.</td></tr>
+<tr><td>3 Dec 2026</td><td><b>Huntress publishes the research</b> (14:00 UTC); BleepingComputer covers it the same day.</td></tr>
+<tr><td>4 Dec 2026</td><td>The Register and Help Net Security cover it; campaign described as ongoing.</td></tr>
+<tr><td>Feb 2025 (background)</td><td>Microsoft documented Storm-2372 phishing device codes for the Authentication Broker and registering a device to get a PRT — the same chain, a different campaign.</td></tr>
+</table>
+<h2>If you run Microsoft 365: delete the device, then reset — in that order</h2>
+<ol>
+<li><b>Remediation order matters: (1) delete the rogue device in Entra ID, (2) revoke the user's sessions, (3) reset credentials.</b> Password reset alone does not work — the device must be deleted first.</li>
+<li><b>Hunt now:</b> search Entra sign-in logs (interactive and non-interactive) for device-code authentications followed by programmatic user-agents (<code>python-requests</code>, <code>node</code>); search Entra audit logs for device registrations matching <code>MH-</code> + 16 hex or the stale builds above with no hardware identifiers; search sign-in logs for the five IPs; audit the compromised identity's registered devices and MFA methods; check for suspicious inbox rules.</li>
+<li><b>Prevention:</b> limit who can register or join devices and how many per user; require MFA to register a device; below Entra ID P1, enable Microsoft Security Defaults; P1+: Conditional Access — block device-code authentication where not needed, require managed/compliant devices, MFA and geolocation; P2: risk-based Conditional Access.</li>
+<li><b>The user rule:</b> enter a device code only when you started the sign-in yourself or know it was initiated by a trusted party. Microsoft recommends blocking device-code auth via Conditional Access wherever it is not needed.</li>
+</ol>
+<h2>The hunter's takeaway</h2>
+<p>Three lessons. First: <b>hunting is not only CVEs.</b> The most damaging campaign of the week has no CVE, no patch and no score — it is a legitimate feature used against the wrong person. Learn the auth flows (device code, refresh tokens, device registration) the way you learn SQL injection: they are the attack surface. Second: <b>password reset is not eviction.</b> Tokens live independently of the password — PRTs, OAuth grants, session cookies, API keys. After any credential reset, always ask 'what else keeps the attacker in?' Third: <b>good detection is pattern recognition in boring log fields</b> — a device-name pattern, a stale Windows build number, missing hardware IDs. No exploit needed; the logs already tell the story. And a practical note: ROADtools and GraphSpy are public, dual-use tools. Learn them in a lab tenant to understand Entra ID attacks — never against tenants you do not own.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>feature abuse</i> — nothing is broken. Device-code sign-in is a real Microsoft feature for devices without keyboards: the device shows a code, you type it on your phone, the device signs in. The attacker flips it: <i>their</i> device shows the code, <i>you</i> type it, and their device signs in as you.</p>
+<p><b>How a hunter finds the signal:</b> you do not need an exploit. Look at the registered-devices list for an account: a device named MH- plus random hex, running a Windows build from 2021, with no hardware identifiers, registered right after a device-code sign-in — that is the rogue device. The pattern is the finding.</p>
+<p><b>Where to practice legally:</b> set up your own free Entra ID / Microsoft 365 developer tenant, run ROADtools against it, and watch what a device registration looks like in the audit logs. Microsoft's own documentation on device-code flow and Conditional Access is the textbook. Never test against a tenant you do not own.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 6 Dec 2026): Huntress, 'M365 Device Code Phishing Campaign Leads to Hundreds of Rogue Entra ID Registrations' (primary research, 3 Dec 2026 — 468 rogue registrations, 326 identities, 305 organizations, MH- fingerprints, build 10.0.19041.928, five scripted sign-in IPs, remediation order, three operations, attribution unconfirmed); BleepingComputer (3 Dec 2026); The Register (4 Dec 2026); Help Net Security (4 Dec 2026); security.io analysis (4 Dec 2026). Where sources disagreed, this post says so: 305 orgs is Huntress telemetry only, not a total; Storm-2372 is a similarity, not attribution; what data was taken is unstated by Huntress.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
