@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Shivam Medisoft &#x27;Breach&#x27; of 13.6 Million Patient Records Is Still Only a Claim — What Is Actually Confirmed — Aditya Sunny</title>
+<meta name="description" content="A threat actor claims to be selling 13.6 million patient records allegedly stolen from Shivam Medisoft, a Hyderabad hospital-software vendor — plus ~230,000 PAN numbers, ~2 million imaging studies and data from 264 hospitals. The company confirms only that it received an extortion demand and reported it to CERT-In and law enforcement; its forensic review has NOT confirmed clinical data so far. Every figure is the seller&#x27;s claim, unverified.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/shivam-medisoft-alleged-breach-13-6m-patients">
+<meta property="og:type" content="article"><meta property="og:title" content="Shivam Medisoft &#x27;Breach&#x27; of 13.6 Million Patient Records Is Still Only a Claim — What Is Actually Confirmed">
+<meta property="og:description" content="A threat actor claims to be selling 13.6 million patient records allegedly stolen from Shivam Medisoft, a Hyderabad hospital-software vendor — plus ~230,000 PAN numbers, ~2 million imaging studies and data from 264 hospitals. The company confirms only that it received an extortion demand and reported it to CERT-In and law enforcement; its forensic review has NOT confirmed clinical data so far. Every figure is the seller&#x27;s claim, unverified.">
+<meta property="og:image" content="https://adityasunny06.cv/img/shivam-medisoft-alleged-breach-13-6m-patients.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Shivam Medisoft 'Breach' of 13.6 Million Patient Records Is Still Only a Claim \u2014 What Is Actually Confirmed", "description": "A threat actor claims to be selling 13.6 million patient records allegedly stolen from Shivam Medisoft, a Hyderabad hospital-software vendor \u2014 plus ~230,000 PAN numbers, ~2 million imaging studies and data from 264 hospitals. The company confirms only that it received an extortion demand and reported it to CERT-In and law enforcement; its forensic review has NOT confirmed clinical data so far. Every figure is the seller's claim, unverified.", "image": "https://adityasunny06.cv/img/shivam-medisoft-alleged-breach-13-6m-patients.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-07", "mainEntityOfPage": "https://adityasunny06.cv/writeups/shivam-medisoft-alleged-breach-13-6m-patients"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Shivam Medisoft breach confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "No. The company confirms it received an extortion communication and reported it to CERT-In and law enforcement. Its forensic and red-team review so far has NOT confirmed clinical data. The breach itself and every number in the seller's listing remain unverified."}}, {"@type": "Question", "name": "What does the seller claim to have?", "acceptedAnswer": {"@type": "Answer", "text": "13.6 million patient registrations (names, addresses, phones, dates of birth), ~230,000 PAN numbers, clinical records (labs, prescriptions, discharge summaries, ICD codes), ~2 million DICOM imaging studies, vendor financial ledgers with bank details, data from 264 hospitals \u2014 24.5 GB compressed / 100+ GB uncompressed, allegedly taken in November 2026."}}, {"@type": "Question", "name": "What is Shivam Medisoft?", "acceptedAnswer": {"@type": "Answer", "text": "A Hyderabad-based hospital management software vendor operating since 2002, serving 1,000+ hospitals across 106 cities. Its NeoSoft system handles billing, admissions, pharmacy, laboratory, radiology, operation theatre and insurance claims."}}, {"@type": "Question", "name": "What should patients and hospitals do?", "acceptedAnswer": {"@type": "Answer", "text": "No official guidance has been issued by the company, CERT-In or any hospital as of 7 Dec 2026. Standard advice: watch for phishing or scam calls using hospital or health details, monitor bank accounts (PAN misuse is a risk only if the PAN claim is true \u2014 unproven), and hospitals on the NeoSoft platform should ask Shivam Medisoft directly whether they are among the claimed 264 and whether patient notification is planned."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Healthcare · Alleged Breach</p>
+<h1>13.6 million records, <em>claimed — not confirmed</em></h1>
+<div class="meta"><span class="pill">Company: Shivam Medisoft</span><span class="pill">Class: Alleged Breach · Extortion</span><span class="pill">Severity: High</span><span class="pill">Unverified Claims</span></div>
+<img class="hero" src="/img/shivam-medisoft-alleged-breach-13-6m-patients.jpg" alt="A dark stack of medical records with a glowing lime cross cracked across it" loading="eager">
+<p class="cap">The company confirmed an extortion demand and a CERT-In report. The 13.6 million figure is the seller's claim, unverified.</p>
+<div class="tldr"><b>TL;DR —</b> A threat actor claims to be selling data allegedly stolen in November 2026 from <b>Shivam Medisoft Services</b>, a Hyderabad hospital-software vendor: <b>13.6 million patient registrations</b>, <b>~230,000 PAN numbers</b>, clinical records, <b>~2 million DICOM imaging studies</b> and data from <b>264 hospitals</b> — 24.5 GB compressed, 100+ GB uncompressed. <b>None of it is confirmed.</b> The company confirms only that it <b>received an extortion communication</b> and reported it to <b>CERT-In and law enforcement</b>; its forensic and red-team review so far has <b>not confirmed clinical data</b>. The claim surfaced through a 27 Nov 2026 X post by Dark Web Intelligence, which itself flagged the claim as unverified. Do not present 13.6 million as a confirmed breach size.</div>
+<h2>What the company actually said</h2>
+<p>In an email to MediaNama, Shivam Medisoft's customer support team said: <i>"Shivam previously received an extortion communication and duly reported the matter to CERT-In and relevant law enforcement authorities… Based on our forensic and red-team review so far, <b>clinical data has not been indicated/confirmed in our findings to date.</b> Other specific figures and claims in the social media post remain unverified and are part of our ongoing investigation."</i> The company did not answer MediaNama's ten questions — including whether 13.6 million patient registrations were exposed, whether PAN numbers were included, or whether all 264 hospitals on its platform were affected — and has not said when it received the extortion demand. No public statement from CERT-In or police has been found; no affected hospital has been named; no researcher has publicly examined the seller's sample files.</p>
+<h2>The claimed dataset — all unverified</h2>
+<table><tr><th>Claimed item</th><th>Figure (seller's claim)</th></tr>
+<tr><td>Patient registrations</td><td>13.6 million — names, addresses, phone numbers, dates of birth</td></tr>
+<tr><td>PAN numbers</td><td>~230,000 (Indian tax IDs — bank accounts, loans, tax filings)</td></tr>
+<tr><td>Clinical records</td><td>Lab results, prescriptions, procedures, discharge summaries, ICD codes</td></tr>
+<tr><td>Imaging studies</td><td>~2 million DICOM studies + radiology reports</td></tr>
+<tr><td>Vendor financial records</td><td>Payment, creditor and loan ledgers with bank details</td></tr>
+<tr><td>Hospitals covered</td><td>264 claimed — against 1,000+ hospitals the company says it serves</td></tr>
+<tr><td>Data size</td><td>24.5 GB compressed / 100+ GB uncompressed, allegedly taken Nov 2026</td></tr></table>
+<h2>Why the legal angle matters — DPDP Act</h2>
+<p>Under Section 8(6) of India's DPDP Act 2023, a Data Fiduciary must inform the Data Protection Board and each affected person of a personal data breach; the DPDP Rules 2025 (notified 13 Nov 2025) require initial intimation without delay and a detailed report within 72 hours. Failure to notify can draw a penalty of up to <b>Rs 200 crore</b>; failure to implement reasonable security safeguards up to <b>Rs 250 crore</b>. When software is deployed in a hospital, the <b>hospital is the primary Data Fiduciary</b> and the vendor may be a Data Processor — so the duty to inform patients could fall on each hospital, leaving open which of the 264 hospitals are affected and whether they will inform patients. CERT-In's directions (28 Apr 2022) require reporting specified cyber incidents within six hours of noticing. Context: Indian healthcare has been hit hard before — Star Health's confirmed 2024 breach affected 31 million customers, and AIIMS Delhi's 2022 ransomware encrypted 1.3 TB across five servers. (For a CERT-In disclosure story, see <a href="/writeups/bseb-certin-disclosure">the BSEB disclosure registered with CERT-In</a> — and for healthcare software under attack, <a href="/writeups/openemr-exploited">the OpenEMR exploitation</a>.)</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The lesson, in simple words:</b> <i>an extortion claim is not a breach confirmation.</i> Threat actors routinely inflate numbers, and a vendor confirming "we got an extortion email and called CERT-In" is a very different fact from "13.6 million records were stolen". The honest headline always says "claimed" until someone independent verifies a sample.</p>
+<p><b>The signal to look for:</b> when a breach claim appears, ask four questions in order: (1) Who verified it — the company, a regulator, or only the seller? (2) Has anyone examined a sample? (3) Do the numbers agree across independent sources? (4) What did the company actually say, word for word? If the answers are "nobody", "no", "no" and "we got an extortion email", the story is the extortion demand — not the 13.6 million.</p>
+<p><b>Where to practice legally:</b> read breach disclosures and practise the confirmed-vs-claimed table from this post on each one. For the healthcare angle, the DPDP Act's breach-notification duties are the framework that decides who must tell patients what, and when. (For another Indian disclosure, see <a href="/writeups/bseb-certin-disclosure">the BSEB CERT-In disclosure</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: MediaNama, 1 Dec 2026, updated 7 Dec 2026 — <a href="https://www.medianama.com/2026/12/223-shivam-medisoft-extortion-data-breach/">medianama.com</a>; Dark Web Intelligence X post, 27 Nov 2026 (claim itself flagged unverified). Every number in the seller's claim (13.6M, 230k PANs, 2M DICOM, 264 hospitals, 24.5/100+ GB) is single-sourced from the threat actor; nothing independently verified. This post is an original beginner-oriented summary — read the original reporting for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
