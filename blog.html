@@ -527,6 +527,36 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/sglang-cve-2026-5760">CVE-2026-5760: A Poisoned GGUF Model File Gives RCE in SGLang — the Model Is the Attack Surface</a></h3>
 <p>CVE-2026-5760 (CVSS 3.1 9.8 Critical, CISA-ADP score) is a Jinja2 SSTI code injection in SGLang: a crafted tokenizer.chat_template inside a GGUF model file executes arbitrary Python when a /v1/rerank request arrives. Disclosed 20 Apr 2026 and fixed in SGLang 0.5.11, it is trending again now as poisoned-model attacks spread — a November 2026 scan found 5 GGUF models carrying malware on Hugging Face. Reporter: Stuart Beck.</p>
 <a href="/writeups/sglang-cve-2026-5760">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/typo3-cve-2026-125160"><img src="/img/typo3-cve-2026-125160.jpg" alt="A dark form window with a glowing lime file path slipping out of a folder" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · TYPO3 CMS · Information Disclosure → XSS</p>
+<h3><a href="/writeups/typo3-cve-2026-125160">CVE-2026-125160: TYPO3&#x27;s Form Upload Leak Is Actively Exploited — KEV Deadline 14 Dec</a></h3>
+<p>CVE-2026-125160 (CVSS 4.0 6.3 Medium, TYPO3&#x27;s score — NVD has not scored it yet) is an information disclosure in TYPO3 CMS&#x27;s Form Framework: a failed file upload shows the visitor the raw error, leaking the secret upload folder path — and from there, a stored XSS. TYPO3 said on 17 Nov 2026 it is &#x27;known to be actively exploited&#x27;; CISA added it to KEV on 30 Nov, federal due date 14 Dec 2026.</p>
+<a href="/writeups/typo3-cve-2026-125160">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/erlang-otp-cve-2026-124286"><img src="/img/erlang-otp-cve-2026-124286.jpg" alt="Two dark server nodes with a glowing lime handshake line and a broken certificate circle" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Erlang/OTP ssl · TLS Auth Bypass</p>
+<h3><a href="/writeups/erlang-otp-cve-2026-124286">CVE-2026-124286: Erlang/OTP TLS Client Trusts Servers With No Certificate — 9.1 Critical</a></h3>
+<p>CVE-2026-124286 (CVSS 4.0 9.1 Critical, scored by the Erlang Ecosystem Foundation — NVD has no score yet) is a TLS client-auth bypass in Erlang/OTP&#x27;s ssl app: a TLS 1.2 server that sends no certificate and an unsigned ServerKeyExchange still completes the handshake, even with verify_peer set. An on-path attacker can impersonate any TLS server. A decade of releases is affected; fixed in OTP 29.0.3 / 28.5.0.9 / 27.3.4.14.</p>
+<a href="/writeups/erlang-otp-cve-2026-124286">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/foxconn-whitearmor-breach"><img src="/img/foxconn-whitearmor-breach.jpg" alt="A dark factory outline with a glowing lime crack and data slipping out" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Foxconn (Hon Hai) · Data Extortion</p>
+<h3><a href="/writeups/foxconn-whitearmor-breach">Foxconn Confirms Cyberattack as WhiteArmor Demands $15M — 55 GB Claimed, Not Confirmed</a></h3>
+<p>Foxconn confirmed on 2 Dec 2026 that attackers compromised some of its systems — no encryption detected, operations normal. The extortion group WhiteArmor, which listed Foxconn on 29 Nov, claims 55 GB / 30,120 files stolen and demands $15M in Bitcoin by 19 Dec. Foxconn has not confirmed any data was stolen; the record counts are the group&#x27;s claims only. The listing first said 12 GB, then jumped to 55 GB with the same file count.</p>
+<a href="/writeups/foxconn-whitearmor-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/lunex-stealer-fake-google-translate"><img src="/img/lunex-stealer-fake-google-translate.jpg" alt="A dark browser window with a glowing lime translation arrow breaking through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Lunex Stealer (MaaS) · European hospitality</p>
+<h3><a href="/writeups/lunex-stealer-fake-google-translate">Lunex Stealer Plants a Fake Google Translate Extension That Strips Every Page&#x27;s CSP</a></h3>
+<p>ThreatDown (Malwarebytes), 3 Dec 2026: Lunex Stealer, a malware-as-a-service infostealer now targeting European hospitality, arrives as a 22.3 MB obfuscated JScript that unpacks a 5-stage chain ending in a stealer — which installs a fake &#x27;Google Translate&#x27; v2.0.15 extension that strips CSP headers on every page and, with a PowerShell native messaging host, gives full remote access that survives deletion of the stealer. C2 is resolved via an Ethereum smart contract, so blocking one domain is not enough.</p>
+<a href="/writeups/lunex-stealer-fake-google-translate">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/roblox-malicious-extensions-youtube"><img src="/img/roblox-malicious-extensions-youtube.jpg" alt="A dark video play button with a glowing lime hook pulling a cookie out of it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · YouTube → sideloaded extensions · 1,075 videos · 334 channels · 3.57M views</p>
+<h3><a href="/writeups/roblox-malicious-extensions-youtube">1,075 YouTube Videos Push Malicious Roblox Extensions That Steal ChatGPT and Crypto Sessions</a></h3>
+<p>Check Point Research: 1,075 YouTube videos across 334 channels (3.57M views as of 23 Nov 2026) push sideloaded Chrome extensions promising multi-account Roblox, shaders and game copiers. All 62 analysed samples steal cookies — including ChatGPT, Claude, Gemini and crypto wallet seed phrases. 392 videos ran on hijacked non-gaming channels. There is no install count (sideloaded, outside the Web Store) and no claim of stolen Robux — the theft is sessions and credentials.</p>
+<a href="/writeups/roblox-malicious-extensions-youtube">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/idunno-anticsrf-cve-2026-131914"><img src="/img/idunno-anticsrf-cve-2026-131914.jpg" alt="A dark old shield with a glowing lime crack and code slipping through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Idunno.AntiCsrf (ASP.NET) · Deserialization → RCE</p>
+<h3><a href="/writeups/idunno-anticsrf-cve-2026-131914">CVE-2026-131914: The 18-Year-Old Anti-CSRF Library That Hands Attackers RCE — No Patch</a></h3>
+<p>CVE-2026-131914 (CVSS 4.0 9.3 Critical per Mandiant, CVSS 3.1 9.8 Critical per NVD) is insecure deserialization in Idunno.AntiCsrf, a legacy ASP.NET WebForms anti-CSRF library last released in Dec 2008. One unauthenticated POST deserializes attacker data with an unkeyed ObjectStateFormatter before any check — RCE as w3wp.exe. Mandiant confirmed active exploitation on 18 Nov 2026; CISA added it to KEV on 24 Nov, due 27 Nov. No patch exists and none will come: remove the library and replace it.</p>
+<a href="/writeups/idunno-anticsrf-cve-2026-131914">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
