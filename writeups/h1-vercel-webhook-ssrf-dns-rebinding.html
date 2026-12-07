@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>SSRF in Vercel: DNS Rebinding Bypass Reaches Cloud Metadata (IMDS) — $4,100 Bounty — Aditya Sunny</title>
+<meta name="description" content="Vercel&#x27;s webhook agent validated a webhook URL against one DNS answer, then connected to another — a short-TTL rebind sent it to the cloud metadata service at 169.254.169.254. Report #3757841 by toski04, Critical, $4,100 bounty, disclosed 6 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-vercel-webhook-ssrf-dns-rebinding">
+<meta property="og:type" content="article"><meta property="og:title" content="SSRF in Vercel: DNS Rebinding Bypass Reaches Cloud Metadata (IMDS) — $4,100 Bounty">
+<meta property="og:description" content="Vercel&#x27;s webhook agent validated a webhook URL against one DNS answer, then connected to another — a short-TTL rebind sent it to the cloud metadata service at 169.254.169.254. Report #3757841 by toski04, Critical, $4,100 bounty, disclosed 6 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-vercel-ssrf-dns-rebinding.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SSRF in Vercel: DNS Rebinding Bypass Reaches Cloud Metadata (IMDS) \u2014 $4,100 Bounty", "description": "Vercel's webhook agent validated a webhook URL against one DNS answer, then connected to another \u2014 a short-TTL rebind sent it to the cloud metadata service at 169.254.169.254. Report #3757841 by toski04, Critical, $4,100 bounty, disclosed 6 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-vercel-ssrf-dns-rebinding.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-07", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-vercel-webhook-ssrf-dns-rebinding"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is DNS rebinding?", "acceptedAnswer": {"@type": "Answer", "text": "An attacker-controlled domain that answers the first DNS lookup with a safe public IP, then \u2014 because its TTL is only a few seconds \u2014 answers the second lookup with a private or link-local IP. Any defence that resolves the hostname twice can be tricked into connecting to the second answer."}}, {"@type": "Question", "name": "Why is the metadata service the prize?", "acceptedAnswer": {"@type": "Answer", "text": "At 169.254.169.254 (GCP) and 169.254.170.2 (AWS ECS), cloud metadata endpoints hand out temporary service-account credentials. With those, an attacker can pivot from one SSRF into the cloud account itself."}}, {"@type": "Question", "name": "How did Vercel fix it?", "acceptedAnswer": {"@type": "Answer", "text": "On 30 Nov 2026 Vercel shipped a new webhook agent that resolves the hostname once, pins that result, re-validates the pinned IP before connecting, and blocks private, link-local and metadata ranges. The researcher validated the fix."}}, {"@type": "Question", "name": "How much was the bounty?", "acceptedAnswer": {"@type": "Answer", "text": "$4,100 for a Critical SSRF reported 31 Oct 2026 by toski04 and disclosed 6 Dec 2026."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Vercel · SSRF</p>
+<h1>The webhook that <em>asked twice — and believed the second answer</em></h1>
+<div class="meta"><span class="pill">Program: Vercel</span><span class="pill">Class: SSRF · DNS Rebinding</span><span class="pill">Severity: Critical</span><span class="pill">Bounty: $4,100 · HackerOne #3757841</span></div>
+<img class="hero" src="/img/h1-vercel-ssrf-dns-rebinding.jpg" alt="Two answer circles joined by an arrow — a grey public answer flipping to a lime metadata answer" loading="eager">
+<p class="cap">The check passed. The fetch went somewhere else entirely — to the cloud's own metadata service.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Vercel's</b> webhook endpoint (<code>POST /v1/hooks</code> on <code>api.v0.dev</code>) let an authenticated user register a webhook URL — and its SSRF protection could be bypassed with <b>DNS rebinding</b>. The URL was validated against the IP from an initial DNS lookup, but resolved <i>again</i> when the request was actually made. An attacker domain with a very short TTL first answered with a public IP (passing the check), then at fetch time with the link-local metadata address <code>169.254.169.254</code>. The server-side webhook agent then issued outbound requests to the <b>cloud metadata service</b> — GCP and AWS — with the realistic consequence of stealing cloud service-account credentials. Researcher <b>toski04</b> reported it as <b>HackerOne #3757841</b> (Critical), earning a <b>$4,100 bounty</b>, disclosed <b>6 December 2026</b>.</div>
+<h2>What the bug was</h2>
+<p>The flaw is a textbook <i>time-of-check / time-of-use</i> (TOCTOU) gap in DNS handling. When a webhook URL was registered, Vercel's agent looked up the hostname, checked that the returned IP was not private or link-local, and allowed it. But when the webhook later fired, the agent resolved the hostname <b>a second time</b> — and connected to whatever that second lookup returned. DNS answers are not promises: a domain the attacker controls can answer the first query with a harmless public IP and the second, seconds later, with <code>169.254.169.254</code>, because the attacker sets a TTL of just a few seconds. The validation therefore never applied to the IP that was actually connected to. The researcher demonstrated the agent's outbound request reaching the GCP instance metadata service and retrieving a service-account token, and reaching the AWS ECS task metadata endpoint too.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Find a server-side fetch.</b> The webhook endpoint takes a URL from the user and has the server fetch it later — that is the SSRF surface. The question is only whether the protection holds.</li>
+<li><b>Test the protection's timing, not just its list.</b> A blocklist of private IPs is only as good as the moment it is applied. The researcher registered a webhook pointing at a domain they controlled, with a very short TTL, and triggered the webhook event.</li>
+<li><b>Watch the second answer.</b> The first lookup returned a public IP and passed validation; at fetch time the domain answered with the metadata address. The agent's outbound request reached the metadata service — the bypass was demonstrated, not theorised.</li>
+<li><b>Prove the value, then stop.</b> Retrieving a GCP service-account token and reaching the AWS ECS task metadata endpoint showed the Critical impact — credentials, not just connectivity. Vercel triaged, reproduced and validated the report over November–December 2026.</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Cloud credential theft:</b> the metadata service hands out temporary service-account credentials — with those, an attacker can pivot from a single webhook into the cloud account's own permissions. <b>Internal service reach:</b> the same bypass reaches any internal or link-local service the webhook agent can connect to, not just metadata. <b>Low bar:</b> the attacker needs only an authenticated account able to register a webhook and a domain with a short TTL — no exotic network position. The fix was deployed as a new webhook-agent version on <b>30 November 2026</b> and validated by the researcher: the agent now resolves the hostname once, pins that result, re-validates the pinned IP before connecting, and blocks private, link-local and metadata ranges.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Resolve once and pin it: the IP that is validated must be the IP that is connected to. Never resolve a hostname twice across a check and a fetch.</li>
+<li>Re-validate the pinned IP immediately before connecting, and block private, link-local and metadata ranges at that point — defence in depth, not a single check at registration time.</li>
+<li>For webhook and URL-fetch features generally: treat user-supplied URLs as untrusted input, enforce short DNS TTLs as a warning sign, and run outbound fetchers in a network segment with no route to metadata endpoints at all. (For another SSRF bypass found through a disclosed HackerOne report, see <a href="/writeups/h1-ssrf-ipv6-private-address-bypass">the private_address_check SSRF bypass</a> — and for what stolen cloud keys unlock, <a href="/writeups/litellm-cve-2026-145672">the LiteLLM master-key leak</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>SSRF — Server-Side Request Forgery</i> — you trick a server into making a request you choose, to a place you choose. Here the twist is <i>DNS rebinding</i>: the server checks the address once, and the address changes before the server actually connects. The metadata service at <code>169.254.169.254</code> is the classic SSRF prize in the cloud, because it hands out the cloud account's own credentials.</p>
+<p><b>The signal to look for:</b> any feature where the server fetches a URL you supply — webhooks, link previews, image proxies, PDF generators, feed fetchers. Then ask: does it resolve the hostname once or twice? If validation and fetch use separate lookups, a short-TTL domain is the test.</p>
+<p><b>Where to practice legally:</b> never point a rebinding test at a real service — run it in your own lab, with your own webhook receiver and your own DNS, or in PortSwigger Academy's SSRF labs and HackTheBox machines that teach the same 'server fetches what you give it' shape. (For another SSRF writeup on this blog, see <a href="/writeups/h1-ssrf-ipv6-private-address-bypass">the private_address_check SSRF bypass</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3757841, 'POST /v1/hooks (api.v0.dev) — SSRF protection bypass via DNS rebinding allows outbound requests to cloud IMDS (GCP/AWS)' — reported by <a href="https://hackerone.com/toski04">toski04</a> to Vercel, disclosed 6 Dec 2026, Critical severity, bounty $4,100. Fixed 30 Nov 2026 in a new webhook-agent version, validated by the researcher. Original report: <a href="https://hackerone.com/reports/3757841">hackerone.com/reports/3757841</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

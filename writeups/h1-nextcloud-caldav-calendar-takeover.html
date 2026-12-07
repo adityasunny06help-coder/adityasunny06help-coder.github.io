@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>IDOR in Nextcloud: Legacy CalDAV Endpoints Still Allow Calendar Takeover (CVE-2026-45281) — Aditya Sunny</title>
+<meta name="description" content="The CVE-2026-45281 calendar-takeover fix guarded Nextcloud&#x27;s new calendar endpoints — but the legacy CalDAV/CardDAV endpoints routed through SabreDAV&#x27;s ACL-less principal collection, so any authenticated user could still take over someone else&#x27;s calendar. Report #4047639 by jakubk, High 7.3, disclosed 5 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-nextcloud-caldav-calendar-takeover">
+<meta property="og:type" content="article"><meta property="og:title" content="IDOR in Nextcloud: Legacy CalDAV Endpoints Still Allow Calendar Takeover (CVE-2026-45281)">
+<meta property="og:description" content="The CVE-2026-45281 calendar-takeover fix guarded Nextcloud&#x27;s new calendar endpoints — but the legacy CalDAV/CardDAV endpoints routed through SabreDAV&#x27;s ACL-less principal collection, so any authenticated user could still take over someone else&#x27;s calendar. Report #4047639 by jakubk, High 7.3, disclosed 5 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-nextcloud-caldav-takeover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "IDOR in Nextcloud: Legacy CalDAV Endpoints Still Allow Calendar Takeover (CVE-2026-45281)", "description": "The CVE-2026-45281 calendar-takeover fix guarded Nextcloud's new calendar endpoints \u2014 but the legacy CalDAV/CardDAV endpoints routed through SabreDAV's ACL-less principal collection, so any authenticated user could still take over someone else's calendar. Report #4047639 by jakubk, High 7.3, disclosed 5 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-nextcloud-caldav-takeover.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-07", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-nextcloud-caldav-calendar-takeover"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is CVE-2026-45281?", "acceptedAnswer": {"@type": "Answer", "text": "A calendar-takeover flaw in Nextcloud where an authenticated user could take over another user's calendar. The first fix covered the newer calendar endpoints."}}, {"@type": "Question", "name": "Why did the fix miss the legacy endpoints?", "acceptedAnswer": {"@type": "Answer", "text": "The legacy CalDAV/CardDAV endpoints route through SabreDAV's principal collection, which had no equivalent access-control check \u2014 so requests addressed to another user's principal were honoured there even though the new path blocked them."}}, {"@type": "Question", "name": "What could an attacker do?", "acceptedAnswer": {"@type": "Answer", "text": "Create, modify or delete calendars and events belonging to another user \u2014 a full calendar takeover with privacy and data-integrity consequences."}}, {"@type": "Question", "name": "How was it fixed?", "acceptedAnswer": {"@type": "Answer", "text": "Vendor PR #13118 adds the access-control guard to the legacy principal collection, shipped in Nextcloud 35.0.1, with follow-up hardening in PRs #13125 and #13126."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Nextcloud · IDOR</p>
+<h1>The patch that <em>missed the old road in</em></h1>
+<div class="meta"><span class="pill">Program: Nextcloud</span><span class="pill">Class: IDOR · Calendar Takeover</span><span class="pill">Severity: High 7.3</span><span class="pill">CVE-2026-45281 · HackerOne #4047639</span></div>
+<img class="hero" src="/img/h1-nextcloud-caldav-takeover.jpg" alt="A calendar grid with one lime event block sitting in another user&#x27;s column" loading="eager">
+<p class="cap">The new endpoints said no. The legacy endpoints — same calendars, same server — said yes.</p>
+<div class="tldr"><b>TL;DR —</b> The fix for <b>CVE-2026-45281</b> (calendar takeover) protected <b>Nextcloud's</b> newer calendar endpoints — but the <b>legacy CalDAV/CardDAV endpoints</b> were still reachable, and they let an authenticated user take over another user's calendar. The legacy path routed through SabreDAV's principal collection, which had no equivalent ACL check, so requests addressed to another user's principal were honoured there even though the same action was blocked on the new path. Researcher <b>jakubk</b> — who had reported the original CVE — re-tested the patched <b>Nextcloud 35.0.0</b> and reported the bypass as <b>HackerOne #4047639</b> (High, 7.3), disclosed <b>5 December 2026</b>. Fixed in 35.0.1 (PR #13118).</div>
+<h2>What the bug was</h2>
+<p>Nextcloud has two generations of calendar endpoints: the newer ones, and the legacy CalDAV/CardDAV ones that older clients and integrations still use. The CVE-2026-45281 fix added access control on calendar collections to the new endpoints. But the legacy endpoints do not go through that code — they route through SabreDAV's principal collection, and that collection had <b>no equivalent ACL check</b>. So an ordinary authenticated user could address requests to another user's principal on the legacy path and create, modify or delete that victim's calendars and events. Same resource, same server, two different answers depending on which road you took in. The patch was real and correct — it was just incomplete, and the incomplete part was itself a High-severity bug.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Start from your own fix.</b> The researcher had reported the original CVE-2026-45281 issue, so he knew exactly what the fix was supposed to stop — and re-tested the patched Nextcloud 35.0.0.</li>
+<li><b>List every route to the resource.</b> The new calendar endpoints blocked the takeover. The question was whether the legacy CalDAV/CardDAV endpoints — the old road to the same calendars — did too.</li>
+<li><b>Probe the legacy path.</b> Requests targeting a victim's principal on the legacy endpoints succeeded: the takeover was still possible there while the new endpoints blocked it.</li>
+<li><b>Report the bypass, not the original.</b> The finding is a distinct bug — an incomplete fix — with its own report, its own severity, and its own fix (PR #13118, plus hardening PRs #13125 and #13126).</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Full calendar takeover:</b> any authenticated user could create, modify or delete another user's calendars and events — reading private schedules, planting false meetings, or wiping a victim's calendar. <b>Privacy and integrity:</b> calendars hold meeting titles, attendees, locations and notes; corrupting them is both a privacy breach and a data-integrity one. <b>False sense of security:</b> the CVE fix was shipped and announced, so admins reasonably believed the issue was closed — while the legacy path stayed open. No bounty figure is shown on the public report.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Add the access-control guard to the legacy principal collection — vendor PR #13118 does that, shipped in Nextcloud 35.0.1, with follow-up hardening in PRs #13125 and #13126.</li>
+<li>The general rule: always re-test a fix on every legacy and alternate route to the same resource. Patches usually cover the new code path and miss the old one — and that gap is itself a reportable bug. Keep a checklist of every endpoint that touches a resource, and run the same negative test against all of them after every fix. (For another IDOR found through a disclosed HackerOne report, see <a href="/writeups/h1-nextcloud-e2ee-metadata-idor">the Nextcloud E2EE metadata IDOR</a> — and for the classic cross-user object-reference shape, <a href="/writeups/pine-labs-idor">the Pine Labs IDOR</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>IDOR — Insecure Direct Object Reference</i> — the app lets you name someone else's object (here, another user's calendar principal) and does not check that it is yours. The special lesson here is the <i>incomplete fix</i>: the vendor fixed the new road and left the old road open, so the same bug lived on under a different URL.</p>
+<p><b>The signal to look for:</b> after any fix, ask 'what is the oldest way to reach this same resource?' Legacy endpoints, old API versions, mobile endpoints, and direct DAV/CalDAV paths are where patched bugs survive. Re-run your original exploit against every one of them — a bypass of a published fix is a fresh, high-value report.</p>
+<p><b>Where to practice legally:</b> this one is a lab story — run Nextcloud 35.0.0 locally, create two users, and compare the new calendar endpoints with the legacy CalDAV path. For the web side, PortSwigger Academy's IDOR labs and HackTheBox teach the same 'change the ID, watch the answer' habit. (For another Nextcloud report from the same researcher, see <a href="/writeups/h1-nextcloud-e2ee-metadata-idor">the Nextcloud E2EE metadata IDOR</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4047639, 'Nextcloud 35.0.0: CVE-2026-45281 calendar takeover is still reachable — the legacy CalDAV/CardDAV endpoints use Sabre's ACL-less principal collection' — reported by <a href="https://hackerone.com/jakubk">jakubk</a> to Nextcloud, disclosed 5 Dec 2026, High severity (7.3), weakness: IDOR / calendar takeover, related CVE: CVE-2026-45281. Fix: vendor PR #13118 in Nextcloud 35.0.1, plus PRs #13125 and #13126. No bounty figure is shown on the public report. Original report: <a href="https://hackerone.com/reports/4047639">hackerone.com/reports/4047639</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

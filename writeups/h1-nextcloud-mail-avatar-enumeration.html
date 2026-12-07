@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>User Enumeration in Nextcloud Mail: Avatars Endpoint Leaks Local Accounts — Aditya Sunny</title>
+<meta name="description" content="Nextcloud Mail&#x27;s avatars endpoint resolved any email address to a local account ID even with user enumeration switched off — an incomplete fix for CVE-2026-61545. Report #4045198 by jakubk, Medium 4.3, disclosed 5 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-nextcloud-mail-avatar-enumeration">
+<meta property="og:type" content="article"><meta property="og:title" content="User Enumeration in Nextcloud Mail: Avatars Endpoint Leaks Local Accounts">
+<meta property="og:description" content="Nextcloud Mail&#x27;s avatars endpoint resolved any email address to a local account ID even with user enumeration switched off — an incomplete fix for CVE-2026-61545. Report #4045198 by jakubk, Medium 4.3, disclosed 5 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-nextcloud-avatar-enumeration.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "User Enumeration in Nextcloud Mail: Avatars Endpoint Leaks Local Accounts", "description": "Nextcloud Mail's avatars endpoint resolved any email address to a local account ID even with user enumeration switched off \u2014 an incomplete fix for CVE-2026-61545. Report #4045198 by jakubk, Medium 4.3, disclosed 5 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-nextcloud-avatar-enumeration.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-07", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-nextcloud-mail-avatar-enumeration"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is user enumeration?", "acceptedAnswer": {"@type": "Answer", "text": "Learning whether a given email or username has an account on a service \u2014 from a difference in responses. It sounds small, but it powers targeted phishing, password spraying and social engineering."}}, {"@type": "Question", "name": "How did the avatars endpoint leak it?", "acceptedAnswer": {"@type": "Answer", "text": "It resolved any supplied address to a local account ID and returned a distinguishable result \u2014 an avatar for a local account, a generic or absent result otherwise \u2014 even when the 'allow user enumeration' setting was off."}}, {"@type": "Question", "name": "Wasn't this already fixed?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. An earlier fix for CVE-2026-61545 gated some lookups behind the enumeration setting, but the avatars endpoint was left ungated. A fix for one endpoint does not automatically cover its lookalikes."}}, {"@type": "Question", "name": "What was the fix?", "acceptedAnswer": {"@type": "Answer", "text": "Vendor PR #10518 adds the user-enumeration gate to the avatars endpoint."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Nextcloud Mail · User Enumeration</p>
+<h1>The avatar that <em>gave away who lives here</em></h1>
+<div class="meta"><span class="pill">Program: Nextcloud Mail</span><span class="pill">Class: User Enumeration</span><span class="pill">Severity: Medium 4.3</span><span class="pill">HackerOne #4045198</span></div>
+<img class="hero" src="/img/h1-nextcloud-avatar-enumeration.jpg" alt="A row of avatar circles, one lime circle standing out from the rest" loading="eager">
+<p class="cap">One address got an avatar. The other got nothing. That difference is the whole leak.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Nextcloud Mail's</b> avatars endpoint resolved any supplied email address to a local account ID — even when user enumeration was switched off. Request it with a known local address and you got an avatar; request it with an unknown or external address and you got a generic or absent result. That difference is enough to tell whether a person has an account on the instance. It was an <b>incomplete fix for CVE-2026-61545</b>: the earlier fix gated some lookups behind the enumeration setting, but left this helper endpoint ungated. Researcher <b>jakubk</b> reported it as <b>HackerOne #4045198</b> (Medium, 4.3), disclosed <b>5 December 2026</b>; the fix is vendor PR #10518.</div>
+<h2>What the bug was</h2>
+<p>Nextcloud has a setting to disable user enumeration — admins who turn it off expect the server to stop confirming or denying whether an account exists. The CVE-2026-61545 fix gated some user-lookup behaviour behind that setting. But the Mail app's avatars endpoint was not one of them: it still performed the address-to-local-account resolution and returned a distinguishable result for local accounts. An unauthenticated or low-privileged user could feed it addresses one by one and build a list of who has an account on the instance. The endpoint is small and looks harmless — it just shows a picture — which is exactly why it was missed: nobody thinks of the avatar as a security boundary, but any endpoint that takes an email or username as input and answers differently for real accounts is an enumeration oracle.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Turn the protection on.</b> The researcher switched user enumeration off, so the server was supposed to stop distinguishing local accounts from strangers.</li>
+<li><b>Test the helper endpoints, not just the famous ones.</b> Instead of re-testing the endpoint the CVE fix had covered, he tried the lookalikes — and the avatars endpoint still distinguished local accounts.</li>
+<li><b>Compare two addresses.</b> A known local address returned an avatar; an unknown or external address returned a generic or absent result. Same endpoint, same caller, two different answers — the setting was not being honoured here.</li>
+<li><b>Report the gap, not the CVE again.</b> The finding is a distinct bug — an incomplete fix — with its own report and its own fix (PR #10518).</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Account discovery at scale:</b> an attacker can test addresses in bulk and learn exactly who has an account on a given Nextcloud instance. <b>Fuel for the next attack:</b> enumeration is the reconnaissance step for targeted phishing, password spraying and social engineering — it turns a blind attack into an aimed one. <b>Policy silently unhonoured:</b> the admin had explicitly switched enumeration off, so the leak also means a security setting was not doing what it promised. No bounty figure is shown on the public report.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Add the user-enumeration gate to the avatars endpoint — vendor PR #10518 does exactly that, so the endpoint returns the same result whether or not the address belongs to a local account.</li>
+<li>The general rule: enumeration bugs hide in small helper endpoints — avatars, profile pictures, 'check if user exists', password-reset responses — that developers forget to gate. After any enumeration fix, test every endpoint that takes an email or username as input, and make the responses identical for existing and non-existing accounts. (For another enumeration-style leak found through a disclosed HackerOne report, see <a href="/writeups/h1-mariadb-grant-option-enumeration">the MariaDB GRANT OPTION enumeration</a> — and for the same researcher's other Nextcloud work this week, <a href="/writeups/h1-nextcloud-e2ee-metadata-idor">the Nextcloud E2EE metadata IDOR</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>User Enumeration</i> — the server answers 'yes, that person has an account here' or 'no, they don't' through a difference you can see. Here the difference is an avatar versus nothing. It feels tiny, but it is the first step of almost every targeted attack: you cannot phish a person precisely until you know they are on the system.</p>
+<p><b>The signal to look for:</b> any endpoint that takes an email or username and behaves differently for real accounts — different status codes, different response sizes, different timing, an avatar versus a placeholder. Test it with a known account and a made-up one, and compare byte for byte. Then check whether the fix for the famous endpoint also covered the lookalikes.</p>
+<p><b>Where to practice legally:</b> this one is a lab story — run Nextcloud locally with enumeration off and compare the avatars endpoint for a real address and a fake one. For the web side, PortSwigger Academy's authentication labs cover enumeration through login and password-reset responses. (For another Nextcloud report from the same researcher, see <a href="/writeups/h1-nextcloud-e2ee-metadata-idor">the Nextcloud E2EE metadata IDOR</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4045198, 'nextcloud/mail: avatars endpoint resolves any address to a local account id with user enumeration off (incomplete CVE-2026-61545 fix)' — reported by <a href="https://hackerone.com/jakubk">jakubk</a> to Nextcloud Mail, disclosed 5 Dec 2026, Medium severity (4.3), weakness: user enumeration / information disclosure, related CVE: CVE-2026-61545. Fix: vendor PR #10518. No bounty figure is shown on the public report. Original report: <a href="https://hackerone.com/reports/4045198">hackerone.com/reports/4045198</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

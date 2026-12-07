@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Auth Bypass in Nextcloud user_saml: WebDAV Skips the Group Filter the Login Enforces — Aditya Sunny</title>
+<meta name="description" content="Nextcloud&#x27;s user_saml app can restrict SSO logins to named groups — but only the web login checked. The WebDAV entry point primed the same session without the filter, so blocked users still reached their files. Report #4084896 by jakubk, Medium 4.3, disclosed 5 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-nextcloud-usersaml-webdav-group-bypass">
+<meta property="og:type" content="article"><meta property="og:title" content="Auth Bypass in Nextcloud user_saml: WebDAV Skips the Group Filter the Login Enforces">
+<meta property="og:description" content="Nextcloud&#x27;s user_saml app can restrict SSO logins to named groups — but only the web login checked. The WebDAV entry point primed the same session without the filter, so blocked users still reached their files. Report #4084896 by jakubk, Medium 4.3, disclosed 5 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-nextcloud-webdav-group-bypass.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Auth Bypass in Nextcloud user_saml: WebDAV Skips the Group Filter the Login Enforces", "description": "Nextcloud's user_saml app can restrict SSO logins to named groups \u2014 but only the web login checked. The WebDAV entry point primed the same session without the filter, so blocked users still reached their files. Report #4084896 by jakubk, Medium 4.3, disclosed 5 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-nextcloud-webdav-group-bypass.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-07", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-nextcloud-usersaml-webdav-group-bypass"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is user_saml?", "acceptedAnswer": {"@type": "Answer", "text": "Nextcloud's SAML single-sign-on app. Admins can tie it to an identity provider and restrict which groups may log in \u2014 for example, only staff, not every account in the directory."}}, {"@type": "Question", "name": "How did WebDAV bypass the group filter?", "acceptedAnswer": {"@type": "Answer", "text": "The WebDAV entry point primes an environment-variable SSO session, but it set the session up without applying the group check the normal login path enforces. Same user, same session \u2014 different rules depending on the door."}}, {"@type": "Question", "name": "What could a blocked user actually do?", "acceptedAnswer": {"@type": "Answer", "text": "Authenticate and reach their files through WebDAV \u2014 the path desktop and mobile sync clients use \u2014 despite the admin's policy saying that group may not log in at all."}}, {"@type": "Question", "name": "What was the fix?", "acceptedAnswer": {"@type": "Answer", "text": "Vendor PR #11649 applies the same group filter on the WebDAV entry point, so every way in enforces the same rule."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Nextcloud · Auth Bypass</p>
+<h1>The group filter that <em>only guarded the front door</em></h1>
+<div class="meta"><span class="pill">Program: Nextcloud</span><span class="pill">Class: Auth Bypass · user_saml</span><span class="pill">Severity: Medium 4.3</span><span class="pill">HackerOne #4084896</span></div>
+<img class="hero" src="/img/h1-nextcloud-webdav-group-bypass.jpg" alt="Two doors — one grey and locked, one lime and open" loading="eager">
+<p class="cap">The web login said no. WebDAV — the same session, the same user — said yes.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Nextcloud's</b> <code>user_saml</code> app lets admins restrict SSO logins to specified groups — and the normal web login enforced that filter. But the <b>WebDAV entry point</b>, which primes an environment-variable SSO session, did <b>not</b> apply the same filter. A user whose group was not allowed could still authenticate and access files through WebDAV — the path desktop and mobile sync clients use. Researcher <b>jakubk</b> reported it as <b>HackerOne #4084896</b> (Medium, 4.3), disclosed <b>5 December 2026</b>; the fix is vendor PR #11649.</div>
+<h2>What the bug was</h2>
+<p>Two entry points into the same SSO session setup applied different checks. The login path checked group membership against the admin's configured allowed groups and blocked users outside them. The WebDAV path set up the session from the environment variable <b>without that check</b> — so the restriction was enforced in only one place. From the admin's point of view, the policy was 'this group may not log in'. From the attacker's point of view, the policy was 'this group may not log in <i>through the web page</i>'. WebDAV is not an obscure corner: it is how the desktop sync client and mobile apps talk to Nextcloud, so a blocked user simply had to use the client instead of the browser.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Configure the restriction.</b> The researcher set up <code>user_saml</code> with environment-variable SSO plus a group restriction, and a test user outside the allowed group.</li>
+<li><b>Test the front door.</b> Web login as that user was blocked, exactly as configured — the filter works where it exists.</li>
+<li><b>Test the other door.</b> A WebDAV request as the same user succeeded and gave file access. Same identity, same session mechanism, different outcome.</li>
+<li><b>Name the pattern.</b> The finding is not 'WebDAV is broken' — it is 'the check lives in one code path and not the other'. That is the reportable shape, and it is also the shape to look for everywhere else in the app.</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Policy bypass:</b> users an admin deliberately excluded from SSO login could still authenticate and reach their files, so the group restriction was effectively unenforced for anyone who knew to use a sync client. <b>Full file access:</b> this is not a metadata leak — the bypassed user gets their files through the normal, fully-featured WebDAV interface. <b>Silent failure:</b> nothing in the admin's view shows the filter being skipped; the web login's correct behaviour makes the gap easy to miss. No bounty figure is shown on the public report.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Apply the same group filter on the WebDAV entry point — vendor PR #11649 does exactly that, so every way in enforces the same rule.</li>
+<li>The general rule: a security check must live in the shared session-setup code, not in one login path. When a product has several ways in — web login, WebDAV, API, mobile — test every entry point against the same rule. A check that exists on only one path is often the bug. (For another 'one path checked, the other not' story, see <a href="/writeups/abb-nextjs-auth-bypass">the ABB Next.js auth bypass</a> — and for a different access-control gap in the same week, <a href="/writeups/h1-wordpress-gatherpress-meeting-url">the WordPress GatherPress meeting-URL leak</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>Auth Bypass / Missing Authorisation</i> — the app has a rule ('only these groups may log in'), but it only enforces the rule in one place. Every product has more than one door: web login, API, WebDAV, mobile, CLI. If the rule is written into the web login and not into the shared code underneath, the other doors are open.</p>
+<p><b>The signal to look for:</b> any setting that restricts who may do something, combined with more than one way to do it. Configure the restriction, then try the action through every entry point — browser, API client, sync client, mobile app. The one that succeeds is the finding.</p>
+<p><b>Where to practice legally:</b> this one is a lab story — install Nextcloud with user_saml locally, set a group restriction, and compare the web login with a WebDAV request from a sync client. For the web side, PortSwigger Academy's authentication and access-control labs teach the same 'test every entry point' habit. (For another Nextcloud report from the same researcher, see <a href="/writeups/h1-nextcloud-e2ee-metadata-idor">the Nextcloud E2EE metadata IDOR</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4084896, 'user_saml: the WebDAV entry point primes an environment-variable SSO session without the group user filter that the login path enforces' — reported by <a href="https://hackerone.com/jakubk">jakubk</a> to Nextcloud, disclosed 5 Dec 2026, Medium severity (4.3), weakness: auth bypass / missing authorisation. Fix: vendor PR #11649. No bounty figure is shown on the public report. Original report: <a href="https://hackerone.com/reports/4084896">hackerone.com/reports/4084896</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
