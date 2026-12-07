@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>WhatsApp to Force iPhone Users to Update iOS as Website Malware Attacks Spread — Coruna and DarkSword — Aditya Sunny</title>
+<meta name="description" content="WhatsApp will log out iPhone users on vulnerable iOS versions and block sign-in until they update, after malware spread through malicious websites. The Coruna and DarkSword exploit kits target iOS 13.0–17.2.1 and 18.4–18.7; visiting a website is enough — no click, no download. Patch to iOS 15.8.7, 16.7.15, 17.5 or 18.7.7.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/whatsapp-ios-forced-update-coruna-darksword">
+<meta property="og:type" content="article"><meta property="og:title" content="WhatsApp to Force iPhone Users to Update iOS as Website Malware Attacks Spread — Coruna and DarkSword">
+<meta property="og:description" content="WhatsApp will log out iPhone users on vulnerable iOS versions and block sign-in until they update, after malware spread through malicious websites. The Coruna and DarkSword exploit kits target iOS 13.0–17.2.1 and 18.4–18.7; visiting a website is enough — no click, no download. Patch to iOS 15.8.7, 16.7.15, 17.5 or 18.7.7.">
+<meta property="og:image" content="https://adityasunny06.cv/img/whatsapp-ios-forced-update-coruna-darksword.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WhatsApp to Force iPhone Users to Update iOS as Website Malware Attacks Spread \u2014 Coruna and DarkSword", "description": "WhatsApp will log out iPhone users on vulnerable iOS versions and block sign-in until they update, after malware spread through malicious websites. The Coruna and DarkSword exploit kits target iOS 13.0\u201317.2.1 and 18.4\u201318.7; visiting a website is enough \u2014 no click, no download. Patch to iOS 15.8.7, 16.7.15, 17.5 or 18.7.7.", "image": "https://adityasunny06.cv/img/whatsapp-ios-forced-update-coruna-darksword.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-07", "mainEntityOfPage": "https://adityasunny06.cv/writeups/whatsapp-ios-forced-update-coruna-darksword"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which iOS versions are vulnerable?", "acceptedAnswer": {"@type": "Answer", "text": "Per WABetaInfo via 9to5Mac: iOS 15 through 15.8.6, 16.0\u201316.7.14, 17\u201317.4.4, and 18.4\u201318.7.6. Update to at least iOS 15.8.7, 16.7.15, 17.5, or 18.7.7. Apple's latest round (9 Nov 2026) brought iOS 27.2.1, 26.7.3 and 18.7.12."}}, {"@type": "Question", "name": "What exactly is WhatsApp doing?", "acceptedAnswer": {"@type": "Answer", "text": "Three things: logging out accounts when signs of compromise are detected; requiring an iOS update before signing back in; and showing an in-app warning to people still on vulnerable iOS versions. Over the coming weeks ALL users on a vulnerable version will be required to update, even with no detected attack, and new account registrations will also require an updated iOS version."}}, {"@type": "Question", "name": "What are Coruna and DarkSword?", "acceptedAnswer": {"@type": "Answer", "text": "Two iOS exploit kits. Per a WhatsApp spokesperson speaking to The Hacker News on background, they are the major strains WhatsApp is concerned about: Coruna targets iOS 13.0\u201317.2.1, DarkSword targets iOS 18.4\u201318.7. Trust Wallet noted in early November 2026 that both weaponize iOS flaws to access wallet data. Researchers have tied both to state-backed espionage groups and crypto-wallet theft."}}, {"@type": "Question", "name": "Is this a WhatsApp vulnerability?", "acceptedAnswer": {"@type": "Answer", "text": "No. WhatsApp states explicitly: 'This is not a WhatsApp vulnerability \u2014 the malware exploits a vulnerability in older versions of the iPhone operating software.' Updating WhatsApp alone does not help; only an iOS update closes it. End-to-end encryption still protects messages in transit, but it cannot protect content an attacker already captured on the device."}}, {"@type": "Question", "name": "Has WhatsApp named the specific iOS CVE?", "acceptedAnswer": {"@type": "Answer", "text": "No. Neither WhatsApp nor Telegram has publicly named the specific iOS vulnerabilities being exploited. Do not trust any CVE number you see attached to this story unless Apple or WhatsApp confirms it."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Mobile Malware · Researched Deep-Dive</p>
+<h1>Just visiting a website <em>was enough to own the phone</em></h1>
+<div class="meta"><span class="pill">Topic: Trending today</span><span class="pill">Type: Mobile malware</span><span class="pill">Disclosed: 1 Dec 2026</span><span class="pill">Status: Update required to sign in</span></div>
+<img class="hero" src="/img/whatsapp-ios-forced-update-coruna-darksword.jpg" alt="A dark phone with a glowing lime circular update arrow around it" loading="eager">
+<p class="cap">The flaw is in iOS, not WhatsApp — updating the app alone will not help.</p>
+<div class="tldr"><b>TL;DR —</b> <b>WhatsApp</b> (Meta) is <b>forcing iPhone users on vulnerable iOS versions to update</b>: it logs out accounts showing signs of compromise, blocks sign-in until the device is updated, and over the coming weeks will require <b>all</b> users on a vulnerable version to update — even with no detected attack. New registrations also require a secure iOS version. The trigger: <b>a vulnerability in older iOS versions lets malware compromise an iPhone simply by visiting a malicious website</b> — no app download, no click. WhatsApp says the major strains it is concerned about are the <b>Coruna</b> (iOS 13.0–17.2.1) and <b>DarkSword</b> (iOS 18.4–18.7) exploit kits. Vulnerable: iOS 15–15.8.6, 16.0–16.7.14, 17–17.4.4, 18.4–18.7.6. Patch to <b>15.8.7, 16.7.15, 17.5 or 18.7.7</b>. The flaw is in <b>iOS, not WhatsApp</b>. Announced <b>30 Nov–1 Dec 2026</b>, days after a similar warning from Telegram's Pavel Durov.</div>
+<h2>Why this leads the day</h2>
+<p>Two of the world's biggest messaging apps warned about the same threat in the same week — and both did it by <i>forcing</i> an update rather than just recommending one. That is the signal: when a platform starts logging users out and blocking sign-ins, it is not being cautious, it is responding to something it has already seen. The attack is also the most dangerous kind for ordinary users: a <b>drive-by, zero-click compromise</b> — visiting a website is enough, and once the device is compromised the attacker can take over <i>any</i> app on it, including WhatsApp, despite end-to-end encryption. iVerify's 2026 Advanced Mobile Threat Report (Nov 2026) found advanced mobile attacks are no longer confined to high-value targets and are growing more indiscriminate — and the leak of Coruna and DarkSword is a key driver of that spread. For another WhatsApp security story, see <a href="/writeups/whatsapp-admin-vulnerability">the WhatsApp admin vulnerability</a>; for phishing that abuses identity flows, see <a href="/writeups/entra-device-code-phishing">Entra ID device-code phishing</a>.</p>
+<h2>The mechanism: drive-by compromise through the browser</h2>
+<ul>
+<li><b>Step 1 — delivery.</b> The victim visits a malicious website. No app download, no click, no permission prompt. The campaign codenamed <b>DeadTag</b> uses expired domains, compromised analytics or advertising scripts, and ad elements that silently fingerprint visitors and redirect iPhone users to exploit chains.</li>
+<li><b>Step 2 — exploitation.</b> The website serves an exploit chain for a vulnerability in older iOS versions. WhatsApp and Telegram have <b>not publicly named the specific iOS CVE(s)</b> being exploited — do not attach a CVE number to this story.</li>
+<li><b>Step 3 — takeover.</b> Once the phone is compromised, the attacker can take over any app on the device. End-to-end encryption protects messages in transit, but it cannot protect content the attacker already captured on the device. Trust Wallet noted in early November 2026 that Coruna and DarkSword weaponize iOS flaws to break in and access wallet data stored on the phone.</li>
+<li><b>The kits.</b> Coruna targets iOS 13.0–17.2.1; DarkSword targets iOS 18.4–18.7. Researchers have tied both to state-backed espionage groups and crypto-wallet theft. A separate, adjacent campaign — <b>OPTIMJACK</b> — abused Optimizely (CVE-2026-132224, CVSS 7.1, in a legacy free-trial sign-up flow) to inject malicious JavaScript into customer projects, and investigators linked it to poisoned scripts from four third-party providers (Optimizely, Kissmetrics, StorifyMe, minute-ly).</li>
+<li><b>The response.</b> WhatsApp's Help Center advisory lists three steps: log out accounts when signs of compromise are detected; require an iOS update before signing back in; show an in-app warning to people still on vulnerable versions. Telegram's Pavel Durov warned days earlier that "just opening a website can be enough to get you hacked." WhatsApp head Kunal Shah posted on X on 30 Nov: "A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at risk. Please update your iOS today."</li>
+</ul>
+<h2>Affected and fixed versions</h2>
+<table>
+<tr><th>iOS line</th><th>Vulnerable</th><th>Patch to at least</th></tr>
+<tr><td>iOS 15</td><td>15.0 – 15.8.6</td><td><b>15.8.7</b></td></tr>
+<tr><td>iOS 16</td><td>16.0 – 16.7.14</td><td><b>16.7.15</b></td></tr>
+<tr><td>iOS 17</td><td>17.0 – 17.4.4</td><td><b>17.5</b></td></tr>
+<tr><td>iOS 18</td><td>18.4 – 18.7.6</td><td><b>18.7.7</b></td></tr>
+</table>
+<p>Apple's most recent round of iOS security updates rolled out on <b>9 November 2026</b>: iOS 27.2.1 (iPhone 11 and newer), iOS 26.7.3, and iOS 18.7.12 (iPhone XS, XS Max, XR). WhatsApp's separate iOS 15.5 minimum, in force since 30 Nov 2026, is only a baseline and does <b>not</b> guarantee protection. WhatsApp has not published a version cutoff for the new enforcement — the table above is the WABetaInfo guidance via 9to5Mac, not a WhatsApp-published cutoff.</p>
+<h2>Timeline</h2>
+<ul>
+<li><b>Early Nov 2026</b> — Trust Wallet notes Coruna and DarkSword weaponizing iOS flaws to access wallet data. iVerify publishes its 2026 Advanced Mobile Threat Report.</li>
+<li><b>9 Nov 2026</b> — Apple ships iOS 27.2.1 / 26.7.3 / 18.7.12 security updates.</li>
+<li><b>Weekend ~29 Nov 2026</b> — Telegram CEO Pavel Durov warns on X that "just opening a website can be enough to get you hacked."</li>
+<li><b>30 Nov 2026</b> — Kunal Shah (head of WhatsApp) posts the same warning on X; WhatsApp's iOS 15.5 minimum comes into force.</li>
+<li><b>1 Dec 2026</b> — The Hacker News reports WhatsApp forcing updates; WhatsApp publishes its Help Center advisory. A WhatsApp spokesperson confirms on background that Coruna and DarkSword are the major strains of concern.</li>
+<li><b>3 Dec 2026</b> — Security Affairs coverage. <b>4 Dec 2026</b> — 9to5Mac coverage with the WABetaInfo version table.</li>
+</ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>There is no CVE ID for the iOS flaw itself in any of these sources — do not invent one. The Optimizely CVE-2026-132224 (7.1) is a separate, adjacent campaign (OPTIMJACK), not the iOS flaw. Coruna/DarkSword attribution is per a WhatsApp spokesperson "on background" plus researcher reporting — flag it as reported, not vendor-confirmed CVE mapping. Whether Telegram's warning was prompted by the same attacks is unclear (The Hacker News). The iOS version numbering in sources includes iOS 27.2.1 (Nov 2026) — quote it as reported. No victim counts, no infection counts and no list of malicious domains have been published.</p>
+<h2>Defender actions</h2>
+<ul>
+<li><b>Update iOS now:</b> Settings → General → Software Update, and install the newest release available for your iPhone. This is the only fix — updating WhatsApp alone does not help.</li>
+<li><b>Help parents and friends update too</b> — Kunal Shah's post says exactly that, and older relatives are the most likely to be running an old iOS version.</li>
+<li><b>Do not use jailbroken devices or unofficial WhatsApp builds</b> promising older-iPhone support — WhatsApp lists jailbreaking as a risk, and unofficial builds can expose messages, location and more.</li>
+<li><b>If WhatsApp logs you out:</b> that is the protection working. Update iOS first, then sign back in — do not look for a workaround.</li>
+<li><b>Organisations:</b> enforce a minimum iOS version in your MDM policy and treat "cannot update" devices as untrusted for work apps. Drive-by mobile compromise bypasses every app-level control you have.</li>
+</ul>
+<h2>Hunter's takeaway</h2>
+<p>The signal here was not a CVE — it was a <i>platform behaviour change</i>. When a service with two billion users starts logging people out and blocking sign-ins, that is a detection, not a precaution. Hunters should watch for enforcement changes (forced updates, blocked logins, new warnings) the same way they watch for advisories: they are often the first public evidence of an active campaign, days before any CVE is named. The second lesson is about blast radius: a browser bug becomes a WhatsApp bug becomes a wallet-theft bug, because a compromised device has no app boundaries. When you assess a mobile flaw, always ask what else lives on the same device.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> this is a <i>drive-by download / zero-click exploit</i>. Normally a virus needs you to download something or click something. Here, just <i>opening a website</i> was enough — the website itself carried the attack, and a flaw in the phone's operating system let it take over the whole device. Think of it as a booby-trapped shop window: you only looked, and the shop still got inside your house.</p>
+<p><b>How the hunter found the signal:</b> the first public trace was not a technical advisory — it was WhatsApp's own Help Center page and its head's post on X, followed by Telegram's warning. Public statements from the platforms themselves are primary sources, and when two rival platforms warn about the same thing in the same week, the threat is real even before any CVE exists.</p>
+<p><b>Where to practice legally:</b> mobile exploitation is advanced, but the foundations are free and legal: learn how browsers render pages and run JavaScript (PortSwigger Web Security Academy), then study mobile security on your own device with the OWASP Mobile Application Security Testing Guide (MASTG) — testing your own apps, on your own phone, with tools like MobSF. Never test against someone else's phone or account.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: The Hacker News, 1 Dec 2026 (primary reporting + WhatsApp spokesperson on background); WhatsApp Help Center advisory; Kunal Shah X post, 30 Nov 2026; 9to5Mac, 4 Dec 2026 (WABetaInfo version table); Security Affairs, 3 Dec 2026; NotebookCheck; OSINTSights. No specific iOS CVE has been named by WhatsApp, Telegram or Apple — none is claimed here.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

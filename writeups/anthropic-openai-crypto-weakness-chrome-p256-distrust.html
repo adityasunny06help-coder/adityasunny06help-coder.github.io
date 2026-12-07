@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Anthropic and OpenAI Found Weaknesses in Internet Cryptography — Chrome to Distrust P-256 CA Keys from 15 March 2027 — Aditya Sunny</title>
+<meta name="description" content="Anthropic and OpenAI separately found weaknesses in the mathematics of widely used cryptography and told the US government. No algorithm was named and there is no immediate threat — but Chrome will stop trusting ECDSA P-256 CA keys from 15 March 2027, and post-quantum migration just got a lot faster.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust">
+<meta property="og:type" content="article"><meta property="og:title" content="Anthropic and OpenAI Found Weaknesses in Internet Cryptography — Chrome to Distrust P-256 CA Keys from 15 March 2027">
+<meta property="og:description" content="Anthropic and OpenAI separately found weaknesses in the mathematics of widely used cryptography and told the US government. No algorithm was named and there is no immediate threat — but Chrome will stop trusting ECDSA P-256 CA keys from 15 March 2027, and post-quantum migration just got a lot faster.">
+<meta property="og:image" content="https://adityasunny06.cv/img/anthropic-openai-crypto-weakness-chrome-p256-distrust.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Anthropic and OpenAI Found Weaknesses in Internet Cryptography \u2014 Chrome to Distrust P-256 CA Keys from 15 March 2027", "description": "Anthropic and OpenAI separately found weaknesses in the mathematics of widely used cryptography and told the US government. No algorithm was named and there is no immediate threat \u2014 but Chrome will stop trusting ECDSA P-256 CA keys from 15 March 2027, and post-quantum migration just got a lot faster.", "image": "https://adityasunny06.cv/img/anthropic-openai-crypto-weakness-chrome-p256-distrust.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-07", "mainEntityOfPage": "https://adityasunny06.cv/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which algorithm is broken?", "acceptedAnswer": {"@type": "Answer", "text": "Not disclosed. Anthropic and OpenAI have not named any algorithm, key size or protocol, and have not published their methods or exact discovery timelines. RSA and elliptic curves are only inferred \u2014 Cloudflare's CEO and cryptographers have speculated publicly, and the Financial Times reported RSA is not affected. Treat all of that as interpretation, not confirmation."}}, {"@type": "Question", "name": "Is there an immediate threat?", "acceptedAnswer": {"@type": "Answer", "text": "No, according to both companies and the US government: the weaknesses 'aren't an immediate threat to the public' and 'do not present an immediate and widespread threat'. The urgency is about migration timelines, not about an attack happening today."}}, {"@type": "Question", "name": "Is there a CVE?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is a disclosure of undisclosed mathematical weaknesses, not a patched vulnerability \u2014 there is no CVE ID, no CVSS score and no affected-version list. Do not invent one."}}, {"@type": "Question", "name": "What do I have to do before 15 March 2027?", "acceptedAnswer": {"@type": "Answer", "text": "If you run a website, check your certificate chain: Chrome will stop trusting CA keys using ECDSA P-256 from 15 Mar 2027 (00:00 UTC, expected Chrome 164+) and show a full-page interstitial for affected sites. Your site's own P-256 leaf key is not distrusted by this rule, but operators are asked to move leaf keys off P-256 too."}}, {"@type": "Question", "name": "Are the post-quantum standards affected?", "acceptedAnswer": {"@type": "Answer", "text": "No. Anthropic states the weaknesses do not affect NIST's post-quantum standards, which rely on different mathematics. NIST said on 3 Dec it remained confident in its PQC standards after reviewing Anthropic's separate lattice research."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Cryptography · Researched Deep-Dive</p>
+<h1>The maths under the internet <em>just got a deadline</em></h1>
+<div class="meta"><span class="pill">Topic: Trending today</span><span class="pill">Type: Cryptography</span><span class="pill">Disclosed: 5 Dec 2026</span><span class="pill">Status: No CVE · No immediate threat</span></div>
+<img class="hero" src="/img/anthropic-openai-crypto-weakness-chrome-p256-distrust.jpg" alt="A dark padlock with a glowing lime crack running through it" loading="eager">
+<p class="cap">Nobody named the broken algorithm. Everybody started moving anyway.</p>
+<div class="tldr"><b>TL;DR —</b> On <b>5 December 2026</b>, <b>Anthropic and OpenAI</b> published a joint statement: researchers at both labs, separately and while testing unreleased models, found <b>weaknesses in "some of the cryptography that protects the internet"</b> — weaknesses "in the underlying mathematics" that "have always existed". <b>No algorithm was named</b>, no methods or discovery timelines were published, and both companies plus the US government say there is <b>no immediate threat</b>. But the timeline moved: both companies brought their own post-quantum migration forward from "several years out" to the <b>first half of 2027</b>; the US government (ONCD/NSA/CISA, 2 Dec) urged an immediate acceleration; and <b>Chrome announced on 3 Dec it will stop trusting ECDSA P-256 CA keys from 15 March 2027</b>. <b>No CVE exists</b> for this topic. NIST's post-quantum standards are <b>not</b> affected.</div>
+<h2>Why this leads the day</h2>
+<p>Two rival AI labs independently found the same class of problem, told the government first, and published almost nothing about it — and the entire internet's security apparatus still moved within days. That is the story: not a breach, not a patch, but a <b>timeline compression</b>. Post-quantum migration was a 2030–2035 programme; it is now a 2027 programme at the companies that found the weaknesses, and Chrome has put a hard date — 15 March 2027 — on the most concrete action so far. The two AI labs finding cryptographic weaknesses with AI models is also the week's other thread: the same week, AI models independently found an 18-year-old firmware flaw — see <a href="/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass">CVE-2026-97631 (PXECUTE)</a> — and an AI-discovered flaw in a developer tool — see <a href="/writeups/gemini-cli-cve-2026-85259">Gemini CLI CVE-2026-85259</a>.</p>
+<h2>What was disclosed — and what was withheld</h2>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Who found it</td><td>Anthropic and OpenAI researchers, <b>separately</b>, while testing <b>unreleased models</b>, "in recent months"</td></tr>
+<tr><td>What it is</td><td>Weaknesses "in the underlying mathematics" of "some of the cryptography that protects the internet" — weaknesses that "have always existed"</td></tr>
+<tr><td>Which algorithm(s)</td><td><b>NOT named</b> — no algorithm, key size or protocol disclosed</td></tr>
+<tr><td>Classical or quantum attack?</td><td><b>Not stated</b> anywhere — the statement never uses the word "classical" and never says whether a quantum computer is needed</td></tr>
+<tr><td>Methods / timelines</td><td><b>Not published</b>; access restricted; safeguards tightened around the most capable models</td></tr>
+<tr><td>Reported to</td><td>US government, promptly; the government referred to the discoveries in its 2 Dec announcement</td></tr>
+<tr><td>Immediate threat?</td><td><b>No</b> — "aren't an immediate threat to the public" (companies); "do not present an immediate and widespread threat" (US government)</td></tr>
+<tr><td>NIST PQC standards affected?</td><td><b>No</b> — "do not affect NIST's post-quantum standards"; PQC relies on different mathematics</td></tr>
+<tr><td>Relation to Anthropic's 30 Nov lattice papers</td><td><b>Unrelated</b> — the joint statement says so explicitly; the 4 lattice papers are a separate matter</td></tr>
+</table>
+<h2>Timeline</h2>
+<ul>
+<li><b>30 Nov 2026</b> — Anthropic publishes 4 lattice-cryptography papers (separate from the undisclosed weaknesses). NIST's Cryptography Incident Review Group concludes the reported lattice attack "remains far from compromising the current standards".</li>
+<li><b>2 Dec 2026</b> — ONCD + NSA + CISA joint statement; NSA advisory "Immediate Actions to Push Toward Post-Quantum" (PP-26-4956) urges national security system owners to "immediately accelerate" PQC transition. Eight companies — Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle — jointly back faster NIST PQC migration. The UK NCSC issues its own call the same day.</li>
+<li><b>3 Dec 2026</b> — Chrome announces it will stop trusting CA keys using ECDSA P-256 (secp256r1) from <b>15 Mar 2027</b> (00:00 UTC; enforcement expected Chrome 164+), with a full-page interstitial for affected sites. Mozilla publishes its algorithm plan (no distrust date; Firefox to prefer P-384, hybrid X25519MLKEM768 first). Let's Encrypt notes its ECDSA roots use 384-bit keys and recommends 384-bit ECDSA / 3072-bit RSA for ACME clients. NIST reaffirms confidence in its PQC standards.</li>
+<li><b>5 Dec 2026</b> — Anthropic + OpenAI publish the joint statement (updated 19:47 UTC the same day).</li>
+<li><b>15 Mar 2027</b> — Chrome P-256 CA distrust takes effect (Chrome 164+).</li>
+<li><b>H1 2027</b> — Anthropic/OpenAI target to finish their own PQC migration (critical systems earlier).</li>
+</ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>The honest score here is <i>none</i>: there is no CVE, no CVSS and no affected-version list, and this post does not invent one. The inferences circulating need labels. Cloudflare CEO Matthew Prince posted that people should assume "anything that uses RSA or Elliptic Curve cryptography" could be affected; cryptographer Filippo Valsorda inferred 256-bit elliptic curves (P-256, Curve25519) are "likely broken or significantly weaker"; the Financial Times reported RSA is not affected (per The Hacker News, citing Reuters). These are interpretations and reports, <b>not confirmations</b>. Chrome's P-256 move is also timing and context, not proof of a practical P-256 attack — Chrome's post does not mention the NSA warning or claim such an attack exists. Scale figures for the Chrome change: ~330 subordinate CA certificates + 3 roots, 8 CA owners (Chrome's count, as of 2 Dec); ~65% of affected certificates via Google Trust Services' WE1 intermediate. One conflicting date circulates (17 Mar 2027 in one secondary source) — Google's own date is 15 Mar 2027; use 15 Mar. Two sourcing gaps are flagged honestly: the CISA joint-statement page returned 403 when fetched (content verified via Foley, JDSupra, CASRAI, Nature and The Hindu summaries), and the OpenAI mirror URL returned 404 (the statement was read in full on anthropic.com).</p>
+<h2>Defender actions</h2>
+<ul>
+<li><b>Before 15 Mar 2027:</b> check your certificate chains for P-256 CA keys (root, intermediate or cross-cert). Chrome will show a full-page interstitial for affected sites from that date. Your site's own P-256 leaf key is not distrusted by this rule, but operators are asked to move leaf keys off P-256 too.</li>
+<li><b>Start a cryptographic inventory now</b> — the NSA's stated concern is "harvest now, decrypt later" for national security data, and the same logic applies to any long-lived sensitive data you hold. Know where classical public-key crypto protects data that must stay secret for years.</li>
+<li><b>Plan post-quantum migration</b> with hybrid algorithms (e.g. X25519MLKEM768, which Firefox prefers first) rather than a flag-day switch. Cloudflare moved its full-PQC target from 2029 to end of 2027; 73% of its human connections already use PQC.</li>
+<li><b>Do not panic-patch.</b> There is no patch for an undisclosed weakness and no immediate threat. The correct response is inventory + migration planning, not emergency changes.</li>
+<li><b>Federal context:</b> EO 14412 (22 Jun 2026) already requires federal high-value systems to reach PQC for key establishment by 31 Dec 2030 and digital signatures by 31 Dec 2031, with a CNSA 2.0 acquisition gate on 1 Jan 2027.</li>
+</ul>
+<h2>Hunter's takeaway</h2>
+<p>The research skill this story rewards is <b>reading what was not said</b>. The statement is 400 words of careful omission: no algorithm, no method, no timeline, no "classical", no "quantum". The correct response is not to fill those gaps with guesses — it is to report the gaps themselves, because the gaps <i>are</i> the news. The second lesson is about second-order effects: the concrete, actionable item in this story is not the undisclosed weakness, it is Chrome's dated distrust and the migration acceleration. When a disclosure gives you nothing to patch, look for the dated, checkable commitment it triggered — that is where the real work is.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> this is not a bug in a website — it is a possible weakness in the <i>mathematics</i> that protects the internet. Almost everything online (your bank, your email, this website) relies on public-key cryptography: maths problems that are easy in one direction and extremely hard in reverse. If someone finds a shortcut through that maths, the protection weakens. The two labs found something like that, told the government, and have not said what it is — so the world is preparing for the worst while hoping for the best.</p>
+<p><b>How the hunter found the signal:</b> the signal was the <i>reaction</i>, not the disclosure. When the NSA, CISA, eight tech giants and Chrome all move within three days of a vague statement, the statement matters even though it names nothing. Learning to read institutional reactions — who moves, how fast, and what dated commitment they make — is a core research skill.</p>
+<p><b>Where to practice legally:</b> you cannot practice breaking unknown maths, but you can practice the defender side: learn how TLS certificates work (try the free "Cryptography" path on TryHackMe or CryptoHack's challenges), inspect your own site's certificate chain with your browser's developer tools, and check whether any CA in the chain uses a P-256 key. That is a real, useful, legal exercise — and it is exactly what site operators must do before 15 March 2027.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Anthropic + OpenAI joint statement on cryptography, 5 Dec 2026 (anthropic.com — read in full, primary); The Hacker News (Chrome P-256 distrust; Mozilla plan); TechCrunch; Nature; JDSupra; CASRAI; The Hindu; Cloud Security Alliance research note (Chrome scope/scale); postquantum.com. The CISA joint-statement page returned 403 when fetched — verified via Foley, JDSupra, CASRAI, Nature and The Hindu summaries. The OpenAI mirror URL returned 404.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
