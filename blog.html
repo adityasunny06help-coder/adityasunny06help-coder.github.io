@@ -427,6 +427,41 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/praisonai-cve-2026-48169">CVE-2026-48169: PraisonAI Cross-Workspace IDOR — One Changed ID Opens Every Workspace</a></h3>
 <p>CVE-2026-48169 (CVSS 3.1 8.8 High) is a cross-workspace IDOR + privilege escalation in the PraisonAI Platform API: the service layer looks up issues and projects globally by ID, ignoring workspace_id, and any member can self-promote to owner. Fixed in 0.1.4. Note honestly: the advisory is from May 2026 (CVE Aug 2026) — this is a teaching case, not December news.</p>
 <a href="/writeups/praisonai-cve-2026-48169">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/movable-type-cve-2026-125615"><img src="/img/movable-type-cve-2026-125615.jpg" alt="A dark installer window with a glowing lime command arrow escaping through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · CVE-2026-125615</p>
+<h3><a href="/writeups/movable-type-cve-2026-125615">CVE-2026-125615: Movable Type Installer Wizard RCE — Actively Exploited, Patch or Delete mt-wizard.cgi</a></h3>
+<p>CVE-2026-125615 (CVSS 3.0 9.8 / 4.0 9.3 Critical) is an unauthenticated OS command injection in Movable Type&#x27;s mt-wizard.cgi installer script — Six Apart says attacks have already been observed. Fixed in 9.3.2 / 9.0.12 / 8.8.8 on 1 Dec 2026; end-of-life versions get no patch, and deleting the wizard file is the official workaround.</p>
+<a href="/writeups/movable-type-cve-2026-125615">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/django4shell-cve-2026-124827"><img src="/img/django4shell-cve-2026-124827.jpg" alt="A dark form field with a glowing lime file dropping through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · CVE-2026-124827</p>
+<h3><a href="/writeups/django4shell-cve-2026-124827">CVE-2026-124827: Django4Shell — One Staff Form Field From Remote Code Execution</a></h3>
+<p>CVE-2026-124827 (CVSS 3.1 8.8 / 4.0 8.7 High — the widely cited 9.0 is the researcher&#x27;s figure, not the CNA record) lets a staff-level user turn a GeoDjango RasterField form field into an arbitrary file write and then remote code execution via GDAL. Fixed in Django 6.1.4 / 6.0.11 / 5.2.20 on 2 Dec 2026; it is the third fix for the same sink.</p>
+<a href="/writeups/django4shell-cve-2026-124827">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft"><img src="/img/intersolve-hack-dutch-gift-cards-offline-data-theft.jpg" alt="A dark gift card crossed by a glowing lime crack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · Data breach</p>
+<h3><a href="/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft">Intersolve Hack Freezes Dutch Gift Cards Since 2 December — Data Theft Confirmed, 800+ Brands Offline</a></h3>
+<p>Intersolve, which processes over 80% of Dutch gift-card transactions for 800+ brands, has been offline since 2 Dec 2026 after a cyber incident. Data theft is confirmed, balances are safe, and services stay down at least through Monday 7 Dec while a new isolated environment is built.</p>
+<a href="/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/canada-nexcol-breach-ai-assisted-125000-files"><img src="/img/canada-nexcol-breach-ai-assisted-125000-files.jpg" alt="A dark stack of documents with a glowing lime seal ring cracked across it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · Government breach</p>
+<h3><a href="/writeups/canada-nexcol-breach-ai-assisted-125000-files">Canada NEXCOL Breach: AI-Assisted Attack Stole ~125,000 Export-Permit Files — 4,600 People and Firms Affected</a></h3>
+<p>Canada says attackers using AI-enabled tools breached its NEXCOL export-permit system, compromising ~125,000 documents and affecting ~4,600 people and organisations. The system was restored 28 Nov 2026; the government has made no attribution and has not disclosed the entry point or what the documents contained.</p>
+<a href="/writeups/canada-nexcol-breach-ai-assisted-125000-files">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust"><img src="/img/anthropic-openai-crypto-weakness-chrome-p256-distrust.jpg" alt="A dark padlock with a glowing lime crack running through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · Cryptography</p>
+<h3><a href="/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust">Anthropic and OpenAI Found Weaknesses in Internet Cryptography — Chrome to Distrust P-256 CA Keys from 15 March 2027</a></h3>
+<p>Anthropic and OpenAI separately found weaknesses in the mathematics of widely used cryptography and told the US government. No algorithm was named and there is no immediate threat — but Chrome will stop trusting ECDSA P-256 CA keys from 15 March 2027, and post-quantum migration just got a lot faster.</p>
+<a href="/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass"><img src="/img/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass.jpg" alt="A dark server chip with a glowing lime network trace breaking out of it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · CVE-2026-97631</p>
+<h3><a href="/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass">CVE-2026-97631 (PXECUTE): AI Found an 18-Year-Old EDK II Flaw That Bypasses Secure Boot — CVSS 9.5</a></h3>
+<p>CVE-2026-97631 (CVSS 4.0 9.5 Critical) is an 18-year-old heap overflow in EDK II&#x27;s PXE driver — found independently by Google&#x27;s Gemini pipeline and Anthropic&#x27;s research model. One crafted ICMP error during network boot can run code before the OS loads and bypass Secure Boot. Fixed in edk2-stable202611.</p>
+<a href="/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/whatsapp-ios-forced-update-coruna-darksword"><img src="/img/whatsapp-ios-forced-update-coruna-darksword.jpg" alt="A dark phone with a glowing lime circular update arrow around it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · Mobile malware</p>
+<h3><a href="/writeups/whatsapp-ios-forced-update-coruna-darksword">WhatsApp to Force iPhone Users to Update iOS as Website Malware Attacks Spread — Coruna and DarkSword</a></h3>
+<p>WhatsApp will log out iPhone users on vulnerable iOS versions and block sign-in until they update, after malware spread through malicious websites. The Coruna and DarkSword exploit kits target iOS 13.0–17.2.1 and 18.4–18.7; visiting a website is enough — no click, no download. Patch to iOS 15.8.7, 16.7.15, 17.5 or 18.7.7.</p>
+<a href="/writeups/whatsapp-ios-forced-update-coruna-darksword">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
