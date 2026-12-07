@@ -467,6 +467,31 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <h3><a href="/writeups/fog-project-lowpriv-ad-join-password">FOG Project: The Deploy-Only User Who Could Read the Domain-Join Password</a></h3>
 <p>FOG Project&#x27;s lowest role — Legacy Restricted, &#x27;deploy and monitor only&#x27; — could read any host&#x27;s Active Directory domain-join password and Windows product key in cleartext with a single API call. GHSA-q38j-qx5x-w25v, High 7.7, verified on 1.6.0.158, fixed in 1.6.1.</p>
 <a href="/writeups/fog-project-lowpriv-ad-join-password">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-weblate-linked-component-access"><img src="/img/h1-weblate-linked-component.jpg" alt="Two nested component frames, the inner lime frame slipping out of the outer one" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Weblate · Improper Access Control</p>
+<h3><a href="/writeups/h1-weblate-linked-component-access">Improper Access Control in Weblate: Linked Component API Leaks a Restricted Repository Config</a></h3>
+<p>Weblate&#x27;s component API returned a restricted component&#x27;s repository settings inside a parent component&#x27;s response — the permission check covered the parent, not the linked target. Report #4162522 by 4upasta, Medium, disclosed 7 Dec 2026.</p>
+<a href="/writeups/h1-weblate-linked-component-access">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-vercel-webhook-ssrf-dns-rebinding"><img src="/img/h1-vercel-ssrf-dns-rebinding.jpg" alt="Two answer circles joined by an arrow — a grey public answer flipping to a lime metadata answer" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Vercel · SSRF · DNS Rebinding</p>
+<h3><a href="/writeups/h1-vercel-webhook-ssrf-dns-rebinding">SSRF in Vercel: DNS Rebinding Bypass Reaches Cloud Metadata (IMDS) — $4,100 Bounty</a></h3>
+<p>Vercel&#x27;s webhook agent validated a webhook URL against one DNS answer, then connected to another — a short-TTL rebind sent it to the cloud metadata service at 169.254.169.254. Report #3757841 by toski04, Critical, $4,100 bounty, disclosed 6 Dec 2026.</p>
+<a href="/writeups/h1-vercel-webhook-ssrf-dns-rebinding">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass"><img src="/img/h1-nextcloud-webdav-group-bypass.jpg" alt="Two doors — one grey and locked, one lime and open" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Nextcloud · Auth Bypass · user_saml</p>
+<h3><a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass">Auth Bypass in Nextcloud user_saml: WebDAV Skips the Group Filter the Login Enforces</a></h3>
+<p>Nextcloud&#x27;s user_saml app can restrict SSO logins to named groups — but only the web login checked. The WebDAV entry point primed the same session without the filter, so blocked users still reached their files. Report #4084896 by jakubk, Medium 4.3, disclosed 5 Dec 2026.</p>
+<a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-caldav-calendar-takeover"><img src="/img/h1-nextcloud-caldav-takeover.jpg" alt="A calendar grid with one lime event block sitting in another user&#x27;s column" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Nextcloud · IDOR · Calendar Takeover</p>
+<h3><a href="/writeups/h1-nextcloud-caldav-calendar-takeover">IDOR in Nextcloud: Legacy CalDAV Endpoints Still Allow Calendar Takeover (CVE-2026-45281)</a></h3>
+<p>The CVE-2026-45281 calendar-takeover fix guarded Nextcloud&#x27;s new calendar endpoints — but the legacy CalDAV/CardDAV endpoints routed through SabreDAV&#x27;s ACL-less principal collection, so any authenticated user could still take over someone else&#x27;s calendar. Report #4047639 by jakubk, High 7.3, disclosed 5 Dec 2026.</p>
+<a href="/writeups/h1-nextcloud-caldav-calendar-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-mail-avatar-enumeration"><img src="/img/h1-nextcloud-avatar-enumeration.jpg" alt="A row of avatar circles, one lime circle standing out from the rest" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Nextcloud Mail · User Enumeration</p>
+<h3><a href="/writeups/h1-nextcloud-mail-avatar-enumeration">User Enumeration in Nextcloud Mail: Avatars Endpoint Leaks Local Accounts</a></h3>
+<p>Nextcloud Mail&#x27;s avatars endpoint resolved any email address to a local account ID even with user enumeration switched off — an incomplete fix for CVE-2026-61545. Report #4045198 by jakubk, Medium 4.3, disclosed 5 Dec 2026.</p>
+<a href="/writeups/h1-nextcloud-mail-avatar-enumeration">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
