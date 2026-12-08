@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Wekan: The Swimlane That Escaped Its Locked List — ListLockMoveBleed (GHSA-394w-8q99-q4qx) — Aditya Sunny</title>
+<meta name="description" content="A normal Wekan member could move a whole swimlane out of a list they were refused write access to — the REST swimlane-move route checked board access but never the per-list gate. GHSA-394w-8q99-q4qx, Moderate 6.5, verified on v13.27, fixed in 13.28.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/wekan-listlockmovebleed-rest-swimlane-move">
+<meta property="og:type" content="article"><meta property="og:title" content="Wekan: The Swimlane That Escaped Its Locked List — ListLockMoveBleed">
+<meta property="og:description" content="A normal Wekan member could move a whole swimlane out of a list they were refused write access to — the REST swimlane-move route checked board access but never the per-list gate. GHSA-394w-8q99-q4qx, Moderate 6.5, verified on v13.27, fixed in 13.28.">
+<meta property="og:image" content="https://adityasunny06.cv/img/wekan.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Wekan: The Swimlane That Escaped Its Locked List — ListLockMoveBleed (GHSA-394w-8q99-q4qx)", "description": "A normal Wekan member could move a whole swimlane out of a list they were refused write access to — the REST swimlane-move route checked board access but never the per-list gate. GHSA-394w-8q99-q4qx, Moderate 6.5, verified on v13.27, fixed in 13.28.", "image": "https://adityasunny06.cv/img/wekan.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/wekan-listlockmovebleed-rest-swimlane-move"}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">GitHub Advisory · Wekan · GHSA-394w-8q99-q4qx</p>
+<h1>The swimlane that <em>escaped</em> its locked list</h1>
+<div class="meta"><span class="pill">Project: Wekan</span><span class="pill">Advisory: GHSA-394w-8q99-q4qx</span><span class="pill">Class: Missing Authorization (CWE-862/863)</span><span class="pill">Severity: Moderate 6.5</span><span class="pill">Status: Fixed in 13.28</span></div>
+<img class="hero" src="/img/wekan.jpg" alt="Two dark kanban boards with a task card flying across a glowing gap between them" loading="eager">
+<p class="cap">Every other move path said 403. This one said 200 — and the locked list's cards went with it.</p>
+<div class="tldr"><b>TL;DR —</b> Wekan lets a board admin refuse a role write access in one specific list (<code>roleExceptions</code>). A normal member denied write on that list could still move the <b>whole swimlane</b> holding the list's cards to another board with one REST call — <code>POST /api/boards/:boardId/swimlanes/:swimlaneId/move</code> — because the route checked only board-level write access and never the per-list gate. Once the cards landed in lists on the other board, where no exceptions existed, the member could edit or delete them. I reported it as <b>GHSA-394w-8q99-q4qx</b> (Moderate 6.5, CWE-862/863, affected v13.04–v13.27), verified end-to-end on the official v13.27 bundle; maintainer Lauri Ojansivu (xet7) fixed it the same day in <b>v13.28</b>. A CVE was requested; none had been assigned at my last check on 30 November 2026.</div>
+<h2>Background</h2>
+<p>Wekan is the open-source, self-hosted kanban board built on Meteor — boards, lists, swimlanes and cards, with a REST API on top, used by teams that want their project data on their own servers. Its permission model has two layers: <b>board-level</b> membership (who can write on a board at all) and, on top of that, <b>per-list role exceptions</b> (<code>roleExceptions</code>, tracked in issue #4527) — a board admin can say "this role may not write in <i>this</i> list", for example to protect a sensitive list inside an otherwise open board.</p>
+<p>That second layer is the boundary this finding crosses. And the vendor enforced it almost everywhere: the REST swimlane delete, the DDP <code>moveSwimlane</code> method, the REST list move, and the <code>Swimlanes.deny</code> rules all call the per-list gate. The REST swimlane <i>move</i> was the one surface that didn't — and the vendor's own structural test covered every path except this one.</p>
+<h2>Beginner breakdown</h2>
+<p>Think of a Wekan board as an office with rooms. Board-level permission is the key to the building: if you have write access, you can walk in. A per-list exception is a locked drawer inside one room: the admin said your key must <i>not</i> open that drawer. The bug was a second door — the REST API's "move swimlane" endpoint — that only checked whether you had the building key. It never asked about the drawer. So a member could pick up the entire filing cabinet (the swimlane, drawer and all) and carry it into a different building, where the drawer opens freely. The fix was one line of logic: check the drawer lock at the second door too.</p>
+<h2>The vulnerability</h2>
+<p>The route <code>POST /api/boards/:boardId/swimlanes/:swimlaneId/move</code> asked only for write access to the two boards involved — source and destination. It never called the per-list role-exception gate for the lists inside the swimlane being moved. So:</p>
+<ul>
+<li>A board admin refuses a role write access in one list via <code>roleExceptions</code>.</li>
+<li>A normal member of that role, with write access to both boards, calls the REST swimlane-move endpoint.</li>
+<li>The whole swimlane — including the locked list's cards — moves to the destination board.</li>
+<li>On the destination board the cards land in lists that carry no exceptions, so the same member can now edit or delete cards they were explicitly refused write access to.</li>
+</ul>
+<p>The vendor's own name for the issue, on the Wekan Hall of Fame, is <b>ListLockMoveBleed</b> — the list lock bled across the board boundary.</p>
+<h2>How I verified it</h2>
+<p>I ran the finding against a real install — the official Wekan <b>v13.27</b> standalone bundle — with a two-board fixture and negative controls first:</p>
+<ul>
+<li><b>Control 1</b> — as the refused member, deleting a card of the locked list on the <b>source</b> board → <code>403</code>. The lock works where it is checked.</li>
+<li><b>Control 2</b> — the same member using the DDP <code>moveSwimlane</code> method → refused with "This list does not allow your role to do that." The in-app path enforces the gate.</li>
+<li><b>Test</b> — the same member calling <code>POST /api/boards/:boardId/swimlanes/:swimlaneId/move</code> → <code>200</code>. The swimlane relocated to the second board, locked list's marker card included.</li>
+<li><b>Impact proof</b> — on the destination board, the member deleted the locked list's card → <code>200</code>. The same delete that was <code>403</code> on the source board succeeded after the move.</li>
+</ul>
+<p>Every sibling surface refused the same actor; only the REST swimlane-move route let the move through. That contrast — 403 everywhere else, 200 here — is the finding.</p>
+<h2>The fix</h2>
+<p>Maintainer Lauri Ojansivu (xet7) fixed it the same day the report was filed, in commit <code>ecf63b0c</code> ("ListLockMoveBleed", 22 November 2026, citing GHSA-394w-8q99-q4qx): the REST swimlane-move route now calls <code>assertSwimlaneListsNotRefused(..., 'rest:swimlane-move', 'authz.list-locked-move')</code>, and the structural regression test was extended to cover this path. The fix shipped in <b>v13.28</b>. On 30 November 2026 I re-audited and confirmed the gate present in the code at every tag from v13.28 through v13.37, then the latest stable. If you run Wekan, update to 13.28 or later — anything from 13.04 to 13.27 is affected.</p>
+<h2>Disclosure timeline</h2>
+<table>
+<tr><th>Step</th><th>Detail</th></tr>
+<tr><td>22 Nov 2026</td><td>Finding verified end-to-end on the official v13.27 bundle; filed via GitHub private vulnerability reporting as GHSA-394w-8q99-q4qx — Moderate 6.5, CWE-862/863, affected v13.04–v13.27; reporter credit accepted</td></tr>
+<tr><td>22 Nov 2026</td><td>Maintainer Lauri Ojansivu (xet7) lands fix commit ecf63b0c "ListLockMoveBleed", citing the advisory</td></tr>
+<tr><td>23 Nov 2026</td><td>Advisory published; Wekan Hall of Fame lists the finding as "ListLockMoveBleed", credited to adityasunny06help-coder, with CVE requested</td></tr>
+<tr><td>30 Nov 2026</td><td>Re-audit: fix gate confirmed in every release tag v13.28–v13.37; still no CVE assigned at that check</td></tr>
+</table>
+<h2>What came next — a fix PR, not just a report</h2>
+<p>The Wekan work didn't stop at the advisory. Wekan's own Team wiki documents the route to team membership: keep contributing, have at least one merged pull request, have real time available, then message xet7 on Vanilla Chat. The natural next step was a code PR — and the maintainer's own <code>TODO.md</code> had one waiting: "the attachment retention form allows a larger per-run number than the retention applies."</p>
+<p>The mismatch: the Admin Panel form for attachment retention (Admin Panel / Attachments / Retention) let an admin save an "at most per run" number up to <b>1,000,000</b>, but the nightly retention caps that setting at <b>100,000</b> (<code>normalizeMaxPerRun</code> in <code>models/lib/attachmentRetention.js</code>). A value between 100,001 and 1,000,000 saved fine and was then silently not applied. On 23 November 2026 I prepared the fix against the v13.30.0 snapshot — cap the form field at 100,000, export <code>MAX_MAX_PER_RUN</code> so the cap has one named source, and add a regression test that the form's maxima equal the caps the retention applies — and verified it locally with plain Node (<code>node --check</code> on both changed files; 15 tests passed in <code>attachmentRetention.test.cjs</code>, with the new test failing on the old 1,000,000 value and passing with the fix; plus 4 and 28 passing in the neighbouring suites). The PR itself is not yet submitted — Wekan's <code>AGENTS.md</code> says an AI assistant never pushes remotely, so pushing it is my step, and the message to xet7 follows only after the merge.</p>
+<h2>Remediation</h2>
+<ul>
+<li>Operators: upgrade to Wekan <b>13.28 or later</b>. Until then, treat per-list role exceptions as unenforced against any board member who can call the REST API.</li>
+<li>For developers: a route that moves a container (swimlane, folder, project) must re-check the permissions of <b>everything inside it</b>, not just the container — the move is only as safe as its least-protected child.</li>
+<li>Test the matrix, not the happy path: the vendor's structural test covered every move path except this one. A test that enumerates <i>every</i> route against <i>every</i> gate catches the single missing call.</li>
+</ul>
+<h2>Lessons</h2>
+<p>Three things I carry from this one. First, <b>authorization bugs hide in the twin</b>: when five surfaces check a gate and the sixth is written as a near-copy, the copy is where the check gets dropped — audit the family, not the endpoint. Second, <b>negative controls are the report</b>: the 403s on the source board and the DDP refusal are what prove the 200 on the REST route is a bug and not intended behaviour. Third, <b>reporting is half the job</b>: the same codebase handed me a fix PR from the maintainer's own TODO list, and one merged PR is the documented door into the Wekan Team — findings open relationships, not just advisories.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: GHSA-394w-8q99-q4qx (wekan/wekan, filed 22 Nov 2026, published 23 Nov 2026); Wekan Hall of Fame entry "ListLockMoveBleed" (wekan.fi, 22 Nov 2026); fix commit ecf63b0c "ListLockMoveBleed" (Lauri Ojansivu, 22 Nov 2026), verified present in tags v13.28–v13.37 on 30 Nov 2026; dynamic verification on the official v13.27 bundle, evidence in the campaign draft cve-all-repos/wekan/REPORT-DRAFT-F1-rest-swimlane-move-list-lock.md; attachment-retention fix prepared 23 Nov 2026 against the v13.30.0 snapshot (~/workspace/opensource-roles/wekan-pr/), PR not yet submitted. CVE requested; none assigned at last check (30 Nov 2026).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
