@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>SAP December 2026 Patch Day: Two CVSS 10.0 Flaws Among Five Critical Fixes — Aditya Sunny</title>
+<meta name="description" content="SAP&#x27;s December 2026 Patch Day (8 Dec) shipped 32 new Security Notes plus 2 GitHub advisories, with eight Critical entries. The five new SAP-assigned CVEs score 9.0–10.0: CVE-2026-120171 (Commerce Cloud yForms, 10.0) and CVE-2026-120164 (Kyma API Gateway, 10.0) lead, with CVE-2026-120166 (Cloud SDK, 9.6), CVE-2026-120172 (HANA, 9.1) and CVE-2026-120161 (Web Dispatcher, 9.0). No exploitation reported; none in CISA KEV.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/sap-december-patch-day">
+<meta property="og:type" content="article"><meta property="og:title" content="SAP December 2026 Patch Day: Two CVSS 10.0 Flaws Among Five Critical Fixes">
+<meta property="og:description" content="SAP&#x27;s December 2026 Patch Day (8 Dec) shipped 32 new Security Notes plus 2 GitHub advisories, with eight Critical entries. The five new SAP-assigned CVEs score 9.0–10.0: CVE-2026-120171 (Commerce Cloud yForms, 10.0) and CVE-2026-120164 (Kyma API Gateway, 10.0) lead, with CVE-2026-120166 (Cloud SDK, 9.6), CVE-2026-120172 (HANA, 9.1) and CVE-2026-120161 (Web Dispatcher, 9.0). No exploitation reported; none in CISA KEV.">
+<meta property="og:image" content="https://adityasunny06.cv/img/sap-december-patch-day.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SAP December 2026 Patch Day: Two CVSS 10.0 Flaws Among Five Critical Fixes", "description": "SAP's December 2026 Patch Day (8 Dec) shipped 32 new Security Notes plus 2 GitHub advisories, with eight Critical entries. The five new SAP-assigned CVEs score 9.0\u201310.0: CVE-2026-120171 (Commerce Cloud yForms, 10.0) and CVE-2026-120164 (Kyma API Gateway, 10.0) lead, with CVE-2026-120166 (Cloud SDK, 9.6), CVE-2026-120172 (HANA, 9.1) and CVE-2026-120161 (Web Dispatcher, 9.0). No exploitation reported; none in CISA KEV.", "image": "https://adityasunny06.cv/img/sap-december-patch-day.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/sap-december-patch-day"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did SAP patch on 8 December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "SAP's monthly Security Patch Day shipped 32 new Security Notes, 2 GitHub Security Advisories and 4 updates to earlier notes, with eight Critical-priority entries. Five new SAP-assigned CVEs were published the same day: CVE-2026-120171 (Commerce Cloud yForms, 10.0), CVE-2026-120164 (Kyma API Gateway, 10.0), CVE-2026-120166 (Cloud SDK for JavaScript, 9.6), CVE-2026-120172 (SAP HANA, 9.1) and CVE-2026-120161 (SAP Web Dispatcher, 9.0). Some sources report \"35 fixes\" instead \u2014 the 32+2+4 breakdown comes from SAP's bulletin; record both counts."}}, {"@type": "Question", "name": "Which two are CVSS 10.0?", "acceptedAnswer": {"@type": "Answer", "text": "CVE-2026-120171 in SAP Commerce Cloud (yForms): a configuration issue leaves an internal component reachable from outside, letting an unauthenticated attacker perform unauthorised operations including modifying content (SAP Note 3847861). CVE-2026-120164 in the SAP Kyma API Gateway: overlapping APIRule v2 routing rules give unauthenticated users access to the root path (/) with GET, POST, PUT and DELETE \u2014 a JWT bypass (fixed in 3.12.2, SAP Note 3850693). Both need no login, no user click, and work over the network."}}, {"@type": "Question", "name": "Is any of it being exploited?", "acceptedAnswer": {"@type": "Answer", "text": "No. SAP did not mark any December flaw as exploited, no CERT or security company has reported attacks, and none of the eight Critical CVEs was in CISA's KEV catalog at the check in early December 2026. No public proof-of-concept has been reported for any of the five new CVEs."}}, {"@type": "Question", "name": "What is the Cloud SDK fixed-version discrepancy?", "acceptedAnswer": {"@type": "Answer", "text": "The CVE record and GitHub advisory name 4.9.2 as the fixed version for CVE-2026-120166, but pwn.watch reports no stable 4.9.2 was published to npm and the first release actually containing the fix is 4.10.0. If 4.9.2 is not installable, use 4.10.0 or later \u2014 and regenerate any clients built from untrusted OpenAPI specs."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · SAP Patch Day · December 2026</p>
+<h1>Five new Criticals, <em>two of them 10.0</em></h1>
+<div class="meta"><span class="pill">Vendor: SAP</span><span class="pill">Class: Multiple Critical</span><span class="pill">Severity: Critical 9.0–10.0</span><span class="pill">Patch Day 8 Dec 2026</span></div>
+<img class="hero" src="/img/sap-december-patch-day.jpg" alt="A dark enterprise dashboard with five glowing lime warning panels across SAP products" loading="eager">
+<p class="cap">Two flaws need no login and no click. One of them is a configuration mistake; the other is routing rules cancelling out an auth check.</p>
+<div class="tldr"><b>TL;DR —</b> <b>SAP's December 2026 Patch Day</b> (Tuesday 8 Dec) shipped <b>32 new Security Notes</b>, 2 GitHub advisories and 4 updates, with <b>eight Critical</b> entries. The five new SAP-assigned CVEs score <b>9.0–10.0</b>: <b>CVE-2026-120171</b> (Commerce Cloud yForms, <b>10.0</b>), <b>CVE-2026-120164</b> (Kyma API Gateway, <b>10.0</b>), <b>CVE-2026-120166</b> (Cloud SDK for JavaScript, <b>9.6</b>), <b>CVE-2026-120172</b> (SAP HANA, <b>9.1</b>) and <b>CVE-2026-120161</b> (Web Dispatcher, <b>9.0</b>). Four of the five need no login and no click. <b>No exploitation reported; none in CISA KEV.</b> Patch in SAP's own words: implement these corrections "at a priority".</div>
+<h2>The five new Criticals</h2>
+<table><tr><th>CVE</th><th>Product</th><th>Score</th><th>Flaw in plain words</th><th>Fix</th></tr>
+<tr><td><b>CVE-2026-120171</b></td><td>Commerce Cloud (yForms)</td><td><b>10.0</b></td><td>Configuration issue exposes an internal component; unauthenticated attacker can perform unauthorised operations, incl. modifying content</td><td>SAP Note 3847861</td></tr>
+<tr><td><b>CVE-2026-120164</b></td><td>Kyma API Gateway (BTP Kyma)</td><td><b>10.0</b></td><td>Overlapping APIRule v2 rules cancel out auth — unauthenticated access to / with GET, POST, PUT, DELETE (JWT bypass)</td><td>3.12.2, Note 3850693</td></tr>
+<tr><td><b>CVE-2026-120166</b></td><td>Cloud SDK for JavaScript — OpenAPI Generator</td><td><b>9.6</b></td><td>Crafted OpenAPI spec injects JavaScript into generated code → OS commands, credential theft; needs a victim to process the spec</td><td>4.9.2* (see below)</td></tr>
+<tr><td><b>CVE-2026-120172</b></td><td>SAP HANA</td><td><b>9.1</b></td><td>Crafted request to the SQL port causes memory corruption — indexserver crashes, up to 256 bytes leak from the network buffer</td><td>SAP Note 3804938</td></tr>
+<tr><td><b>CVE-2026-120161</b></td><td>Web Dispatcher (EPP library)</td><td><b>9.0</b></td><td>Memory corruption via a malformed EPP header, only under a specific undocumented configuration (high complexity)</td><td>SAP Note 3808549</td></tr></table>
+<p>*Fixed-version discrepancy: the advisory says 4.9.2, but pwn.watch reports no stable 4.9.2 exists on npm and the first fixed release is 4.10.0. If 4.9.2 is not installable, use 4.10.0 or later.</p>
+<h2>Updated Criticals in the same Patch Day</h2>
+<table><tr><th>CVE</th><th>Product</th><th>Score</th><th>Note</th></tr>
+<tr><td>CVE-2026-109795</td><td>S4CRM (NetWeaver)</td><td>9.9</td><td>Missing auth check + bad input validation in CATX_XSLT_TRANSFORM(2); low-privileged remote attacker can execute arbitrary code. <b>No workaround</b> — Note 3834842.</td></tr>
+<tr><td>CVE-2026-40477</td><td>SEEBURGER BIS (with SAP GTS)</td><td>9.8 (SAP) / 9.1 (GitHub CNA)</td><td>Server-side template injection in Thymeleaf; Thymeleaf fixed in 3.1.4.RELEASE — Note 3848885.</td></tr>
+<tr><td>CVE-2026-91403</td><td>Commerce Cloud (Oracle Java SE JSSE)</td><td>9.1</td><td>Improper certificate validation — Note 3846764.</td></tr></table>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>26–27 Nov 2026</td><td>SAP confirms it detected suspicious activity in its software development environment. No source links this to the Patch Day — do not imply a connection.</td></tr>
+<tr><td>7 Dec 2026</td><td>NVD publishes the CVE records; CISA KEV catalog v2026.12.07 released 17:52 UTC (before SAP published the five records).</td></tr>
+<tr><td>8 Dec 2026</td><td>SAP Security Patch Day; five new CVE records published; GHSA-8h93-fq5g-cghx (Cloud SDK) and GHSA-5gqh-vj87-4rjh (Kyma) published.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>Two 10.0s on the same day is a loud signal, but read them precisely: both are unauthenticated, network-reachable, low-complexity — the worst combination. The Kyma flaw is the cleaner 10.0 (routing rules defeating an auth check, availability untouched). The yForms 10.0 is a configuration exposure whose exact misconfiguration SAP has not published. The 9.6 is different in kind: it lives in a <i>build tool</i>, so the attack is a poisoned document, not a live server — and it needs a human to process the crafted spec. The 9.0 Web Dispatcher flaw needs a specific undocumented configuration (high complexity), which makes it harder to hit, not safe to ignore. Keep the record straight on two more points: SAP's own notes are login-gated and were not directly readable during research, and two CVE records carry CWE labels that don't match their flaw titles (CWE-494 on the yForms "missing authorization check", CWE-94 on the HANA memory corruption) — SAP has not explained either gap. (For another enterprise patch day with a 10.0 at its centre, see <a href="/writeups/azure-sap-cve-2026-133300">Azure Center for SAP CVE-2026-133300 — 10.0, unauthenticated RCE</a>; for an unauthenticated RCE in enterprise monitoring, see <a href="/writeups/manageengine-applications-manager-cve-2026-121827">ManageEngine Applications Manager CVE-2026-121827</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>Start with the two 10.0s:</b> Commerce Cloud yForms (Note 3847861) and Kyma API Gateway — upgrade to 3.12.2 (Note 3850693).</li>
+<li><b>Commerce Cloud 2211-JDK21:</b> apply Notes 3847861 (yForms) and 3846764 (Java SE / CVE-2026-91403).</li>
+<li><b>Cloud SDK for JavaScript:</b> upgrade the OpenAPI Generator to 4.9.2 — or 4.10.0 if 4.9.2 is not on npm — and regenerate clients; no workaround exists. Review build chains that generate clients from untrusted/external OpenAPI specs.</li>
+<li><b>SAP HANA:</b> apply Note 3804938 (HDB 2.00); until then, make sure HANA SQL ports are not reachable from networks that don't need them.</li>
+<li><b>Web Dispatcher / kernel:</b> apply Note 3808549; several December fixes land in shared kernel parts — plan them as one kernel change.</li>
+<li><b>S4CRM:</b> apply the complete fix in Note 3834842 — no workaround. While approvals are pending, remove remote-call authorisation for CATX_XSLT_TRANSFORM(2) from roles that don't need it and restrict network access to the RFC gateway.</li>
+<li><b>SEEBURGER BIS / GTS:</b> apply Note 3848885 (Thymeleaf 3.1.4.RELEASE).</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> these five are different classes wearing the same Critical label — <i>missing authorization</i> (yForms, Kyma), <i>code injection</i> (Cloud SDK), <i>memory corruption</i> (HANA, Web Dispatcher). The shared lesson is the scoring: CVSS rewards "no login + no click + over the network" with the highest numbers, which is why two config/auth mistakes outscore a memory-corruption bug that needs a rare configuration.</p>
+<p><b>The signal to look for:</b> in API gateways and routing layers, ask what happens when two rules overlap — does the more permissive one win? Overlapping-route auth bypass (Kyma) is a pattern that repeats across gateways. In build tools, ask: does any input file become code? An OpenAPI spec is a document that becomes JavaScript here.</p>
+<p><b>Where to practice legally:</b> SAP systems are not lab-friendly, so practise the <i>patterns</i> elsewhere: overlapping-route auth checks in a small API gateway you build yourself, and code generation from an untrusted spec in a throwaway project. For memory corruption, the HANA lesson is simpler and universal: a database's SQL port should never face the internet.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Valitron, "Flash: critical vulnerabilities in SAP's December 2026 Patch Day", 8 Dec 2026 — <a href="https://www.valitron.se/lang/en/news/2026-12-08-sap-security-patch-day-december-2026-critical-vulnerabilities/">valitron.se</a>; CVE News Daily, 8 Dec 2026 — <a href="https://cvenewsdaily.com/sap-december-2026-patches/">cvenewsdaily.com</a>; NVD CVE-2026-120171 record; SAP Security Patch Day page — <a href="https://url.sap/sapsecuritypatchday">url.sap/sapsecuritypatchday</a> (SAP Notes behind login, not directly readable). CVSS scores are SAP's as CNA; NVD had not published its own assessments as of 8 Dec 2026. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

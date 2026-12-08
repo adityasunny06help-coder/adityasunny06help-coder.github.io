@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Hyundai Card Breach: ~800,000 Merchant Owners Exposed Through a No-Login Lookup Page — Aditya Sunny</title>
+<meta name="description" content="Hyundai Card disclosed on 8 Dec 2026 that personal data of about 800,000 merchant owners was breached in a suspected hacking attack. Detection came on Sunday 6 Dec, when monitoring flagged a flood of queries on the public, no-login &#x27;Merchant Rewards Rate Lookup&#x27; page. Resident registration numbers and card payment info were NOT leaked, per the company.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/hyundai-card-breach">
+<meta property="og:type" content="article"><meta property="og:title" content="Hyundai Card Breach: ~800,000 Merchant Owners Exposed Through a No-Login Lookup Page">
+<meta property="og:description" content="Hyundai Card disclosed on 8 Dec 2026 that personal data of about 800,000 merchant owners was breached in a suspected hacking attack. Detection came on Sunday 6 Dec, when monitoring flagged a flood of queries on the public, no-login &#x27;Merchant Rewards Rate Lookup&#x27; page. Resident registration numbers and card payment info were NOT leaked, per the company.">
+<meta property="og:image" content="https://adityasunny06.cv/img/hyundai-card-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Hyundai Card Breach: ~800,000 Merchant Owners Exposed Through a No-Login Lookup Page", "description": "Hyundai Card disclosed on 8 Dec 2026 that personal data of about 800,000 merchant owners was breached in a suspected hacking attack. Detection came on Sunday 6 Dec, when monitoring flagged a flood of queries on the public, no-login 'Merchant Rewards Rate Lookup' page. Resident registration numbers and card payment info were NOT leaked, per the company.", "image": "https://adityasunny06.cv/img/hyundai-card-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/hyundai-card-breach"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at Hyundai Card?", "acceptedAnswer": {"@type": "Answer", "text": "On Tuesday 8 Dec 2026 Hyundai Card (the South Korean credit-card company, part of Hyundai Motor Group) said personal information of about 800,000 merchant owners was breached in a suspected hacking attack. The victims are merchant owners \u2014 businesses that accept Hyundai Card \u2014 not consumer cardholders. The exact scope is still under investigation, so the company describes the leak as confirmed signs of a leak of ~800,000 records, with details still being established."}}, {"@type": "Question", "name": "How was it detected?", "acceptedAnswer": {"@type": "Answer", "text": "On Sunday 6 Dec around noon KST, Hyundai Card's monitoring flagged an unusually high volume of queries on its publicly accessible \"Merchant Rewards Rate Lookup\" page, which needs no login. A review of access logs then showed signs of a personal-data leak. The attack window itself has not been reported \u2014 only the detection time."}}, {"@type": "Question", "name": "What data was exposed \u2014 and what was not?", "acceptedAnswer": {"@type": "Answer", "text": "Suspected exposed: merchant owners' names, mobile and home phone numbers, home addresses, email addresses, and encrypted bank account numbers \u2014 on top of business details and reward rates that were already public on the lookup page. NOT leaked, per the company: resident registration numbers (South Korea's national ID) and card payment information. No secondary harm (fraud) had been confirmed as of 8 Dec. Whether the encrypted account numbers are decryptable is unknown \u2014 Hyundai Card has not said whether encryption keys were exposed."}}, {"@type": "Question", "name": "Who did it, and what happens next?", "acceptedAnswer": {"@type": "Answer", "text": "No attacker has been named anywhere \u2014 no group, no attribution, no motive reported. Hyundai Card blocked suspicious IPs (including proxy IPs used to bypass access restrictions), strengthened monitoring, reported to the Financial Supervisory Service and the Personal Information Protection Commission on 8 Dec, and promised individual email/SMS notification plus compensation for financial losses. Police assigned the case to the Gyeonggi Northern Provincial Police Agency the same day."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Breach · South Korea</p>
+<h1>A public lookup page <em>harvested 800,000 merchants</em></h1>
+<div class="meta"><span class="pill">Company: Hyundai Card</span><span class="pill">Class: Data Breach</span><span class="pill">Affected: ~800,000 merchants</span><span class="pill">Disclosed 8 Dec 2026</span></div>
+<img class="hero" src="/img/hyundai-card-breach.jpg" alt="A dark payment-card terminal with a glowing lime stream of records flowing out of a public lookup page" loading="eager">
+<p class="cap">Every single lookup looked harmless. Eight hundred thousand of them, at machine speed, was a breach.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Hyundai Card</b> disclosed on <b>Tuesday 8 Dec 2026</b> that personal data of <b>about 800,000 merchant owners</b> was breached in a suspected hacking attack. Detection came on <b>Sunday 6 Dec around noon KST</b>, when monitoring flagged a flood of queries on the public, no-login <b>"Merchant Rewards Rate Lookup"</b> page. Suspected exposed: owners' names, mobile/home phones, home addresses, emails and <b>encrypted</b> bank account numbers. <b>NOT leaked</b>, per the company: resident registration numbers and card payment information. No attacker has been named; the exact scope is still under investigation.</div>
+<h2>What happened</h2>
+<p>Hyundai Card is a South Korean credit-card issuer in the Hyundai Motor Group. Its "Merchant Rewards Rate Lookup" page lets anyone — no login — look up a business's name, address, phone number and point reward rates. That page is the attack surface: someone hammered it with a high volume of queries, and the queries returned more than the public fields. Behind the same unauthenticated endpoint sat the merchant owners' private contact details and encrypted bank account numbers. Hyundai Card's monitoring caught the volume spike at noon on Sunday; by the time the block went in, roughly 800,000 deduplicated merchant-owner records had been harvested.</p>
+<p>Keep the framing honest: most sources say "about 800,000" (one says "more than 800,000"), and the company confirmed <i>signs</i> of a leak of that scale while the exact content is still being established. The victims are merchants, not cardholders — an important distinction, because the phishing that follows will impersonate Hyundai Card to businesses, not to consumers.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>Sun 6 Dec 2026, ~12:00 KST</td><td>Monitoring flags unusually high query volume on the Merchant Rewards Rate Lookup page; log review shows signs of a personal-data leak.</td></tr>
+<tr><td>Tue 8 Dec 2026 (morning KST)</td><td>Hyundai Card reports the case to regulators — the Financial Supervisory Service (FSS) and the Personal Information Protection Commission (PIPC).</td></tr>
+<tr><td>Tue 8 Dec 2026</td><td>Public disclosure; Yonhap (19:30 KST) and Reuters (09:42 UTC) report ~800,000 merchant owners affected. Police assign the case to the Gyeonggi Northern Provincial Police Agency.</td></tr>
+<tr><td>8 Dec 2026</td><td>This writeup. Attacker unattributed; no leak site, ransom demand or dark-web listing reported.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>There is no CVE here and no severity score to quote — this is a breach, not a vulnerability disclosure, and the honest measure is the data: names, phones, home addresses and emails of 800,000 business owners, plus encrypted account numbers of unknown decryptability. The encouraging part is detection: monitoring flagged the spike the same day. The sobering part is the race: detection speed versus exfiltration speed, and here the harvesting ran before the block. The same day, NHN Payco disclosed a ~6.06M-record breach and a day earlier LG Energy Solution halted production worldwide — sources call it a "series" of incidents hitting South Korean companies, but <b>no source links them to a shared attacker</b>, so this post won't either. (For the Payco breach, see <a href="/writeups/nhn-payco-breach">NHN Payco: ~6.06M records breached</a>; for a very different breach — a payment hub shut down entirely — see <a href="/writeups/us-state-dept-shifts-breach">US State Dept SHIFTS payment hub breach</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>For affected merchants:</b> expect an individual notification from Hyundai Card by email/SMS — verify any message through official Hyundai Card channels before clicking links, because leaked phone numbers and emails enable phishing/smishing impersonating Hyundai Card.</li>
+<li><b>Watch bank accounts</b> for unauthorised transactions and keep records — Hyundai Card says it will compensate financial losses under applicable laws/procedures.</li>
+<li><b>For builders:</b> a public, no-login lookup page is still an attack surface. Rate limiting, query throttling, CAPTCHA/bot detection and anomaly alerting on query volume matter — here the volume spike is what got the attack detected.</li>
+<li><b>Separate public from private:</b> data that is public on a lookup page and data held behind it (owners' private contacts, encrypted account numbers) must not be reachable through the same unauthenticated endpoint.</li>
+<li><b>Detection is a race:</b> alerting on volume is good; blocking on volume, faster, is better — the harvest ran before the block.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>bulk enumeration / scraping</i> — no single request was an attack. Each lookup was a legitimate-looking query; the attack was the volume. When an endpoint returns data per query with no rate limit, an attacker can walk the whole dataset one harmless-looking request at a time.</p>
+<p><b>The signal to look for:</b> public lookup, search and "check" endpoints (rates, tracking, eligibility, availability) that take an identifier and return a record. Ask: can I automate this? Is there a rate limit? Does the response include fields the page never shows? That is the finding, before any bug.</p>
+<p><b>Where to practice legally:</b> build a tiny lookup page of your own, add rate limiting and a volume alert, then attack it with a script and watch the alert fire. PortSwigger Academy's authentication and rate-limiting material covers the same class safely. Never hammer a live lookup page you do not own.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Reuters, 8 Dec 2026 — <a href="https://www.reuters.com/legal/litigation/south-koreas-hyundai-card-suffers-data-breach-following-cyberattack-reports-2026-12-08/">reuters.com</a>; Yonhap News Agency, 8 Dec 2026; The Korea Herald, 8 Dec 2026; Channel News Asia, 8 Dec 2026; Seoul Economic Daily, 8 Dec 2026; NewsPim, 8 Dec 2026. Figures are preliminary and under investigation; no Hyundai Card official statement page was found at research time. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

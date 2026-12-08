@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Nestlé $80M Ransom Claim: Emperador Alleges 51 GB Theft — Claim vs Confirmed Facts — Aditya Sunny</title>
+<meta name="description" content="Ransomware group Emperador claims it stole ~360,000 files / 51 GB from Nestlé and demands $80 million, threatening publication around 26 Dec 2026. Nestlé confirmed only that it is &#x27;investigating indications of a cybersecurity incident&#x27;. The claim itself doesn&#x27;t add up: the listing shows 17 GB, not 51 GB, and 987,909 claimed &#x27;employee records&#x27; vs ~271,000 actual employees.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/nestle-emperador-ransom">
+<meta property="og:type" content="article"><meta property="og:title" content="Nestlé $80M Ransom Claim: Emperador Alleges 51 GB Theft — Claim vs Confirmed Facts">
+<meta property="og:description" content="Ransomware group Emperador claims it stole ~360,000 files / 51 GB from Nestlé and demands $80 million, threatening publication around 26 Dec 2026. Nestlé confirmed only that it is &#x27;investigating indications of a cybersecurity incident&#x27;. The claim itself doesn&#x27;t add up: the listing shows 17 GB, not 51 GB, and 987,909 claimed &#x27;employee records&#x27; vs ~271,000 actual employees.">
+<meta property="og:image" content="https://adityasunny06.cv/img/nestle-emperador-ransom.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Nestl\u00e9 $80M Ransom Claim: Emperador Alleges 51 GB Theft \u2014 Claim vs Confirmed Facts", "description": "Ransomware group Emperador claims it stole ~360,000 files / 51 GB from Nestl\u00e9 and demands $80 million, threatening publication around 26 Dec 2026. Nestl\u00e9 confirmed only that it is 'investigating indications of a cybersecurity incident'. The claim itself doesn't add up: the listing shows 17 GB, not 51 GB, and 987,909 claimed 'employee records' vs ~271,000 actual employees.", "image": "https://adityasunny06.cv/img/nestle-emperador-ransom.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/nestle-emperador-ransom"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Did Nestl\u00e9 get breached?", "acceptedAnswer": {"@type": "Answer", "text": "Not confirmed. On Sunday 6 Dec 2026 the extortion group Emperador listed Nestl\u00e9 on its leak site, claiming ~360,000 files / 51 GB stolen and demanding $80 million. On 7 Dec Nestl\u00e9 said only that it is \"investigating indications of a cybersecurity incident\" with external experts, and that operations continue normally. No data theft has been confirmed by Nestl\u00e9, and monitors stress the claim \"remains to be confirmed\"."}}, {"@type": "Question", "name": "Why should the claim be treated with caution?", "acceptedAnswer": {"@type": "Answer", "text": "Three numbers fail basic checks. The listing claims 51 GB but displays 17 GB. It claims 987,909 \"employee records\" while Nestl\u00e9 employs ~271,000 people worldwide. And in a sample of 500 directory accounts examined by monitors, 61% were external guest accounts (#EXT#), not employees. A second group, The Cabal, claimed the same records a day later \u2014 likely shared access or republication, not independent corroboration."}}, {"@type": "Question", "name": "Is this ransomware?", "acceptedAnswer": {"@type": "Answer", "text": "Not as demonstrated. No encryption has been claimed or evidenced \u2014 the listing does not say systems were encrypted or how access was gained. The correct framing is alleged data-theft extortion (double-extortion style): steal data, threaten publication. The group gave a 20-day countdown, threatening publication around 26 Dec 2026."}}, {"@type": "Question", "name": "Who is Emperador?", "acceptedAnswer": {"@type": "Answer", "text": "A double-extortion group active since August 2026, claiming ~80 attacks in about four months. Its clearest confirmed victim so far is Swiss building-materials group Holcim, which confirmed \"limited, unauthorised access to data\" on 3 Nov 2026 after Emperador claimed ~360 GB. Earlier claims (AB InBev, Alain Afflelou) were never publicly confirmed or came in smaller than advertised."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Extortion Claim · Unverified</p>
+<h1>An $80 million claim <em>that doesn't add up</em></h1>
+<div class="meta"><span class="pill">Company: Nestlé</span><span class="pill">Class: Data-Theft Extortion</span><span class="pill">Claim: $80M · 51 GB</span><span class="pill">Status: Unverified</span></div>
+<img class="hero" src="/img/nestle-emperador-ransom.jpg" alt="A dark corporate headquarters with a glowing lime countdown and a question mark over a stack of files" loading="eager">
+<p class="cap">A leak-site listing is a claim, not a breach. The verification work — sample analysis, headcount maths, size mismatch — is the actual skill.</p>
+<div class="tldr"><b>TL;DR —</b> On <b>Sunday 6 Dec 2026</b> the extortion group <b>Emperador</b> listed <b>Nestlé</b> on its leak site, claiming <b>~360,000 files / 51 GB</b> stolen and demanding <b>$80 million</b> in Bitcoin or Monero, with a 20-day countdown to publication around <b>26 Dec</b>. <b>Nestlé confirmed only</b> that it is "investigating indications of a cybersecurity incident" — no data theft confirmed. The claim fails basic checks: the listing itself shows <b>17 GB, not 51 GB</b>; it claims <b>987,909 employee records</b> against a workforce of <b>~271,000</b>; and <b>61% of sampled accounts were external guests</b>, not employees. Treat this as an alleged extortion attempt, not a confirmed breach.</div>
+<h2>What is claimed vs what is confirmed</h2>
+<table><tr><th>Item</th><th>Claimed (Emperador)</th><th>Confirmed / counter-evidence</th></tr>
+<tr><td>Data volume</td><td>51 GB, ~360,000 files</td><td>Listing itself displays <b>17 GB</b>; neither figure independently verified</td></tr>
+<tr><td>Employee records</td><td>987,909 records</td><td>Nestlé employs <b>~271,000</b> people (2025 annual reporting) — claim is 3.6× the workforce</td></tr>
+<tr><td>Sample composition</td><td>Internal employee data</td><td>61% of 500 sampled accounts were <b>external guest accounts</b> (#EXT#)</td></tr>
+<tr><td>ID photos</td><td>138,421 ID photos</td><td>Sample contained <b>one</b> ID-style photo</td></tr>
+<tr><td>Payment logs</td><td>24.4M payment messages; "NestPay secrets"; €281B savings</td><td>Sample log: 1,206 entries in 4 seconds on 8 Oct 2026; no full card numbers or CVV found; "OSCAR"/"NestPay" not confirmed as Nestlé systems</td></tr>
+<tr><td>Ransomware?</td><td>Widely called a ransomware attack</td><td><b>No encryption claimed or evidenced</b> — alleged data-theft extortion</td></tr></table>
+<p>Nestlé's exact words (statement, 7 Dec 2026): "Nestlé is currently investigating indications of a cybersecurity incident. We have engaged third-party cybersecurity experts… At this stage, we have not identified any impact on operations, which continue as normal." The company has not confirmed any data was stolen, has not confirmed the ransom demand, and has not named an attacker. Monitors are explicit: FrenchBreaches says the attack "remains to be confirmed"; Cyberattaque.org warns "several elements of this claim must nevertheless be treated with caution."</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>~Aug 2026</td><td>Emperador first appears (first known victim post 12 Aug 2026).</td></tr>
+<tr><td>31 Oct – 3 Nov 2026</td><td>Emperador lists Holcim claiming ~360 GB; Holcim confirms "limited, unauthorised access to data" and data theft — the group's clearest confirmed victim.</td></tr>
+<tr><td>Sun 6 Dec 2026 (evening)</td><td>Emperador adds Nestlé to its Tor leak site: ~360,000 files / 51 GB claimed, $80M demanded, 20-day countdown.</td></tr>
+<tr><td>Mon 7 Dec 2026</td><td>Nestlé publishes its investigation statement. A second group, The Cabal, also lists Nestlé claiming the same ~987,000 records.</td></tr>
+<tr><td>8 Dec 2026</td><td>Reuters, AFP, Morningstar and others report the claim. This writeup.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>There is no CVE and no score here — and inventing one would be exactly the mistake this post teaches against. The honest statement is: <b>an extortion claim exists; a breach is not confirmed.</b> The $80M figure is ~0.03% of Nestlé's ~CHF 228.5B market cap — the leverage is reputational and regulatory (GDPR, employee PII), not the money. Watch 26 Dec: if data is published, <i>that</i> becomes the confirmation event; if nothing appears, the claim likely fades like the AB InBev one. (For a breach that <i>was</i> confirmed the same day, see <a href="/writeups/nhn-payco-breach">NHN Payco: ~6.06M records breached</a>; for a payment hub shut down by an attack, see <a href="/writeups/us-state-dept-shifts-breach">US State Dept SHIFTS payment hub breach</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>Entra ID / Azure AD is the crown jewel here.</b> The alleged haul is directory data: audit guest (#EXT#) accounts, stale external identities and over-privileged service principals; enforce Conditional Access + phishing-resistant MFA on admin and guest access paths.</li>
+<li><b>Infostealer credentials are the suspected front door.</b> Rotate credentials found in stealer logs; monitor for leaked corporate credentials and force resets.</li>
+<li><b>Exfiltration detection matters more than encryption detection.</b> Pure data-theft extortion skips the noisy encryption stage — watch for large outbound transfers and unusual Entra ID export/API activity.</li>
+<li><b>Verify before reacting to a leak-site listing.</b> Check the listing's own numbers against its description (17 GB shown vs 51 GB claimed), sample composition (61% guests), and workforce maths before treating a claim as a breach.</li>
+<li><b>Do not download or redistribute alleged stolen samples.</b> Monitors examined samples; reproducing them spreads PII. Report, don't amplify.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> this is not a software vulnerability — it is <i>double extortion</i>: steal data, threaten to publish it, demand payment. The "vulnerability" in such stories is usually an entry point (often stolen credentials from infostealer malware), but here no entry method has been disclosed at all — another reason not to present the claim as a confirmed breach.</p>
+<p><b>The signal to look for:</b> leak-site claims are leads, not findings. The verification toolkit: listing timestamps (RansomLook / ransomware.live), directory-export field structure (#EXT# guest markers), and cross-checking claimed headcounts against annual reports. The maths is the finding.</p>
+<p><b>Where to practice legally:</b> study public ransomware-group profiles (Orbitaley, Ransomware.live) and write claim-vs-evidence analyses like this one. Never visit Tor leak sites to download samples, and never contact extortion actors.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Nestlé official statement, 7 Dec 2026 — <a href="https://www.nestle.com/ask-nestle/our-company/answers/cyber-security-incident">nestle.com</a>; Reuters, 7 Dec 2026; SecurityWeek, 8 Dec 2026; Cyber Security News, 8 Dec 2026; Orbitaley Emperador profile. Quotes from cyberattaque.org / FrenchBreaches are second-hand via press and monitor coverage (their pages were not directly opened). The Emperador leak site was deliberately not visited and no samples were downloaded. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Telegram Voice Message RCE Claim: One Tap on a Voice Note, and a Public Dispute Over the Fix — Aditya Sunny</title>
+<meta name="description" content="On 7 Dec 2026 researcher Kirill Firsov disclosed a Telegram voice-message RCE: tap Play on a crafted M4A and code runs on the device — video shows macOS Calculator launching. Telegram founder Pavel Durov says it was an FFmpeg bug fixed in 8.1.2 months ago and updated apps are safe. No CVE assigned, no root cause confirmed, and the two sides disagree on timing. Update Telegram either way.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/telegram-voice-message-rce">
+<meta property="og:type" content="article"><meta property="og:title" content="Telegram Voice Message RCE Claim: One Tap on a Voice Note, and a Public Dispute Over the Fix">
+<meta property="og:description" content="On 7 Dec 2026 researcher Kirill Firsov disclosed a Telegram voice-message RCE: tap Play on a crafted M4A and code runs on the device — video shows macOS Calculator launching. Telegram founder Pavel Durov says it was an FFmpeg bug fixed in 8.1.2 months ago and updated apps are safe. No CVE assigned, no root cause confirmed, and the two sides disagree on timing. Update Telegram either way.">
+<meta property="og:image" content="https://adityasunny06.cv/img/telegram-voice-message-rce.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Telegram Voice Message RCE Claim: One Tap on a Voice Note, and a Public Dispute Over the Fix", "description": "On 7 Dec 2026 researcher Kirill Firsov disclosed a Telegram voice-message RCE: tap Play on a crafted M4A and code runs on the device \u2014 video shows macOS Calculator launching. Telegram founder Pavel Durov says it was an FFmpeg bug fixed in 8.1.2 months ago and updated apps are safe. No CVE assigned, no root cause confirmed, and the two sides disagree on timing. Update Telegram either way.", "image": "https://adityasunny06.cv/img/telegram-voice-message-rce.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/telegram-voice-message-rce"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was disclosed about Telegram voice messages?", "acceptedAnswer": {"@type": "Answer", "text": "On 7 Dec 2026, researcher Kirill Firsov (FearsOff) posted a video showing Telegram Desktop on macOS playing a crafted M4A voice message, after which the macOS Calculator launched by itself \u2014 a stand-in for arbitrary code execution. Per Firsov, the victim only has to tap Play once; the flaw affects Telegram on iOS, Android and desktop in every version released before the fix. He says full technical details were sent to Telegram Security before going public and they confirmed the fix had shipped."}}, {"@type": "Question", "name": "What does Telegram say?", "acceptedAnswer": {"@type": "Answer", "text": "Founder Pavel Durov responded the same day on X: \"The 'RCE' was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so updated apps are safe.\" He stressed the flaw was not Telegram-specific \u2014 Instagram, TikTok and WhatsApp also embed FFmpeg. Durov did not identify which desktop versions contain the fix."}}, {"@type": "Question", "name": "Is there a CVE or confirmed root cause?", "acceptedAnswer": {"@type": "Answer", "text": "No. No CVE identifier has been assigned, no public root-cause analysis exists, and neither side has said which FFmpeg bug was used \u2014 FFmpeg 8.1.2 (June 2026) fixed several vulnerabilities, so it cannot be matched to a CVE. No public proof-of-concept code has been released (only the video), and no real-world exploitation has been reported."}}, {"@type": "Question", "name": "What should Telegram users do?", "acceptedAnswer": {"@type": "Answer", "text": "Update Telegram on every device \u2014 desktop, iPhone and Android \u2014 and restart the app so the old binary is not still running. Both Firsov and Durov advise this. Do not download or replay the crafted M4A file; the video demo is evidence enough."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Disputed Disclosure · Telegram</p>
+<h1>One tap on a voice note <em>— and a fight over the fix</em></h1>
+<div class="meta"><span class="pill">App: Telegram</span><span class="pill">Class: RCE (claimed)</span><span class="pill">Status: Disputed · No CVE</span><span class="pill">Disclosed 7 Dec 2026</span></div>
+<img class="hero" src="/img/telegram-voice-message-rce.jpg" alt="A dark messaging app with a glowing lime voice-message waveform breaking out of its bubble" loading="eager">
+<p class="cap">The video is real. The fix timeline is disputed. The user's action is the same either way: update.</p>
+<div class="tldr"><b>TL;DR —</b> On <b>7 Dec 2026</b>, researcher <b>Kirill Firsov</b> (FearsOff) disclosed a <b>Telegram voice-message RCE</b>: tap Play on a crafted M4A voice note and code runs on the device — his video shows macOS Calculator launching on Telegram Desktop. Hours later, founder <b>Pavel Durov</b> replied that it was an <b>FFmpeg bug, fixed in 8.1.2</b> months ago, and updated apps are safe. <b>No CVE, no confirmed root cause, no affected-version list</b> — and the two sides disagree on when the fix landed. The user's action is identical either way: <b>update Telegram on every device</b>.</div>
+<h2>What was shown — and what is disputed</h2>
+<p>The disclosure is a 10-second video: a Telegram Desktop client on macOS opens a chat, plays an audio file named <code>tg132-6767339632982894-r950-c16-c960-iv16.m4a</code>, the player bar disappears, and Calculator launches by itself. Calculator is a stand-in — as Firsov put it, "the attacker chooses the code to run and the data to take," and it ran inside the Telegram process. The trigger is one tap on Play — not zero-click, but one tap on something users do all day, in a private chat, group or channel. The research was done with @h4x0r_dz, and Firsov says Telegram Security confirmed the fix had shipped before he went public.</p>
+<table><tr><th>Point</th><th>Firsov (researcher)</th><th>Durov (Telegram)</th></tr>
+<tr><td>Root cause</td><td>Telegram voice-message RCE</td><td>An FFmpeg library bug, not Telegram-specific</td></tr>
+<tr><td>Fix timing</td><td>Fixed version released "a couple of hours before" his team reached a working exploit</td><td>Mobile apps moved to fixed FFmpeg 8.1.2 "months ago"</td></tr>
+<tr><td>Scope</td><td>ALL platforms, every version before the fix</td><td>Updated iOS/Android safe; desktop fix versions not identified</td></tr>
+<tr><td>CVE / root cause</td><td>None published</td><td>None identified — which FFmpeg bug is unstated</td></tr></table>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>Jun 2026</td><td>FFmpeg 8.1.2 released, fixing several vulnerabilities (which one is behind this claim is unconfirmed).</td></tr>
+<tr><td>~Sep 2026</td><td>Separate Telegram Android RCE via MediaState call messages (NebuSec) patched — Android 12.10.4; iOS 12.7 / Desktop 7.0.1 earlier. Not the same flaw; do not conflate.</td></tr>
+<tr><td>4 Dec 2026</td><td>Telegram Desktop / macOS release notes list general bug fixes — no FFmpeg mention.</td></tr>
+<tr><td>7 Dec 2026, 09:17 UTC</td><td>Firsov posts the disclosure + video on X.</td></tr>
+<tr><td>7 Dec 2026, 14:08 UTC</td><td>Durov responds on X: FFmpeg bug, fixed in 8.1.2, updated apps safe.</td></tr>
+<tr><td>8 Dec 2026</td><td>Wide press coverage. This writeup. No CVE, no exploitation reports.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>There is no CVSS here and none should be invented — without a confirmed root cause or affected-version list, a score would be fiction. The honest statement is: <b>a video-demonstrated code-execution claim exists, the vendor says the underlying library was fixed months ago, and the dispute is about timing, not about whether to update.</b> The deeper story is the FFmpeg angle: one media library sits inside Telegram, Instagram, TikTok, WhatsApp and countless other apps, so a single parser bug has an ecosystem-wide blast radius — but no other affected app has been named, so don't claim WhatsApp or TikTok were vulnerable. Note the pattern from October too: a separate Telegram Android call bug (MediaState) hid for over four years before patching. Messaging apps parse untrusted media constantly; their parsers are the attack surface. (For another disputed disclosure published today, see <a href="/writeups/h1-curl-xoauth2-crlf-disputed">curl CVE report closed as Not Applicable by the maintainer</a>; for a claim that did <i>not</i> survive checking, see <a href="/writeups/nestle-emperador-ransom">Nestlé $80M ransom claim — claim vs confirmed facts</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>Update Telegram on every device</b> — desktop, iPhone and Android — and restart the app afterwards so the old binary is not still running.</li>
+<li><b>On Android, confirm 12.10.4 or later</b> — that also covers the separate October MediaState call bug.</li>
+<li><b>Treat media files as untrusted input:</b> voice notes, images and video are parsed by complex decoders; a malformed file is a legitimate attack vector, not a curiosity.</li>
+<li><b>For builders:</b> audit which version of shared libraries (FFmpeg and friends) your app actually ships — "we updated the app" is not the same as "we updated the library inside the app".</li>
+<li><b>Do not download or replay the crafted M4A.</b> The video is the evidence; the file is the weapon.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>memory-safety in a media parser</i> — the app must decode a file an attacker crafted. The parser hits a malformed structure and commits an out-of-bounds read or write, which the attacker shapes into running their code. Voice messages are just files; playing one means parsing attacker-controlled bytes.</p>
+<p><b>The signal to look for:</b> any feature where the app parses a file it did not create — voice notes, stickers, documents, link previews. The hunting question: which library does the parsing, and how old is it? A shared library (FFmpeg) means one bug, many apps.</p>
+<p><b>Where to practice legally:</b> study public FFmpeg CVEs and the 8.1.x changelog to see how parser bugs are fixed; practise media-parser fuzzing concepts in a lab with intentionally vulnerable sample programs (never with a live messaging app or a real crafted file). For the disclosure side, note the order Firsov followed: vendor fix, vendor confirmation, then public demo — that is coordinated disclosure done right, even when the two sides later disagree in public.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: CryptoBriefing, 7–8 Dec 2026 — <a href="https://cryptobriefing.com/pavel-durov-telegram-voice-message-flaw-patched/">cryptobriefing.com</a>; The CyberSec Guru, 7 Dec 2026 — <a href="https://thecybersecguru.com/exploits/telegram-rce-voice-message-m4a/">thecybersecguru.com</a>; TechloMedia, 8 Dec 2026; CryptoTimes, 7 Dec 2026; CyberSixth. Firsov's and Durov's X posts are quoted verbatim by these outlets (not opened directly). No CVE, root-cause analysis or affected-version list has been published. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
