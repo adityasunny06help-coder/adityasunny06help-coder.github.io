@@ -62,7 +62,37 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/nhn-payco-breach"><img src="/img/nhn-payco-breach.jpg" alt="A dark wallet and payment card with a glowing lime crack and data leaking out" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/telegram-voice-message-rce"><img src="/img/telegram-voice-message-rce.jpg" alt="A dark messaging app with a glowing lime voice-message waveform breaking out of its bubble" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Telegram · RCE (claimed)</p>
+<h3><a href="/writeups/telegram-voice-message-rce">Telegram Voice Message RCE Claim: One Tap on a Voice Note, and a Public Dispute Over the Fix</a></h3>
+<p>On 7 Dec 2026 researcher Kirill Firsov disclosed a Telegram voice-message RCE: tap Play on a crafted M4A and code runs on the device — video shows macOS Calculator launching. Telegram founder Pavel Durov says it was an FFmpeg bug fixed in 8.1.2 months ago and updated apps are safe. No CVE assigned, no root cause confirmed, and the two sides disagree on timing. Update Telegram either way.</p>
+<a href="/writeups/telegram-voice-message-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/exchange-owa-cve-2026-145693"><img src="/img/exchange-owa-cve-2026-145693.jpg" alt="A dark Outlook Web Access inbox with a glowing lime email that breaks out of its frame" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Exchange Server · XSS / Spoofing</p>
+<h3><a href="/writeups/exchange-owa-cve-2026-145693">CVE-2026-145693: Exchange OWA Zero-Day Exploited in the Wild — No Patch Yet</a></h3>
+<p>CVE-2026-145693 (CVSS 3.1 9.3 Critical, Microsoft CNA) — an XSS/spoofing flaw in Outlook on the web that is actively exploited, with no permanent patch as of 8 Dec 2026. A crafted email runs JavaScript in the victim&#x27;s OWA session, letting the attacker read and send mail as that user. CISA added it to KEV on 7 Dec with a 10 Dec federal due date. Exchange 2016/2019 will never be patched.</p>
+<a href="/writeups/exchange-owa-cve-2026-145693">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/sap-december-patch-day"><img src="/img/sap-december-patch-day.jpg" alt="A dark enterprise dashboard with five glowing lime warning panels across SAP products" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · SAP · Multiple Critical</p>
+<h3><a href="/writeups/sap-december-patch-day">SAP December 2026 Patch Day: Two CVSS 10.0 Flaws Among Five Critical Fixes</a></h3>
+<p>SAP&#x27;s December 2026 Patch Day (8 Dec) shipped 32 new Security Notes plus 2 GitHub advisories, with eight Critical entries. The five new SAP-assigned CVEs score 9.0–10.0: CVE-2026-120171 (Commerce Cloud yForms, 10.0) and CVE-2026-120164 (Kyma API Gateway, 10.0) lead, with CVE-2026-120166 (Cloud SDK, 9.6), CVE-2026-120172 (HANA, 9.1) and CVE-2026-120161 (Web Dispatcher, 9.0). No exploitation reported; none in CISA KEV.</p>
+<a href="/writeups/sap-december-patch-day">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/nestle-emperador-ransom"><img src="/img/nestle-emperador-ransom.jpg" alt="A dark corporate headquarters with a glowing lime countdown and a question mark over a stack of files" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Nestlé · Data-Theft Extortion</p>
+<h3><a href="/writeups/nestle-emperador-ransom">Nestlé $80M Ransom Claim: Emperador Alleges 51 GB Theft — Claim vs Confirmed Facts</a></h3>
+<p>Ransomware group Emperador claims it stole ~360,000 files / 51 GB from Nestlé and demands $80 million, threatening publication around 26 Dec 2026. Nestlé confirmed only that it is &#x27;investigating indications of a cybersecurity incident&#x27;. The claim itself doesn&#x27;t add up: the listing shows 17 GB, not 51 GB, and 987,909 claimed &#x27;employee records&#x27; vs ~271,000 actual employees.</p>
+<a href="/writeups/nestle-emperador-ransom">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/hyundai-card-breach"><img src="/img/hyundai-card-breach.jpg" alt="A dark payment-card terminal with a glowing lime stream of records flowing out of a public lookup page" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Hyundai Card · Data Breach</p>
+<h3><a href="/writeups/hyundai-card-breach">Hyundai Card Breach: ~800,000 Merchant Owners Exposed Through a No-Login Lookup Page</a></h3>
+<p>Hyundai Card disclosed on 8 Dec 2026 that personal data of about 800,000 merchant owners was breached in a suspected hacking attack. Detection came on Sunday 6 Dec, when monitoring flagged a flood of queries on the public, no-login &#x27;Merchant Rewards Rate Lookup&#x27; page. Resident registration numbers and card payment info were NOT leaked, per the company.</p>
+<a href="/writeups/hyundai-card-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/memphis-cve-2026-145825"><img src="/img/memphis-cve-2026-145825.jpg" alt="A dark message-broker console with a glowing lime key labelled as the default password" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Memphis · Default Credentials</p>
+<h3><a href="/writeups/memphis-cve-2026-145825">CVE-2026-145825: Memphis Ships With the Root Password &#x27;memphis&#x27; — and No Fix Exists</a></h3>
+<p>CVE-2026-145825 (CVSS 3.1 9.8 Critical, VulnCheck CNA) — if Memphis is deployed without setting ROOT_PASSWORD, anyone who can reach its management API can log in as root with the literal password &#x27;memphis&#x27;. Affects versions 0–1.4.4, no fixed version exists, and the project is no longer officially supported.</p>
+<a href="/writeups/memphis-cve-2026-145825">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/nhn-payco-breach"><img src="/img/nhn-payco-breach.jpg" alt="A dark wallet and payment card with a glowing lime crack and data leaking out" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-08 · NHN Payco · 5.7M users + 360K merchants</p>
 <h3><a href="/writeups/nhn-payco-breach">NHN Payco Breach: Data of 5.7 Million Users and 360,000 Merchants Exposed — Check If You Were Hit</a></h3>
 <p>NHN Payco disclosed 8 Dec 2026 that a cyberattack exposed personal data of about 5.7 million individual users and 360,000 merchant members (~6.06 million total): names, addresses, phone numbers and bank account numbers, plus some resident registration numbers and ID document images. Login IDs/passwords, payment passwords and card info were not compromised. Attack ran 29 Nov–5 Dec via NHN Cloud infrastructure.</p>
