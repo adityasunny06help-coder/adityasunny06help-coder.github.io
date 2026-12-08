@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>UNHCR Breach: Refugee Health Data of 660,000 People Exposed — Aditya Sunny</title>
+<meta name="description" content="UNHCR disclosed on 4 Dec 2026 that an external threat actor exploited a vulnerability in its Integrated Refugee Health Information System (iRHIS), gaining unauthorised access to personal and health data of potentially ~660,000 people — including ~140,000 with sensitive health information — across 11 countries. No evidence of public disclosure or misuse so far; the platform is offline and the flaw fixed. No attacker named, no CVE.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/unhcr-refugee-health-breach">
+<meta property="og:type" content="article"><meta property="og:title" content="UNHCR Breach: Refugee Health Data of 660,000 People Exposed">
+<meta property="og:description" content="UNHCR disclosed on 4 Dec 2026 that an external threat actor exploited a vulnerability in its Integrated Refugee Health Information System (iRHIS), gaining unauthorised access to personal and health data of potentially ~660,000 people — including ~140,000 with sensitive health information — across 11 countries. No evidence of public disclosure or misuse so far; the platform is offline and the flaw fixed. No attacker named, no CVE.">
+<meta property="og:image" content="https://adityasunny06.cv/img/unhcr-refugee-health-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "UNHCR Breach: Refugee Health Data of 660,000 People Exposed", "description": "UNHCR disclosed on 4 Dec 2026 that an external threat actor exploited a vulnerability in its Integrated Refugee Health Information System (iRHIS), gaining unauthorised access to personal and health data of potentially ~660,000 people \u2014 including ~140,000 with sensitive health information \u2014 across 11 countries. No evidence of public disclosure or misuse so far; the platform is offline and the flaw fixed. No attacker named, no CVE.", "image": "https://adityasunny06.cv/img/unhcr-refugee-health-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/unhcr-refugee-health-breach"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened?", "acceptedAnswer": {"@type": "Answer", "text": "UNHCR disclosed on 4 Dec 2026 (11:00 CET) that an external threat actor exploited a vulnerability in its Integrated Refugee Health Information System (iRHIS) \u2014 a web platform used to collect, monitor and analyse refugee health and nutrition data \u2014 and gained unauthorised access to personal and health-related data held on it. The platform was taken offline and the exploited vulnerability fixed."}}, {"@type": "Question", "name": "Whose data was exposed?", "acceptedAnswer": {"@type": "Answer", "text": "Potentially about 660,000 people, including about 140,000 whose data included sensitive health information, across 11 countries: Bangladesh, Burkina Faso, Burundi, Cameroon, Democratic Republic of the Congo, Ethiopia, Kenya, Republic of the Congo, Rwanda, South Sudan and Tanzania. UNHCR says the investigation into scope and impact is ongoing, so these are 'potentially / approximately' figures, not final counts."}}, {"@type": "Question", "name": "Has the data been published or misused?", "acceptedAnswer": {"@type": "Answer", "text": "No evidence so far. UNHCR: 'we are not aware of any evidence that the data has been publicly disclosed or misused.' No attacker has been named, no ransom demand mentioned, and the intrusion date and the vulnerability itself have not been disclosed \u2014 no CVE exists for this incident."}}, {"@type": "Question", "name": "What is UNHCR doing?", "acceptedAnswer": {"@type": "Answer", "text": "The platform is offline, the flaw is fixed, the investigation continues, and safeguards are being strengthened. UNHCR is informing and supporting affected people under its data-protection framework, directing them to its local HELP websites, and has urged anyone holding the data not to share, disclose or use it."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Breach · Humanitarian Data</p>
+<h1>The health records <em>of people who had already fled</em></h1>
+<div class="meta"><span class="pill">Organisation: UNHCR</span><span class="pill">Class: Health Data Breach</span><span class="pill">Severity: High · 660,000 people</span><span class="pill">Disclosed 4 Dec 2026</span></div>
+<img class="hero" src="/img/unhcr-refugee-health-breach.jpg" alt="A dark stack of health record documents with a glowing lime seal ring cracked" loading="eager">
+<p class="cap">Refugees cannot choose their clinic, their system, or their risk. When their health data leaks, there is nowhere else to go.</p>
+<div class="tldr"><b>TL;DR —</b> The UN Refugee Agency (<b>UNHCR</b>) disclosed on <b>4 Dec 2026</b> that an external threat actor exploited a vulnerability in its <b>Integrated Refugee Health Information System (iRHIS)</b> and gained unauthorised access to personal and health data of <b>potentially ~660,000 people</b> — including <b>~140,000 with sensitive health information</b> — across <b>11 countries</b>. There is <b>no evidence the data has been publicly disclosed or misused</b> so far; the platform is <b>offline</b> and the flaw is <b>fixed</b>. UNHCR has <b>not named an attacker</b>, has not said when the intrusion happened, and has not identified the vulnerability — <b>no CVE</b>. The numbers are "potentially / approximately" while the investigation continues.</div>
+<h2>What happened</h2>
+<p>iRHIS is the web platform UNHCR uses to collect, monitor and analyse refugee health and nutrition data — the system that tells a clinic network what a displaced population needs, from vaccination coverage to malnutrition rates. UNHCR's statement is short and careful: "An external threat actor exploited a vulnerability in the platform to gain unauthorized access to personal and health-related data held on it." That is the whole technical disclosure. The affected countries are Bangladesh, Burkina Faso, Burundi, Cameroon, Democratic Republic of the Congo, Ethiopia, Kenya, Republic of the Congo, Rwanda, South Sudan and Tanzania. The response, by contrast, is spelled out: platform taken offline, vulnerability fixed, investigation of scope and impact ongoing, safeguards being strengthened, affected people being informed and supported under UNHCR's data-protection framework, and a public request that anyone holding the data not share, disclose or use it.</p>
+<h2>Why this one matters more than its size</h2>
+<p>660,000 people is a large breach by any measure — but the number is not the point. Health data is sensitive for anyone; for refugees it is dangerous in a specific way. These are people who have already fled their homes, often from governments or armed groups, and whose safety can depend on where they are and what conditions they have. Health records can reveal identity, location, ethnicity, and vulnerabilities that can be used against them — and unlike a customer of a shop, a refugee cannot simply take their business elsewhere or change their clinic. They also cannot easily be warned: reaching 660,000 displaced people across 11 countries, in their own languages, through the HELP websites UNHCR points them to, is itself a major operation. That is why UNHCR's disclosure leads with the people, not the technology — and why this post does too.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>Unknown</td><td>Intrusion date — UNHCR has not disclosed when the breach occurred</td></tr>
+<tr><td>4 Dec 2026, 11:00 CET</td><td>UNHCR publishes its official statement; platform offline, vulnerability fixed</td></tr>
+<tr><td>5 Dec 2026</td><td>Security press (Cyberpresso, iSec.news, DaySec, MLQ) covers the statement</td></tr>
+<tr><td>8 Dec 2026</td><td>This writeup. Investigation ongoing; final affected count still under review</td></tr></table>
+<h2>Honest scoring</h2>
+<p>There is no CVE, no CVSS and no attacker — so there is no score to argue about, and this post will not invent one. The honest framing is uncertainty with a clear floor: at minimum, an external actor got into a humanitarian health system and could read the personal and health data of up to ~660,000 people. The ceiling is unknown because the intrusion date and the vulnerability are undisclosed — we cannot say how long the access lasted or exactly which records were touched, and UNHCR itself says the final count is still under review. One field-level data list (names, emails, treatment records) circulates in a secondary aggregator; it is <b>not</b> in UNHCR's statement, which says only "personal and health-related data" / "sensitive health information" — so this post does not repeat it as fact. (For another health-data breach, see <a href="/writeups/shivam-medisoft-alleged-breach-13-6m-patients">the Shivam Medisoft alleged breach — 13.6M patients</a>; and for a breach where AI did the heavy lifting, see <a href="/writeups/canada-nexcol-breach-ai-assisted-125000-files">the NEXCOL breach — 125,000 files</a>.)</p>
+<h2>The defender fix — for NGOs and humanitarians</h2>
+<ul>
+<li><b>Take it offline, fix it, then talk.</b> UNHCR's sequence — offline, fix, disclose, support — is the right order, and the disclosure came with a support path (HELP websites), not just a statement.</li>
+<li><b>Humanitarian systems need the same patching discipline as a bank's.</b> A health platform for refugees is a high-value target precisely because its users cannot opt out. Vulnerability management, access logging and offline backups are not luxuries for NGOs — they are the protection for people with the least recourse.</li>
+<li><b>Plan the notification before the incident.</b> Reaching affected people across 11 countries in their own languages is a logistics problem that should be solved in advance, not invented during a breach.</li>
+<li><b>For everyone else:</b> if you hold or are offered this data, do not share, disclose or use it — UNHCR has asked that directly, and re-sharing refugee health data is not research, it is harm.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> we do not know the flaw — and that is itself the lesson. Not every breach comes with a CVE number and a neat technical writeup. Sometimes the honest answer is "a vulnerability was exploited; the vendor has not said which." As a hunter, that means: do not fill the gap with a guess, and do not treat the absence of a CVE as the absence of a bug. The skill here is reading a disclosure for what it <i>does</i> say (system, scale, response) and flagging what it doesn't.</p>
+<p><b>The signal to look for:</b> health and humanitarian systems are high-stakes targets because their data is sensitive and their users are captive. When you assess a system, ask who its users are and what happens to them if the data leaks — not just how many records there are. That "who is harmed" question is what separates a severity score from a real impact assessment, and it is the question triagers and reporters should be asking first.</p>
+<p><b>Where to practice legally:</b> study UNHCR's statement itself — it is a model of a careful breach disclosure: what happened, who is affected, what is unknown, what to do next. For hands-on work, practise on health-adjacent labs (OWASP Juice Shop's data-protection challenges, PortSwigger's access-control labs) and read the ICRC's guidance on protecting humanitarian data. Never touch a real humanitarian system without authorisation.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: UNHCR official statement, 4 Dec 2026, 11:00 CET — <a href="https://www.unhcr.org/news/speeches-and-statements/unhcrs-statement-cybersecurity-incident-involving-integrated-refugee">unhcr.org</a>; corroborated by Cyberpresso, iSec.news, DaySec and MLQ, all quoting the same statement. Intrusion date, vulnerability and attacker are undisclosed; figures are "potentially / approximately" pending the ongoing investigation. This post is an original beginner-oriented summary — read the UNHCR statement for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

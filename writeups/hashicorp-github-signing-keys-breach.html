@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>HashiCorp GitHub Breach: Release Signing Keys Stolen — Pin Your Versions — Aditya Sunny</title>
+<meta name="description" content="On 5 Dec 2026 attackers used two HashiCorp bot accounts to push credential-stealing workflows to 12 HashiCorp GitHub repos. Release keys, Signore signing credentials and registry tokens left the CI/CD of at least six repos — Vault, Packer and the big Terraform providers. No malicious release has been found yet; the risk is the NEXT release. HashiCorp had not publicly confirmed the incident as of 7 Dec.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach">
+<meta property="og:type" content="article"><meta property="og:title" content="HashiCorp GitHub Breach: Release Signing Keys Stolen — Pin Your Versions">
+<meta property="og:description" content="On 5 Dec 2026 attackers used two HashiCorp bot accounts to push credential-stealing workflows to 12 HashiCorp GitHub repos. Release keys, Signore signing credentials and registry tokens left the CI/CD of at least six repos — Vault, Packer and the big Terraform providers. No malicious release has been found yet; the risk is the NEXT release. HashiCorp had not publicly confirmed the incident as of 7 Dec.">
+<meta property="og:image" content="https://adityasunny06.cv/img/hashicorp-github-signing-keys-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "HashiCorp GitHub Breach: Release Signing Keys Stolen \u2014 Pin Your Versions", "description": "On 5 Dec 2026 attackers used two HashiCorp bot accounts to push credential-stealing workflows to 12 HashiCorp GitHub repos. Release keys, Signore signing credentials and registry tokens left the CI/CD of at least six repos \u2014 Vault, Packer and the big Terraform providers. No malicious release has been found yet; the risk is the NEXT release. HashiCorp had not publicly confirmed the incident as of 7 Dec.", "image": "https://adityasunny06.cv/img/hashicorp-github-signing-keys-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at HashiCorp?", "acceptedAnswer": {"@type": "Answer", "text": "On 5 Dec 2026, two HashiCorp bot accounts (hc-github-team-secure-vault-core and hashibot-web) pushed malicious branches to 12 hashicorp GitHub repositories. The branches carried GitHub Actions workflows and Go test files built to steal CI/CD secrets and cloud tokens. Credentials left the CI/CD environment of at least six repos: Vault, Packer, dev-portal, and the Terraform AWS, Google and Azure providers; the HCP provider is 'highly likely' a seventh. Aikido Security disclosed it on 7 Dec 2026."}}, {"@type": "Question", "name": "What exactly was stolen?", "acceptedAnswer": {"@type": "Answer", "text": "Production and staging release keys, Signore signing-service credentials, an Artifactory token, a Terraform Registry sync token, several GitHub tokens, a Vercel token for developer.hashicorp.com, plus cloud credentials (AWS/Azure/GCP) and CI tokens. Aikido: together these are the credentials an actor needs to build, sign and publish a release."}}, {"@type": "Question", "name": "Is software I already installed safe?", "acceptedAnswer": {"@type": "Answer", "text": "So far, yes \u2014 Aikido found no malicious code on any default branch, release branch, in any release, or in a production deploy of the developer site. Lock-file checksums still protect versions already in use. The danger is a future release signed with the stolen keys, which would pass normal signature checks."}}, {"@type": "Question", "name": "What should I do?", "acceptedAnswer": {"@type": "Answer", "text": "Pin exact versions of affected providers, Vault and Consul; keep .terraform.lock.hcl committed; pause automatic upgrades (Dependabot, Renovate, terraform init -upgrade, 'latest' tags); only use packages published before 5 Dec until HashiCorp confirms the credentials are rotated. Before adopting a new release, check it appears in HashiCorp's normal channels with matching tag, changelog and announcement \u2014 signature verification alone is not enough."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Supply Chain · HashiCorp</p>
+<h1>The keys to the kingdom <em>walked out of CI</em></h1>
+<div class="meta"><span class="pill">Product: HashiCorp Terraform/Vault</span><span class="pill">Class: CI/CD Secret Theft</span><span class="pill">Severity: High · Supply Chain</span><span class="pill">No CVE · 5 Dec 2026</span></div>
+<img class="hero" src="/img/hashicorp-github-signing-keys-breach.jpg" alt="A dark key ring with a glowing lime key and a broken chain link" loading="eager">
+<p class="cap">Nobody shipped a bad release — yet. The stolen keys can sign the next one, so a valid signature is no longer proof enough.</p>
+<div class="tldr"><b>TL;DR —</b> On <b>Saturday 5 Dec 2026</b>, attackers used two compromised <b>HashiCorp bot accounts</b> to push credential-stealing code to <b>12 HashiCorp GitHub repositories</b>. Secrets left the CI/CD pipelines of at least <b>six repos</b> — <b>Vault, Packer, dev-portal, and the Terraform AWS, Google and Azure providers</b> — including <b>production and staging release keys</b> and the credentials for <b>Signore</b>, HashiCorp's signing service. Aikido Security, which found and disclosed it on <b>7 Dec</b>, found <b>no malicious code in any release or on the live developer site — yet</b>. The real risk is the <b>next release</b>: a tampered release signed with these keys would pass normal signature checks. <b>Pin your versions, pause auto-upgrades, and use only packages published before 5 Dec until HashiCorp confirms rotation.</b> HashiCorp and IBM had made <b>no public statement</b> as of 7 Dec.</div>
+<h2>How it worked — the boring-looking attack</h2>
+<p>The attack hid in routine. At 13:59 UTC on 5 Dec, the bot account <code>hc-github-team-secure-vault-core</code> pushed a branch called <code>probe-6223-vault-31</code> to <code>hashicorp/vault</code>, carrying a workflow named <code>docs-check</code> that read eight named repo secrets and posted them to an <code>lhr.life</code> tunnel. Over about three hours the same pattern fanned out to the other repos, with workflow names made to look routine (<code>docs-link-check</code>, <code>probe6404</code>, <code>t1</code>–<code>t5</code>). Where a branch workflow could not reach the wanted secrets, the actor opened pull requests so the repo's own test jobs ran the payload — Go test files like <code>zz_probe_6404_test.go</code> collected the job environment as soon as the test binary started. From 18:47 UTC the second bot, <code>hashibot-web</code>, worked on its own: in <code>dev-portal</code> it replaced the preview-URL registration script with one that dumped the environment and ran it by hand against a webhook.site address; on another branch it changed <code>next.config.ts</code> to send environment variables to webhook.site (Vercel built and deployed it as a preview); in <code>packer</code> it pushed a workflow printing AWS credentials hex-encoded to the job log.</p>
+<p>The cleverest part is the <b>log-masking bypass</b>. GitHub automatically masks secret values in job logs — but it does not mask an <i>encoded copy</i> of the same value. The attacker printed the Azure service-principal certificate and password base64-encoded, AWS keys hex-encoded, and an HCP Vault OIDC token — all readable in the <b>public</b> job logs. Exfiltration routes included HTTP POSTs to <code>32.197.127.15</code> (ports 8443 and 18739), two <code>lhr.life</code> tunnels, five webhook.site URLs, a workflow artifact, and the public logs themselves. Some things failed for the attacker: CI Vault refused connections from GitHub-hosted runners, AWS STS rejected the <code>enos</code> role assumptions, and GitHub's suspicious-workflow detection held some runs. How the two bot accounts were taken over in the first place is <b>unknown</b> — Aikido does not say, and this post will not speculate.</p>
+<h2>What was stolen</h2>
+<table><tr><th>From</th><th>What left CI</th></tr>
+<tr><td>terraform-provider-google</td><td>Prod + staging release keys (<code>HC_RELEASES_KEY_PROD</code>/<code>_STAGING</code>), Signore client ID + secret, Terraform Registry sync token, GitHub release tokens</td></tr>
+<tr><td>vault</td><td>Azure service-principal cert + password, AWS CI keys + role ARN, three Artifactory credentials, elevated GitHub token, Consul license</td></tr>
+<tr><td>terraform-provider-aws</td><td>GitHub App private key, Slack/Jira/TeamCity credentials, HCP Vault OIDC token</td></tr>
+<tr><td>terraform-provider-hcp</td><td>HCP service principal (highly likely — not confirmed)</td></tr>
+<tr><td>dev-portal</td><td>Vercel API token + team ID, CloudIDP preview deployment private key</td></tr>
+<tr><td>packer</td><td>AWS access key, secret key and role ARN</td></tr></table>
+<p>Most branches were deleted and every PR closed within minutes (one HCP PR opened and closed within 2 seconds). Several branches still existed at disclosure. Commits were unsigned; the author string was <code>Vault Automation &lt;github-team-secure-vault-core@ibm.com&gt;</code>.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>5 Dec 2026, 13:59 UTC</td><td>First probe branch pushed to hashicorp/vault; exfiltration begins, runs for several hours</td></tr>
+<tr><td>5 Dec 2026, 18:47 UTC onward</td><td>hashibot-web works dev-portal and packer directly (webhook.site exfil, hex-encoded creds in logs)</td></tr>
+<tr><td>7 Dec 2026</td><td>Aikido publishes its report; BleepingComputer, The Register, Infosecurity Magazine cover it. HashiCorp/IBM: no public statement.</td></tr>
+<tr><td>8 Dec 2026</td><td>This writeup. Rotation of the stolen credentials is still unconfirmed.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>There is <b>no CVE and no CVSS</b> for this incident — it is a credential theft, not a software vulnerability — so do not look for a number. The severity is about <b>trust</b>: HashiCorp (acquired by IBM in Feb 2025 for $6.4B) ships the infrastructure half the internet builds on — Terraform, Vault, Consul, Packer — and the stolen material is exactly what makes a release look legitimate. The honest read is two-sided: <i>nothing bad has shipped yet</i>, and <i>the next release is the danger</i>. Also, do not confuse this with a separate September 2026 incident in which HashiCorp rotated the GPG keys for its Linux packages (HCSEC-2026-33) — different event, different keys. (For another case of GitHub itself becoming the attack path, see <a href="/writeups/shadowcloud-github-c2">ShadowCloud — GitHub as C2</a>; and for a supply-chain flaw inside AI tooling, see <a href="/writeups/sglang-cve-2026-5760">SGLang CVE-2026-5760 — the model file was the exploit</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>Pin exact versions</b> of affected providers, Vault and Consul, and <b>commit <code>.terraform.lock.hcl</code></b> — lock-file checksums still protect versions already in use.</li>
+<li><b>Pause automatic upgrades</b> — Dependabot, Renovate, <code>terraform init -upgrade</code>, <code>latest</code> image tags — until HashiCorp confirms rotation.</li>
+<li><b>Use only packages published before 5 Dec 2026</b> until that confirmation comes.</li>
+<li><b>Before adopting a new release</b>, check it appears in HashiCorp's normal release channels with a matching tag, changelog and announcement. Signature verification alone is not enough right now.</li>
+<li><b>Do not copy install commands or download links from developer.hashicorp.com</b> without checking them against another source — a Vercel token for that site was among the stolen material.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>CI/CD secret theft / supply-chain compromise</i> — the attacker did not break the software, they broke the <i>factory that builds and signs it</i>. CI/CD pipelines (GitHub Actions here) run with powerful secrets so they can build and publish releases. If an attacker can make the pipeline run their code, those secrets walk out. And a release <i>signing key</i> is the stamp that says "this software really came from HashiCorp" — steal the stamp and you can ship anything with a genuine-looking signature.</p>
+<p><b>The signal to look for:</b> secrets should never be printable from a pipeline — and GitHub's log masking only masks the <i>exact</i> value, not an encoded copy. In a hunt, look for workflows that print environment variables, base64/hex-encode anything, or post to unfamiliar URLs; and check who can push branches or open PRs that trigger privileged workflows. The probe-branch names (<code>probe-6223-vault-31</code>) were the tell here — routine-looking, but nobody on the team created them.</p>
+<p><b>Where to practice legally:</b> build a throwaway GitHub repo with Actions, add a dummy secret, and try to exfiltrate it in a workflow — then fix the pipeline (restrict who can trigger it, use OIDC instead of long-lived tokens, pin actions by hash). Never run such tests against anyone else's repo or CI.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Aikido Security, "Stolen HashiCorp release keys put Terraform and Vault users at risk", 7 Dec 2026 — <a href="https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk">aikido.dev</a>; BleepingComputer, 7 Dec 2026; The Register, 7 Dec 2026. How the two bot accounts were compromised is unknown. The September 2026 GPG key rotation (HCSEC-2026-33) is a separate incident. This post is an original beginner-oriented summary — read the Aikido report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
