@@ -6,6 +6,7 @@
 <url><loc>https://adityasunny06.cv/terminal</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/abb-nextjs-auth-bypass</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/acronis-backup-cve-2026-87887</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/acronis-cve-2026-87887</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/adamnetworks-host-header-and-key</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-race-condition</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/all-in-one-wp-migration-cve-2026-136104</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -13,6 +14,7 @@
 <url><loc>https://adityasunny06.cv/writeups/antifox-ai-iis-aws-intrusions</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-ofbiz-december-2026-cves</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-submarine-cve-2026-129817</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/apereo-cas-ai-intrusion-mfa-seeds</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-apim-cve-2026-139934</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/bolt-cms-blind-sqli-traversal</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -31,6 +33,7 @@
 <url><loc>https://adityasunny06.cv/writeups/entra-device-code-phishing</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/erlang-otp-cve-2026-124286</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/espocrm-stream-attachment-acl-bypass</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/fake-mcp-servers-apiiro</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/fog-project-lowpriv-ad-join-password</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/foxconn-whitearmor-breach</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/gemini-cli-cve-2026-85259</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -56,11 +59,13 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-vercel-webhook-ssrf-dns-rebinding</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-linked-component-access</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gatherpress-meeting-url</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/hpe-central-cve-2026-137285</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/idunno-anticsrf-cve-2026-131914</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/jetty-ghsa-453j</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/lg-energy-solution-cyberattack</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/liberty-mutual-redwire-extortion</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/linktree-cicd-takeover</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-netfilter-cve-2026-139281</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -93,8 +98,10 @@
 <url><loc>https://adityasunny06.cv/writeups/synology-mailplus-cve-2026-13136</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/tandoor-advisories</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/teamcity-cve-2026-136858</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/teamviewer-cve-2026-125690</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/typo3-cve-2026-125160</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/ultramob-spyware-app-store-mysupport</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/unhcr-refugee-health-breach</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/vbulletin-cve-2026-137330</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/veeam-spc-cve-2026-58072</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/viator-session-token-exfiltration</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

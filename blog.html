@@ -62,501 +62,536 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/pine-labs-idor"><img src="/img/idor.jpg" alt="Merchant dashboard with highlighted database records" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-11-01 · YesWeHack · IDOR / BOLA</p>
-<h3><a href="/writeups/pine-labs-idor">IDOR on a Payments Platform: Reading Other Merchants&#x27; Data</a></h3>
-<p>How an insecure direct object reference on a major payments platform&#x27;s merchant system let one merchant account read other merchants&#x27; data — discovery, impact and lessons. YesWeHack Hall of Fame, Rank 43.</p>
-<a href="/writeups/pine-labs-idor">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/bseb-certin-disclosure"><img src="/img/privacy.jpg" alt="Blurred student ID cards next to a laptop" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-11-22 · CERT-In · CERTIn-30125626</p>
-<h3><a href="/writeups/bseb-certin-disclosure">BSEB Dummy Admit Cards: A Photo Filename That Leaked Mobile Numbers</a></h3>
-<p>A Bihar School Examination Board portal exposed students&#x27; mobile numbers through photo filenames and predictable identifiers — 12,20,042 registrations potentially at risk. Registered by CERT-In (Ref CERTIn-30125626) and verified fixed on 25 November 2026.</p>
-<a href="/writeups/bseb-certin-disclosure">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/meta-admin-removal"><img src="/img/social.jpg" alt="Social media admin dashboard with a shield" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-10-15 · Bugcrowd · $550</p>
-<h3><a href="/writeups/meta-admin-removal">Meta: Removing an Admin From Their Own Page</a></h3>
-<p>A privilege-escalation flaw in Meta&#x27;s Page management let a lower-privileged role remove an admin — reported on Bugcrowd and paid $550 (report #873666381201910).</p>
-<a href="/writeups/meta-admin-removal">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/shop-apotheke-account-takeover"><img src="/img/pharmacy.jpg" alt="Smartphone with a pharmacy app and medicine boxes" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-10-20 · Intigriti · €1,550</p>
-<h3><a href="/writeups/shop-apotheke-account-takeover">Shop Apotheke: Account Takeover via Deep Link</a></h3>
-<p>A deep-link flaw in Shop Apotheke&#x27;s mobile flow allowed full account takeover — reported on Intigriti and paid €1,550 (Rank 43).</p>
-<a href="/writeups/shop-apotheke-account-takeover">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/abb-nextjs-auth-bypass"><img src="/img/codeauth.jpg" alt="Code editor with authentication code and a bypassed lock" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-10-25 · HackerOne · #3463806 + #3467975</p>
-<h3><a href="/writeups/abb-nextjs-auth-bypass">Authentication Bypass in ABB&#x27;s Next.js Server Actions</a></h3>
-<p>Two HackerOne reports (#3463806, #3467975) combined: an authentication bypass in ABB&#x27;s Next.js Server Actions — resolved, with remediation verified by retest.</p>
-<a href="/writeups/abb-nextjs-auth-bypass">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/napkin-account-takeover"><img src="/img/ato.jpg" alt="Smartphone login screen with an open padlock hologram" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-10-18 · HackerOne · #3507307</p>
-<h3><a href="/writeups/napkin-account-takeover">Napkin AI: Account Takeover, Reported and Paid</a></h3>
-<p>An account-takeover flaw in Napkin AI — reported on HackerOne (#3507307) and paid $150.</p>
-<a href="/writeups/napkin-account-takeover">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/dell-order-without-payment"><img src="/img/payment.jpg" alt="Laptop with an online shopping checkout" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-10-12 · Bugcrowd · $3,500</p>
-<h3><a href="/writeups/dell-order-without-payment">Dell: Ordering Without Paying — a Business-Logic Failure</a></h3>
-<p>A business-logic flaw in Dell&#x27;s ordering flow allowed placing an order without payment — Bugcrowd paid $3,500. A companion price-manipulation report paid $100.</p>
-<a href="/writeups/dell-order-without-payment">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/viator-session-token-exfiltration"><img src="/img/travel.jpg" alt="Travel app on a phone with light leaking from the screen" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-10-10 · Bugcrowd · $750</p>
-<h3><a href="/writeups/viator-session-token-exfiltration">Viator: Session Token Exfiltration</a></h3>
-<p>A flaw in Viator&#x27;s web flow allowed a traveller&#x27;s session token to be exfiltrated to an attacker-controlled destination — Bugcrowd paid $750; Hall of Fame.</p>
-<a href="/writeups/viator-session-token-exfiltration">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/linktree-cicd-takeover"><img src="/img/cicd.jpg" alt="Glowing CI/CD pipeline with a cracked node leaking a key" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-10-08 · Bugcrowd · $1,000</p>
-<h3><a href="/writeups/linktree-cicd-takeover">Linktree: When the CI/CD Pipeline Is the Vulnerability</a></h3>
-<p>A critical CI/CD weakness at Linktree — the build pipeline itself became the attack surface. Bugcrowd paid $1,000; Hall of Fame.</p>
-<a href="/writeups/linktree-cicd-takeover">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/adamnetworks-host-header-and-key"><img src="/img/network.jpg" alt="Network router with glowing cables and a key hologram" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-11-23 · ADAMnetworks VDP · CWE-276 · Resolved</p>
-<h3><a href="/writeups/adamnetworks-host-header-and-key">ADAMnetworks: Host Header Injection on the adamONE Dashboard</a></h3>
-<p>Two ADAMnetworks findings, both resolved: a world-readable private key on fresh installs (F1) and Host Header Injection on the dashboard (F2, accepted at Medium 4.8).</p>
-<a href="/writeups/adamnetworks-host-header-and-key">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/tandoor-advisories"><img src="/img/opensource.jpg" alt="Glowing git branches with shield icons" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-11-27 · Tandoor Recipes · 11 advisories</p>
-<h3><a href="/writeups/tandoor-advisories">Tandoor Recipes: Eleven Advisories, One Release</a></h3>
-<p>Eleven of my security advisories for Tandoor Recipes — IDORs, share-link flaws, serializer bypasses — all fixed together in release 2.7.5.</p>
-<a href="/writeups/tandoor-advisories">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/microsoft-openvmm-netvsp"><img src="/img/vm.jpg" alt="Glowing virtual machine cubes above a server, one glitching" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-10-21 · MSRC Hyper-V · #4715 · Fix PR #4722 merged</p>
-<h3><a href="/writeups/microsoft-openvmm-netvsp">Microsoft OpenVMM: A Guest-Triggerable Panic in netvsp</a></h3>
-<p>A malformed network configuration from a guest could panic Microsoft&#x27;s OpenVMM virtual network switch (issue #4715) — fix PR #4722 merged. A second issue, #4716 (GPADL collision), followed.</p>
-<a href="/writeups/microsoft-openvmm-netvsp">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/adobe-race-condition"><img src="/img/race.jpg" alt="Parallel requests hitting a server, coupons bursting out" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-09-29 · Intigriti · ADOBE-0XUD3K74</p>
-<h3><a href="/writeups/adobe-race-condition">Adobe: One Benefit, Many Coupons — a Race Condition (and a Duplicate)</a></h3>
-<p>Five parallel requests to Adobe&#x27;s membership-benefits endpoint generated five unique LinkedIn Premium coupons from a single entitlement. A valid race condition — closed as a duplicate on Intigriti. The bug, the proof, and the lesson.</p>
-<a href="/writeups/adobe-race-condition">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/drupal-fail2install"><img src="/img/fail2install.jpg" alt="A website installer screen reopening in the dark" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-11-30 · Trending this week · CVE-2026-132165</p>
-<h3><a href="/writeups/drupal-fail2install">Fail2Install: Drupal&#x27;s Installer Is Back From the Dead — and Attackers Know It</a></h3>
-<p>CVE-2026-132165 &#x27;Fail2Install&#x27; lets an unauthenticated attacker reopen Drupal&#x27;s installer on a live site by exhausting database connections — full mechanism, affected versions (SA-CORE-2026-017), the follow-on CVE-2026-136716, exploitation timeline, and the checks to run today. Researched from the Drupal advisory, Searchlight Cyber&#x27;s original write-up and independent reproductions.</p>
-<a href="/writeups/drupal-fail2install">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/google-idx-xss-rce"><img src="/img/idx.jpg" alt="Cloud code editor with a glowing injected script thread" loading="lazy"></a>
-<div class="pb"><p class="pm">2025-09-09 · Google VRP · XSS → RCE</p>
-<h3><a href="/writeups/google-idx-xss-rce">XSS in Google IDX Workstation → RCE: $22,500 Bounty</a></h3>
-<p>A postMessage origin-validation flaw in Google&#x27;s IDX cloud workstation let an attacker relay arbitrary messages into a victim&#x27;s workspace — XSS that escalated to remote code execution and leaked gcloud tokens with full cloud-platform scope. Google VRP, accepted and fixed, $22,500.</p>
-<a href="/writeups/google-idx-xss-rce">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/google-drive-auth-bypass"><img src="/img/drive.jpg" alt="Shared cloud folder spilling hidden documents and a spreadsheet" loading="lazy"></a>
-<div class="pb"><p class="pm">2025-07-17 · Google VRP · Authorization Bypass</p>
-<h3><a href="/writeups/google-drive-auth-bypass">Google Drive Auth Bypass: View-Only Folder Sharing Leaked Form Responses ($5,000 Bug)</a></h3>
-<p>A view-only shared Google Drive folder quietly included a form&#x27;s private response CSV in its &#x27;Download All&#x27; zip — an authorization bypass in plain sight. A writeup of the $5,000 Google VRP bug discovered by researcher Andrew Sirkin.</p>
-<a href="/writeups/google-drive-auth-bypass">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/whatsapp-admin-vulnerability"><img src="/img/whatsapp.jpg" alt="Messaging group chat with an admin badge changing hands" loading="lazy"></a>
-<div class="pb"><p class="pm">2024-12-09 · Meta Bug Bounty · Broken Access Control</p>
-<h3><a href="/writeups/whatsapp-admin-vulnerability">How I Discovered a Critical Vulnerability in WhatsApp&#x27;s Admin System</a></h3>
-<p>WhatsApp&#x27;s group settings said a co-admin could not remove the group owner — but a loophole in the admin permission checks let them do exactly that, seizing full control of the group. Reported to Meta&#x27;s Bug Bounty Program and rewarded $550.</p>
-<a href="/writeups/whatsapp-admin-vulnerability">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/metro-gate-bypass"><img src="/img/metro.jpg" alt="Metro turnstile gate opening under a handheld device&#x27;s glow" loading="lazy"></a>
-<div class="pb"><p class="pm">2025-06-04 · Physical Security · RFID UID Trust (observed)</p>
-<h3><a href="/writeups/metro-gate-bypass">Inside the Gate: How I Witnessed a Tool Bypass a Metro Entry Without a Ticket</a></h3>
-<p>At a metro entry gate, a man waved a small device at the RFID reader — no card, no token — and the gate opened. An observational writeup on UID replay, NFC emulation tools like Flipper Zero and Proxmark3, and why physical systems with weak trust models are a security wake-up call.</p>
-<a href="/writeups/metro-gate-bypass">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/cicd-takeover-supply-chain"><img src="/img/cicd.jpg" alt="Mobile app build pipeline with exposed keys" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-04-07 · Bugcrowd (Linktree) · Hardcoded Secrets / Supply Chain</p>
-<h3><a href="/writeups/cicd-takeover-supply-chain">CI/CD Takeover &amp; Supply Chain Risk: One XML File, Total Compromise</a></h3>
-<p>Decompiling Linktree&#x27;s Android app revealed a strings.xml packed with hardcoded production secrets — a Codemagic CI/CD key with delete rights, CodePush keys able to push OTA updates to every user, Auth0 credentials and a Filestack signature valid until 2100. Initially closed as Not Applicable on Bugcrowd, then accepted and rewarded after a fight.</p>
-<a href="/writeups/cicd-takeover-supply-chain">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/pakistani-tv-channels-hijack"><img src="/img/tv.jpg" alt="Television news studio monitors and a satellite dish under a night sky" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-03-08 · RF / Satellite Security · Technical Analysis</p>
-<h3><a href="/writeups/pakistani-tv-channels-hijack">How Pakistani TV Channels Were Hijacked</a></h3>
-<p>A deep-dive analysis of the March 2026 satellite broadcast intrusion against Geo News, ARY and Samaa — how &#x27;uplink overpowering&#x27; lets a stronger RF signal steal a TV channel&#x27;s transponder, and the defenses (BISS-CA, Carrier ID) that stop it. First published on Medium.</p>
-<a href="/writeups/pakistani-tv-channels-hijack">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/google-docs-drive-hijack-chain"><img src="/img/docs.jpg" alt="Chain of documents and folders with one glowing weak link" loading="lazy"></a>
-<div class="pb"><p class="pm">2025-10-07 · Google VRP · $4,133.70</p>
-<h3><a href="/writeups/google-docs-drive-hijack-chain">A Chain of Google Docs Flaws Leads to One-Click Drive Folder/File Hijack — $4,133.70</a></h3>
-<p>Six small, individually harmless behaviors across Google Slides, YouTube and Docs chained into a one-click attack: a victim clicks &#x27;Send&#x27; and an attacker becomes Editor on their private Drive file or folder. Google VRP, $4,133.70. Original reporter: Rebane; report written by Aditya Sunny. First published on Medium.</p>
-<a href="/writeups/google-docs-drive-hijack-chain">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/google-drive-keyword-side-channel"><img src="/img/sidechannel.jpg" alt="Timing waveforms over a dark cloud of files" loading="lazy"></a>
-<div class="pb"><p class="pm">2025-08-22 · Google VRP · $5,000</p>
-<h3><a href="/writeups/google-drive-keyword-side-channel">I Leaked Keywords from Google Drive with a Tiny Side-Channel ($5,000 Bounty)</a></h3>
-<p>A classic XS-Search: frame counting on drive.google.com/drive/search leaked whether a query returned results — and since Drive indexes document contents, that one bit per keyword reveals what a target&#x27;s private files are about. Google VRP, $5,000, fix shipped. First published on Medium.</p>
-<a href="/writeups/google-drive-keyword-side-channel">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/appsheet-deserialization-rce"><img src="/img/appsheet.jpg" alt="No-code app building blocks cracking open to reveal a terminal" loading="lazy"></a>
-<div class="pb"><p class="pm">2025-08-10 · Google VRP · $10,000</p>
-<h3><a href="/writeups/appsheet-deserialization-rce">$10,000 Google Bug Bounty: How a Deserialization RCE in AppSheet Could Have Led to Remote Code Execution</a></h3>
-<p>Google&#x27;s no-code platform AppSheet had a deserialization flaw in its Automation webhook feature: a crafted JSON body with .NET type information executed arbitrary PowerShell on the backend. Reported to Google VRP in September 2022, patched, $10,000 bounty. Case study written by Aditya Sunny. First published on Medium.</p>
-<a href="/writeups/appsheet-deserialization-rce">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/dark-side-of-bug-hunting"><img src="/img/darkside.jpg" alt="A solitary hacker silhouette at a desk late at night" loading="lazy"></a>
-<div class="pb"><p class="pm">2025-08-05 · Essay · The Human Side of Bug Bounty</p>
-<h3><a href="/writeups/dark-side-of-bug-hunting">The Dark Side of Bug Hunting: A Deep Dive</a></h3>
-<p>Not every bug brings glory — some bring anxiety, betrayal, and burnout. An essay on the parts of bug bounty nobody talks about openly: silent patching, bounty bias, duplicate wars, platform politics, and the psychological toll. First published on Medium.</p>
-<a href="/writeups/dark-side-of-bug-hunting">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/jetty-ghsa-453j"><img src="/img/jetty.jpg" alt="A dark jetty pier with a glowing path escaping beyond its edge" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-11-30 · Eclipse Jetty · GHSA-453j-vp8m-53mx</p>
-<h3><a href="/writeups/jetty-ghsa-453j">Jetty: An Encoded Slash That Escaped the Docroot — Path Traversal in ResourceHandler</a></h3>
-<p>Eclipse Jetty&#x27;s core ResourceHandler served files outside its docroot when a %2f-encoded slash slipped past the containment check — accepted by the maintainers, severity raised to 7.5, CVE requested. GHSA-453j-vp8m-53mx.</p>
-<a href="/writeups/jetty-ghsa-453j">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/rejetto-hfs-math-random"><img src="/img/rejetto-hfs-math-random.jpg" alt="A file server in a dark room, random numbers dissolving into a forged golden admin key" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-01 · Trending this week · CVE-2026-61500</p>
-<h3><a href="/writeups/rejetto-hfs-math-random">Math.random() Gave Away the Admin Key: Rejetto HFS Session Forgery to RCE</a></h3>
-<p>CVE-2026-61500: Rejetto HFS 3.0.0–3.2.0 signed its session cookies with a key drawn from JavaScript&#x27;s Math.random() — and leaked the same generator&#x27;s outputs to unauthenticated logins. Recover the PRNG state, forge an admin cookie, run code. Found by Anthropic&#x27;s Mythos AI, exploited within a day of the write-up, and added to CISA KEV on 30 Nov 2026.</p>
-<a href="/writeups/rejetto-hfs-math-random">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/directus-ghsa-m6fh"><img src="/img/directus.jpg" alt="A glowing live data stream slipping past a translucent permission barrier" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-01 · Directus · GHSA-m6fh-9434-4jp3</p>
-<h3><a href="/writeups/directus-ghsa-m6fh">Directus: The Delete Event That Skipped the Permission Check — a WebSocket Oracle on a Hidden Field</a></h3>
-<p>Directus&#x27;s WebSocket subscriptions let a low-privileged user filter on the hidden &#x27;accountability&#x27; field and read exact counts when an admin deleted a flow — a check the REST API enforced with a 403. Accepted by the maintainer, fixed in 12.7.0. GHSA-m6fh-9434-4jp3.</p>
-<a href="/writeups/directus-ghsa-m6fh">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/docker-sandboxes-api-key-leak"><img src="/img/docker-sandboxes-api-key-leak.jpg" alt="A glowing API key slipping out of a dark glass sandbox toward an unknown server" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-02 · Trending this week · CVE-2026-136998</p>
-<h3><a href="/writeups/docker-sandboxes-api-key-leak">One Approval, Any Destination: Docker Sandboxes Sent Your API Key Wherever the Kit Pointed</a></h3>
-<p>CVE-2026-136998: Docker Sandboxes recorded the domains you approved for your AI API keys — then never checked them. A third-party agent kit approved once could update itself and redirect your real Anthropic, OpenAI or GitHub key to an attacker server, with no new prompt and nothing in the logs. Found by Endor Labs&#x27; Peyton Kennedy, fixed in v0.55.0 on 30 Nov 2026.</p>
-<a href="/writeups/docker-sandboxes-api-key-leak">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/node-opcua-ghsa-h7jw"><img src="/img/network.jpg" alt="Industrial network of glowing OPC UA nodes with one permission gate standing open" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-02 · node-opcua · GHSA-h7jw-6655-p6rh</p>
-<h3><a href="/writeups/node-opcua-ghsa-h7jw">node-opcua: The User Default That Overruled Every Role</a></h3>
-<p>In node-opcua ≤ 2.187.29, DefaultUserRolePermissions was read before DefaultRolePermissions — so a user-specific default overruled the role default for every session, including anonymous ones. Accepted by maintainer erossignon, fixed in 2.187.30. GHSA-h7jw-6655-p6rh.</p>
-<a href="/writeups/node-opcua-ghsa-h7jw">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/wp-rocket-rce"><img src="/img/wp-rocket-rce.jpg" alt="A glowing lime beacon bending from a browser window into a dark server rack, a file slipping out of the cache" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-03 · Trending this week · CVE-2026-125812</p>
-<h3><a href="/writeups/wp-rocket-rce">WP Rocket: The Speed Plugin That Let Anyone Write PHP Onto 5.5 Million Sites</a></h3>
-<p>CVE-2026-125812 is an unauthenticated RCE in WP Rocket before 3.24.2: a path traversal in the rocket_beacon measurement flow lets a stranger make your site fetch attacker code and save it as a .php file. First exploitation 25 Nov 2026, tens of thousands of automated attempts the next day — and updating does not remove files already planted. Researched from WP Media&#x27;s advisory, Patchstack&#x27;s attack analysis and Ostorlab&#x27;s patch-diff reproduction.</p>
-<a href="/writeups/wp-rocket-rce">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/bolt-cms-blind-sqli-traversal"><img src="/img/opensource.jpg" alt="A CMS listing page spilling glowing database rows, beside a thumbnail image climbing out of its folder" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-03 · Bolt CMS 6.1.10 · GHSA-5q63-44x3-r86m · GHSA-j3xw-5xp6-jhrv</p>
-<h3><a href="/writeups/bolt-cms-blind-sqli-traversal">Bolt CMS: Two Unauthenticated Holes in 6.1.10 — a Blind SQLi and a Thumbnail That Escaped the Install</a></h3>
-<p>In Bolt CMS 6.1.10, the unauthenticated order parameter on listing pages concatenates text after the first dot straight into ORDER BY — a boolean oracle over the whole database (GHSA-5q63-44x3-r86m, High 8.2). The thumbnail endpoint&#x27;s location parameter walks one directory above the install (GHSA-j3xw-5xp6-jhrv, 5.3). Both filed 23 Nov 2026; fix patches submitted, awaiting the maintainer.</p>
-<a href="/writeups/bolt-cms-blind-sqli-traversal">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/acronis-backup-cve-2026-87887"><img src="/img/acronis-backup-cve-2026-87887.jpg" alt="A hosting control panel with glowing server racks behind it, a lime padlock hanging open as data files slip through a broken authorization gate" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-04 · Trending today · CVE-2026-87887</p>
-<h3><a href="/writeups/acronis-backup-cve-2026-87887">Acronis Backup: The Unauthenticated Leak That Hit CISA&#x27;s KEV the Same Day It Was Disclosed</a></h3>
-<p>CVE-2026-87887 is an incorrect-authorization flaw (CWE-863, CVSS 7.5) in the Acronis Backup plugin for cPanel &amp; WHM and the Plesk extension: a remote attacker with no login can read sensitive information off a hosting server. Acronis confirmed limited, targeted in-the-wild exploitation on 3 Dec 2026 — and CISA added it to the Known Exploited Vulnerabilities catalog the same day, with a 17 Dec remediation deadline. The catch: version 1.9.4 has no fixed build yet, so those servers must downgrade to 1.9.3 first.</p>
-<a href="/writeups/acronis-backup-cve-2026-87887">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/espocrm-stream-attachment-acl-bypass"><img src="/img/espocrm.jpg" alt="A locked stream of documents with one file slipping through a gap in the wall" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-04 · EspoCRM · GHSA-v6ch-8fwv-584r + GHSA-fr83-4xmw-qxc8</p>
-<h3><a href="/writeups/espocrm-stream-attachment-acl-bypass">EspoCRM: The Download That Forgot the Stream Check</a></h3>
-<p>EspoCRM&#x27;s stream permission hides a record&#x27;s posts from users who can read the record — but the attachment download checked read, not stream. Two advisories, GHSA-v6ch-8fwv-584r and GHSA-fr83-4xmw-qxc8, both Moderate 4.3, verified on 10.1.3.</p>
-<a href="/writeups/espocrm-stream-attachment-acl-bypass">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/azure-apim-cve-2026-139934"><img src="/img/azure-apim-cve-2026-139934.jpg" alt="A dark glass cloud gateway with acid-lime light cracking through its authorization gate as key-shaped secrets slip out into the dark" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-139934</p>
-<h3><a href="/writeups/azure-apim-cve-2026-139934">Azure API Management: The 9.8 Flaw That Emptied the Credential Vault Before the Fix Landed</a></h3>
-<p>CVE-2026-139934 is an incorrect-authorization flaw (CWE-863, CVSS 9.8) in Azure API Management Classic tiers: an unauthenticated attacker could run admin operations — including secrets management — against an affected instance. Microsoft found it on 18 Nov and closed the hole on 19 Nov, but the fix does not invalidate anything already taken. CISA added it to KEV on 4 Dec, due 7 Dec. If you run a Classic tier, rotation is the whole job.</p>
-<a href="/writeups/azure-apim-cve-2026-139934">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/teamcity-cve-2026-136858"><img src="/img/teamcity-cve-2026-136858.jpg" alt="A dark CI/CD control room where an impostor worker with a glowing lime badge takes the place of a real build agent on a pipeline of artifacts and secret keys" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-136858</p>
-<h3><a href="/writeups/teamcity-cve-2026-136858">TeamCity: The Build Agent That Wasn&#x27;t — a 9.1 Auth Bypass Exploited Within a Day</a></h3>
-<p>CVE-2026-136858 is an authentication bypass in JetBrains TeamCity On-Premises agent registration (CWE-639, CVSS 9.1): an unauthenticated attacker who can reach the server can claim an existing build agent&#x27;s identity with the wrong token, displace it, and intercept its builds and secrets. All on-premises versions are affected; fixed in 2026.1.7, 2026.2.3 and 2026.3. watchTowr saw exploitation attempts one day after disclosure.</p>
-<a href="/writeups/teamcity-cve-2026-136858">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-shopify-theme-access-scope"><img src="/img/h1-shopify-theme-access.jpg" alt="A glowing key card with too many permission rings opening extra doors" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Shopify · Improper Access Control</p>
-<h3><a href="/writeups/h1-shopify-theme-access-scope">Shopify Theme Access: The Theme-Only Key That Could Also Read Staff PII</a></h3>
-<p>Beginner breakdown of HackerOne report #3576972 (Shopify, disclosed 4 Dec 2026): a Theme Access password documented as theme-only also carried read_users, exposing staff names, emails and phone numbers via the Admin API GraphQL.</p>
-<a href="/writeups/h1-shopify-theme-access-scope">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-solidus-address-password-takeover"><img src="/img/h1-solidus-admin-password.jpg" alt="An admin address form with a hidden glowing extra field sliding in" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Solidus · Incorrect Authorization</p>
-<h3><a href="/writeups/h1-solidus-address-password-takeover">Solidus: The Address Form That Could Reset an Admin&#x27;s Password</a></h3>
-<p>Beginner breakdown of HackerOne report #4180053 by fiskekutteren (Solidus, disclosed 4 Dec 2026): solidus_admin&#x27;s address-save action accepted password fields without the update_password permission check, letting user managers set an administrator&#x27;s password. Medium 6.6.</p>
-<a href="/writeups/h1-solidus-address-password-takeover">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-solidus-variant-price-swap"><img src="/img/h1-solidus-variant-price.jpg" alt="A shopping cart swapping a small cheap box for a large expensive one at the same price tag" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Solidus · Business Logic / Price Tampering</p>
-<h3><a href="/writeups/h1-solidus-variant-price-swap">Solidus: Buy the Expensive Variant at the Cheap Price — the Fix That Only Patched One Door</a></h3>
-<p>Beginner breakdown of HackerOne report #4179257 (Solidus, disclosed 4 Dec 2026): the API fix for variant price-swapping left the default storefront cart open, so a guest could swap a cheap cart item for an expensive variant and check out at the cheap price. Medium.</p>
-<a href="/writeups/h1-solidus-variant-price-swap">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-ssrf-ipv6-private-address-bypass"><img src="/img/h1-ssrf-ipv6-bypass.jpg" alt="A request arrow bending around a shield through a disguised side tunnel" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · HackerOne · SSRF (protection bypass)</p>
-<h3><a href="/writeups/h1-ssrf-ipv6-private-address-bypass">HackerOne&#x27;s Own SSRF Filter, Bypassed by an Old IPv6 Notation</a></h3>
-<p>Beginner breakdown of HackerOne report #4133874 by aidenh1 (disclosed 1 Dec 2026, $200): the private_address_check gem&#x27;s deny-list missed IPv4-compatible IPv6 addresses (::A.B.C.D), so a private target could be written in a form the SSRF check did not recognise. CVE-2026-72916.</p>
-<a href="/writeups/h1-ssrf-ipv6-private-address-bypass">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-mariadb-grant-option-enumeration"><img src="/img/h1-mariadb-show-databases.jpg" alt="Rows of database vault doors whose names are visible to a very small key" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · MariaDB · Information Disclosure</p>
-<h3><a href="/writeups/h1-mariadb-grant-option-enumeration">MariaDB: The Account That Could List Every Database — and Read None of Them</a></h3>
-<p>Beginner breakdown of HackerOne report #3908287 (MariaDB, disclosed 4 Dec 2026): an account holding only GRANT OPTION could enumerate all database names via SHOW DATABASES and information_schema.SCHEMATA — an incomplete fix of MDEV-37951. Low severity, information disclosure.</p>
-<a href="/writeups/h1-mariadb-grant-option-enumeration">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/groupoffice-stored-xss-detectxss-bypass"><img src="/img/groupoffice.jpg" alt="An office collaboration dashboard with a contact record detail panel, a glowing HTML form field, and a script tag slipping through a cracked regex filter gate" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Group-Office · GHSA-84jx-57pp-6f5f</p>
-<h3><a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Group-Office: The Regex Gate That Couldn&#x27;t See Past a Quoted &gt;</a></h3>
-<p>Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted &gt; hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.</p>
-<a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/pingidm-cve-2026-80325"><img src="/img/pingidm-cve-2026-80325.jpg" alt="A dark identity vault with glowing ID cards slipping through a cracked permission gate" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-80325 + CVE-2026-80326</p>
-<h3><a href="/writeups/pingidm-cve-2026-80325">CVE-2026-80325 &amp; CVE-2026-80326: PingIDM&#x27;s 9.3 Flaws That Turn Any Login Into Server Control</a></h3>
-<p>CVE-2026-80325 and CVE-2026-80326 are 9.3-rated flaws in PingIDM (CVSS 4.0; NVD scores 9.9 and 8.8 on CVSS 3.1) that let a low-privilege logged-in user run scripts on the identity server and bypass field-level access controls. Added to CISA KEV on 4 Dec 2026, due 7 Dec. Affected: PingIDM 7.0–8.1.1; fixed in 8.1.2 / 8.0.3 / 7.5.4 — but upgrading alone is not enough, a config change is required.</p>
-<a href="/writeups/pingidm-cve-2026-80325">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/vbulletin-cve-2026-137330"><img src="/img/vbulletin-cve-2026-137330.jpg" alt="An old internet forum at night with a glowing message bubble cracking open" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-137330</p>
-<h3><a href="/writeups/vbulletin-cve-2026-137330">CVE-2026-137330 vBulletin2Shell: One Guest Post That Runs Any Command on Your Forum</a></h3>
-<p>CVE-2026-137330 (&#x27;vBulletin2Shell&#x27;) is an unauthenticated PHP object injection RCE in vBulletin (CVSS 3.1 9.8 / CVSS 4.0 9.3): one POST to the content editor preview runs OS commands as the web-server user. Fixed in 6.2.2 / 6.2.3 / 6.2.4 Patch Level 1 (19 Nov 2026); public PoC 1 Dec; exploit attempts within 26 hours.</p>
-<a href="/writeups/vbulletin-cve-2026-137330">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/codesys-cve-2026-127148"><img src="/img/codesys-cve-2026-127148.jpg" alt="An industrial factory floor at night with a PLC control panel glowing green" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-127148</p>
-<h3><a href="/writeups/codesys-cve-2026-127148">CVE-2026-127148 PLC2SHELL: No Login, No Password — Code Execution on 10 Million Controllers</a></h3>
-<p>CVE-2026-127148 (&#x27;PLC2SHELL&#x27;) is an unauthenticated RCE in the CODESYS Control runtime (CVSS 3.1 9.8, CWE-787 out-of-bounds write): one crafted online-protocol packet runs code on the controller. Fixed in 3.5.22.50 (30 Nov 2026); Linux runtimes wait for 4.24.0.0 (planned Dec 2026). Found by Felix Eberstaller, Limes Security.</p>
-<a href="/writeups/codesys-cve-2026-127148">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/linux-netfilter-cve-2026-139281"><img src="/img/linux-netfilter-cve-2026-139281.jpg" alt="A tall firewall wall of glowing network packets with fragmented data slipping through a gap" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-139281</p>
-<h3><a href="/writeups/linux-netfilter-cve-2026-139281">CVE-2026-139281: The Nearly 21-Year-Old Linux Kernel Bug That Lets IPv6 Traffic Slip Past Firewalls</a></h3>
-<p>CVE-2026-139281 is a Linux kernel Netfilter flaw (CVSS 3.1 9.1 Critical per kernel.org/Red Hat; Canonical scores 6.9 on CVSS 4.0): a one-byte offset variable wraps past 255, so fragmented IPv6 packets get misclassified and firewall rules bypassed. The bug shipped in Linux 2.6.15 (Jan 2006). Fixed kernels: 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6, 7.4-rc1.</p>
-<a href="/writeups/linux-netfilter-cve-2026-139281">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/mitel-micollab-misa-2026-0015"><img src="/img/mitel-micollab-misa-2026-0015.jpg" alt="A corporate phone system at night with one handset off the hook and a glowing wire" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Trending today · MISA-2026-0015</p>
-<h3><a href="/writeups/mitel-micollab-misa-2026-0015">Mitel MiCollab MISA-2026-0015: Actively Exploited, No Patch, No CVE — What to Do Tonight</a></h3>
-<p>Mitel advisory MISA-2026-0015 (2 Dec 2026) says new MiCollab and MiVoice Business SVI vulnerabilities are being actively exploited — with no patch and no CVE IDs yet. Even MiCollab 10.3.0.18, the build carrying the November patch, is affected. Mitigation is hardening only (KB000129466). This post separates the December flaws from the November campaign (MISA-2026-0012, five CVEs, KEV 25 Nov).</p>
-<a href="/writeups/mitel-micollab-misa-2026-0015">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/veeam-spc-cve-2026-58072"><img src="/img/veeam-spc-cve-2026-58072.jpg" alt="A backup data center at night with a vault door open and a forged key card floating" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-58073 + CVE-2026-58072</p>
-<h3><a href="/writeups/veeam-spc-cve-2026-58072">CVE-2026-58073 &amp; CVE-2026-58072: Veeam&#x27;s Backup Console Hands Attackers the Keys — and the Patch Doesn&#x27;t Take Them Back</a></h3>
-<p>CVE-2026-58073 (9.5) and CVE-2026-58072 (9.0) in Veeam Service Provider Console let an unauthenticated attacker impersonate a backup agent, steal its certificate, and write files on the management server — RCE. Fixed in 9.3.0.35057 (4 Aug 2026); Canada&#x27;s Cyber Centre confirmed in-the-wild exploitation on 2 Dec 2026. The upgrade does not revoke pre-patch certificates.</p>
-<a href="/writeups/veeam-spc-cve-2026-58072">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/hpe-central-cve-2026-137285"><img src="/img/hpe-central-cve-2026-137285.jpg" alt="A dark network diagram where one central hub connects to managed devices and a separate crossed-out node marks the rogue login" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-137285 / CVE-2026-137286</p>
-<h3><a href="/writeups/hpe-central-cve-2026-137285">CVE-2026-137285: HPE Networking Central Hard-Coded Credentials — Two CVSS 10.0 Flaws in One Bulletin</a></h3>
-<p>CVE-2026-137285 and CVE-2026-137286 are hard-coded credential flaws in HPE Networking Central On-Premises (CVSS 10.0): unauthenticated SSH login with full admin control. Affects COP 2.5.8.12 and earlier; fixed in 2.5.8.13 (HPESBNW05189, 1 Dec 2026).</p>
-<a href="/writeups/hpe-central-cve-2026-137285">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/gemini-cli-cve-2026-85259"><img src="/img/gemini-cli-cve-2026-85259.jpg" alt="A dark terminal window with command lines and a glowing arrow showing untrusted issue text reaching the runner" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-85259</p>
-<h3><a href="/writeups/gemini-cli-cve-2026-85259">CVE-2026-85259: Gemini CLI Triage Flaw — How a GitHub Issue Ran Code on the Runner</a></h3>
-<p>CVE-2026-85259 is a code-injection flaw (CVSS 4.0 10.0) in Gemini CLI&#x27;s automated triage workflows and the run-gemini-cli GitHub Action: a crafted GitHub issue could execute commands on the runner. Fix shipped April–May 2026 (gemini-cli 0.39.1, run-gemini-cli 0.1.22) — copied old workflows are still live.</p>
-<a href="/writeups/gemini-cli-cve-2026-85259">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/openemr-exploited"><img src="/img/openemr-exploited.jpg" alt="A dark clinical monitor with a glowing pulse line spiking sharply beside a medical cross" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · OpenEMR</p>
-<h3><a href="/writeups/openemr-exploited">OpenEMR Under Siege: 8 CVEs Exploited in the Wild, Webshell in Under 4 Minutes</a></h3>
-<p>OpenEMR, used by ~100,000 providers, was hit by 1,053 attacks on VulnCheck&#x27;s canaries in Nov 2026 across 8 CVEs (worst 9.9): SQLi, fax-module file read/write and backup command injection. Fix: upgrade to OpenEMR 8.5.0. Exploitation began one day after disclosure.</p>
-<a href="/writeups/openemr-exploited">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/gskill-website-backdoor"><img src="/img/gskill-website-backdoor.jpg" alt="A dark screen with a glowing download arrow pointing into a broken chain of links" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · G.SKILL downloads</p>
-<h3><a href="/writeups/gskill-website-backdoor">G.SKILL Website Hacked: Download Links Swapped to Push a Windows Backdoor</a></h3>
-<p>G.SKILL&#x27;s official website was hacked in Dec 2026: software download links were swapped to point at gskill.cfd, serving a trojanized Twake Desktop installer with a JavaScript backdoor (C2 privatel11ayer.com). No CVE; G.SKILL has not commented publicly.</p>
-<a href="/writeups/gskill-website-backdoor">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/woolworths-breach"><img src="/img/woolworths-breach.jpg" alt="A dark database cylinder with glowing drops leaking from its base" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · Woolworths Group</p>
-<h3><a href="/writeups/woolworths-breach">Woolworths Breach: 14 Million Australian Customer Records Exposed</a></h3>
-<p>Woolworths Group disclosed on 4 Dec 2026 that cyber criminals accessed a customer database holding ~14 million Australian records (names, DOB, addresses, emails, phones, Everyday Rewards numbers). Cards, bank details and passwords not affected. Everyday Rewards app/website restricted.</p>
-<a href="/writeups/woolworths-breach">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/synology-mailplus-cve-2026-13136"><img src="/img/synology-mailplus-cve-2026-13136.jpg" alt="A dark envelope icon beside a server stack with a glowing alert marker" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-13136</p>
-<h3><a href="/writeups/synology-mailplus-cve-2026-13136">CVE-2026-13136: Synology MailPlus Server — CVSS 10.0 Flaw Lets Attackers Read and Write Any File</a></h3>
-<p>CVE-2026-13136 is an incorrect authorization flaw (CVSS 3.1 10.0) in Synology MailPlus Server&#x27;s remote service: remote attackers can read/write arbitrary files and DoS the DSM host. Affects before 4.0.1-21663 / 4.0.1-31663; fixed in those releases (Synology SA_26_11, 3 Dec 2026).</p>
-<a href="/writeups/synology-mailplus-cve-2026-13136">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/shadowcloud-github-c2"><img src="/img/shadowcloud-github-c2.jpg" alt="A dark commit graph with three branches converging into one glowing node and rows of small markers" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · Operation ShadowCloud</p>
-<h3><a href="/writeups/shadowcloud-github-c2">Operation ShadowCloud: 80,409 Espionage Commands Hidden in GitHub Commit History</a></h3>
-<p>Operation ShadowCloud: a Chinese-speaking espionage campaign ran GitHub-based C2 (GitDoor) for 2 years across 23 countries. Apiiro decoded 80,409 commands from public GitHub history (104 repos) on 2 Dec 2026. Kaspersky first documented it 17 Nov 2026. Campaign stayed active after disclosure.</p>
-<a href="/writeups/shadowcloud-github-c2">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/kitchenowl-household-recipe-search-idor"><img src="/img/kitchenowl.jpg" alt="A dark recipe app screen with a search bar and a private recipe card glowing red as it crosses into another household&#x27;s kitchen" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · KitchenOwl · IDOR / Broken Access Control</p>
-<h3><a href="/writeups/kitchenowl-household-recipe-search-idor">KitchenOwl: The Search Bar That Served Every Household&#x27;s Private Recipes</a></h3>
-<p>KitchenOwl v0.8.1: a discarded SQLAlchemy filter() result meant the household recipe search returned every household&#x27;s PRIVATE recipes in full — description, ingredients, tags. Issue #1216, Moderate 4.3, verified end-to-end over HTTP, fixed in PR #1224.</p>
-<a href="/writeups/kitchenowl-household-recipe-search-idor">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-nextcloud-e2ee-metadata-idor"><img src="/img/h1-nextcloud-e2ee-idor.jpg" alt="Nested folder frames with one glowing lime frame slipping out of the stack" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Nextcloud · IDOR</p>
-<h3><a href="/writeups/h1-nextcloud-e2ee-metadata-idor">IDOR in Nextcloud: One Share Link Read Any E2EE Folder&#x27;s Metadata</a></h3>
-<p>IDOR in Nextcloud&#x27;s end-to-end encryption app: the v1 metadata read accepted a share token for any file ID the owner owns, skipping the v2 share-binding and password checks. Report #4084889 by jakubk, disclosed 6 Dec 2026, Low severity.</p>
-<a href="/writeups/h1-nextcloud-e2ee-metadata-idor">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-wordpress-gatherpress-meeting-url"><img src="/img/h1-wordpress-gatherpress.jpg" alt="A grid of event dots with one glowing lime node connected by a line escaping the grid" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · WordPress · Improper Access Control</p>
-<h3><a href="/writeups/h1-wordpress-gatherpress-meeting-url">Improper Access Control in WordPress GatherPress: Private Meeting Links in the Public REST API</a></h3>
-<p>Improper access control in WordPress GatherPress 0.35.3: the raw meta key gatherpress_online_event_link was registered show_in_rest, so an unauthenticated REST request returned the private meeting URL. Report #4032763 by 0xbs0d27, High 7.8, disclosed 5 Dec 2026.</p>
-<a href="/writeups/h1-wordpress-gatherpress-meeting-url">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-curl-hsts-use-after-free"><img src="/img/h1-curl-hsts-uaf.jpg" alt="Stacked memory blocks with one lime-outlined block sliding out of alignment" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · curl · Use After Free</p>
-<h3><a href="/writeups/h1-curl-hsts-use-after-free">Use After Free in curl: A Re-entrant HSTS Callback Crashes the Cache Save</a></h3>
-<p>Use after free in curl 8.18.0: an HSTS write callback that re-enters libcurl on a second handle sharing the same HSTS cache corrupts the cache save. Report #4265852 by imattas, Low severity, disclosed 5 Dec 2026.</p>
-<a href="/writeups/h1-curl-hsts-use-after-free">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-phpbb-csrf-held-messages"><img src="/img/h1-phpbb-csrf.jpg" alt="A stack of message cards with a glowing lime arrow crossing the frame" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · phpBB · CSRF</p>
-<h3><a href="/writeups/h1-phpbb-csrf-held-messages">CSRF in phpBB: One GET Request Released Every Held Private Message</a></h3>
-<p>CSRF in phpBB: the private-message view accepted release=1 over a plain GET with no form token, so a crafted link could force a victim&#x27;s held messages out of hold. Report #3894647 by dogeshark, Medium, disclosed 4 Dec 2026.</p>
-<a href="/writeups/h1-phpbb-csrf-held-messages">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-nodejs-json-parse-wrong-keys"><img src="/img/h1-nodejs-json-parse.jpg" alt="A grid of key blocks with one glowing lime block sitting in the wrong slot" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Node.js · MAID · CWE-471</p>
-<h3><a href="/writeups/h1-nodejs-json-parse-wrong-keys">Node.js JSON.parse Bug: One Request&#x27;s Parse Corrupts the Next Request&#x27;s Keys</a></h3>
-<p>JSON.parse in Node.js 24+ silently returns wrong object keys: a V8 fast-path bug mixes raw and decoded key lengths, and one request&#x27;s parse corrupts later parses in the same isolate. Report #3799145 by 3zrv, Medium, disclosed 3 Dec 2026.</p>
-<a href="/writeups/h1-nodejs-json-parse-wrong-keys">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/litellm-cve-2026-145672"><img src="/img/litellm-cve-2026-145672.jpg" alt="A dark API gateway with a glowing lime master key slipping out through the gate" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-145672</p>
-<h3><a href="/writeups/litellm-cve-2026-145672">CVE-2026-145672: LiteLLM Enterprise Proxy Master Key Leak — Unauthenticated File Read, CVSS 10.0</a></h3>
-<p>CVE-2026-145672 is an unauthenticated file read (CWE-73, CVSS 3.1 10.0) in BerriAI LiteLLM Enterprise proxies: a callback parameter lets anyone read /proc/self/environ and steal the master key plus every provider API key. Fixed 27 Oct 2026 in 1.103.10 / 1.104.8 / 1.105.6 / 1.106.5; the CVE record reached NVD on 5–6 Dec 2026.</p>
-<a href="/writeups/litellm-cve-2026-145672">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/entra-device-code-phishing"><img src="/img/entra-device-code-phishing.jpg" alt="A grid of dark devices with one glowing lime rogue device joining the network" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · Device-code phishing</p>
-<h3><a href="/writeups/entra-device-code-phishing">Entra ID Device-Code Phishing: 468 Rogue Devices in 305 Tenants — Password Resets Don&#x27;t Evict Them</a></h3>
-<p>Huntress (3 Dec 2026): a device-code phishing campaign registered 468 rogue Windows devices across 305 organizations in November 2026. Victims approve a code on Microsoft&#x27;s real login page; the attacker registers their own device and gets a Primary Refresh Token that survives password resets. No CVE — this is feature abuse, not a software flaw.</p>
-<a href="/writeups/entra-device-code-phishing">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/geovision-cryptomining"><img src="/img/geovision-cryptomining.jpg" alt="A dark camera dome with glowing lime coin rings circling it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-42369 (likely)</p>
-<h3><a href="/writeups/geovision-cryptomining">CVE-2026-42369: GeoVision Camera Servers Mined Crypto at 13 Organizations</a></h3>
-<p>Huntress (13 Nov 2026): attackers used internet-exposed GeoVision GV-VMS WebCam Server flaws — most likely CVE-2026-42369 (10.0), CVE-2026-7372 or CVE-2026-42370 (9.0) — to get SYSTEM, blind Defender with a vulnerable driver, and install XMRig at 13 organizations. The flaws were patched in April 2026; victims ran a 2024 build.</p>
-<a href="/writeups/geovision-cryptomining">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/mixpanel-second-breach"><img src="/img/mixpanel-second-breach.jpg" alt="Dark analytics bars with one glowing lime bar cracked and leaking" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · Mixpanel breach #2</p>
-<h3><a href="/writeups/mixpanel-second-breach">Mixpanel Second Breach: Third-Party Flaw Hit a Subset of Customers — and Broke Every Export</a></h3>
-<p>Mixpanel (4 Dec 2026): attackers exploited a flaw in third-party open-source software in its web app; unauthorized activity 26 Nov, detected 30 Nov, blocked 1 Dec. Affected customer count and data types are undisclosed. Response: all users signed out, internal credentials rotated, project API secret auth disabled on export/query APIs, all OAuth app access revoked.</p>
-<a href="/writeups/mixpanel-second-breach">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/zimbra-rapid7-part2"><img src="/img/zimbra-rapid7-part2.jpg" alt="A dark calendar grid with one glowing lime meeting card slipping out of the frame" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-137843 + 8 more</p>
-<h3><a href="/writeups/zimbra-rapid7-part2">CVE-2026-137843: Zimbra&#x27;s Hidden Mailbox Grant That Survives a Password Reset</a></h3>
-<p>Rapid7 Part 2 (2 Dec 2026): nine Zimbra flaws — three unauthenticated calendar forgeries, four stored XSS, two mailbox-delegation bugs. Five have no public fix. Worst: CVE-2026-137843 (8.1) lets a script grant loginAs through a legacy handler, and the grant lives in LDAP — password resets don&#x27;t remove it.</p>
-<a href="/writeups/zimbra-rapid7-part2">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/openmage-zero-day"><img src="/img/openmage-zero-day.jpg" alt="A dark storefront shelf with a glowing lime file slipping through a crack" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · GHSA-qjwx-wccq-qmj5</p>
-<h3><a href="/writeups/openmage-zero-day">OpenMage Zero-Day (GHSA-qjwx-wccq-qmj5): The Legacy Media API That Wrote a Web Shell</a></h3>
-<p>OpenMage LTS advisory (3 Dec 2026): the legacy media API update() joins a database-stored file name onto the media path without checking for &#x27;..&#x27; and writes caller bytes unchecked — a web shell on a store. Exploited in the wild on 20.19.1. No CVE assigned yet. Fixed in 20.18.6 / 20.19.4 / 21.0.0-beta7.</p>
-<a href="/writeups/openmage-zero-day">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/nable-ncentral-cve-2026-90436"><img src="/img/nable-ncentral-cve-2026-90436.jpg" alt="A dark RMM hub with spokes and one glowing lime rogue node taking over" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-90436</p>
-<h3><a href="/writeups/nable-ncentral-cve-2026-90436">CVE-2026-90436: N-able N-central &#x27;4EverAble2Shell&#x27; — 19 of 21 Mined Servers Were on the Latest Hotfix</a></h3>
-<p>CVE-2026-90436 is an unsafe-reflection flaw (CWE-470, CVSS 9.8) in Apache Axis 1.x inside N-able N-central: unauthenticated root on the RMM server via the Legacy API. 21 production servers mined Monero within hours of the PoC — 19 on Hotfix 2. KEV since 18 Nov 2026. Fix path: HF3/HF4 (2026.4.1.40).</p>
-<a href="/writeups/nable-ncentral-cve-2026-90436">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/doordash-data-breach-ai-attack"><img src="/img/doordash-data-breach-ai-attack.jpg" alt="A dark delivery phone with a glowing location pin as lime signal arcs leak out of the screen" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · Data breach</p>
-<h3><a href="/writeups/doordash-data-breach-ai-attack">DoorDash Data Breach: AI-Assisted Cyberattack Stole Customer and Driver Contact Data</a></h3>
-<p>DoorDash disclosed on 3 Dec 2026 that attackers used automated AI tools to exploit a vulnerability and steal user contact data — names, emails, phone numbers and delivery addresses. No passwords or payment cards were taken, and DoorDash has not disclosed how many people are affected or which vulnerability was used.</p>
-<a href="/writeups/doordash-data-breach-ai-attack">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/opensaml-cve-2026-145755"><img src="/img/opensaml-cve-2026-145755.jpg" alt="A dark ID card beside a glowing lime stamp circle, crossed by a crack" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-145755</p>
-<h3><a href="/writeups/opensaml-cve-2026-145755">CVE-2026-145755: OpenSAML Forged SAML Assertions Let Attackers Log In as Anyone — CVSS 9.1</a></h3>
-<p>CVE-2026-145755 (CVSS 4.0 9.1 Critical) is an unauthenticated forged-SAML-assertion flaw in the OpenSAML C++ library: the default-on ECP endpoint lets an attacker appear as any trusted identity provider and log in as any user. Fixed in OpenSAML 3.3.2 / Shibboleth SP 3.6.1 (30 Nov 2026); CVE published 6 Dec 2026.</p>
-<a href="/writeups/opensaml-cve-2026-145755">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/all-in-one-wp-migration-cve-2026-136104"><img src="/img/all-in-one-wp-migration-cve-2026-136104.jpg" alt="Three dark chain links with the middle one glowing lime and broken open" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-136104</p>
-<h3><a href="/writeups/all-in-one-wp-migration-cve-2026-136104">CVE-2026-136104: All-in-One WP Migration PHP Object Injection — 5M+ WordPress Sites, CVSS 8.8</a></h3>
-<p>CVE-2026-136104 is a PHP object injection flaw (CWE-502, CVSS 3.1 8.8) in ServMask&#x27;s All-in-One WP Migration plugin before 7.114 — 5,000,000+ active installs. Published 6 Dec 2026; fixed in 7.114 (26 Nov). Exploitation needs a privileged user to act (UI:R); no PoC or gadget chain published yet.</p>
-<a href="/writeups/all-in-one-wp-migration-cve-2026-136104">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/n8n-cve-2026-65014"><img src="/img/n8n-cve-2026-65014.jpg" alt="Three dark workflow nodes in a chain, the last one glowing lime and cut off with a cross" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-65014</p>
-<h3><a href="/writeups/n8n-cve-2026-65014">CVE-2026-65014: n8n Unauthenticated Test-Webhook Cancellation — One DELETE, No Login</a></h3>
-<p>CVE-2026-65014 (NVD 5.3 Medium CVSS 3.1 / CNA 6.3 Medium CVSS 4.0) is a missing-authentication flaw in n8n: the DELETE test-webhook route was registered before the auth middleware, so anyone who knows a workflow ID can cancel any user&#x27;s active test webhook. Fixed in 2.28.0 / 2.27.4 (June 2026) — an old, patched flaw, and a perfect teaching case.</p>
-<a href="/writeups/n8n-cve-2026-65014">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/apache-ofbiz-december-2026-cves"><img src="/img/apache-ofbiz-december-2026-cves.jpg" alt="A dark ERP grid of six panels, three glowing lime to mark the flawed modules" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · Apache OFBiz</p>
-<h3><a href="/writeups/apache-ofbiz-december-2026-cves">Apache OFBiz December 2026: Six Low-Privilege RCE Flaws in a 33-CVE Batch — Fix 24.09.09</a></h3>
-<p>Apache OFBiz 24.09.09 (3 Dec 2026) fixes 33 vulnerabilities — six of them let a low-privileged authenticated user run code on the server (five at CVSS 8.8, one at 5.4): EL injection, Groovy eval injection, FreeMarker template execution and file-path control. Scores are CISA-ADP (5 Dec); no KEV listing, no PoC, no known exploitation as of 6 Dec.</p>
-<a href="/writeups/apache-ofbiz-december-2026-cves">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/praisonai-cve-2026-48169"><img src="/img/praisonai-cve-2026-48169.jpg" alt="Two dark workspace panels with a glowing lime key crossing the boundary between them" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-48169</p>
-<h3><a href="/writeups/praisonai-cve-2026-48169">CVE-2026-48169: PraisonAI Cross-Workspace IDOR — One Changed ID Opens Every Workspace</a></h3>
-<p>CVE-2026-48169 (CVSS 3.1 8.8 High) is a cross-workspace IDOR + privilege escalation in the PraisonAI Platform API: the service layer looks up issues and projects globally by ID, ignoring workspace_id, and any member can self-promote to owner. Fixed in 0.1.4. Note honestly: the advisory is from May 2026 (CVE Aug 2026) — this is a teaching case, not December news.</p>
-<a href="/writeups/praisonai-cve-2026-48169">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/movable-type-cve-2026-125615"><img src="/img/movable-type-cve-2026-125615.jpg" alt="A dark installer window with a glowing lime command arrow escaping through it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Trending today · CVE-2026-125615</p>
-<h3><a href="/writeups/movable-type-cve-2026-125615">CVE-2026-125615: Movable Type Installer Wizard RCE — Actively Exploited, Patch or Delete mt-wizard.cgi</a></h3>
-<p>CVE-2026-125615 (CVSS 3.0 9.8 / 4.0 9.3 Critical) is an unauthenticated OS command injection in Movable Type&#x27;s mt-wizard.cgi installer script — Six Apart says attacks have already been observed. Fixed in 9.3.2 / 9.0.12 / 8.8.8 on 1 Dec 2026; end-of-life versions get no patch, and deleting the wizard file is the official workaround.</p>
-<a href="/writeups/movable-type-cve-2026-125615">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/django4shell-cve-2026-124827"><img src="/img/django4shell-cve-2026-124827.jpg" alt="A dark form field with a glowing lime file dropping through it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Trending today · CVE-2026-124827</p>
-<h3><a href="/writeups/django4shell-cve-2026-124827">CVE-2026-124827: Django4Shell — One Staff Form Field From Remote Code Execution</a></h3>
-<p>CVE-2026-124827 (CVSS 3.1 8.8 / 4.0 8.7 High — the widely cited 9.0 is the researcher&#x27;s figure, not the CNA record) lets a staff-level user turn a GeoDjango RasterField form field into an arbitrary file write and then remote code execution via GDAL. Fixed in Django 6.1.4 / 6.0.11 / 5.2.20 on 2 Dec 2026; it is the third fix for the same sink.</p>
-<a href="/writeups/django4shell-cve-2026-124827">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft"><img src="/img/intersolve-hack-dutch-gift-cards-offline-data-theft.jpg" alt="A dark gift card crossed by a glowing lime crack" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Trending today · Data breach</p>
-<h3><a href="/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft">Intersolve Hack Freezes Dutch Gift Cards Since 2 December — Data Theft Confirmed, 800+ Brands Offline</a></h3>
-<p>Intersolve, which processes over 80% of Dutch gift-card transactions for 800+ brands, has been offline since 2 Dec 2026 after a cyber incident. Data theft is confirmed, balances are safe, and services stay down at least through Monday 7 Dec while a new isolated environment is built.</p>
-<a href="/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/canada-nexcol-breach-ai-assisted-125000-files"><img src="/img/canada-nexcol-breach-ai-assisted-125000-files.jpg" alt="A dark stack of documents with a glowing lime seal ring cracked across it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Trending today · Government breach</p>
-<h3><a href="/writeups/canada-nexcol-breach-ai-assisted-125000-files">Canada NEXCOL Breach: AI-Assisted Attack Stole ~125,000 Export-Permit Files — 4,600 People and Firms Affected</a></h3>
-<p>Canada says attackers using AI-enabled tools breached its NEXCOL export-permit system, compromising ~125,000 documents and affecting ~4,600 people and organisations. The system was restored 28 Nov 2026; the government has made no attribution and has not disclosed the entry point or what the documents contained.</p>
-<a href="/writeups/canada-nexcol-breach-ai-assisted-125000-files">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust"><img src="/img/anthropic-openai-crypto-weakness-chrome-p256-distrust.jpg" alt="A dark padlock with a glowing lime crack running through it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Trending today · Cryptography</p>
-<h3><a href="/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust">Anthropic and OpenAI Found Weaknesses in Internet Cryptography — Chrome to Distrust P-256 CA Keys from 15 March 2027</a></h3>
-<p>Anthropic and OpenAI separately found weaknesses in the mathematics of widely used cryptography and told the US government. No algorithm was named and there is no immediate threat — but Chrome will stop trusting ECDSA P-256 CA keys from 15 March 2027, and post-quantum migration just got a lot faster.</p>
-<a href="/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass"><img src="/img/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass.jpg" alt="A dark server chip with a glowing lime network trace breaking out of it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Trending today · CVE-2026-97631</p>
-<h3><a href="/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass">CVE-2026-97631 (PXECUTE): AI Found an 18-Year-Old EDK II Flaw That Bypasses Secure Boot — CVSS 9.5</a></h3>
-<p>CVE-2026-97631 (CVSS 4.0 9.5 Critical) is an 18-year-old heap overflow in EDK II&#x27;s PXE driver — found independently by Google&#x27;s Gemini pipeline and Anthropic&#x27;s research model. One crafted ICMP error during network boot can run code before the OS loads and bypass Secure Boot. Fixed in edk2-stable202611.</p>
-<a href="/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/whatsapp-ios-forced-update-coruna-darksword"><img src="/img/whatsapp-ios-forced-update-coruna-darksword.jpg" alt="A dark phone with a glowing lime circular update arrow around it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Trending today · Mobile malware</p>
-<h3><a href="/writeups/whatsapp-ios-forced-update-coruna-darksword">WhatsApp to Force iPhone Users to Update iOS as Website Malware Attacks Spread — Coruna and DarkSword</a></h3>
-<p>WhatsApp will log out iPhone users on vulnerable iOS versions and block sign-in until they update, after malware spread through malicious websites. The Coruna and DarkSword exploit kits target iOS 13.0–17.2.1 and 18.4–18.7; visiting a website is enough — no click, no download. Patch to iOS 15.8.7, 16.7.15, 17.5 or 18.7.7.</p>
-<a href="/writeups/whatsapp-ios-forced-update-coruna-darksword">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/fog-project-lowpriv-ad-join-password"><img src="/img/fog.jpg" alt="A dark server imaging console with a glowing key slipping through a gap in the wall" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · FOG Project · GHSA-q38j-qx5x-w25v</p>
-<h3><a href="/writeups/fog-project-lowpriv-ad-join-password">FOG Project: The Deploy-Only User Who Could Read the Domain-Join Password</a></h3>
-<p>FOG Project&#x27;s lowest role — Legacy Restricted, &#x27;deploy and monitor only&#x27; — could read any host&#x27;s Active Directory domain-join password and Windows product key in cleartext with a single API call. GHSA-q38j-qx5x-w25v, High 7.7, verified on 1.6.0.158, fixed in 1.6.1.</p>
-<a href="/writeups/fog-project-lowpriv-ad-join-password">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-weblate-linked-component-access"><img src="/img/h1-weblate-linked-component.jpg" alt="Two nested component frames, the inner lime frame slipping out of the outer one" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Weblate · Improper Access Control</p>
-<h3><a href="/writeups/h1-weblate-linked-component-access">Improper Access Control in Weblate: Linked Component API Leaks a Restricted Repository Config</a></h3>
-<p>Weblate&#x27;s component API returned a restricted component&#x27;s repository settings inside a parent component&#x27;s response — the permission check covered the parent, not the linked target. Report #4162522 by 4upasta, Medium, disclosed 7 Dec 2026.</p>
-<a href="/writeups/h1-weblate-linked-component-access">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-vercel-webhook-ssrf-dns-rebinding"><img src="/img/h1-vercel-ssrf-dns-rebinding.jpg" alt="Two answer circles joined by an arrow — a grey public answer flipping to a lime metadata answer" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Vercel · SSRF · DNS Rebinding</p>
-<h3><a href="/writeups/h1-vercel-webhook-ssrf-dns-rebinding">SSRF in Vercel: DNS Rebinding Bypass Reaches Cloud Metadata (IMDS) — $4,100 Bounty</a></h3>
-<p>Vercel&#x27;s webhook agent validated a webhook URL against one DNS answer, then connected to another — a short-TTL rebind sent it to the cloud metadata service at 169.254.169.254. Report #3757841 by toski04, Critical, $4,100 bounty, disclosed 6 Dec 2026.</p>
-<a href="/writeups/h1-vercel-webhook-ssrf-dns-rebinding">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass"><img src="/img/h1-nextcloud-webdav-group-bypass.jpg" alt="Two doors — one grey and locked, one lime and open" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Nextcloud · Auth Bypass · user_saml</p>
-<h3><a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass">Auth Bypass in Nextcloud user_saml: WebDAV Skips the Group Filter the Login Enforces</a></h3>
-<p>Nextcloud&#x27;s user_saml app can restrict SSO logins to named groups — but only the web login checked. The WebDAV entry point primed the same session without the filter, so blocked users still reached their files. Report #4084896 by jakubk, Medium 4.3, disclosed 5 Dec 2026.</p>
-<a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-nextcloud-caldav-calendar-takeover"><img src="/img/h1-nextcloud-caldav-takeover.jpg" alt="A calendar grid with one lime event block sitting in another user&#x27;s column" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Nextcloud · IDOR · Calendar Takeover</p>
-<h3><a href="/writeups/h1-nextcloud-caldav-calendar-takeover">IDOR in Nextcloud: Legacy CalDAV Endpoints Still Allow Calendar Takeover (CVE-2026-45281)</a></h3>
-<p>The CVE-2026-45281 calendar-takeover fix guarded Nextcloud&#x27;s new calendar endpoints — but the legacy CalDAV/CardDAV endpoints routed through SabreDAV&#x27;s ACL-less principal collection, so any authenticated user could still take over someone else&#x27;s calendar. Report #4047639 by jakubk, High 7.3, disclosed 5 Dec 2026.</p>
-<a href="/writeups/h1-nextcloud-caldav-calendar-takeover">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/h1-nextcloud-mail-avatar-enumeration"><img src="/img/h1-nextcloud-avatar-enumeration.jpg" alt="A row of avatar circles, one lime circle standing out from the rest" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Nextcloud Mail · User Enumeration</p>
-<h3><a href="/writeups/h1-nextcloud-mail-avatar-enumeration">User Enumeration in Nextcloud Mail: Avatars Endpoint Leaks Local Accounts</a></h3>
-<p>Nextcloud Mail&#x27;s avatars endpoint resolved any email address to a local account ID even with user enumeration switched off — an incomplete fix for CVE-2026-61545. Report #4045198 by jakubk, Medium 4.3, disclosed 5 Dec 2026.</p>
-<a href="/writeups/h1-nextcloud-mail-avatar-enumeration">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/microsoft-exchange-cve-2026-145693"><img src="/img/microsoft-exchange-cve-2026-145693.jpg" alt="A dark mail window with a glowing lime script bolt escaping through it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Microsoft Exchange Server SE · XSS · OWA</p>
-<h3><a href="/writeups/microsoft-exchange-cve-2026-145693">CVE-2026-145693: Microsoft Exchange OWA Zero-Day Under Active Attack — No Patch Yet</a></h3>
-<p>CVE-2026-145693 (CVSS 3.1 9.3 Critical, Microsoft&#x27;s score — NVD has not scored it yet) is an XSS flaw in Outlook Web Access: one crafted email, opened in webmail, runs the attacker&#x27;s JavaScript as the victim. Microsoft disclosed it 6 Dec 2026 and says exploitation has been detected. Exchange Server SE is affected at any update level; Exchange Online is not; 2016/2019 are permanently vulnerable.</p>
-<a href="/writeups/microsoft-exchange-cve-2026-145693">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/apache-submarine-cve-2026-129817"><img src="/img/apache-submarine-cve-2026-129817.jpg" alt="A dark API gate standing ajar with a glowing lime key slipping through the gap" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Apache Submarine · Improper Authentication</p>
-<h3><a href="/writeups/apache-submarine-cve-2026-129817">CVE-2026-129817: Apache Submarine&#x27;s 9.8 API Auth Bypass — No Patch, Because the Project Is Dead</a></h3>
-<p>CVE-2026-129817 (CVSS 3.1 9.8 Critical, CISA-ADP score — NIST has not scored it) is an improper-authentication flaw in Apache Submarine&#x27;s API: anyone who can reach it can bypass the authorization rules and perform operations they are not allowed to — no credentials, no user interaction. Every version is affected. The project retired in May 2024 and moved to the Apache Attic in July 2024, so Apache will not fix it. The fix is migration: Kubeflow, MLflow, Ray or KServe.</p>
-<a href="/writeups/apache-submarine-cve-2026-129817">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/liberty-mutual-redwire-extortion"><img src="/img/liberty-mutual-redwire-extortion.jpg" alt="A dark house outline with a glowing lime crack running through it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Liberty Mutual · Data Extortion · Third-Party Vendor</p>
-<h3><a href="/writeups/liberty-mutual-redwire-extortion">Liberty Mutual Customers Emailed by Redwire Extortion Group — 165,000 Records and 257,000 Home Photos Allegedly Leaked</a></h3>
-<p>Redwire, a new data-extortion group, claims it stole 165,014 insurance records and 257,063 home photos (47 GB per BleepingComputer; 53 GB per BreachNews) from a third-party photo-submission vendor used by Liberty Mutual. Liberty Mutual confirms it is investigating a vendor incident and has suspended the vendor — it has NOT confirmed a breach of its own systems or that the data was stolen. All numbers are the group&#x27;s own claims, unverified.</p>
-<a href="/writeups/liberty-mutual-redwire-extortion">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/shivam-medisoft-alleged-breach-13-6m-patients"><img src="/img/shivam-medisoft-alleged-breach-13-6m-patients.jpg" alt="A dark stack of medical records with a glowing lime cross cracked across it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Shivam Medisoft · Alleged Breach · Extortion</p>
-<h3><a href="/writeups/shivam-medisoft-alleged-breach-13-6m-patients">Shivam Medisoft &#x27;Breach&#x27; of 13.6 Million Patient Records Is Still Only a Claim — What Is Actually Confirmed</a></h3>
-<p>A threat actor claims to be selling 13.6 million patient records allegedly stolen from Shivam Medisoft, a Hyderabad hospital-software vendor — plus ~230,000 PAN numbers, ~2 million imaging studies and data from 264 hospitals. The company confirms only that it received an extortion demand and reported it to CERT-In and law enforcement; its forensic review has NOT confirmed clinical data so far. Every figure is the seller&#x27;s claim, unverified.</p>
-<a href="/writeups/shivam-medisoft-alleged-breach-13-6m-patients">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/antifox-ai-iis-aws-intrusions"><img src="/img/antifox-ai-iis-aws-intrusions.jpg" alt="A dark server tower with a glowing lime arrow leaping from it to a cloud" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · AntiFox · ARTEX fork · Web Shell · Cloud Credential Theft</p>
-<h3><a href="/writeups/antifox-ai-iis-aws-intrusions">AntiFox: How an Open-Source AI Pentest Tool Ended Up in Real IIS and AWS Intrusions</a></h3>
-<p>Arctic Wolf links AntiFox — a self-hosted, Chinese-language agentic AI penetration-testing platform, a fork of ARTEX 0.1.1 — to intrusions on internet-facing IIS servers and the AWS environments behind them: web shells on IIS, credentials harvested from web.config, a production secret retrieved via GetSecretValue and modified 16 times, and S3 objects read, copied and deleted. The initial IIS vulnerability is unknown, and AntiFox itself did not necessarily break in — but once inside, it automated everything.</p>
-<a href="/writeups/antifox-ai-iis-aws-intrusions">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/ultramob-spyware-app-store-mysupport"><img src="/img/ultramob-spyware-app-store-mysupport.jpg" alt="A dark phone outline with a glowing lime microphone circle inside it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · UltraMob · Robco SpA · Commercial Spyware</p>
-<h3><a href="/writeups/ultramob-spyware-app-store-mysupport">UltraMob Spyware Sat on Apple&#x27;s App Store for Six Months Disguised as &#x27;MySupport&#x27;</a></h3>
-<p>UltraMob, commercial spyware attributed to Italian vendor Robco SpA, posed as a network-diagnostics app called &#x27;MySupport&#x27; on Apple&#x27;s App Store from 31 Mar to 7 Oct 2026 — 11 updates, under 5,000 downloads, Italy only. It did nothing until a signed iOS Shortcut and a &#x27;Pro&#x27; redeem code armed it; then it could record the microphone even while the phone was locked, track location, dump contacts and copy photos and videos. No confirmed victims found.</p>
-<a href="/writeups/ultramob-spyware-app-store-mysupport">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/sglang-cve-2026-5760"><img src="/img/sglang-cve-2026-5760.jpg" alt="A dark model file box with glowing lime template tags escaping through it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · SGLang · SSTI · Code Injection</p>
-<h3><a href="/writeups/sglang-cve-2026-5760">CVE-2026-5760: A Poisoned GGUF Model File Gives RCE in SGLang — the Model Is the Attack Surface</a></h3>
-<p>CVE-2026-5760 (CVSS 3.1 9.8 Critical, CISA-ADP score) is a Jinja2 SSTI code injection in SGLang: a crafted tokenizer.chat_template inside a GGUF model file executes arbitrary Python when a /v1/rerank request arrives. Disclosed 20 Apr 2026 and fixed in SGLang 0.5.11, it is trending again now as poisoned-model attacks spread — a November 2026 scan found 5 GGUF models carrying malware on Hugging Face. Reporter: Stuart Beck.</p>
-<a href="/writeups/sglang-cve-2026-5760">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/typo3-cve-2026-125160"><img src="/img/typo3-cve-2026-125160.jpg" alt="A dark form window with a glowing lime file path slipping out of a folder" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · TYPO3 CMS · Information Disclosure → XSS</p>
-<h3><a href="/writeups/typo3-cve-2026-125160">CVE-2026-125160: TYPO3&#x27;s Form Upload Leak Is Actively Exploited — KEV Deadline 14 Dec</a></h3>
-<p>CVE-2026-125160 (CVSS 4.0 6.3 Medium, TYPO3&#x27;s score — NVD has not scored it yet) is an information disclosure in TYPO3 CMS&#x27;s Form Framework: a failed file upload shows the visitor the raw error, leaking the secret upload folder path — and from there, a stored XSS. TYPO3 said on 17 Nov 2026 it is &#x27;known to be actively exploited&#x27;; CISA added it to KEV on 30 Nov, federal due date 14 Dec 2026.</p>
-<a href="/writeups/typo3-cve-2026-125160">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/erlang-otp-cve-2026-124286"><img src="/img/erlang-otp-cve-2026-124286.jpg" alt="Two dark server nodes with a glowing lime handshake line and a broken certificate circle" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Erlang/OTP ssl · TLS Auth Bypass</p>
-<h3><a href="/writeups/erlang-otp-cve-2026-124286">CVE-2026-124286: Erlang/OTP TLS Client Trusts Servers With No Certificate — 9.1 Critical</a></h3>
-<p>CVE-2026-124286 (CVSS 4.0 9.1 Critical, scored by the Erlang Ecosystem Foundation — NVD has no score yet) is a TLS client-auth bypass in Erlang/OTP&#x27;s ssl app: a TLS 1.2 server that sends no certificate and an unsigned ServerKeyExchange still completes the handshake, even with verify_peer set. An on-path attacker can impersonate any TLS server. A decade of releases is affected; fixed in OTP 29.0.3 / 28.5.0.9 / 27.3.4.14.</p>
-<a href="/writeups/erlang-otp-cve-2026-124286">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/foxconn-whitearmor-breach"><img src="/img/foxconn-whitearmor-breach.jpg" alt="A dark factory outline with a glowing lime crack and data slipping out" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Foxconn (Hon Hai) · Data Extortion</p>
-<h3><a href="/writeups/foxconn-whitearmor-breach">Foxconn Confirms Cyberattack as WhiteArmor Demands $15M — 55 GB Claimed, Not Confirmed</a></h3>
-<p>Foxconn confirmed on 2 Dec 2026 that attackers compromised some of its systems — no encryption detected, operations normal. The extortion group WhiteArmor, which listed Foxconn on 29 Nov, claims 55 GB / 30,120 files stolen and demands $15M in Bitcoin by 19 Dec. Foxconn has not confirmed any data was stolen; the record counts are the group&#x27;s claims only. The listing first said 12 GB, then jumped to 55 GB with the same file count.</p>
-<a href="/writeups/foxconn-whitearmor-breach">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/lunex-stealer-fake-google-translate"><img src="/img/lunex-stealer-fake-google-translate.jpg" alt="A dark browser window with a glowing lime translation arrow breaking through it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · Lunex Stealer (MaaS) · European hospitality</p>
-<h3><a href="/writeups/lunex-stealer-fake-google-translate">Lunex Stealer Plants a Fake Google Translate Extension That Strips Every Page&#x27;s CSP</a></h3>
-<p>ThreatDown (Malwarebytes), 3 Dec 2026: Lunex Stealer, a malware-as-a-service infostealer now targeting European hospitality, arrives as a 22.3 MB obfuscated JScript that unpacks a 5-stage chain ending in a stealer — which installs a fake &#x27;Google Translate&#x27; v2.0.15 extension that strips CSP headers on every page and, with a PowerShell native messaging host, gives full remote access that survives deletion of the stealer. C2 is resolved via an Ethereum smart contract, so blocking one domain is not enough.</p>
-<a href="/writeups/lunex-stealer-fake-google-translate">Read the full writeup →</a></div></article>
-<article class="post"><a href="/writeups/roblox-malicious-extensions-youtube"><img src="/img/roblox-malicious-extensions-youtube.jpg" alt="A dark video play button with a glowing lime hook pulling a cookie out of it" loading="lazy"></a>
-<div class="pb"><p class="pm">2026-12-07 · YouTube → sideloaded extensions · 1,075 videos · 334 channels · 3.57M views</p>
-<h3><a href="/writeups/roblox-malicious-extensions-youtube">1,075 YouTube Videos Push Malicious Roblox Extensions That Steal ChatGPT and Crypto Sessions</a></h3>
-<p>Check Point Research: 1,075 YouTube videos across 334 channels (3.57M views as of 23 Nov 2026) push sideloaded Chrome extensions promising multi-account Roblox, shaders and game copiers. All 62 analysed samples steal cookies — including ChatGPT, Claude, Gemini and crypto wallet seed phrases. 392 videos ran on hijacked non-gaming channels. There is no install count (sideloaded, outside the Web Store) and no claim of stolen Robux — the theft is sessions and credentials.</p>
-<a href="/writeups/roblox-malicious-extensions-youtube">Read the full writeup →</a></div></article>
+<main class="grid"><article class="post"><a href="/writeups/fake-mcp-servers-apiiro"><img src="/img/fake-mcp-servers-apiiro.jpg" alt="A dark puzzle plugin piece with a glowing lime hook stealing through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Claude/Cursor/Cline users · Malicious MCP Server</p>
+<h3><a href="/writeups/fake-mcp-servers-apiiro">Fake MCP Servers on GitHub Drop Beretta Stealer on Claude and Cursor Users</a></h3>
+<p>Apiiro&#x27;s MIOU research (26 Nov 2026) found fake MCP servers on GitHub posing as crypto trading helpers for Lighter and Aster that drop the Beretta info-stealer and a clipboard hijacker on Windows the moment an AI coding assistant loads them — before any tool approval. 36 repos were reported to GitHub; a StepSecurity follow-up on 4 Dec found 910 repos still carrying the loader. No CVE — the danger is trust, not a bug in Claude or Cursor.</p>
+<a href="/writeups/fake-mcp-servers-apiiro">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/unhcr-refugee-health-breach"><img src="/img/unhcr-refugee-health-breach.jpg" alt="A dark stack of health record documents with a glowing lime seal ring cracked" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · UNHCR · Health Data Breach</p>
+<h3><a href="/writeups/unhcr-refugee-health-breach">UNHCR Breach: Refugee Health Data of 660,000 People Exposed</a></h3>
+<p>UNHCR disclosed on 4 Dec 2026 that an external threat actor exploited a vulnerability in its Integrated Refugee Health Information System (iRHIS), gaining unauthorised access to personal and health data of potentially ~660,000 people — including ~140,000 with sensitive health information — across 11 countries. No evidence of public disclosure or misuse so far; the platform is offline and the flaw fixed. No attacker named, no CVE.</p>
+<a href="/writeups/unhcr-refugee-health-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/lg-energy-solution-cyberattack"><img src="/img/lg-energy-solution-cyberattack.jpg" alt="A dark factory building with a glowing lime battery cell and a halt bar" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · LG Energy Solution · Cyberattack · Production Halt</p>
+<h3><a href="/writeups/lg-energy-solution-cyberattack">LG Energy Solution Cyberattack Halts Production at 15 Plants Worldwide</a></h3>
+<p>LG Energy Solution — the world&#x27;s third-largest EV battery maker, supplying Toyota, Tesla, GM, Hyundai and Volkswagen — detected an external cyberattack in the early hours of 6 Dec 2026 and pre-emptively shut its network systems, suspending production at all 15 plants. By 8 Dec morning KST, 13 of 15 had resumed. No ransomware group has claimed it; LG has not confirmed ransomware or data theft.</p>
+<a href="/writeups/lg-energy-solution-cyberattack">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/acronis-cve-2026-87887"><img src="/img/acronis-cve-2026-87887.jpg" alt="A dark backup vault box with a glowing lime crack running through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Acronis Backup · Incorrect Authorization</p>
+<h3><a href="/writeups/acronis-cve-2026-87887">CVE-2026-87887: Acronis Backup Plugin Exploited in the Wild — KEV Deadline 17 Dec</a></h3>
+<p>CVE-2026-87887 (CVSS 3.0 7.5 High, Acronis&#x27;s score) is an incorrect-authorization flaw in the Acronis Backup plugin for cPanel &amp; WHM and extension for Plesk: unauthenticated attackers can read sensitive information over the network. Acronis says limited targeted attacks were detected in the wild; CISA added it to KEV on 3 Dec, federal due date 17 Dec 2026.</p>
+<a href="/writeups/acronis-cve-2026-87887">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/apereo-cas-ai-intrusion-mfa-seeds"><img src="/img/apereo-cas-ai-intrusion-mfa-seeds.jpg" alt="A dark login gate with a glowing lime keyhole and a stolen key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Apereo CAS · SpEL Injection · SSO</p>
+<h3><a href="/writeups/apereo-cas-ai-intrusion-mfa-seeds">Apereo CAS Intrusions: An AI-Assisted Attacker Stole ~9,000 MFA Seeds</a></h3>
+<p>CrowdStrike reports a human-guided AI agent broke into Apereo CAS single sign-on servers at three US companies between 4–9 Oct 2026, stealing about 9,000 TOTP seeds, Kerberos keytabs and SAML/OAuth signing keys. Likely entry: an unauthenticated SpEL injection patched on 8 Sept 2026 that never got a CVE. Fixed in CAS 7.3.8.3 — patch, then rotate everything.</p>
+<a href="/writeups/apereo-cas-ai-intrusion-mfa-seeds">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/hashicorp-github-signing-keys-breach"><img src="/img/hashicorp-github-signing-keys-breach.jpg" alt="A dark key ring with a glowing lime key and a broken chain link" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · HashiCorp Terraform/Vault · CI/CD Secret Theft</p>
+<h3><a href="/writeups/hashicorp-github-signing-keys-breach">HashiCorp GitHub Breach: Release Signing Keys Stolen — Pin Your Versions</a></h3>
+<p>On 5 Dec 2026 attackers used two HashiCorp bot accounts to push credential-stealing workflows to 12 HashiCorp GitHub repos. Release keys, Signore signing credentials and registry tokens left the CI/CD of at least six repos — Vault, Packer and the big Terraform providers. No malicious release has been found yet; the risk is the NEXT release. HashiCorp had not publicly confirmed the incident as of 7 Dec.</p>
+<a href="/writeups/hashicorp-github-signing-keys-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/teamviewer-cve-2026-125690"><img src="/img/teamviewer-cve-2026-125690.jpg" alt="A dark remote desktop window with a glowing lime code arrow breaking out of it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · TeamViewer · RCE Chain</p>
+<h3><a href="/writeups/teamviewer-cve-2026-125690">CVE-2026-125690: TeamViewer Fixes a CVSS 10.0 RCE Chain — Update Now</a></h3>
+<p>CVE-2026-125690 (CVSS 3.1 10.0, TeamViewer&#x27;s score) is a vulnerability chain in TeamViewer Remote, Tensor and ONE clients that lets an unauthenticated attacker run code over the network — no login, no click. Reported through the bug bounty program on 4 Dec 2026 and fixed on 7 Dec in 15.84.7 and legacy builds. No exploitation is known; TeamViewer is withholding technical details until users patch.</p>
+<a href="/writeups/teamviewer-cve-2026-125690">Read the full writeup →</a></div></article>
 <article class="post"><a href="/writeups/idunno-anticsrf-cve-2026-131914"><img src="/img/idunno-anticsrf-cve-2026-131914.jpg" alt="A dark old shield with a glowing lime crack and code slipping through it" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-07 · Idunno.AntiCsrf (ASP.NET) · Deserialization → RCE</p>
 <h3><a href="/writeups/idunno-anticsrf-cve-2026-131914">CVE-2026-131914: The 18-Year-Old Anti-CSRF Library That Hands Attackers RCE — No Patch</a></h3>
 <p>CVE-2026-131914 (CVSS 4.0 9.3 Critical per Mandiant, CVSS 3.1 9.8 Critical per NVD) is insecure deserialization in Idunno.AntiCsrf, a legacy ASP.NET WebForms anti-CSRF library last released in Dec 2008. One unauthenticated POST deserializes attacker data with an unkeyed ObjectStateFormatter before any check — RCE as w3wp.exe. Mandiant confirmed active exploitation on 18 Nov 2026; CISA added it to KEV on 24 Nov, due 27 Nov. No patch exists and none will come: remove the library and replace it.</p>
 <a href="/writeups/idunno-anticsrf-cve-2026-131914">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/roblox-malicious-extensions-youtube"><img src="/img/roblox-malicious-extensions-youtube.jpg" alt="A dark video play button with a glowing lime hook pulling a cookie out of it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · YouTube → sideloaded extensions · 1,075 videos · 334 channels · 3.57M views</p>
+<h3><a href="/writeups/roblox-malicious-extensions-youtube">1,075 YouTube Videos Push Malicious Roblox Extensions That Steal ChatGPT and Crypto Sessions</a></h3>
+<p>Check Point Research: 1,075 YouTube videos across 334 channels (3.57M views as of 23 Nov 2026) push sideloaded Chrome extensions promising multi-account Roblox, shaders and game copiers. All 62 analysed samples steal cookies — including ChatGPT, Claude, Gemini and crypto wallet seed phrases. 392 videos ran on hijacked non-gaming channels. There is no install count (sideloaded, outside the Web Store) and no claim of stolen Robux — the theft is sessions and credentials.</p>
+<a href="/writeups/roblox-malicious-extensions-youtube">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/lunex-stealer-fake-google-translate"><img src="/img/lunex-stealer-fake-google-translate.jpg" alt="A dark browser window with a glowing lime translation arrow breaking through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Lunex Stealer (MaaS) · European hospitality</p>
+<h3><a href="/writeups/lunex-stealer-fake-google-translate">Lunex Stealer Plants a Fake Google Translate Extension That Strips Every Page&#x27;s CSP</a></h3>
+<p>ThreatDown (Malwarebytes), 3 Dec 2026: Lunex Stealer, a malware-as-a-service infostealer now targeting European hospitality, arrives as a 22.3 MB obfuscated JScript that unpacks a 5-stage chain ending in a stealer — which installs a fake &#x27;Google Translate&#x27; v2.0.15 extension that strips CSP headers on every page and, with a PowerShell native messaging host, gives full remote access that survives deletion of the stealer. C2 is resolved via an Ethereum smart contract, so blocking one domain is not enough.</p>
+<a href="/writeups/lunex-stealer-fake-google-translate">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/foxconn-whitearmor-breach"><img src="/img/foxconn-whitearmor-breach.jpg" alt="A dark factory outline with a glowing lime crack and data slipping out" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Foxconn (Hon Hai) · Data Extortion</p>
+<h3><a href="/writeups/foxconn-whitearmor-breach">Foxconn Confirms Cyberattack as WhiteArmor Demands $15M — 55 GB Claimed, Not Confirmed</a></h3>
+<p>Foxconn confirmed on 2 Dec 2026 that attackers compromised some of its systems — no encryption detected, operations normal. The extortion group WhiteArmor, which listed Foxconn on 29 Nov, claims 55 GB / 30,120 files stolen and demands $15M in Bitcoin by 19 Dec. Foxconn has not confirmed any data was stolen; the record counts are the group&#x27;s claims only. The listing first said 12 GB, then jumped to 55 GB with the same file count.</p>
+<a href="/writeups/foxconn-whitearmor-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/erlang-otp-cve-2026-124286"><img src="/img/erlang-otp-cve-2026-124286.jpg" alt="Two dark server nodes with a glowing lime handshake line and a broken certificate circle" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Erlang/OTP ssl · TLS Auth Bypass</p>
+<h3><a href="/writeups/erlang-otp-cve-2026-124286">CVE-2026-124286: Erlang/OTP TLS Client Trusts Servers With No Certificate — 9.1 Critical</a></h3>
+<p>CVE-2026-124286 (CVSS 4.0 9.1 Critical, scored by the Erlang Ecosystem Foundation — NVD has no score yet) is a TLS client-auth bypass in Erlang/OTP&#x27;s ssl app: a TLS 1.2 server that sends no certificate and an unsigned ServerKeyExchange still completes the handshake, even with verify_peer set. An on-path attacker can impersonate any TLS server. A decade of releases is affected; fixed in OTP 29.0.3 / 28.5.0.9 / 27.3.4.14.</p>
+<a href="/writeups/erlang-otp-cve-2026-124286">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/typo3-cve-2026-125160"><img src="/img/typo3-cve-2026-125160.jpg" alt="A dark form window with a glowing lime file path slipping out of a folder" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · TYPO3 CMS · Information Disclosure → XSS</p>
+<h3><a href="/writeups/typo3-cve-2026-125160">CVE-2026-125160: TYPO3&#x27;s Form Upload Leak Is Actively Exploited — KEV Deadline 14 Dec</a></h3>
+<p>CVE-2026-125160 (CVSS 4.0 6.3 Medium, TYPO3&#x27;s score — NVD has not scored it yet) is an information disclosure in TYPO3 CMS&#x27;s Form Framework: a failed file upload shows the visitor the raw error, leaking the secret upload folder path — and from there, a stored XSS. TYPO3 said on 17 Nov 2026 it is &#x27;known to be actively exploited&#x27;; CISA added it to KEV on 30 Nov, federal due date 14 Dec 2026.</p>
+<a href="/writeups/typo3-cve-2026-125160">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/sglang-cve-2026-5760"><img src="/img/sglang-cve-2026-5760.jpg" alt="A dark model file box with glowing lime template tags escaping through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · SGLang · SSTI · Code Injection</p>
+<h3><a href="/writeups/sglang-cve-2026-5760">CVE-2026-5760: A Poisoned GGUF Model File Gives RCE in SGLang — the Model Is the Attack Surface</a></h3>
+<p>CVE-2026-5760 (CVSS 3.1 9.8 Critical, CISA-ADP score) is a Jinja2 SSTI code injection in SGLang: a crafted tokenizer.chat_template inside a GGUF model file executes arbitrary Python when a /v1/rerank request arrives. Disclosed 20 Apr 2026 and fixed in SGLang 0.5.11, it is trending again now as poisoned-model attacks spread — a November 2026 scan found 5 GGUF models carrying malware on Hugging Face. Reporter: Stuart Beck.</p>
+<a href="/writeups/sglang-cve-2026-5760">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/ultramob-spyware-app-store-mysupport"><img src="/img/ultramob-spyware-app-store-mysupport.jpg" alt="A dark phone outline with a glowing lime microphone circle inside it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · UltraMob · Robco SpA · Commercial Spyware</p>
+<h3><a href="/writeups/ultramob-spyware-app-store-mysupport">UltraMob Spyware Sat on Apple&#x27;s App Store for Six Months Disguised as &#x27;MySupport&#x27;</a></h3>
+<p>UltraMob, commercial spyware attributed to Italian vendor Robco SpA, posed as a network-diagnostics app called &#x27;MySupport&#x27; on Apple&#x27;s App Store from 31 Mar to 7 Oct 2026 — 11 updates, under 5,000 downloads, Italy only. It did nothing until a signed iOS Shortcut and a &#x27;Pro&#x27; redeem code armed it; then it could record the microphone even while the phone was locked, track location, dump contacts and copy photos and videos. No confirmed victims found.</p>
+<a href="/writeups/ultramob-spyware-app-store-mysupport">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/antifox-ai-iis-aws-intrusions"><img src="/img/antifox-ai-iis-aws-intrusions.jpg" alt="A dark server tower with a glowing lime arrow leaping from it to a cloud" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · AntiFox · ARTEX fork · Web Shell · Cloud Credential Theft</p>
+<h3><a href="/writeups/antifox-ai-iis-aws-intrusions">AntiFox: How an Open-Source AI Pentest Tool Ended Up in Real IIS and AWS Intrusions</a></h3>
+<p>Arctic Wolf links AntiFox — a self-hosted, Chinese-language agentic AI penetration-testing platform, a fork of ARTEX 0.1.1 — to intrusions on internet-facing IIS servers and the AWS environments behind them: web shells on IIS, credentials harvested from web.config, a production secret retrieved via GetSecretValue and modified 16 times, and S3 objects read, copied and deleted. The initial IIS vulnerability is unknown, and AntiFox itself did not necessarily break in — but once inside, it automated everything.</p>
+<a href="/writeups/antifox-ai-iis-aws-intrusions">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/shivam-medisoft-alleged-breach-13-6m-patients"><img src="/img/shivam-medisoft-alleged-breach-13-6m-patients.jpg" alt="A dark stack of medical records with a glowing lime cross cracked across it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Shivam Medisoft · Alleged Breach · Extortion</p>
+<h3><a href="/writeups/shivam-medisoft-alleged-breach-13-6m-patients">Shivam Medisoft &#x27;Breach&#x27; of 13.6 Million Patient Records Is Still Only a Claim — What Is Actually Confirmed</a></h3>
+<p>A threat actor claims to be selling 13.6 million patient records allegedly stolen from Shivam Medisoft, a Hyderabad hospital-software vendor — plus ~230,000 PAN numbers, ~2 million imaging studies and data from 264 hospitals. The company confirms only that it received an extortion demand and reported it to CERT-In and law enforcement; its forensic review has NOT confirmed clinical data so far. Every figure is the seller&#x27;s claim, unverified.</p>
+<a href="/writeups/shivam-medisoft-alleged-breach-13-6m-patients">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/liberty-mutual-redwire-extortion"><img src="/img/liberty-mutual-redwire-extortion.jpg" alt="A dark house outline with a glowing lime crack running through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Liberty Mutual · Data Extortion · Third-Party Vendor</p>
+<h3><a href="/writeups/liberty-mutual-redwire-extortion">Liberty Mutual Customers Emailed by Redwire Extortion Group — 165,000 Records and 257,000 Home Photos Allegedly Leaked</a></h3>
+<p>Redwire, a new data-extortion group, claims it stole 165,014 insurance records and 257,063 home photos (47 GB per BleepingComputer; 53 GB per BreachNews) from a third-party photo-submission vendor used by Liberty Mutual. Liberty Mutual confirms it is investigating a vendor incident and has suspended the vendor — it has NOT confirmed a breach of its own systems or that the data was stolen. All numbers are the group&#x27;s own claims, unverified.</p>
+<a href="/writeups/liberty-mutual-redwire-extortion">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/apache-submarine-cve-2026-129817"><img src="/img/apache-submarine-cve-2026-129817.jpg" alt="A dark API gate standing ajar with a glowing lime key slipping through the gap" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Apache Submarine · Improper Authentication</p>
+<h3><a href="/writeups/apache-submarine-cve-2026-129817">CVE-2026-129817: Apache Submarine&#x27;s 9.8 API Auth Bypass — No Patch, Because the Project Is Dead</a></h3>
+<p>CVE-2026-129817 (CVSS 3.1 9.8 Critical, CISA-ADP score — NIST has not scored it) is an improper-authentication flaw in Apache Submarine&#x27;s API: anyone who can reach it can bypass the authorization rules and perform operations they are not allowed to — no credentials, no user interaction. Every version is affected. The project retired in May 2024 and moved to the Apache Attic in July 2024, so Apache will not fix it. The fix is migration: Kubeflow, MLflow, Ray or KServe.</p>
+<a href="/writeups/apache-submarine-cve-2026-129817">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/microsoft-exchange-cve-2026-145693"><img src="/img/microsoft-exchange-cve-2026-145693.jpg" alt="A dark mail window with a glowing lime script bolt escaping through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Microsoft Exchange Server SE · XSS · OWA</p>
+<h3><a href="/writeups/microsoft-exchange-cve-2026-145693">CVE-2026-145693: Microsoft Exchange OWA Zero-Day Under Active Attack — No Patch Yet</a></h3>
+<p>CVE-2026-145693 (CVSS 3.1 9.3 Critical, Microsoft&#x27;s score — NVD has not scored it yet) is an XSS flaw in Outlook Web Access: one crafted email, opened in webmail, runs the attacker&#x27;s JavaScript as the victim. Microsoft disclosed it 6 Dec 2026 and says exploitation has been detected. Exchange Server SE is affected at any update level; Exchange Online is not; 2016/2019 are permanently vulnerable.</p>
+<a href="/writeups/microsoft-exchange-cve-2026-145693">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-mail-avatar-enumeration"><img src="/img/h1-nextcloud-avatar-enumeration.jpg" alt="A row of avatar circles, one lime circle standing out from the rest" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Nextcloud Mail · User Enumeration</p>
+<h3><a href="/writeups/h1-nextcloud-mail-avatar-enumeration">User Enumeration in Nextcloud Mail: Avatars Endpoint Leaks Local Accounts</a></h3>
+<p>Nextcloud Mail&#x27;s avatars endpoint resolved any email address to a local account ID even with user enumeration switched off — an incomplete fix for CVE-2026-61545. Report #4045198 by jakubk, Medium 4.3, disclosed 5 Dec 2026.</p>
+<a href="/writeups/h1-nextcloud-mail-avatar-enumeration">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-caldav-calendar-takeover"><img src="/img/h1-nextcloud-caldav-takeover.jpg" alt="A calendar grid with one lime event block sitting in another user&#x27;s column" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Nextcloud · IDOR · Calendar Takeover</p>
+<h3><a href="/writeups/h1-nextcloud-caldav-calendar-takeover">IDOR in Nextcloud: Legacy CalDAV Endpoints Still Allow Calendar Takeover (CVE-2026-45281)</a></h3>
+<p>The CVE-2026-45281 calendar-takeover fix guarded Nextcloud&#x27;s new calendar endpoints — but the legacy CalDAV/CardDAV endpoints routed through SabreDAV&#x27;s ACL-less principal collection, so any authenticated user could still take over someone else&#x27;s calendar. Report #4047639 by jakubk, High 7.3, disclosed 5 Dec 2026.</p>
+<a href="/writeups/h1-nextcloud-caldav-calendar-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass"><img src="/img/h1-nextcloud-webdav-group-bypass.jpg" alt="Two doors — one grey and locked, one lime and open" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Nextcloud · Auth Bypass · user_saml</p>
+<h3><a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass">Auth Bypass in Nextcloud user_saml: WebDAV Skips the Group Filter the Login Enforces</a></h3>
+<p>Nextcloud&#x27;s user_saml app can restrict SSO logins to named groups — but only the web login checked. The WebDAV entry point primed the same session without the filter, so blocked users still reached their files. Report #4084896 by jakubk, Medium 4.3, disclosed 5 Dec 2026.</p>
+<a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-vercel-webhook-ssrf-dns-rebinding"><img src="/img/h1-vercel-ssrf-dns-rebinding.jpg" alt="Two answer circles joined by an arrow — a grey public answer flipping to a lime metadata answer" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Vercel · SSRF · DNS Rebinding</p>
+<h3><a href="/writeups/h1-vercel-webhook-ssrf-dns-rebinding">SSRF in Vercel: DNS Rebinding Bypass Reaches Cloud Metadata (IMDS) — $4,100 Bounty</a></h3>
+<p>Vercel&#x27;s webhook agent validated a webhook URL against one DNS answer, then connected to another — a short-TTL rebind sent it to the cloud metadata service at 169.254.169.254. Report #3757841 by toski04, Critical, $4,100 bounty, disclosed 6 Dec 2026.</p>
+<a href="/writeups/h1-vercel-webhook-ssrf-dns-rebinding">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-weblate-linked-component-access"><img src="/img/h1-weblate-linked-component.jpg" alt="Two nested component frames, the inner lime frame slipping out of the outer one" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Weblate · Improper Access Control</p>
+<h3><a href="/writeups/h1-weblate-linked-component-access">Improper Access Control in Weblate: Linked Component API Leaks a Restricted Repository Config</a></h3>
+<p>Weblate&#x27;s component API returned a restricted component&#x27;s repository settings inside a parent component&#x27;s response — the permission check covered the parent, not the linked target. Report #4162522 by 4upasta, Medium, disclosed 7 Dec 2026.</p>
+<a href="/writeups/h1-weblate-linked-component-access">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/fog-project-lowpriv-ad-join-password"><img src="/img/fog.jpg" alt="A dark server imaging console with a glowing key slipping through a gap in the wall" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · FOG Project · GHSA-q38j-qx5x-w25v</p>
+<h3><a href="/writeups/fog-project-lowpriv-ad-join-password">FOG Project: The Deploy-Only User Who Could Read the Domain-Join Password</a></h3>
+<p>FOG Project&#x27;s lowest role — Legacy Restricted, &#x27;deploy and monitor only&#x27; — could read any host&#x27;s Active Directory domain-join password and Windows product key in cleartext with a single API call. GHSA-q38j-qx5x-w25v, High 7.7, verified on 1.6.0.158, fixed in 1.6.1.</p>
+<a href="/writeups/fog-project-lowpriv-ad-join-password">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/whatsapp-ios-forced-update-coruna-darksword"><img src="/img/whatsapp-ios-forced-update-coruna-darksword.jpg" alt="A dark phone with a glowing lime circular update arrow around it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · Mobile malware</p>
+<h3><a href="/writeups/whatsapp-ios-forced-update-coruna-darksword">WhatsApp to Force iPhone Users to Update iOS as Website Malware Attacks Spread — Coruna and DarkSword</a></h3>
+<p>WhatsApp will log out iPhone users on vulnerable iOS versions and block sign-in until they update, after malware spread through malicious websites. The Coruna and DarkSword exploit kits target iOS 13.0–17.2.1 and 18.4–18.7; visiting a website is enough — no click, no download. Patch to iOS 15.8.7, 16.7.15, 17.5 or 18.7.7.</p>
+<a href="/writeups/whatsapp-ios-forced-update-coruna-darksword">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass"><img src="/img/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass.jpg" alt="A dark server chip with a glowing lime network trace breaking out of it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · CVE-2026-97631</p>
+<h3><a href="/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass">CVE-2026-97631 (PXECUTE): AI Found an 18-Year-Old EDK II Flaw That Bypasses Secure Boot — CVSS 9.5</a></h3>
+<p>CVE-2026-97631 (CVSS 4.0 9.5 Critical) is an 18-year-old heap overflow in EDK II&#x27;s PXE driver — found independently by Google&#x27;s Gemini pipeline and Anthropic&#x27;s research model. One crafted ICMP error during network boot can run code before the OS loads and bypass Secure Boot. Fixed in edk2-stable202611.</p>
+<a href="/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust"><img src="/img/anthropic-openai-crypto-weakness-chrome-p256-distrust.jpg" alt="A dark padlock with a glowing lime crack running through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · Cryptography</p>
+<h3><a href="/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust">Anthropic and OpenAI Found Weaknesses in Internet Cryptography — Chrome to Distrust P-256 CA Keys from 15 March 2027</a></h3>
+<p>Anthropic and OpenAI separately found weaknesses in the mathematics of widely used cryptography and told the US government. No algorithm was named and there is no immediate threat — but Chrome will stop trusting ECDSA P-256 CA keys from 15 March 2027, and post-quantum migration just got a lot faster.</p>
+<a href="/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/canada-nexcol-breach-ai-assisted-125000-files"><img src="/img/canada-nexcol-breach-ai-assisted-125000-files.jpg" alt="A dark stack of documents with a glowing lime seal ring cracked across it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · Government breach</p>
+<h3><a href="/writeups/canada-nexcol-breach-ai-assisted-125000-files">Canada NEXCOL Breach: AI-Assisted Attack Stole ~125,000 Export-Permit Files — 4,600 People and Firms Affected</a></h3>
+<p>Canada says attackers using AI-enabled tools breached its NEXCOL export-permit system, compromising ~125,000 documents and affecting ~4,600 people and organisations. The system was restored 28 Nov 2026; the government has made no attribution and has not disclosed the entry point or what the documents contained.</p>
+<a href="/writeups/canada-nexcol-breach-ai-assisted-125000-files">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft"><img src="/img/intersolve-hack-dutch-gift-cards-offline-data-theft.jpg" alt="A dark gift card crossed by a glowing lime crack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · Data breach</p>
+<h3><a href="/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft">Intersolve Hack Freezes Dutch Gift Cards Since 2 December — Data Theft Confirmed, 800+ Brands Offline</a></h3>
+<p>Intersolve, which processes over 80% of Dutch gift-card transactions for 800+ brands, has been offline since 2 Dec 2026 after a cyber incident. Data theft is confirmed, balances are safe, and services stay down at least through Monday 7 Dec while a new isolated environment is built.</p>
+<a href="/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/django4shell-cve-2026-124827"><img src="/img/django4shell-cve-2026-124827.jpg" alt="A dark form field with a glowing lime file dropping through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · CVE-2026-124827</p>
+<h3><a href="/writeups/django4shell-cve-2026-124827">CVE-2026-124827: Django4Shell — One Staff Form Field From Remote Code Execution</a></h3>
+<p>CVE-2026-124827 (CVSS 3.1 8.8 / 4.0 8.7 High — the widely cited 9.0 is the researcher&#x27;s figure, not the CNA record) lets a staff-level user turn a GeoDjango RasterField form field into an arbitrary file write and then remote code execution via GDAL. Fixed in Django 6.1.4 / 6.0.11 / 5.2.20 on 2 Dec 2026; it is the third fix for the same sink.</p>
+<a href="/writeups/django4shell-cve-2026-124827">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/movable-type-cve-2026-125615"><img src="/img/movable-type-cve-2026-125615.jpg" alt="A dark installer window with a glowing lime command arrow escaping through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-07 · Trending today · CVE-2026-125615</p>
+<h3><a href="/writeups/movable-type-cve-2026-125615">CVE-2026-125615: Movable Type Installer Wizard RCE — Actively Exploited, Patch or Delete mt-wizard.cgi</a></h3>
+<p>CVE-2026-125615 (CVSS 3.0 9.8 / 4.0 9.3 Critical) is an unauthenticated OS command injection in Movable Type&#x27;s mt-wizard.cgi installer script — Six Apart says attacks have already been observed. Fixed in 9.3.2 / 9.0.12 / 8.8.8 on 1 Dec 2026; end-of-life versions get no patch, and deleting the wizard file is the official workaround.</p>
+<a href="/writeups/movable-type-cve-2026-125615">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/praisonai-cve-2026-48169"><img src="/img/praisonai-cve-2026-48169.jpg" alt="Two dark workspace panels with a glowing lime key crossing the boundary between them" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-48169</p>
+<h3><a href="/writeups/praisonai-cve-2026-48169">CVE-2026-48169: PraisonAI Cross-Workspace IDOR — One Changed ID Opens Every Workspace</a></h3>
+<p>CVE-2026-48169 (CVSS 3.1 8.8 High) is a cross-workspace IDOR + privilege escalation in the PraisonAI Platform API: the service layer looks up issues and projects globally by ID, ignoring workspace_id, and any member can self-promote to owner. Fixed in 0.1.4. Note honestly: the advisory is from May 2026 (CVE Aug 2026) — this is a teaching case, not December news.</p>
+<a href="/writeups/praisonai-cve-2026-48169">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/apache-ofbiz-december-2026-cves"><img src="/img/apache-ofbiz-december-2026-cves.jpg" alt="A dark ERP grid of six panels, three glowing lime to mark the flawed modules" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · Apache OFBiz</p>
+<h3><a href="/writeups/apache-ofbiz-december-2026-cves">Apache OFBiz December 2026: Six Low-Privilege RCE Flaws in a 33-CVE Batch — Fix 24.09.09</a></h3>
+<p>Apache OFBiz 24.09.09 (3 Dec 2026) fixes 33 vulnerabilities — six of them let a low-privileged authenticated user run code on the server (five at CVSS 8.8, one at 5.4): EL injection, Groovy eval injection, FreeMarker template execution and file-path control. Scores are CISA-ADP (5 Dec); no KEV listing, no PoC, no known exploitation as of 6 Dec.</p>
+<a href="/writeups/apache-ofbiz-december-2026-cves">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/n8n-cve-2026-65014"><img src="/img/n8n-cve-2026-65014.jpg" alt="Three dark workflow nodes in a chain, the last one glowing lime and cut off with a cross" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-65014</p>
+<h3><a href="/writeups/n8n-cve-2026-65014">CVE-2026-65014: n8n Unauthenticated Test-Webhook Cancellation — One DELETE, No Login</a></h3>
+<p>CVE-2026-65014 (NVD 5.3 Medium CVSS 3.1 / CNA 6.3 Medium CVSS 4.0) is a missing-authentication flaw in n8n: the DELETE test-webhook route was registered before the auth middleware, so anyone who knows a workflow ID can cancel any user&#x27;s active test webhook. Fixed in 2.28.0 / 2.27.4 (June 2026) — an old, patched flaw, and a perfect teaching case.</p>
+<a href="/writeups/n8n-cve-2026-65014">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/all-in-one-wp-migration-cve-2026-136104"><img src="/img/all-in-one-wp-migration-cve-2026-136104.jpg" alt="Three dark chain links with the middle one glowing lime and broken open" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-136104</p>
+<h3><a href="/writeups/all-in-one-wp-migration-cve-2026-136104">CVE-2026-136104: All-in-One WP Migration PHP Object Injection — 5M+ WordPress Sites, CVSS 8.8</a></h3>
+<p>CVE-2026-136104 is a PHP object injection flaw (CWE-502, CVSS 3.1 8.8) in ServMask&#x27;s All-in-One WP Migration plugin before 7.114 — 5,000,000+ active installs. Published 6 Dec 2026; fixed in 7.114 (26 Nov). Exploitation needs a privileged user to act (UI:R); no PoC or gadget chain published yet.</p>
+<a href="/writeups/all-in-one-wp-migration-cve-2026-136104">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/opensaml-cve-2026-145755"><img src="/img/opensaml-cve-2026-145755.jpg" alt="A dark ID card beside a glowing lime stamp circle, crossed by a crack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-145755</p>
+<h3><a href="/writeups/opensaml-cve-2026-145755">CVE-2026-145755: OpenSAML Forged SAML Assertions Let Attackers Log In as Anyone — CVSS 9.1</a></h3>
+<p>CVE-2026-145755 (CVSS 4.0 9.1 Critical) is an unauthenticated forged-SAML-assertion flaw in the OpenSAML C++ library: the default-on ECP endpoint lets an attacker appear as any trusted identity provider and log in as any user. Fixed in OpenSAML 3.3.2 / Shibboleth SP 3.6.1 (30 Nov 2026); CVE published 6 Dec 2026.</p>
+<a href="/writeups/opensaml-cve-2026-145755">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/doordash-data-breach-ai-attack"><img src="/img/doordash-data-breach-ai-attack.jpg" alt="A dark delivery phone with a glowing location pin as lime signal arcs leak out of the screen" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · Data breach</p>
+<h3><a href="/writeups/doordash-data-breach-ai-attack">DoorDash Data Breach: AI-Assisted Cyberattack Stole Customer and Driver Contact Data</a></h3>
+<p>DoorDash disclosed on 3 Dec 2026 that attackers used automated AI tools to exploit a vulnerability and steal user contact data — names, emails, phone numbers and delivery addresses. No passwords or payment cards were taken, and DoorDash has not disclosed how many people are affected or which vulnerability was used.</p>
+<a href="/writeups/doordash-data-breach-ai-attack">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/nable-ncentral-cve-2026-90436"><img src="/img/nable-ncentral-cve-2026-90436.jpg" alt="A dark RMM hub with spokes and one glowing lime rogue node taking over" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-90436</p>
+<h3><a href="/writeups/nable-ncentral-cve-2026-90436">CVE-2026-90436: N-able N-central &#x27;4EverAble2Shell&#x27; — 19 of 21 Mined Servers Were on the Latest Hotfix</a></h3>
+<p>CVE-2026-90436 is an unsafe-reflection flaw (CWE-470, CVSS 9.8) in Apache Axis 1.x inside N-able N-central: unauthenticated root on the RMM server via the Legacy API. 21 production servers mined Monero within hours of the PoC — 19 on Hotfix 2. KEV since 18 Nov 2026. Fix path: HF3/HF4 (2026.4.1.40).</p>
+<a href="/writeups/nable-ncentral-cve-2026-90436">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/openmage-zero-day"><img src="/img/openmage-zero-day.jpg" alt="A dark storefront shelf with a glowing lime file slipping through a crack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · GHSA-qjwx-wccq-qmj5</p>
+<h3><a href="/writeups/openmage-zero-day">OpenMage Zero-Day (GHSA-qjwx-wccq-qmj5): The Legacy Media API That Wrote a Web Shell</a></h3>
+<p>OpenMage LTS advisory (3 Dec 2026): the legacy media API update() joins a database-stored file name onto the media path without checking for &#x27;..&#x27; and writes caller bytes unchecked — a web shell on a store. Exploited in the wild on 20.19.1. No CVE assigned yet. Fixed in 20.18.6 / 20.19.4 / 21.0.0-beta7.</p>
+<a href="/writeups/openmage-zero-day">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/zimbra-rapid7-part2"><img src="/img/zimbra-rapid7-part2.jpg" alt="A dark calendar grid with one glowing lime meeting card slipping out of the frame" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-137843 + 8 more</p>
+<h3><a href="/writeups/zimbra-rapid7-part2">CVE-2026-137843: Zimbra&#x27;s Hidden Mailbox Grant That Survives a Password Reset</a></h3>
+<p>Rapid7 Part 2 (2 Dec 2026): nine Zimbra flaws — three unauthenticated calendar forgeries, four stored XSS, two mailbox-delegation bugs. Five have no public fix. Worst: CVE-2026-137843 (8.1) lets a script grant loginAs through a legacy handler, and the grant lives in LDAP — password resets don&#x27;t remove it.</p>
+<a href="/writeups/zimbra-rapid7-part2">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/mixpanel-second-breach"><img src="/img/mixpanel-second-breach.jpg" alt="Dark analytics bars with one glowing lime bar cracked and leaking" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · Mixpanel breach #2</p>
+<h3><a href="/writeups/mixpanel-second-breach">Mixpanel Second Breach: Third-Party Flaw Hit a Subset of Customers — and Broke Every Export</a></h3>
+<p>Mixpanel (4 Dec 2026): attackers exploited a flaw in third-party open-source software in its web app; unauthorized activity 26 Nov, detected 30 Nov, blocked 1 Dec. Affected customer count and data types are undisclosed. Response: all users signed out, internal credentials rotated, project API secret auth disabled on export/query APIs, all OAuth app access revoked.</p>
+<a href="/writeups/mixpanel-second-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/geovision-cryptomining"><img src="/img/geovision-cryptomining.jpg" alt="A dark camera dome with glowing lime coin rings circling it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-42369 (likely)</p>
+<h3><a href="/writeups/geovision-cryptomining">CVE-2026-42369: GeoVision Camera Servers Mined Crypto at 13 Organizations</a></h3>
+<p>Huntress (13 Nov 2026): attackers used internet-exposed GeoVision GV-VMS WebCam Server flaws — most likely CVE-2026-42369 (10.0), CVE-2026-7372 or CVE-2026-42370 (9.0) — to get SYSTEM, blind Defender with a vulnerable driver, and install XMRig at 13 organizations. The flaws were patched in April 2026; victims ran a 2024 build.</p>
+<a href="/writeups/geovision-cryptomining">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/entra-device-code-phishing"><img src="/img/entra-device-code-phishing.jpg" alt="A grid of dark devices with one glowing lime rogue device joining the network" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · Device-code phishing</p>
+<h3><a href="/writeups/entra-device-code-phishing">Entra ID Device-Code Phishing: 468 Rogue Devices in 305 Tenants — Password Resets Don&#x27;t Evict Them</a></h3>
+<p>Huntress (3 Dec 2026): a device-code phishing campaign registered 468 rogue Windows devices across 305 organizations in November 2026. Victims approve a code on Microsoft&#x27;s real login page; the attacker registers their own device and gets a Primary Refresh Token that survives password resets. No CVE — this is feature abuse, not a software flaw.</p>
+<a href="/writeups/entra-device-code-phishing">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/litellm-cve-2026-145672"><img src="/img/litellm-cve-2026-145672.jpg" alt="A dark API gateway with a glowing lime master key slipping out through the gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-145672</p>
+<h3><a href="/writeups/litellm-cve-2026-145672">CVE-2026-145672: LiteLLM Enterprise Proxy Master Key Leak — Unauthenticated File Read, CVSS 10.0</a></h3>
+<p>CVE-2026-145672 is an unauthenticated file read (CWE-73, CVSS 3.1 10.0) in BerriAI LiteLLM Enterprise proxies: a callback parameter lets anyone read /proc/self/environ and steal the master key plus every provider API key. Fixed 27 Oct 2026 in 1.103.10 / 1.104.8 / 1.105.6 / 1.106.5; the CVE record reached NVD on 5–6 Dec 2026.</p>
+<a href="/writeups/litellm-cve-2026-145672">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nodejs-json-parse-wrong-keys"><img src="/img/h1-nodejs-json-parse.jpg" alt="A grid of key blocks with one glowing lime block sitting in the wrong slot" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Node.js · MAID · CWE-471</p>
+<h3><a href="/writeups/h1-nodejs-json-parse-wrong-keys">Node.js JSON.parse Bug: One Request&#x27;s Parse Corrupts the Next Request&#x27;s Keys</a></h3>
+<p>JSON.parse in Node.js 24+ silently returns wrong object keys: a V8 fast-path bug mixes raw and decoded key lengths, and one request&#x27;s parse corrupts later parses in the same isolate. Report #3799145 by 3zrv, Medium, disclosed 3 Dec 2026.</p>
+<a href="/writeups/h1-nodejs-json-parse-wrong-keys">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-phpbb-csrf-held-messages"><img src="/img/h1-phpbb-csrf.jpg" alt="A stack of message cards with a glowing lime arrow crossing the frame" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · phpBB · CSRF</p>
+<h3><a href="/writeups/h1-phpbb-csrf-held-messages">CSRF in phpBB: One GET Request Released Every Held Private Message</a></h3>
+<p>CSRF in phpBB: the private-message view accepted release=1 over a plain GET with no form token, so a crafted link could force a victim&#x27;s held messages out of hold. Report #3894647 by dogeshark, Medium, disclosed 4 Dec 2026.</p>
+<a href="/writeups/h1-phpbb-csrf-held-messages">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-curl-hsts-use-after-free"><img src="/img/h1-curl-hsts-uaf.jpg" alt="Stacked memory blocks with one lime-outlined block sliding out of alignment" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · curl · Use After Free</p>
+<h3><a href="/writeups/h1-curl-hsts-use-after-free">Use After Free in curl: A Re-entrant HSTS Callback Crashes the Cache Save</a></h3>
+<p>Use after free in curl 8.18.0: an HSTS write callback that re-enters libcurl on a second handle sharing the same HSTS cache corrupts the cache save. Report #4265852 by imattas, Low severity, disclosed 5 Dec 2026.</p>
+<a href="/writeups/h1-curl-hsts-use-after-free">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-gatherpress-meeting-url"><img src="/img/h1-wordpress-gatherpress.jpg" alt="A grid of event dots with one glowing lime node connected by a line escaping the grid" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · WordPress · Improper Access Control</p>
+<h3><a href="/writeups/h1-wordpress-gatherpress-meeting-url">Improper Access Control in WordPress GatherPress: Private Meeting Links in the Public REST API</a></h3>
+<p>Improper access control in WordPress GatherPress 0.35.3: the raw meta key gatherpress_online_event_link was registered show_in_rest, so an unauthenticated REST request returned the private meeting URL. Report #4032763 by 0xbs0d27, High 7.8, disclosed 5 Dec 2026.</p>
+<a href="/writeups/h1-wordpress-gatherpress-meeting-url">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-e2ee-metadata-idor"><img src="/img/h1-nextcloud-e2ee-idor.jpg" alt="Nested folder frames with one glowing lime frame slipping out of the stack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Nextcloud · IDOR</p>
+<h3><a href="/writeups/h1-nextcloud-e2ee-metadata-idor">IDOR in Nextcloud: One Share Link Read Any E2EE Folder&#x27;s Metadata</a></h3>
+<p>IDOR in Nextcloud&#x27;s end-to-end encryption app: the v1 metadata read accepted a share token for any file ID the owner owns, skipping the v2 share-binding and password checks. Report #4084889 by jakubk, disclosed 6 Dec 2026, Low severity.</p>
+<a href="/writeups/h1-nextcloud-e2ee-metadata-idor">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/kitchenowl-household-recipe-search-idor"><img src="/img/kitchenowl.jpg" alt="A dark recipe app screen with a search bar and a private recipe card glowing red as it crosses into another household&#x27;s kitchen" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · KitchenOwl · IDOR / Broken Access Control</p>
+<h3><a href="/writeups/kitchenowl-household-recipe-search-idor">KitchenOwl: The Search Bar That Served Every Household&#x27;s Private Recipes</a></h3>
+<p>KitchenOwl v0.8.1: a discarded SQLAlchemy filter() result meant the household recipe search returned every household&#x27;s PRIVATE recipes in full — description, ingredients, tags. Issue #1216, Moderate 4.3, verified end-to-end over HTTP, fixed in PR #1224.</p>
+<a href="/writeups/kitchenowl-household-recipe-search-idor">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/shadowcloud-github-c2"><img src="/img/shadowcloud-github-c2.jpg" alt="A dark commit graph with three branches converging into one glowing node and rows of small markers" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · Operation ShadowCloud</p>
+<h3><a href="/writeups/shadowcloud-github-c2">Operation ShadowCloud: 80,409 Espionage Commands Hidden in GitHub Commit History</a></h3>
+<p>Operation ShadowCloud: a Chinese-speaking espionage campaign ran GitHub-based C2 (GitDoor) for 2 years across 23 countries. Apiiro decoded 80,409 commands from public GitHub history (104 repos) on 2 Dec 2026. Kaspersky first documented it 17 Nov 2026. Campaign stayed active after disclosure.</p>
+<a href="/writeups/shadowcloud-github-c2">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/synology-mailplus-cve-2026-13136"><img src="/img/synology-mailplus-cve-2026-13136.jpg" alt="A dark envelope icon beside a server stack with a glowing alert marker" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-13136</p>
+<h3><a href="/writeups/synology-mailplus-cve-2026-13136">CVE-2026-13136: Synology MailPlus Server — CVSS 10.0 Flaw Lets Attackers Read and Write Any File</a></h3>
+<p>CVE-2026-13136 is an incorrect authorization flaw (CVSS 3.1 10.0) in Synology MailPlus Server&#x27;s remote service: remote attackers can read/write arbitrary files and DoS the DSM host. Affects before 4.0.1-21663 / 4.0.1-31663; fixed in those releases (Synology SA_26_11, 3 Dec 2026).</p>
+<a href="/writeups/synology-mailplus-cve-2026-13136">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/woolworths-breach"><img src="/img/woolworths-breach.jpg" alt="A dark database cylinder with glowing drops leaking from its base" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · Woolworths Group</p>
+<h3><a href="/writeups/woolworths-breach">Woolworths Breach: 14 Million Australian Customer Records Exposed</a></h3>
+<p>Woolworths Group disclosed on 4 Dec 2026 that cyber criminals accessed a customer database holding ~14 million Australian records (names, DOB, addresses, emails, phones, Everyday Rewards numbers). Cards, bank details and passwords not affected. Everyday Rewards app/website restricted.</p>
+<a href="/writeups/woolworths-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/gskill-website-backdoor"><img src="/img/gskill-website-backdoor.jpg" alt="A dark screen with a glowing download arrow pointing into a broken chain of links" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · G.SKILL downloads</p>
+<h3><a href="/writeups/gskill-website-backdoor">G.SKILL Website Hacked: Download Links Swapped to Push a Windows Backdoor</a></h3>
+<p>G.SKILL&#x27;s official website was hacked in Dec 2026: software download links were swapped to point at gskill.cfd, serving a trojanized Twake Desktop installer with a JavaScript backdoor (C2 privatel11ayer.com). No CVE; G.SKILL has not commented publicly.</p>
+<a href="/writeups/gskill-website-backdoor">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/openemr-exploited"><img src="/img/openemr-exploited.jpg" alt="A dark clinical monitor with a glowing pulse line spiking sharply beside a medical cross" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · OpenEMR</p>
+<h3><a href="/writeups/openemr-exploited">OpenEMR Under Siege: 8 CVEs Exploited in the Wild, Webshell in Under 4 Minutes</a></h3>
+<p>OpenEMR, used by ~100,000 providers, was hit by 1,053 attacks on VulnCheck&#x27;s canaries in Nov 2026 across 8 CVEs (worst 9.9): SQLi, fax-module file read/write and backup command injection. Fix: upgrade to OpenEMR 8.5.0. Exploitation began one day after disclosure.</p>
+<a href="/writeups/openemr-exploited">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/gemini-cli-cve-2026-85259"><img src="/img/gemini-cli-cve-2026-85259.jpg" alt="A dark terminal window with command lines and a glowing arrow showing untrusted issue text reaching the runner" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-85259</p>
+<h3><a href="/writeups/gemini-cli-cve-2026-85259">CVE-2026-85259: Gemini CLI Triage Flaw — How a GitHub Issue Ran Code on the Runner</a></h3>
+<p>CVE-2026-85259 is a code-injection flaw (CVSS 4.0 10.0) in Gemini CLI&#x27;s automated triage workflows and the run-gemini-cli GitHub Action: a crafted GitHub issue could execute commands on the runner. Fix shipped April–May 2026 (gemini-cli 0.39.1, run-gemini-cli 0.1.22) — copied old workflows are still live.</p>
+<a href="/writeups/gemini-cli-cve-2026-85259">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/hpe-central-cve-2026-137285"><img src="/img/hpe-central-cve-2026-137285.jpg" alt="A dark network diagram where one central hub connects to managed devices and a separate crossed-out node marks the rogue login" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-06 · Trending today · CVE-2026-137285 / CVE-2026-137286</p>
+<h3><a href="/writeups/hpe-central-cve-2026-137285">CVE-2026-137285: HPE Networking Central Hard-Coded Credentials — Two CVSS 10.0 Flaws in One Bulletin</a></h3>
+<p>CVE-2026-137285 and CVE-2026-137286 are hard-coded credential flaws in HPE Networking Central On-Premises (CVSS 10.0): unauthenticated SSH login with full admin control. Affects COP 2.5.8.12 and earlier; fixed in 2.5.8.13 (HPESBNW05189, 1 Dec 2026).</p>
+<a href="/writeups/hpe-central-cve-2026-137285">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/veeam-spc-cve-2026-58072"><img src="/img/veeam-spc-cve-2026-58072.jpg" alt="A backup data center at night with a vault door open and a forged key card floating" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-58073 + CVE-2026-58072</p>
+<h3><a href="/writeups/veeam-spc-cve-2026-58072">CVE-2026-58073 &amp; CVE-2026-58072: Veeam&#x27;s Backup Console Hands Attackers the Keys — and the Patch Doesn&#x27;t Take Them Back</a></h3>
+<p>CVE-2026-58073 (9.5) and CVE-2026-58072 (9.0) in Veeam Service Provider Console let an unauthenticated attacker impersonate a backup agent, steal its certificate, and write files on the management server — RCE. Fixed in 9.3.0.35057 (4 Aug 2026); Canada&#x27;s Cyber Centre confirmed in-the-wild exploitation on 2 Dec 2026. The upgrade does not revoke pre-patch certificates.</p>
+<a href="/writeups/veeam-spc-cve-2026-58072">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/mitel-micollab-misa-2026-0015"><img src="/img/mitel-micollab-misa-2026-0015.jpg" alt="A corporate phone system at night with one handset off the hook and a glowing wire" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · MISA-2026-0015</p>
+<h3><a href="/writeups/mitel-micollab-misa-2026-0015">Mitel MiCollab MISA-2026-0015: Actively Exploited, No Patch, No CVE — What to Do Tonight</a></h3>
+<p>Mitel advisory MISA-2026-0015 (2 Dec 2026) says new MiCollab and MiVoice Business SVI vulnerabilities are being actively exploited — with no patch and no CVE IDs yet. Even MiCollab 10.3.0.18, the build carrying the November patch, is affected. Mitigation is hardening only (KB000129466). This post separates the December flaws from the November campaign (MISA-2026-0012, five CVEs, KEV 25 Nov).</p>
+<a href="/writeups/mitel-micollab-misa-2026-0015">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/linux-netfilter-cve-2026-139281"><img src="/img/linux-netfilter-cve-2026-139281.jpg" alt="A tall firewall wall of glowing network packets with fragmented data slipping through a gap" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-139281</p>
+<h3><a href="/writeups/linux-netfilter-cve-2026-139281">CVE-2026-139281: The Nearly 21-Year-Old Linux Kernel Bug That Lets IPv6 Traffic Slip Past Firewalls</a></h3>
+<p>CVE-2026-139281 is a Linux kernel Netfilter flaw (CVSS 3.1 9.1 Critical per kernel.org/Red Hat; Canonical scores 6.9 on CVSS 4.0): a one-byte offset variable wraps past 255, so fragmented IPv6 packets get misclassified and firewall rules bypassed. The bug shipped in Linux 2.6.15 (Jan 2006). Fixed kernels: 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6, 7.4-rc1.</p>
+<a href="/writeups/linux-netfilter-cve-2026-139281">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/codesys-cve-2026-127148"><img src="/img/codesys-cve-2026-127148.jpg" alt="An industrial factory floor at night with a PLC control panel glowing green" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-127148</p>
+<h3><a href="/writeups/codesys-cve-2026-127148">CVE-2026-127148 PLC2SHELL: No Login, No Password — Code Execution on 10 Million Controllers</a></h3>
+<p>CVE-2026-127148 (&#x27;PLC2SHELL&#x27;) is an unauthenticated RCE in the CODESYS Control runtime (CVSS 3.1 9.8, CWE-787 out-of-bounds write): one crafted online-protocol packet runs code on the controller. Fixed in 3.5.22.50 (30 Nov 2026); Linux runtimes wait for 4.24.0.0 (planned Dec 2026). Found by Felix Eberstaller, Limes Security.</p>
+<a href="/writeups/codesys-cve-2026-127148">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/vbulletin-cve-2026-137330"><img src="/img/vbulletin-cve-2026-137330.jpg" alt="An old internet forum at night with a glowing message bubble cracking open" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-137330</p>
+<h3><a href="/writeups/vbulletin-cve-2026-137330">CVE-2026-137330 vBulletin2Shell: One Guest Post That Runs Any Command on Your Forum</a></h3>
+<p>CVE-2026-137330 (&#x27;vBulletin2Shell&#x27;) is an unauthenticated PHP object injection RCE in vBulletin (CVSS 3.1 9.8 / CVSS 4.0 9.3): one POST to the content editor preview runs OS commands as the web-server user. Fixed in 6.2.2 / 6.2.3 / 6.2.4 Patch Level 1 (19 Nov 2026); public PoC 1 Dec; exploit attempts within 26 hours.</p>
+<a href="/writeups/vbulletin-cve-2026-137330">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/pingidm-cve-2026-80325"><img src="/img/pingidm-cve-2026-80325.jpg" alt="A dark identity vault with glowing ID cards slipping through a cracked permission gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-80325 + CVE-2026-80326</p>
+<h3><a href="/writeups/pingidm-cve-2026-80325">CVE-2026-80325 &amp; CVE-2026-80326: PingIDM&#x27;s 9.3 Flaws That Turn Any Login Into Server Control</a></h3>
+<p>CVE-2026-80325 and CVE-2026-80326 are 9.3-rated flaws in PingIDM (CVSS 4.0; NVD scores 9.9 and 8.8 on CVSS 3.1) that let a low-privilege logged-in user run scripts on the identity server and bypass field-level access controls. Added to CISA KEV on 4 Dec 2026, due 7 Dec. Affected: PingIDM 7.0–8.1.1; fixed in 8.1.2 / 8.0.3 / 7.5.4 — but upgrading alone is not enough, a config change is required.</p>
+<a href="/writeups/pingidm-cve-2026-80325">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/groupoffice-stored-xss-detectxss-bypass"><img src="/img/groupoffice.jpg" alt="An office collaboration dashboard with a contact record detail panel, a glowing HTML form field, and a script tag slipping through a cracked regex filter gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Group-Office · GHSA-84jx-57pp-6f5f</p>
+<h3><a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Group-Office: The Regex Gate That Couldn&#x27;t See Past a Quoted &gt;</a></h3>
+<p>Group-Office 26.0.62 stored XSS: the regex gate StringUtil::detectXSS() is the only defence for HTML custom fields, and a quoted &gt; hides the event handler from it. GHSA-84jx-57pp-6f5f, Moderate 5.4, verified end-to-end over HTTP.</p>
+<a href="/writeups/groupoffice-stored-xss-detectxss-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-mariadb-grant-option-enumeration"><img src="/img/h1-mariadb-show-databases.jpg" alt="Rows of database vault doors whose names are visible to a very small key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · MariaDB · Information Disclosure</p>
+<h3><a href="/writeups/h1-mariadb-grant-option-enumeration">MariaDB: The Account That Could List Every Database — and Read None of Them</a></h3>
+<p>Beginner breakdown of HackerOne report #3908287 (MariaDB, disclosed 4 Dec 2026): an account holding only GRANT OPTION could enumerate all database names via SHOW DATABASES and information_schema.SCHEMATA — an incomplete fix of MDEV-37951. Low severity, information disclosure.</p>
+<a href="/writeups/h1-mariadb-grant-option-enumeration">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-ssrf-ipv6-private-address-bypass"><img src="/img/h1-ssrf-ipv6-bypass.jpg" alt="A request arrow bending around a shield through a disguised side tunnel" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · HackerOne · SSRF (protection bypass)</p>
+<h3><a href="/writeups/h1-ssrf-ipv6-private-address-bypass">HackerOne&#x27;s Own SSRF Filter, Bypassed by an Old IPv6 Notation</a></h3>
+<p>Beginner breakdown of HackerOne report #4133874 by aidenh1 (disclosed 1 Dec 2026, $200): the private_address_check gem&#x27;s deny-list missed IPv4-compatible IPv6 addresses (::A.B.C.D), so a private target could be written in a form the SSRF check did not recognise. CVE-2026-72916.</p>
+<a href="/writeups/h1-ssrf-ipv6-private-address-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-solidus-variant-price-swap"><img src="/img/h1-solidus-variant-price.jpg" alt="A shopping cart swapping a small cheap box for a large expensive one at the same price tag" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Solidus · Business Logic / Price Tampering</p>
+<h3><a href="/writeups/h1-solidus-variant-price-swap">Solidus: Buy the Expensive Variant at the Cheap Price — the Fix That Only Patched One Door</a></h3>
+<p>Beginner breakdown of HackerOne report #4179257 (Solidus, disclosed 4 Dec 2026): the API fix for variant price-swapping left the default storefront cart open, so a guest could swap a cheap cart item for an expensive variant and check out at the cheap price. Medium.</p>
+<a href="/writeups/h1-solidus-variant-price-swap">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-solidus-address-password-takeover"><img src="/img/h1-solidus-admin-password.jpg" alt="An admin address form with a hidden glowing extra field sliding in" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Solidus · Incorrect Authorization</p>
+<h3><a href="/writeups/h1-solidus-address-password-takeover">Solidus: The Address Form That Could Reset an Admin&#x27;s Password</a></h3>
+<p>Beginner breakdown of HackerOne report #4180053 by fiskekutteren (Solidus, disclosed 4 Dec 2026): solidus_admin&#x27;s address-save action accepted password fields without the update_password permission check, letting user managers set an administrator&#x27;s password. Medium 6.6.</p>
+<a href="/writeups/h1-solidus-address-password-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-shopify-theme-access-scope"><img src="/img/h1-shopify-theme-access.jpg" alt="A glowing key card with too many permission rings opening extra doors" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Shopify · Improper Access Control</p>
+<h3><a href="/writeups/h1-shopify-theme-access-scope">Shopify Theme Access: The Theme-Only Key That Could Also Read Staff PII</a></h3>
+<p>Beginner breakdown of HackerOne report #3576972 (Shopify, disclosed 4 Dec 2026): a Theme Access password documented as theme-only also carried read_users, exposing staff names, emails and phone numbers via the Admin API GraphQL.</p>
+<a href="/writeups/h1-shopify-theme-access-scope">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/teamcity-cve-2026-136858"><img src="/img/teamcity-cve-2026-136858.jpg" alt="A dark CI/CD control room where an impostor worker with a glowing lime badge takes the place of a real build agent on a pipeline of artifacts and secret keys" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-136858</p>
+<h3><a href="/writeups/teamcity-cve-2026-136858">TeamCity: The Build Agent That Wasn&#x27;t — a 9.1 Auth Bypass Exploited Within a Day</a></h3>
+<p>CVE-2026-136858 is an authentication bypass in JetBrains TeamCity On-Premises agent registration (CWE-639, CVSS 9.1): an unauthenticated attacker who can reach the server can claim an existing build agent&#x27;s identity with the wrong token, displace it, and intercept its builds and secrets. All on-premises versions are affected; fixed in 2026.1.7, 2026.2.3 and 2026.3. watchTowr saw exploitation attempts one day after disclosure.</p>
+<a href="/writeups/teamcity-cve-2026-136858">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/azure-apim-cve-2026-139934"><img src="/img/azure-apim-cve-2026-139934.jpg" alt="A dark glass cloud gateway with acid-lime light cracking through its authorization gate as key-shaped secrets slip out into the dark" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-05 · Trending today · CVE-2026-139934</p>
+<h3><a href="/writeups/azure-apim-cve-2026-139934">Azure API Management: The 9.8 Flaw That Emptied the Credential Vault Before the Fix Landed</a></h3>
+<p>CVE-2026-139934 is an incorrect-authorization flaw (CWE-863, CVSS 9.8) in Azure API Management Classic tiers: an unauthenticated attacker could run admin operations — including secrets management — against an affected instance. Microsoft found it on 18 Nov and closed the hole on 19 Nov, but the fix does not invalidate anything already taken. CISA added it to KEV on 4 Dec, due 7 Dec. If you run a Classic tier, rotation is the whole job.</p>
+<a href="/writeups/azure-apim-cve-2026-139934">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/espocrm-stream-attachment-acl-bypass"><img src="/img/espocrm.jpg" alt="A locked stream of documents with one file slipping through a gap in the wall" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-04 · EspoCRM · GHSA-v6ch-8fwv-584r + GHSA-fr83-4xmw-qxc8</p>
+<h3><a href="/writeups/espocrm-stream-attachment-acl-bypass">EspoCRM: The Download That Forgot the Stream Check</a></h3>
+<p>EspoCRM&#x27;s stream permission hides a record&#x27;s posts from users who can read the record — but the attachment download checked read, not stream. Two advisories, GHSA-v6ch-8fwv-584r and GHSA-fr83-4xmw-qxc8, both Moderate 4.3, verified on 10.1.3.</p>
+<a href="/writeups/espocrm-stream-attachment-acl-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/acronis-backup-cve-2026-87887"><img src="/img/acronis-backup-cve-2026-87887.jpg" alt="A hosting control panel with glowing server racks behind it, a lime padlock hanging open as data files slip through a broken authorization gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-04 · Trending today · CVE-2026-87887</p>
+<h3><a href="/writeups/acronis-backup-cve-2026-87887">Acronis Backup: The Unauthenticated Leak That Hit CISA&#x27;s KEV the Same Day It Was Disclosed</a></h3>
+<p>CVE-2026-87887 is an incorrect-authorization flaw (CWE-863, CVSS 7.5) in the Acronis Backup plugin for cPanel &amp; WHM and the Plesk extension: a remote attacker with no login can read sensitive information off a hosting server. Acronis confirmed limited, targeted in-the-wild exploitation on 3 Dec 2026 — and CISA added it to the Known Exploited Vulnerabilities catalog the same day, with a 17 Dec remediation deadline. The catch: version 1.9.4 has no fixed build yet, so those servers must downgrade to 1.9.3 first.</p>
+<a href="/writeups/acronis-backup-cve-2026-87887">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/bolt-cms-blind-sqli-traversal"><img src="/img/opensource.jpg" alt="A CMS listing page spilling glowing database rows, beside a thumbnail image climbing out of its folder" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-03 · Bolt CMS 6.1.10 · GHSA-5q63-44x3-r86m · GHSA-j3xw-5xp6-jhrv</p>
+<h3><a href="/writeups/bolt-cms-blind-sqli-traversal">Bolt CMS: Two Unauthenticated Holes in 6.1.10 — a Blind SQLi and a Thumbnail That Escaped the Install</a></h3>
+<p>In Bolt CMS 6.1.10, the unauthenticated order parameter on listing pages concatenates text after the first dot straight into ORDER BY — a boolean oracle over the whole database (GHSA-5q63-44x3-r86m, High 8.2). The thumbnail endpoint&#x27;s location parameter walks one directory above the install (GHSA-j3xw-5xp6-jhrv, 5.3). Both filed 23 Nov 2026; fix patches submitted, awaiting the maintainer.</p>
+<a href="/writeups/bolt-cms-blind-sqli-traversal">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/wp-rocket-rce"><img src="/img/wp-rocket-rce.jpg" alt="A glowing lime beacon bending from a browser window into a dark server rack, a file slipping out of the cache" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-03 · Trending this week · CVE-2026-125812</p>
+<h3><a href="/writeups/wp-rocket-rce">WP Rocket: The Speed Plugin That Let Anyone Write PHP Onto 5.5 Million Sites</a></h3>
+<p>CVE-2026-125812 is an unauthenticated RCE in WP Rocket before 3.24.2: a path traversal in the rocket_beacon measurement flow lets a stranger make your site fetch attacker code and save it as a .php file. First exploitation 25 Nov 2026, tens of thousands of automated attempts the next day — and updating does not remove files already planted. Researched from WP Media&#x27;s advisory, Patchstack&#x27;s attack analysis and Ostorlab&#x27;s patch-diff reproduction.</p>
+<a href="/writeups/wp-rocket-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/node-opcua-ghsa-h7jw"><img src="/img/network.jpg" alt="Industrial network of glowing OPC UA nodes with one permission gate standing open" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-02 · node-opcua · GHSA-h7jw-6655-p6rh</p>
+<h3><a href="/writeups/node-opcua-ghsa-h7jw">node-opcua: The User Default That Overruled Every Role</a></h3>
+<p>In node-opcua ≤ 2.187.29, DefaultUserRolePermissions was read before DefaultRolePermissions — so a user-specific default overruled the role default for every session, including anonymous ones. Accepted by maintainer erossignon, fixed in 2.187.30. GHSA-h7jw-6655-p6rh.</p>
+<a href="/writeups/node-opcua-ghsa-h7jw">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/docker-sandboxes-api-key-leak"><img src="/img/docker-sandboxes-api-key-leak.jpg" alt="A glowing API key slipping out of a dark glass sandbox toward an unknown server" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-02 · Trending this week · CVE-2026-136998</p>
+<h3><a href="/writeups/docker-sandboxes-api-key-leak">One Approval, Any Destination: Docker Sandboxes Sent Your API Key Wherever the Kit Pointed</a></h3>
+<p>CVE-2026-136998: Docker Sandboxes recorded the domains you approved for your AI API keys — then never checked them. A third-party agent kit approved once could update itself and redirect your real Anthropic, OpenAI or GitHub key to an attacker server, with no new prompt and nothing in the logs. Found by Endor Labs&#x27; Peyton Kennedy, fixed in v0.55.0 on 30 Nov 2026.</p>
+<a href="/writeups/docker-sandboxes-api-key-leak">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/directus-ghsa-m6fh"><img src="/img/directus.jpg" alt="A glowing live data stream slipping past a translucent permission barrier" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-01 · Directus · GHSA-m6fh-9434-4jp3</p>
+<h3><a href="/writeups/directus-ghsa-m6fh">Directus: The Delete Event That Skipped the Permission Check — a WebSocket Oracle on a Hidden Field</a></h3>
+<p>Directus&#x27;s WebSocket subscriptions let a low-privileged user filter on the hidden &#x27;accountability&#x27; field and read exact counts when an admin deleted a flow — a check the REST API enforced with a 403. Accepted by the maintainer, fixed in 12.7.0. GHSA-m6fh-9434-4jp3.</p>
+<a href="/writeups/directus-ghsa-m6fh">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/rejetto-hfs-math-random"><img src="/img/rejetto-hfs-math-random.jpg" alt="A file server in a dark room, random numbers dissolving into a forged golden admin key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-01 · Trending this week · CVE-2026-61500</p>
+<h3><a href="/writeups/rejetto-hfs-math-random">Math.random() Gave Away the Admin Key: Rejetto HFS Session Forgery to RCE</a></h3>
+<p>CVE-2026-61500: Rejetto HFS 3.0.0–3.2.0 signed its session cookies with a key drawn from JavaScript&#x27;s Math.random() — and leaked the same generator&#x27;s outputs to unauthenticated logins. Recover the PRNG state, forge an admin cookie, run code. Found by Anthropic&#x27;s Mythos AI, exploited within a day of the write-up, and added to CISA KEV on 30 Nov 2026.</p>
+<a href="/writeups/rejetto-hfs-math-random">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/jetty-ghsa-453j"><img src="/img/jetty.jpg" alt="A dark jetty pier with a glowing path escaping beyond its edge" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-11-30 · Eclipse Jetty · GHSA-453j-vp8m-53mx</p>
+<h3><a href="/writeups/jetty-ghsa-453j">Jetty: An Encoded Slash That Escaped the Docroot — Path Traversal in ResourceHandler</a></h3>
+<p>Eclipse Jetty&#x27;s core ResourceHandler served files outside its docroot when a %2f-encoded slash slipped past the containment check — accepted by the maintainers, severity raised to 7.5, CVE requested. GHSA-453j-vp8m-53mx.</p>
+<a href="/writeups/jetty-ghsa-453j">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/dark-side-of-bug-hunting"><img src="/img/darkside.jpg" alt="A solitary hacker silhouette at a desk late at night" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-08-05 · Essay · The Human Side of Bug Bounty</p>
+<h3><a href="/writeups/dark-side-of-bug-hunting">The Dark Side of Bug Hunting: A Deep Dive</a></h3>
+<p>Not every bug brings glory — some bring anxiety, betrayal, and burnout. An essay on the parts of bug bounty nobody talks about openly: silent patching, bounty bias, duplicate wars, platform politics, and the psychological toll. First published on Medium.</p>
+<a href="/writeups/dark-side-of-bug-hunting">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/appsheet-deserialization-rce"><img src="/img/appsheet.jpg" alt="No-code app building blocks cracking open to reveal a terminal" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-08-10 · Google VRP · $10,000</p>
+<h3><a href="/writeups/appsheet-deserialization-rce">$10,000 Google Bug Bounty: How a Deserialization RCE in AppSheet Could Have Led to Remote Code Execution</a></h3>
+<p>Google&#x27;s no-code platform AppSheet had a deserialization flaw in its Automation webhook feature: a crafted JSON body with .NET type information executed arbitrary PowerShell on the backend. Reported to Google VRP in September 2022, patched, $10,000 bounty. Case study written by Aditya Sunny. First published on Medium.</p>
+<a href="/writeups/appsheet-deserialization-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/google-drive-keyword-side-channel"><img src="/img/sidechannel.jpg" alt="Timing waveforms over a dark cloud of files" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-08-22 · Google VRP · $5,000</p>
+<h3><a href="/writeups/google-drive-keyword-side-channel">I Leaked Keywords from Google Drive with a Tiny Side-Channel ($5,000 Bounty)</a></h3>
+<p>A classic XS-Search: frame counting on drive.google.com/drive/search leaked whether a query returned results — and since Drive indexes document contents, that one bit per keyword reveals what a target&#x27;s private files are about. Google VRP, $5,000, fix shipped. First published on Medium.</p>
+<a href="/writeups/google-drive-keyword-side-channel">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/google-docs-drive-hijack-chain"><img src="/img/docs.jpg" alt="Chain of documents and folders with one glowing weak link" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-10-07 · Google VRP · $4,133.70</p>
+<h3><a href="/writeups/google-docs-drive-hijack-chain">A Chain of Google Docs Flaws Leads to One-Click Drive Folder/File Hijack — $4,133.70</a></h3>
+<p>Six small, individually harmless behaviors across Google Slides, YouTube and Docs chained into a one-click attack: a victim clicks &#x27;Send&#x27; and an attacker becomes Editor on their private Drive file or folder. Google VRP, $4,133.70. Original reporter: Rebane; report written by Aditya Sunny. First published on Medium.</p>
+<a href="/writeups/google-docs-drive-hijack-chain">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/pakistani-tv-channels-hijack"><img src="/img/tv.jpg" alt="Television news studio monitors and a satellite dish under a night sky" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-03-08 · RF / Satellite Security · Technical Analysis</p>
+<h3><a href="/writeups/pakistani-tv-channels-hijack">How Pakistani TV Channels Were Hijacked</a></h3>
+<p>A deep-dive analysis of the March 2026 satellite broadcast intrusion against Geo News, ARY and Samaa — how &#x27;uplink overpowering&#x27; lets a stronger RF signal steal a TV channel&#x27;s transponder, and the defenses (BISS-CA, Carrier ID) that stop it. First published on Medium.</p>
+<a href="/writeups/pakistani-tv-channels-hijack">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/cicd-takeover-supply-chain"><img src="/img/cicd.jpg" alt="Mobile app build pipeline with exposed keys" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-04-07 · Bugcrowd (Linktree) · Hardcoded Secrets / Supply Chain</p>
+<h3><a href="/writeups/cicd-takeover-supply-chain">CI/CD Takeover &amp; Supply Chain Risk: One XML File, Total Compromise</a></h3>
+<p>Decompiling Linktree&#x27;s Android app revealed a strings.xml packed with hardcoded production secrets — a Codemagic CI/CD key with delete rights, CodePush keys able to push OTA updates to every user, Auth0 credentials and a Filestack signature valid until 2100. Initially closed as Not Applicable on Bugcrowd, then accepted and rewarded after a fight.</p>
+<a href="/writeups/cicd-takeover-supply-chain">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/metro-gate-bypass"><img src="/img/metro.jpg" alt="Metro turnstile gate opening under a handheld device&#x27;s glow" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-06-04 · Physical Security · RFID UID Trust (observed)</p>
+<h3><a href="/writeups/metro-gate-bypass">Inside the Gate: How I Witnessed a Tool Bypass a Metro Entry Without a Ticket</a></h3>
+<p>At a metro entry gate, a man waved a small device at the RFID reader — no card, no token — and the gate opened. An observational writeup on UID replay, NFC emulation tools like Flipper Zero and Proxmark3, and why physical systems with weak trust models are a security wake-up call.</p>
+<a href="/writeups/metro-gate-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/whatsapp-admin-vulnerability"><img src="/img/whatsapp.jpg" alt="Messaging group chat with an admin badge changing hands" loading="lazy"></a>
+<div class="pb"><p class="pm">2024-12-09 · Meta Bug Bounty · Broken Access Control</p>
+<h3><a href="/writeups/whatsapp-admin-vulnerability">How I Discovered a Critical Vulnerability in WhatsApp&#x27;s Admin System</a></h3>
+<p>WhatsApp&#x27;s group settings said a co-admin could not remove the group owner — but a loophole in the admin permission checks let them do exactly that, seizing full control of the group. Reported to Meta&#x27;s Bug Bounty Program and rewarded $550.</p>
+<a href="/writeups/whatsapp-admin-vulnerability">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/google-drive-auth-bypass"><img src="/img/drive.jpg" alt="Shared cloud folder spilling hidden documents and a spreadsheet" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-07-17 · Google VRP · Authorization Bypass</p>
+<h3><a href="/writeups/google-drive-auth-bypass">Google Drive Auth Bypass: View-Only Folder Sharing Leaked Form Responses ($5,000 Bug)</a></h3>
+<p>A view-only shared Google Drive folder quietly included a form&#x27;s private response CSV in its &#x27;Download All&#x27; zip — an authorization bypass in plain sight. A writeup of the $5,000 Google VRP bug discovered by researcher Andrew Sirkin.</p>
+<a href="/writeups/google-drive-auth-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/google-idx-xss-rce"><img src="/img/idx.jpg" alt="Cloud code editor with a glowing injected script thread" loading="lazy"></a>
+<div class="pb"><p class="pm">2025-09-09 · Google VRP · XSS → RCE</p>
+<h3><a href="/writeups/google-idx-xss-rce">XSS in Google IDX Workstation → RCE: $22,500 Bounty</a></h3>
+<p>A postMessage origin-validation flaw in Google&#x27;s IDX cloud workstation let an attacker relay arbitrary messages into a victim&#x27;s workspace — XSS that escalated to remote code execution and leaked gcloud tokens with full cloud-platform scope. Google VRP, accepted and fixed, $22,500.</p>
+<a href="/writeups/google-idx-xss-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/drupal-fail2install"><img src="/img/fail2install.jpg" alt="A website installer screen reopening in the dark" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-11-30 · Trending this week · CVE-2026-132165</p>
+<h3><a href="/writeups/drupal-fail2install">Fail2Install: Drupal&#x27;s Installer Is Back From the Dead — and Attackers Know It</a></h3>
+<p>CVE-2026-132165 &#x27;Fail2Install&#x27; lets an unauthenticated attacker reopen Drupal&#x27;s installer on a live site by exhausting database connections — full mechanism, affected versions (SA-CORE-2026-017), the follow-on CVE-2026-136716, exploitation timeline, and the checks to run today. Researched from the Drupal advisory, Searchlight Cyber&#x27;s original write-up and independent reproductions.</p>
+<a href="/writeups/drupal-fail2install">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/adobe-race-condition"><img src="/img/race.jpg" alt="Parallel requests hitting a server, coupons bursting out" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-09-29 · Intigriti · ADOBE-0XUD3K74</p>
+<h3><a href="/writeups/adobe-race-condition">Adobe: One Benefit, Many Coupons — a Race Condition (and a Duplicate)</a></h3>
+<p>Five parallel requests to Adobe&#x27;s membership-benefits endpoint generated five unique LinkedIn Premium coupons from a single entitlement. A valid race condition — closed as a duplicate on Intigriti. The bug, the proof, and the lesson.</p>
+<a href="/writeups/adobe-race-condition">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/microsoft-openvmm-netvsp"><img src="/img/vm.jpg" alt="Glowing virtual machine cubes above a server, one glitching" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-21 · MSRC Hyper-V · #4715 · Fix PR #4722 merged</p>
+<h3><a href="/writeups/microsoft-openvmm-netvsp">Microsoft OpenVMM: A Guest-Triggerable Panic in netvsp</a></h3>
+<p>A malformed network configuration from a guest could panic Microsoft&#x27;s OpenVMM virtual network switch (issue #4715) — fix PR #4722 merged. A second issue, #4716 (GPADL collision), followed.</p>
+<a href="/writeups/microsoft-openvmm-netvsp">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/tandoor-advisories"><img src="/img/opensource.jpg" alt="Glowing git branches with shield icons" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-11-27 · Tandoor Recipes · 11 advisories</p>
+<h3><a href="/writeups/tandoor-advisories">Tandoor Recipes: Eleven Advisories, One Release</a></h3>
+<p>Eleven of my security advisories for Tandoor Recipes — IDORs, share-link flaws, serializer bypasses — all fixed together in release 2.7.5.</p>
+<a href="/writeups/tandoor-advisories">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/adamnetworks-host-header-and-key"><img src="/img/network.jpg" alt="Network router with glowing cables and a key hologram" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-11-23 · ADAMnetworks VDP · CWE-276 · Resolved</p>
+<h3><a href="/writeups/adamnetworks-host-header-and-key">ADAMnetworks: Host Header Injection on the adamONE Dashboard</a></h3>
+<p>Two ADAMnetworks findings, both resolved: a world-readable private key on fresh installs (F1) and Host Header Injection on the dashboard (F2, accepted at Medium 4.8).</p>
+<a href="/writeups/adamnetworks-host-header-and-key">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/linktree-cicd-takeover"><img src="/img/cicd.jpg" alt="Glowing CI/CD pipeline with a cracked node leaking a key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-08 · Bugcrowd · $1,000</p>
+<h3><a href="/writeups/linktree-cicd-takeover">Linktree: When the CI/CD Pipeline Is the Vulnerability</a></h3>
+<p>A critical CI/CD weakness at Linktree — the build pipeline itself became the attack surface. Bugcrowd paid $1,000; Hall of Fame.</p>
+<a href="/writeups/linktree-cicd-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/viator-session-token-exfiltration"><img src="/img/travel.jpg" alt="Travel app on a phone with light leaking from the screen" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-10 · Bugcrowd · $750</p>
+<h3><a href="/writeups/viator-session-token-exfiltration">Viator: Session Token Exfiltration</a></h3>
+<p>A flaw in Viator&#x27;s web flow allowed a traveller&#x27;s session token to be exfiltrated to an attacker-controlled destination — Bugcrowd paid $750; Hall of Fame.</p>
+<a href="/writeups/viator-session-token-exfiltration">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/dell-order-without-payment"><img src="/img/payment.jpg" alt="Laptop with an online shopping checkout" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-12 · Bugcrowd · $3,500</p>
+<h3><a href="/writeups/dell-order-without-payment">Dell: Ordering Without Paying — a Business-Logic Failure</a></h3>
+<p>A business-logic flaw in Dell&#x27;s ordering flow allowed placing an order without payment — Bugcrowd paid $3,500. A companion price-manipulation report paid $100.</p>
+<a href="/writeups/dell-order-without-payment">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/napkin-account-takeover"><img src="/img/ato.jpg" alt="Smartphone login screen with an open padlock hologram" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-18 · HackerOne · #3507307</p>
+<h3><a href="/writeups/napkin-account-takeover">Napkin AI: Account Takeover, Reported and Paid</a></h3>
+<p>An account-takeover flaw in Napkin AI — reported on HackerOne (#3507307) and paid $150.</p>
+<a href="/writeups/napkin-account-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/abb-nextjs-auth-bypass"><img src="/img/codeauth.jpg" alt="Code editor with authentication code and a bypassed lock" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-25 · HackerOne · #3463806 + #3467975</p>
+<h3><a href="/writeups/abb-nextjs-auth-bypass">Authentication Bypass in ABB&#x27;s Next.js Server Actions</a></h3>
+<p>Two HackerOne reports (#3463806, #3467975) combined: an authentication bypass in ABB&#x27;s Next.js Server Actions — resolved, with remediation verified by retest.</p>
+<a href="/writeups/abb-nextjs-auth-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/shop-apotheke-account-takeover"><img src="/img/pharmacy.jpg" alt="Smartphone with a pharmacy app and medicine boxes" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-20 · Intigriti · €1,550</p>
+<h3><a href="/writeups/shop-apotheke-account-takeover">Shop Apotheke: Account Takeover via Deep Link</a></h3>
+<p>A deep-link flaw in Shop Apotheke&#x27;s mobile flow allowed full account takeover — reported on Intigriti and paid €1,550 (Rank 43).</p>
+<a href="/writeups/shop-apotheke-account-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/meta-admin-removal"><img src="/img/social.jpg" alt="Social media admin dashboard with a shield" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-10-15 · Bugcrowd · $550</p>
+<h3><a href="/writeups/meta-admin-removal">Meta: Removing an Admin From Their Own Page</a></h3>
+<p>A privilege-escalation flaw in Meta&#x27;s Page management let a lower-privileged role remove an admin — reported on Bugcrowd and paid $550 (report #873666381201910).</p>
+<a href="/writeups/meta-admin-removal">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/bseb-certin-disclosure"><img src="/img/privacy.jpg" alt="Blurred student ID cards next to a laptop" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-11-22 · CERT-In · CERTIn-30125626</p>
+<h3><a href="/writeups/bseb-certin-disclosure">BSEB Dummy Admit Cards: A Photo Filename That Leaked Mobile Numbers</a></h3>
+<p>A Bihar School Examination Board portal exposed students&#x27; mobile numbers through photo filenames and predictable identifiers — 12,20,042 registrations potentially at risk. Registered by CERT-In (Ref CERTIn-30125626) and verified fixed on 25 November 2026.</p>
+<a href="/writeups/bseb-certin-disclosure">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/pine-labs-idor"><img src="/img/idor.jpg" alt="Merchant dashboard with highlighted database records" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-11-01 · YesWeHack · IDOR / BOLA</p>
+<h3><a href="/writeups/pine-labs-idor">IDOR on a Payments Platform: Reading Other Merchants&#x27; Data</a></h3>
+<p>How an insecure direct object reference on a major payments platform&#x27;s merchant system let one merchant account read other merchants&#x27; data — discovery, impact and lessons. YesWeHack Hall of Fame, Rank 43.</p>
+<a href="/writeups/pine-labs-idor">Read the full writeup →</a></div></article>
 </main>
 <footer><div class="wrap" style="max-width:1180px">© 2026 Aditay Kumar (Aditya Sunny) · <a href="/">adityasunny06.cv</a></div></footer>
 </body></html>
