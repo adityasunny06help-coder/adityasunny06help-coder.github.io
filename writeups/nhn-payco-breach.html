@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>NHN Payco Breach: Data of 5.7 Million Users and 360,000 Merchants Exposed — Check If You Were Hit — Aditya Sunny</title>
+<meta name="description" content="NHN Payco disclosed 8 Dec 2026 that a cyberattack exposed personal data of about 5.7 million individual users and 360,000 merchant members (~6.06 million total): names, addresses, phone numbers and bank account numbers, plus some resident registration numbers and ID document images. Login IDs/passwords, payment passwords and card info were not compromised. Attack ran 29 Nov–5 Dec via NHN Cloud infrastructure.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/nhn-payco-breach">
+<meta property="og:type" content="article"><meta property="og:title" content="NHN Payco Breach: Data of 5.7 Million Users and 360,000 Merchants Exposed — Check If You Were Hit">
+<meta property="og:description" content="NHN Payco disclosed 8 Dec 2026 that a cyberattack exposed personal data of about 5.7 million individual users and 360,000 merchant members (~6.06 million total): names, addresses, phone numbers and bank account numbers, plus some resident registration numbers and ID document images. Login IDs/passwords, payment passwords and card info were not compromised. Attack ran 29 Nov–5 Dec via NHN Cloud infrastructure.">
+<meta property="og:image" content="https://adityasunny06.cv/img/nhn-payco-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "NHN Payco Breach: Data of 5.7 Million Users and 360,000 Merchants Exposed \u2014 Check If You Were Hit", "description": "NHN Payco disclosed 8 Dec 2026 that a cyberattack exposed personal data of about 5.7 million individual users and 360,000 merchant members (~6.06 million total): names, addresses, phone numbers and bank account numbers, plus some resident registration numbers and ID document images. Login IDs/passwords, payment passwords and card info were not compromised. Attack ran 29 Nov\u20135 Dec via NHN Cloud infrastructure.", "image": "https://adityasunny06.cv/img/nhn-payco-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/nhn-payco-breach"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at NHN Payco?", "acceptedAnswer": {"@type": "Answer", "text": "South Korean payment platform operator NHN Payco disclosed on 8 Dec 2026 that a cyberattack exposed personal information of about 5.7 million individual users and 360,000 merchant members (~6.06 million total). The attacker exploited a software vulnerability to seize administrator privileges and installed malware in the server management area of infrastructure provided by NHN Cloud. Data leaked between 14:00 and 18:00 on 5 Dec 2026; the company confirmed the leak on 6 Dec."}}, {"@type": "Question", "name": "What data was exposed?", "acceptedAnswer": {"@type": "Answer", "text": "Names, addresses, mobile phone numbers and bank account numbers; dates of birth, gender, nationality, CI (linked information), workplace info, funding sources and transaction purposes; and for some users, resident registration numbers (Korean national ID) and ID document images. Per the company's notice, names/addresses/phones/account numbers and RRN/ID images were leaked in encrypted form and the encryption keys were NOT compromised; DOB, gender, nationality, CI and workplace/funding data were leaked unencrypted."}}, {"@type": "Question", "name": "What was NOT exposed?", "acceptedAnswer": {"@type": "Answer", "text": "Login IDs and passwords, payment passwords/PINs, and card information were not compromised, and there is no evidence of misuse so far. The company is individually notifying users by text message from 8 Dec and offers a 'Check Personal Data Leak' self-check service on its homepage."}}, {"@type": "Question", "name": "Who did it \u2014 and is it linked to the LG Energy Solution attack?", "acceptedAnswer": {"@type": "Answer", "text": "No attacker claim or attribution has been reported. Industry reports (Chosun Biz, citing industry sources) say the intrusion began at NHN Cloud's Gwangju data centre on 29 Nov, exploiting a vulnerability in an Nvidia GPU driver \u2014 that detail is not company-confirmed. The disclosure came a day after LG Energy Solution suspended production at all plants worldwide following a cyberattack; no link between the two incidents has been established."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Breach · South Korea</p>
+<h1>Six million people, <em>one cloud flaw</em></h1>
+<div class="meta"><span class="pill">Victim: NHN Payco</span><span class="pill">Breach: 5.7M users + 360K merchants</span><span class="pill">Data: Names, phones, bank accounts</span><span class="pill">Disclosed 8 Dec 2026</span></div>
+<img class="hero" src="/img/nhn-payco-breach.jpg" alt="A dark wallet and payment card with a glowing lime crack and data leaking out" loading="eager">
+<p class="cap">The breach came through the cloud provider, not the payment app itself — and the encrypted data's keys were not taken.</p>
+<div class="tldr"><b>TL;DR —</b> <b>NHN Payco</b> disclosed on <b>8 Dec 2026</b> that a cyberattack exposed personal data of about <b>5.7 million individual users and 360,000 merchant members (~6.06 million total)</b>: names, addresses, phone numbers and <b>bank account numbers</b>, plus — for some users — <b>resident registration numbers and ID document images</b>. The attacker exploited a software vulnerability to seize <b>administrator privileges</b> and installed malware in <b>NHN Cloud infrastructure</b> the payment service runs on. Data leaked <b>5 Dec, 14:00–18:00</b>; the company confirmed it <b>6 Dec</b>. <b>Not</b> compromised: login IDs/passwords, payment passwords, card information, and the encryption keys for the encrypted data. <b>No attacker claim, no attribution.</b> If you use Payco, check the company's self-check service and watch for phishing that uses your leaked details.</div>
+<h2>What the breach is</h2>
+<p>NHN Payco operates the Payco mobile payment and digital wallet service — online and offline purchases, money transfers, rewards — as the fintech unit of NHN Corp. It runs on infrastructure and cloud services provided by NHN Cloud, which disclosed its own hacking incident a day earlier, on 7 Dec.</p>
+<p>The attack, as described by the company: unauthorised external access plus malware installation. The attacker exploited a software vulnerability to seize administrator privileges, then installed malicious programs in the server management area. Industry reports (Chosun Biz, citing industry sources, echoed by MoneyToday) add that the intrusion began at NHN Cloud's Gwangju data centre around 05:25 on 29 Nov, exploiting a vulnerability in an Nvidia GPU driver. That detail comes from industry reporting, <b>not</b> the company statement — and no CVE ID for the driver vulnerability has been stated anywhere, so do not assign one.</p>
+<p>The data split matters. Per the company's homepage notice as reproduced by MoneyToday: names, addresses, phone numbers, bank account numbers, resident registration numbers and ID document images were leaked in <b>encrypted</b> form, and the company says the keys were not compromised. Dates of birth, gender, nationality, CI (Connecting Information), workplace details, funding sources and transaction purposes were leaked <b>unencrypted</b>. The unencrypted half is the immediately usable half — and it is exactly the half a phisher needs to sound convincing.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>29 Nov 2026, ~05:25</td><td>First intrusion attempt at NHN Cloud's Gwangju data centre (industry reports; GPU-driver vulnerability)</td></tr>
+<tr><td>29 Nov – 5 Dec 2026</td><td>Attack window: unauthorised access + malware installed in the server management area</td></tr>
+<tr><td>5 Dec 2026, 14:00–18:00</td><td>Personal data leaked via unauthorised external access to the infrastructure</td></tr>
+<tr><td>6 Dec 2026 (Sunday)</td><td>NHN Payco becomes aware of / confirms the leak</td></tr>
+<tr><td>7 Dec 2026</td><td>NHN Cloud discloses its own hacking incident</td></tr>
+<tr><td>8 Dec 2026</td><td>NHN Payco public disclosure; individual SMS notifications begin; "Check Personal Data Leak" service opens on the homepage</td></tr></table>
+<p>One disagreement to note honestly: CNA and Reuters say the company "confirmed the breach on Saturday" (5 Dec), while Yonhap, Korea Herald, MoneyToday and Seoul Daily say the leak was confirmed on 6 Dec (Sunday). The company's own wording says it confirmed on 6 Dec that data had been leaked in a breach caused by unauthorised access and malware installation on 5 Dec — the Saturday wording appears to conflate the malware-installation date with the confirmation date. This post uses 6 Dec.</p>
+<h2>Honest scoring</h2>
+<p>The numbers are big — 6.06 million people — but the honest risk picture is mixed. On the bad side: bank account numbers, national IDs and ID images for some users, plus a large unencrypted slice (DOB, gender, nationality, workplace, funding sources) that is tailor-made for phishing and identity fraud. On the mitigating side: passwords, payment passwords and card data were not taken, and the encrypted data's keys were not compromised — which is why the company can say there is no evidence of misuse so far. The honest ranking: "if you are a Payco user, treat the unencrypted half as already in a phisher's hands; the encrypted half is a waiting game that depends on the keys staying safe." (For a breach where the scale only became clear days later, see <a href="/writeups/doordash-data-breach-ai-attack">DoorDash: 273.9M emails confirmed by Have I Been Pwned</a>; and for another Korean incident this week, see <a href="/writeups/lg-energy-solution-cyberattack">LG Energy Solution: production halted at 15 plants</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>If you use Payco:</b> use the company's "Check Personal Data Leak" service on its homepage, read the SMS notification about exactly which of your items leaked, and follow its damage-prevention steps. Expect phishing that quotes your real name, workplace and bank details — treat any message that does as suspicious by default, and never follow a payment link from a message.</li>
+<li><b>For the company (from its own statement):</b> it blocked the compromised server, removed the malware, patched the software vulnerabilities, blocked the attack and removed the intrusion paths, and strengthened system protection. It reported the incident to the Personal Information Protection Commission (PIPC) and the Financial Supervisory Service (FSS).</li>
+<li><b>For defenders running services on a cloud provider:</b> this breach came through the <i>provider's</i> infrastructure, not the app itself. Your threat model has to include the provider's own patching — a vulnerability in the cloud layer is a vulnerability in your service. CEO Chung Seong-gyu: "Keeping the information entrusted to us safe is our most basic duty, and we deeply acknowledge the responsibility for failing to uphold it."</li>
+<li><b>For hunters:</b> cloud-provider infrastructure is a force multiplier for attackers — one flaw, many tenants. When scoping, ask which provider a target runs on and whether the provider itself has disclosed incidents.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> this is a <i>breach</i> post, and the entry point was a software vulnerability in cloud infrastructure that gave the attacker administrator privileges — "privilege escalation" followed by malware. The lesson is <i>blast radius</i>: Payco did not necessarily have a bug of its own; it inherited one from the infrastructure it runs on. In security, you inherit the security of everything below you.</p>
+<p><b>The signal to look for:</b> when a breach is disclosed, read the data table twice — <i>what</i> leaked and <i>in what form</i>. Encrypted-with-keys-safe is a very different risk from unencrypted, and "some users" for the most sensitive fields means the impact is uneven. The second question is always: what does the attacker need next? Here the answer is phishing, using the unencrypted details.</p>
+<p><b>Where to practice legally:</b> use Have I Been Pwned to check your own email addresses, and practise reading a breach disclosure the way this post does — numbers, data types, encryption status, timeline, response. For the attack side, learn privilege escalation and cloud security in a lab (Hack The Box, TryHackMe) — never probe a real cloud provider or payment service you do not own.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Reuters, 8 Dec 2026 — <a href="https://www.reuters.com/world/asia-pacific/south-koreas-nhn-payco-says-data-breach-affects-more-than-57-million-users-2026-12-08/">reuters.com</a>; Channel News Asia, 8 Dec 2026; Yonhap; Korea Herald; MoneyToday; Chosun Biz; Seoul Daily. The company statement itself was not directly opened in this research; quotes are via Yonhap/MoneyToday reproduction. The GPU-driver / Gwangju detail is industry reporting, not company-confirmed. This post is an original beginner-oriented summary — read the Reuters and Yonhap reporting for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
