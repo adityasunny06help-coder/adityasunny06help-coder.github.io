@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>IDOR in Essity: Sequential Order Numbers Leaked Every Customer&#x27;s PII — High 7.1 — Aditya Sunny</title>
+<meta name="description" content="Essity&#x27;s order-details page returned any customer&#x27;s full order — name, email, address, phone — to any logged-in customer who changed the order number in the URL. Report #4205414 by eizaaa, High 7.1, disclosed 7 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-essity-sequential-order-idor">
+<meta property="og:type" content="article"><meta property="og:title" content="IDOR in Essity: Sequential Order Numbers Leaked Every Customer&#x27;s PII — High 7.1">
+<meta property="og:description" content="Essity&#x27;s order-details page returned any customer&#x27;s full order — name, email, address, phone — to any logged-in customer who changed the order number in the URL. Report #4205414 by eizaaa, High 7.1, disclosed 7 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-essity-order-idor.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "IDOR in Essity: Sequential Order Numbers Leaked Every Customer's PII \u2014 High 7.1", "description": "Essity's order-details page returned any customer's full order \u2014 name, email, address, phone \u2014 to any logged-in customer who changed the order number in the URL. Report #4205414 by eizaaa, High 7.1, disclosed 7 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-essity-order-idor.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-essity-sequential-order-idor"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did the Essity bug leak?", "acceptedAnswer": {"@type": "Answer", "text": "The full details of any customer's order: full name, email address, postal address, phone number, product names, quantities and the total price \u2014 everything on the order-details page."}}, {"@type": "Question", "name": "Why was changing the number in the URL enough?", "acceptedAnswer": {"@type": "Answer", "text": "The order-details page never checked that the logged-in user owned the order it was asked to show. Order numbers were sequential and predictable, so any valid number worked for any logged-in customer."}}, {"@type": "Question", "name": "How was it fixed?", "acceptedAnswer": {"@type": "Answer", "text": "Essity fixed it in production the same day, 7 December 2026: a user can now only view their own orders, and any other order number \u2014 or a missing one \u2014 redirects to the orders list. The researcher re-tested and confirmed the fix the same day."}}, {"@type": "Question", "name": "What is an IDOR?", "acceptedAnswer": {"@type": "Answer", "text": "Insecure Direct Object Reference: the app takes an object ID straight from the request (here, the order number in the URL) and returns that object without checking whether the requester is allowed to see it. If the IDs are predictable, anyone can walk through other people's data."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Essity · IDOR</p>
+<h1>The order number that <em>belonged to everyone</em></h1>
+<div class="meta"><span class="pill">Program: Essity</span><span class="pill">Class: IDOR · CWE-359</span><span class="pill">Severity: High 7.1</span><span class="pill">HackerOne #4205414</span></div>
+<img class="hero" src="/img/h1-essity-order-idor.jpg" alt="A row of order cards, one lime card sitting in another customer&#x27;s slot" loading="eager">
+<p class="cap">Change one number in the URL and the page hands you a stranger's name, email, address and phone.</p>
+<div class="tldr"><b>TL;DR —</b> On <b>Essity's</b> TENA Professional store, any logged-in customer could read <b>any other customer's full order</b> — name, email, address, phone, products and total — by changing one number in the URL. The order-details page at <code>/en-au/my-account/orders/order-details/&lt;order_number&gt;</code> never checked that the order belonged to the person asking for it, and order numbers were sequential, so walking down from your own order harvested everyone else's. Researcher <b>eizaaa</b> reported it as <b>HackerOne #4205414</b> (High 7.1, CWE-359), disclosed <b>7 December 2026</b>. Essity fixed it the same day.</div>
+<h2>What the bug was</h2>
+<p>After placing an order, a customer can open its details from My Account &gt; Orders. The URL carries the order number — the researcher's own order was <code>1400000040</code>. The page loaded whatever order number it was given, with no check that the logged-in account owned that order. Change the number to <code>1400000039</code>, <code>1400000038</code>, <code>1400000037</code> — all the way down to <code>1400000030</code> — and every page came back with another customer's complete order: full name, email, address, phone number, product names, quantities and total price. Only a number with no order behind it, like <code>1400000001</code>, behaved differently, redirecting to the orders list. The two ingredients are the classic IDOR recipe: a direct object reference (the order number in the URL) and a missing authorisation check on the server side.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Place a real order.</b> The researcher logged in as an ordinary customer, placed an order, and opened its details — noting the URL pattern with their own order number, <code>1400000040</code>.</li>
+<li><b>Change one digit.</b> They edited the number in the address bar to <code>1400000039</code> and reloaded. Instead of an error, the page showed another customer's order in full.</li>
+<li><b>Walk the sequence.</b> They repeated the same edit down through <code>1400000038</code>, <code>1400000037</code> and on to <code>1400000030</code> — every number returned a different customer's order. The numbers were sequential, so enumeration needed no guessing.</li>
+<li><b>Check the edges.</b> Very low numbers were tried too; <code>1400000001</code> redirected to the orders list, confirming the page had a 'no such order' path — it just never applied the same logic to orders that belonged to someone else.</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Mass PII harvest:</b> any authenticated low-privilege customer could enumerate order numbers and pull the personal data of every customer — names, emails, addresses and phone numbers — order by order, with nothing more than a browser. <b>Phishing and fraud fuel:</b> each order also exposed what the customer bought and what they paid, exactly the detail that makes a follow-up scam call or email believable. <b>Regulatory exposure:</b> the researcher flagged GDPR risk, and the scale is the point — this was not one record leaking, it was the whole order history, reachable one number at a time. No bounty figure is shown on the public report.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Check ownership on every object lookup: when a user asks for an order, verify the order belongs to that user <i>before</i> returning anything — and return the same 'not found' or redirect behaviour for someone else's order as for a non-existent one, so the two cases are indistinguishable.</li>
+<li>Prefer unpredictable identifiers for customer-facing URLs (random UUIDs instead of sequential numbers) so that even a missing check cannot be enumerated — but treat that as defence in depth, never as the fix itself. The authorisation check is the fix.</li>
+<li>Test the negative case after every fix: the researcher verified the same-day fix by confirming other customers' orders now redirect to the orders list while their own order still loads. (For another 'change the ID, watch the answer' IDOR, see <a href="/writeups/pine-labs-idor">the Pine Labs IDOR</a> — and for the same shape inside a different API, <a href="/writeups/h1-nextcloud-e2ee-metadata-idor">the Nextcloud E2EE metadata IDOR</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>IDOR</i> — the app trusts the ID in your request. You ask for order 1400000039, it gives you order 1400000039, and it never stops to ask 'is that <i>your</i> order?' When IDs are sequential (…38, …39, …40), the attacker does not even need to guess — they just count down.</p>
+<p><b>The signal to look for:</b> a number in the URL that changes what you see, with no error when you change it to someone else's. The test is always the same: two accounts, one object each — request account A's object as account B. If B sees it, you have the finding. The second signal is predictability: sequential IDs, timestamps, or short numbers are all enumerable.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy's IDOR labs and HackTheBox teach exactly this two-account comparison, on purpose-built vulnerable apps. Never test it on a real store with real customers — the finding is proven with your own two test accounts on a lab or a program whose scope explicitly allows it. (For another classic IDOR from the same series, see <a href="/writeups/h1-solidus-address-password-takeover">the Solidus address-form takeover</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4205414, 'customers PII leak on … .com from sequential IDOR' — reported by <a href="https://hackerone.com/eizaaa">eizaaa</a> to Essity, disclosed 7 Dec 2026, High 7.1, weakness CWE-359, no CVE. The domain in the report title is redacted on the page; the scope shown is the TENA Professional store (tenaprofessional.com.au). No bounty figure is shown on the public report. Original report: <a href="https://hackerone.com/reports/4205414">hackerone.com/reports/4205414</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

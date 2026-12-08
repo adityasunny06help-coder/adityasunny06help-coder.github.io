@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Missing Authorization in WordPress: o2 Read API Leaked Draft and Trashed Posts — $50 Bounty — Aditya Sunny</title>
+<meta name="description" content="make.wordpress.org&#x27;s o2 read API returned draft posts to anyone, and ?suppress_filters=1 bypassed the filter that kept trashed posts hidden. Report #4145445 by dhaneshrajkumar, Medium 4.0, $50 bounty, disclosed 4 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-wordpress-o2-draft-disclosure">
+<meta property="og:type" content="article"><meta property="og:title" content="Missing Authorization in WordPress: o2 Read API Leaked Draft and Trashed Posts — $50 Bounty">
+<meta property="og:description" content="make.wordpress.org&#x27;s o2 read API returned draft posts to anyone, and ?suppress_filters=1 bypassed the filter that kept trashed posts hidden. Report #4145445 by dhaneshrajkumar, Medium 4.0, $50 bounty, disclosed 4 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-wordpress-o2-draft.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Missing Authorization in WordPress: o2 Read API Leaked Draft and Trashed Posts \u2014 $50 Bounty", "description": "make.wordpress.org's o2 read API returned draft posts to anyone, and ?suppress_filters=1 bypassed the filter that kept trashed posts hidden. Report #4145445 by dhaneshrajkumar, Medium 4.0, $50 bounty, disclosed 4 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-wordpress-o2-draft.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-wordpress-o2-draft-disclosure"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the o2 read API?", "acceptedAnswer": {"@type": "Answer", "text": "An internal read endpoint on make.wordpress.org \u2014 /wp-json/o2/v1/read/ \u2014 used to fetch posts for the site's front end. It accepts parameters like status, post_type and include_content, and it is reachable without logging in."}}, {"@type": "Question", "name": "What did suppress_filters=1 actually do?", "acceptedAnswer": {"@type": "Answer", "text": "It switched off the wp_authorship filter that restricts draft and trashed posts to their authors and editors. With the filter suppressed, the API returned trashed posts to an unauthenticated caller \u2014 content the site treats as not public."}}, {"@type": "Question", "name": "What was the fix?", "acceptedAnswer": {"@type": "Answer", "text": "Automattic/wp-authorship pull request #27, 'Do not suppress filters when a non-logged-in user makes a request', merged 4 December 2026 and deployed on make.wordpress.org the same day."}}, {"@type": "Question", "name": "Is the root cause in this post confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 the filter mechanism is the researcher's stated hypothesis ('I believe the root cause is\u2026'), based on the o2 and wp-authorship plugin code. WordPress triage confirmed the behaviour itself: the status filter should be restricted to authenticated users only."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · WordPress · Missing Authorization</p>
+<h1>The filter that <em>vanished when you asked nicely</em></h1>
+<div class="meta"><span class="pill">Program: WordPress</span><span class="pill">Class: Missing Authorization · CWE-862</span><span class="pill">Severity: Medium 4.0</span><span class="pill">Bounty: $50 · HackerOne #4145445</span></div>
+<img class="hero" src="/img/h1-wordpress-o2-draft.jpg" alt="A stack of pages, the bottom draft page glowing lime" loading="eager">
+<p class="cap">Drafts were public to the API. One query parameter made the trash public too.</p>
+<div class="tldr"><b>TL;DR —</b> On <b>make.wordpress.org</b>, the <b>o2 read API</b> returned <b>draft posts to unauthenticated visitors</b> — full content included — and adding <code>?suppress_filters=1</code> switched off the filter that kept <b>trashed posts</b> hidden, so those came back too. A draft is unpublished by definition; a trashed post is assumed not to be public. Researcher <b>dhaneshrajkumar</b> reported it as <b>HackerOne #4145445</b> (Medium 4.0, CWE-862), disclosed <b>4 December 2026</b>, and WordPress paid the standard Medium award of <b>$50</b>. Fixed the same day the report was disclosed.</div>
+<h2>What the bug was</h2>
+<p>The o2 read API at <code>https://make.wordpress.org/wp-json/o2/v1/read/</code> accepts a <code>status</code> parameter, and nothing stopped an unauthenticated caller from asking for <code>status[]=draft</code> — the response included the full post content of drafts. Worse, the API also honoured <code>suppress_filters=1</code>, which the researcher found bypassed the <code>wp_authorship</code> filter: that filter has functions to allow draft/trash status for authors (<code>wp_authorship_o2_api_allow_trash_draft_status</code>) and to restrict statuses for non-authors (<code>wp_authorship_o2_api_restrict_statuses_for_non_authors</code>), and suppressing filters switched both off. With <code>suppress_filters=1</code> in the request, trashed posts — content a moderator has deliberately removed from public view — were returned to anyone. WordPress triage confirmed the core of it on 20 November 2026: the status filter should be restricted to authenticated users only. One honesty note: the filter mechanism is the researcher's hypothesis about the code, not a confirmed code finding — the confirmed fact is the behaviour.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Open the API in a browser.</b> The researcher navigated to make.wordpress.org and opened the o2 read API endpoint directly — no login, no token, just the URL.</li>
+<li><b>Ask for drafts.</b> Requesting the API with <code>status[]=draft</code> returned draft posts, with the <code>content</code> field revealing the full post text. Unpublished content, served to an anonymous visitor.</li>
+<li><b>Try the filter switch.</b> Adding <code>suppress_filters=1</code> bypassed the wp_authorship filter — and now the API returned trashed posts as well. The researcher tested with Postman, varying the status parameters to map exactly which content each combination exposed.</li>
+<li><b>Trace the cause.</b> They read the o2 plugin's REST API code and the wp-authorship plugin's filter functions, and formed the root-cause hypothesis above: the suppress-filters flag disables the very filter that was supposed to keep drafts and trash away from anonymous readers.</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Unpublished content exposed:</b> drafts are works in progress — announcements, security posts, embargoed news — and anyone could read them in full before publication. <b>Moderation undone:</b> a trashed post is content the team decided should not be public; the bypass handed it back to anonymous readers, defeating the trash as a moderation tool. <b>Sensitive material in drafts:</b> drafts routinely contain half-written posts, internal notes and material that was never meant to ship — the leak is not just 'a post early', it is whatever the team was still writing. The $50 award is WordPress's standard amount for a Medium report, and the severity is Medium 4.0 — real, but bounded: the exposure was limited to one site's posts, not user data.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Never let an unauthenticated caller switch off a security filter: Automattic/wp-authorship PR #27, 'Do not suppress filters when a non-logged-in user makes a request', merged 4 December 2026 and deployed on make.wordpress.org the same day. The researcher's own suggested mitigation matches it — if suppress_filters is enabled, enforce an authorisation check so only the post author, an editor or an admin can access draft/trash content, or simply ignore the status parameters for unauthenticated users.</li>
+<li>Treat every query parameter as untrusted input, including 'internal' flags like suppress_filters: if a flag can change what data is returned, it needs the same authorisation check as the data itself.</li>
+<li>Audit other read endpoints for the same pattern — a public API that accepts a status or visibility parameter is a draft-leak waiting to happen if the parameter is not validated against the caller's session. (For another WordPress leak where an unauthenticated caller read what should have stayed private, see <a href="/writeups/h1-wordpress-gatherpress-meeting-url">the GatherPress meeting-URL leak</a> — and for a filter that only worked on one path, <a href="/writeups/h1-weblate-linked-component-access">the Weblate linked-component leak</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>missing authorization</i> — the API never asked 'who are you?' before answering. Drafts and trash are not public states; they exist precisely so content can be hidden. The endpoint treated 'anyone can read published posts' as 'anyone can read <i>every</i> post', and a single query parameter removed the last filter standing in the way.</p>
+<p><b>The signal to look for:</b> a public API that accepts a status, visibility or filter parameter. Try <code>draft</code>, <code>trash</code>, <code>private</code> and <code>pending</code> as an anonymous user and compare with what a logged-in author sees. The second signal is a flag like <code>suppress_filters</code>: any parameter that sounds like 'turn the checks off' deserves a test, because sometimes it really does.</p>
+<p><b>Where to practice legally:</b> run WordPress locally, create a draft and a trashed post, and query its REST API as an anonymous user — compare <code>/wp/v2/posts?status=draft</code> against the same request as an editor. PortSwigger Academy's access-control and API labs teach the same 'test every parameter as an anonymous user' habit. (For another enumeration-style leak through a small helper endpoint, see <a href="/writeups/h1-nextcloud-mail-avatar-enumeration">the Nextcloud Mail avatar enumeration</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4145445, 'Unauthenticated disclosure of trashed/draft post content via o2 read API suppress_filters bypass on make.wordpress.org' — reported by <a href="https://hackerone.com/dhaneshrajkumar">dhaneshrajkumar</a> to WordPress, disclosed 4 Dec 2026, Medium 4.0, weakness CWE-862, no CVE. $50 bounty confirmed in the report timeline (WordPress: standard award for Medium). Fix: Automattic/wp-authorship PR #27, merged 4 Dec 2026. The filter mechanism is the researcher's stated hypothesis, not a confirmed code finding. Original report: <a href="https://hackerone.com/reports/4145445">hackerone.com/reports/4145445</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

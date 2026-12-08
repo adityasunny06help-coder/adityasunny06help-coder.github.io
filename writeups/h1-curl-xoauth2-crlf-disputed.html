@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>CRLF Injection in curl XOAUTH2: The Disputed Report the Vendor Closed as Not Applicable — Aditya Sunny</title>
+<meta name="description" content="A HackerOne report claimed CRLF in CURLOPT_XOAUTH2_BEARER lets an attacker inject headers and split HTTP/1.1 requests. curl&#x27;s security team closed it as Not Applicable: passing CRLF in data is documented behaviour, not an injection. Report #4260460 by imattas, disclosed 2 Dec 2026 — a lesson in what counts as a vulnerability.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-curl-xoauth2-crlf-disputed">
+<meta property="og:type" content="article"><meta property="og:title" content="CRLF Injection in curl XOAUTH2: The Disputed Report the Vendor Closed as Not Applicable">
+<meta property="og:description" content="A HackerOne report claimed CRLF in CURLOPT_XOAUTH2_BEARER lets an attacker inject headers and split HTTP/1.1 requests. curl&#x27;s security team closed it as Not Applicable: passing CRLF in data is documented behaviour, not an injection. Report #4260460 by imattas, disclosed 2 Dec 2026 — a lesson in what counts as a vulnerability.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-curl-crlf-disputed.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "CRLF Injection in curl XOAUTH2: The Disputed Report the Vendor Closed as Not Applicable", "description": "A HackerOne report claimed CRLF in CURLOPT_XOAUTH2_BEARER lets an attacker inject headers and split HTTP/1.1 requests. curl's security team closed it as Not Applicable: passing CRLF in data is documented behaviour, not an injection. Report #4260460 by imattas, disclosed 2 Dec 2026 \u2014 a lesson in what counts as a vulnerability.", "image": "https://adityasunny06.cv/img/h1-curl-crlf-disputed.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-curl-xoauth2-crlf-disputed"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did the report claim?", "acceptedAnswer": {"@type": "Answer", "text": "That CRLF sequences in CURLOPT_XOAUTH2_BEARER are emitted into the Authorization header, allowing header injection over HTTP/1.1, HTTP/2 and HTTP/3 \u2014 and that over HTTP/1.1 a double CRLF starts a second request that receives later curl-generated headers, including the configured cookie."}}, {"@type": "Question", "name": "Why did curl close it as Not Applicable?", "acceptedAnswer": {"@type": "Answer", "text": "Maintainer Daniel Stenberg (bagder) said the PoC was empty, there was no description explaining the vulnerability, and that passing in data containing CRLF is documented behaviour \u2014 not an injection. The curl security team does not consider the issue a vulnerability."}}, {"@type": "Question", "name": "What is CRLF injection, in simple words?", "acceptedAnswer": {"@type": "Answer", "text": "CRLF are the two characters (carriage return + line feed) that mark the end of a line in HTTP. If untrusted input containing CRLF is placed into a header, the attacker can end the header early and start a fake one \u2014 or even a whole fake request. It is a real class of bug, but only when the application fails to validate input it was supposed to sanitise."}}, {"@type": "Question", "name": "What should a hunter learn from a rejected report?", "acceptedAnswer": {"@type": "Answer", "text": "That 'the library does it' is not the same as 'the library is vulnerable'. A real CRLF finding needs the application to take untrusted input and place it into headers without validation. And a report with an empty PoC and no description will be closed \u2014 evidence is the report, not the claim."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · curl · Disputed Report</p>
+<h1>The injection that <em>wasn't — according to curl</em></h1>
+<div class="meta"><span class="pill">Program: curl</span><span class="pill">Class: CRLF Injection · CWE-113</span><span class="pill">Status: Closed as Not Applicable</span><span class="pill">HackerOne #4260460</span></div>
+<img class="hero" src="/img/h1-curl-crlf-disputed.jpg" alt="One header line splitting into two, the second half glowing lime" loading="eager">
+<p class="cap">The report said header injection. The vendor said documented behaviour. The gap between the two is the lesson.</p>
+<div class="tldr"><b>TL;DR —</b> Researcher <b>imattas</b> reported that CRLF sequences in <code>CURLOPT_XOAUTH2_BEARER</code> are emitted into curl's <code>Authorization</code> header, allowing header injection and HTTP/1.1 request splitting. curl's security team <b>closed the report as Not Applicable</b>: the PoC was empty, there was no description, and passing data containing CRLF is <b>documented behaviour, not an injection</b>. The report was disclosed anyway under curl's policy of publishing all reports for transparency. <b>HackerOne #4260460</b>, disclosed <b>2 December 2026</b> — presented here as a <b>disputed claim</b>, not a confirmed vulnerability, because that is what the record says.</div>
+<h2>What the bug was — as claimed</h2>
+<p>The claim, as filed: when an application sets <code>CURLOPT_XOAUTH2_BEARER</code> to a token containing CRLF sequences, curl emits those characters into the <code>Authorization</code> header. Over HTTP/1.1, a double CRLF would end the headers and start a second, attacker-shaped request — and that injected request would then receive the headers curl generates afterwards, including the application's configured cookie. The researcher said it was reproduced on curl/libcurl 8.23.0-2 on Arch Linux x86_64, with HTTP/2 and HTTP/3 enabled, and claimed the injection worked across all three protocol versions. The stated impact: if an application accepts a token from a less-trusted user while retaining control of request headers or cookies, request splitting could send those application-owned values on the injected request. Note the conditional — the harm needs an application that hands a less-trusted user's token to curl while keeping its own secrets in the same request.</p>
+<h2>How the hunter found it</h2>
+<p>Not shown. The disclosed text gives a single instruction — run the attached <code>poc.py</code>, which starts a loopback-only server and invokes curl against it — and the attachment's contents are not displayed on the page. There are no further steps, no request/response evidence, and no explanation of what the PoC demonstrates. That thinness is central to what happened next: the maintainer's closure says the PoC was empty and there was no description explaining the vulnerability. A report is only as strong as its evidence, and this one, as published, has almost none visible.</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>As claimed, not as established:</b> if the behaviour were a vulnerability, an application that passes a less-trusted token to curl could have its own cookies and headers smuggled onto an attacker-controlled request — a real header-injection and request-splitting impact. <b>As decided:</b> curl's security team does not consider it a vulnerability at all. Passing data with embedded CRLF is, in their words, documented to work this way — the caller supplies the value, and the library does what it is told. The vendor's position is that the responsibility sits with the application: if your app takes untrusted input and puts it into a header, <i>your app</i> must validate it. No CVE was assigned, no bounty was paid, and no fix was made — the report was closed as Not Applicable and disclosed only because curl publishes all reports for transparency.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Validate tokens and header values in your own application before handing them to any HTTP library: reject or strip CR and LF from any value that will land in a header. The library will faithfully send what you give it — that is its job, and your validation is the boundary.</li>
+<li>Never pass less-trusted user input into credential-bearing options (bearer tokens, cookies, authorisation headers) without treating it as hostile input first. If a token can only be an opaque string, enforce that shape — a token containing a newline is not a token.</li>
+<li>When a vendor closes your report as Not Applicable, read the closure on its own terms before arguing: here the maintainer pointed at an empty PoC and documented behaviour, which are two different objections — one about evidence, one about the boundary. A retest with a real PoC showing an application harmed <i>through no fault of its own</i> would be the only way back, and this report never offered one. (For a curl report that <i>was</i> accepted, from the same researcher, see <a href="/writeups/h1-curl-hsts-use-after-free">the curl HSTS use-after-free</a> — and for another case where two components disagreed about what data means, <a href="/writeups/h1-nodejs-json-parse-wrong-keys">the Node.js JSON.parse wrong-keys bug</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>CRLF injection</i> — HTTP headers end with a carriage-return + line-feed pair, so if an attacker can sneak those two characters into a header value, they can end the header early and write a fake one, or even a whole fake request. It is a genuine, classic bug class — but only where the application was supposed to keep those characters out and did not.</p>
+<p><b>The signal to look for:</b> an application that takes your input and places it into a header, a cookie or a log line without stripping newlines. Test it in your own lab: give the app a value containing a CRLF and see whether the response carries a second, injected header. What does <i>not</i> count is a library doing what its documentation says with a value you supplied yourself — the boundary is the application's validation, not the library's obedience.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy's HTTP request smuggling and header-injection labs teach CRLF and request splitting on purpose-built targets, and HackTheBox has machines built around the same idea. Keep the test in the lab: request splitting on a real service is exactly the kind of test that harms other users. And learn the second lesson of this report too — a finding with an empty PoC is a claim, not a case. (For the same researcher's accepted curl work, see <a href="/writeups/h1-curl-hsts-use-after-free">the curl HSTS use-after-free</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4260460, 'CRLF injection in the XOAUTH2 bearer token allows HTTP header injection and HTTP/1.1 request splitting' — reported by <a href="https://hackerone.com/imattas">imattas</a> to curl, disclosed 2 Dec 2026, High (7–8.9), weakness CWE-113, no CVE, no bounty. The disclosed text contains no reproduction steps beyond running the attached poc.py, whose contents are not shown. Closed as Not Applicable by curl maintainer Daniel Stenberg (bagder); disclosed per curl's transparency policy. This post presents the report as a disputed vendor-rejected claim, not a confirmed vulnerability. Original report: <a href="https://hackerone.com/reports/4260460">hackerone.com/reports/4260460</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

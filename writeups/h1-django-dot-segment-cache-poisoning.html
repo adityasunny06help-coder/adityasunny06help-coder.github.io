@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Cache Poisoning in Django: Dot-Segment URLs Served the Wrong Page — CVE-2026-125673 — Aditya Sunny</title>
+<meta name="description" content="Django&#x27;s build_absolute_uri() normalised &#x27;.&#x27; and &#x27;..&#x27; segments, so /test/../test/ and /test/test/ shared a cache entry — poison one URL form and the wrong response reached real users. CVE-2026-125673, fixed in 6.1.4, 6.0.11 and 5.2.20. Report #4089063 by danderson, disclosed 2 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-django-dot-segment-cache-poisoning">
+<meta property="og:type" content="article"><meta property="og:title" content="Cache Poisoning in Django: Dot-Segment URLs Served the Wrong Page — CVE-2026-125673">
+<meta property="og:description" content="Django&#x27;s build_absolute_uri() normalised &#x27;.&#x27; and &#x27;..&#x27; segments, so /test/../test/ and /test/test/ shared a cache entry — poison one URL form and the wrong response reached real users. CVE-2026-125673, fixed in 6.1.4, 6.0.11 and 5.2.20. Report #4089063 by danderson, disclosed 2 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-django-cache-poisoning.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cache Poisoning in Django: Dot-Segment URLs Served the Wrong Page \u2014 CVE-2026-125673", "description": "Django's build_absolute_uri() normalised '.' and '..' segments, so /test/../test/ and /test/test/ shared a cache entry \u2014 poison one URL form and the wrong response reached real users. CVE-2026-125673, fixed in 6.1.4, 6.0.11 and 5.2.20. Report #4089063 by danderson, disclosed 2 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-django-cache-poisoning.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-django-dot-segment-cache-poisoning"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are dot segments in a URL?", "acceptedAnswer": {"@type": "Answer", "text": "The '.' (current directory) and '..' (parent directory) segments in a path. /test/../test/ and /test/./test/ both resolve to /test/test/ \u2014 they are different spellings of the same page."}}, {"@type": "Question", "name": "How did the poisoning work?", "acceptedAnswer": {"@type": "Answer", "text": "Django's build_absolute_uri() normalised dot segments away when building the cache key, so the cache treated the dot-segment spellings and the clean spelling as the same page \u2014 while the request path kept its original form. A response cached under one spelling could then be served for another, so an attacker could get a wrong or attacker-chosen response stored and served to real visitors."}}, {"@type": "Question", "name": "What did Django fix?", "acceptedAnswer": {"@type": "Answer", "text": "build_absolute_uri() now preserves dot segments in the request path when called without a location. Fixed in Django 6.1.4, 6.0.11 and 5.2.20 (2 Dec 2026). Django also warns that existing cached responses are not invalidated by the upgrade, so operators should clear potentially affected caches afterwards."}}, {"@type": "Question", "name": "Why does this post say Low 3.7 when the report says Medium 6.5?", "acceptedAnswer": {"@type": "Answer", "text": "The HackerOne sidebar showed Medium (6.5) and the report body cited a CVSS v4.0 base of 6.3. Django's own security advisory rates the issue Low, CVSS 3.7 \u2014 the vendor's rating is used here as authoritative, and the discrepancy is noted rather than hidden. Older series 5.1, 5.0 and 4.2 were not evaluated and received no fix."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Django · Cache Poisoning</p>
+<h1>The dot that <em>moved the cache</em></h1>
+<div class="meta"><span class="pill">Program: Django</span><span class="pill">Class: Cache Poisoning · CWE-41</span><span class="pill">Severity: Low 3.7 · CVE-2026-125673</span><span class="pill">HackerOne #4089063</span></div>
+<img class="hero" src="/img/h1-django-cache-poisoning.jpg" alt="Two grey URL paths converging into one lime response arrow" loading="eager">
+<p class="cap">Two spellings of the same page, one cache entry — poison one spelling and every visitor gets the wrong page.</p>
+<div class="tldr"><b>TL;DR —</b> In <b>Django</b>, <code>HttpRequest.build_absolute_uri()</code> incorrectly normalised <code>.</code> and <code>..</code> segments out of request paths, so URLs like <code>/test/../test/</code> and <code>/test/test/</code> — different spellings of the same page — collided in the page cache. A response cached under one spelling could be served for another, letting an unauthenticated attacker <b>poison the cache</b> and push wrong content to real visitors. Researcher <b>danderson</b> reported it as <b>HackerOne #4089063</b>, disclosed <b>2 December 2026</b>, and Django published it as <b>CVE-2026-125673</b>, fixed in <b>6.1.4, 6.0.11 and 5.2.20</b>.</div>
+<h2>What the bug was</h2>
+<p>Django's page cache (<code>UpdateCacheMiddleware</code> and the <code>cache_page()</code> decorator) keys cached responses by URL. The bug sat in <code>build_absolute_uri()</code>, which normalised dot segments when building that key: <code>/test/test/</code>, <code>/test/../test/</code> and <code>/test/./test/</code> all resolved to the same route and the same cache entry, even though the request path kept its original spelling. That mismatch is the whole vulnerability — the cache could not tell the spellings apart, so content stored under one URL form was served for a different form of the same route. Under certain deployment and URL configurations, an attacker could exploit that to poison the cache: get a crafted or wrong response stored, and every later visitor to the real page receives the poisoned one. The affected component is CWE-41, improper resolution of path equivalence — two things that look different to the cache are the same thing to the router, or the other way round.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Set up a caching test app.</b> The researcher reproduced it locally against a small Django app with caching enabled, so the cache headers (<code>X-Cache: MISS</code> / <code>HIT</code>) were visible on every response.</li>
+<li><b>Request the clean URL.</b> A first <code>GET /test/test/</code> returned <code>X-Cache: MISS</code> with the route's body — the response was stored under that URL form.</li>
+<li><b>Request the dot-segment spellings.</b> <code>GET /test/../test/</code> and <code>GET /test/./test/</code> returned 200 with the same route content, showing the dot-segment forms resolved to the same view — while the cache key differed, so a response cached for one form was served for another.</li>
+<li><b>Compare with a POST.</b> A POST to the same path with a query parameter returned a different body, confirming the cache was keying on URL forms (including the query string) rather than on the resolved route — the exact confusion that makes poisoning possible.</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Wrong content to real users:</b> a poisoned cache entry is served to every visitor of the affected page until it expires — the attacker poisons once, the site delivers the poisoned page many times. <b>XSS, phishing and data theft:</b> as the report notes, a poisoned response can carry injected scripts, a fake login form, or misleading content, turning a cache bug into a user-facing attack. <b>Admin protections bypassed:</b> cached content can also be served to users who should see something else — a page meant for one audience reaching another. The honest scale: Django rates this Low (CVSS 3.7) because it needs specific deployment and URL configurations to be reachable, and the HackerOne report's higher numbers (sidebar Medium 6.5, body CVSS v4.0 6.3) reflect the reporter's assessment, not the vendor's. The report also names a commit hash for the fix — but that hash returns a 404 on GitHub, so no commit link is given here; the fix is identified by its release versions instead.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Upgrade to a fixed Django: <b>6.1.4, 6.0.11 or 5.2.20</b> (released 2 December 2026). The fix makes <code>build_absolute_uri()</code> preserve dot segments in the request path when called without a location, so the spellings stop colliding in the cache key.</li>
+<li>Clear potentially affected caches after upgrading — Django warns explicitly that existing cached responses are not invalidated by the upgrade, so a poisoned entry can outlive the patch.</li>
+<li>Normalise URLs once, in one place, and use the normalised form for both routing and caching: whenever two components disagree about what a URL means, the disagreement itself is the vulnerability. Older Django series (5.1, 5.0, 4.2) were not evaluated and received no fix — they need an upgrade to a supported series. (For another case where two components disagreed about what a document means, see <a href="/writeups/h1-nodejs-json-parse-wrong-keys">the Node.js JSON.parse wrong-keys bug</a> — and for a cache-adjacent SSRF, <a href="/writeups/h1-vercel-webhook-ssrf-dns-rebinding">the Vercel webhook DNS-rebinding SSRF</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>cache poisoning</i> — you trick the site's memory into remembering the wrong answer, and then the site serves your wrong answer to everyone. The trick here is spelling: <code>/test/../test/</code> is the same page as <code>/test/test/</code>, but the cache filed them under different keys. Poison one spelling, and the next visitor to the other spelling gets your page.</p>
+<p><b>The signal to look for:</b> a response that changes with the URL's spelling but not its meaning. Request the same page as <code>/a/b/</code>, <code>/a/./b/</code> and <code>/a/x/../b/</code>, and watch the cache headers: if one spelling returns <code>HIT</code> with content that belongs to another spelling, the cache and the router disagree — and that disagreement is the finding. The same test works for query strings, trailing slashes and encoded characters.</p>
+<p><b>Where to practice legally:</b> this is a lab story — run Django locally with the cache middleware on, build a tiny view, and replay the researcher's curl test against your own app. PortSwigger Academy's web cache poisoning labs teach the same 'two spellings, one cache' idea on purpose-built targets. Never poison a real site's cache — the whole point of the bug is that other people get the poisoned page. (For another library-level flaw found through a disclosed HackerOne report, see <a href="/writeups/h1-curl-hsts-use-after-free">the curl HSTS use-after-free</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4089063, 'Dot-segment request canonicalization crosses cache route identity' — reported by <a href="https://hackerone.com/danderson">danderson</a> to Django, disclosed 2 Dec 2026, weakness CWE-349, no bounty shown. Django security advisory CVE-2026-125673, 'Potential cache poisoning via dot segments in request paths', published 2 Dec 2026 (Django rates it Low, CVSS 3.7; fixed in 6.1.4, 6.0.11, 5.2.20; build_absolute_uri() now preserves dot segments; clear affected caches after upgrading). Django's advisory thanks 4drez for reporting the issue. The fix-commit hash printed in the HackerOne report returns GitHub 404 and is not linked here; the report's listed fix versions differ from Django's official release notes, and the official versions are used. Original report: <a href="https://hackerone.com/reports/4089063">hackerone.com/reports/4089063</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

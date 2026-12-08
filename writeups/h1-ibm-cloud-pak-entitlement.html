@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Broken Access Control in IBM Cloud Pak for Data: Unauthorised Entitlement Assignment — Critical 9.0 — Aditya Sunny</title>
+<meta name="description" content="IBM Cloud Pak for Data let users assign entitlements to users and groups without authorisation — a Critical (9.0) broken-access-control flaw disclosed as HackerOne #4180378. The public report carries only IBM&#x27;s one-paragraph summary; no PoC or steps were published.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-ibm-cloud-pak-entitlement">
+<meta property="og:type" content="article"><meta property="og:title" content="Broken Access Control in IBM Cloud Pak for Data: Unauthorised Entitlement Assignment — Critical 9.0">
+<meta property="og:description" content="IBM Cloud Pak for Data let users assign entitlements to users and groups without authorisation — a Critical (9.0) broken-access-control flaw disclosed as HackerOne #4180378. The public report carries only IBM&#x27;s one-paragraph summary; no PoC or steps were published.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-ibm-entitlement.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Broken Access Control in IBM Cloud Pak for Data: Unauthorised Entitlement Assignment \u2014 Critical 9.0", "description": "IBM Cloud Pak for Data let users assign entitlements to users and groups without authorisation \u2014 a Critical (9.0) broken-access-control flaw disclosed as HackerOne #4180378. The public report carries only IBM's one-paragraph summary; no PoC or steps were published.", "image": "https://adityasunny06.cv/img/h1-ibm-entitlement.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-08", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-ibm-cloud-pak-entitlement"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an entitlement in Cloud Pak for Data?", "acceptedAnswer": {"@type": "Answer", "text": "An entitlement is a grant of access to an application, service, resource or set of data inside the platform. Managing entitlements \u2014 who gets what \u2014 is an admin-only job, because it decides what every user can reach."}}, {"@type": "Question", "name": "What could an attacker actually do?", "acceptedAnswer": {"@type": "Answer", "text": "According to IBM's summary, assign entitlements to users and groups without being authorised to do so \u2014 and then use that access to reach applications, services, resources or data they should not have, and take actions they should not be allowed to take."}}, {"@type": "Question", "name": "Why is there no PoC or reproduction in this post?", "acceptedAnswer": {"@type": "Answer", "text": "The disclosed HackerOne page contains only IBM's one-paragraph summary. No researcher name, endpoint, steps, PoC or fix is shown in the public text, so this post teaches the vulnerability class honestly instead of inventing technical detail that was never published."}}, {"@type": "Question", "name": "How do you test this class of bug?", "acceptedAnswer": {"@type": "Answer", "text": "As a low-privilege user, try every admin-only action you can find \u2014 assigning roles, granting access, changing another user's permissions \u2014 and watch whether the server actually enforces the check or just hides the button. A hidden button with no server-side check is the classic form of this bug."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · IBM · Broken Access Control</p>
+<h1>The entitlement desk that <em>never checked your badge</em></h1>
+<div class="meta"><span class="pill">Program: IBM</span><span class="pill">Class: Broken Access Control · CWE-200</span><span class="pill">Severity: Critical 9.0</span><span class="pill">HackerOne #4180378</span></div>
+<img class="hero" src="/img/h1-ibm-entitlement.jpg" alt="Two overlapping circles, a lime key passing from the grey circle into the lime one" loading="eager">
+<p class="cap">Assign anyone any entitlement — no authorisation required. That is the whole bug, and the whole lesson.</p>
+<div class="tldr"><b>TL;DR —</b> A vulnerability in <b>IBM Cloud Pak for Data</b> allowed users to <b>assign entitlements to users and groups without being authorised to do so</b>. Entitlement management could be manipulated to gain access to applications, services, resources or data the attacker should not have, and to take actions they should not be allowed to take. That is the whole disclosed record: <b>HackerOne #4180378</b>, rated <b>Critical (9.0)</b>, weakness CWE-200, disclosed <b>3 December 2026</b>. The public page carries only IBM's one-paragraph summary — no researcher name, no endpoint, no steps and no fix are shown — so this post is honest about that thinness and teaches the class instead of inventing detail.</div>
+<h2>What the bug was</h2>
+<p>Cloud Pak for Data is IBM's data and AI platform, and entitlements are its access currency: they decide which users and groups can use which applications, services and data. Managing entitlements is supposed to be an administrator's job, gated by authorisation. The flaw, as IBM summarised it, is that the gate was missing — ordinary users could assign entitlements to users and groups without authorisation. Once an entitlement is assigned, the platform treats the grantee as legitimately entitled, so the attacker gains whatever the entitlement unlocks: an application, a service, a resource, or data — and the actions that go with it. In access-control terms this is a privilege-escalation primitive hiding inside an admin function: the ability to grant access is itself the most powerful access there is.</p>
+<h2>How the hunter found it</h2>
+<p>Not disclosed. The public report contains no reproduction steps, no endpoint, no request and no PoC — only the vendor summary quoted above. That is itself worth saying plainly: some disclosed reports are vendor-written summaries, and a responsible writeup says so rather than padding the gap with invented steps. What the class usually looks like in practice is well known: an admin panel action (assign a role, grant an entitlement, change a group) whose button is hidden from ordinary users, but whose API endpoint never checks the caller's role when the request is sent directly. The test is always the same — perform the admin action as a low-privilege user and see whether the server enforces the check.</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Self-service privilege escalation:</b> an attacker who can assign entitlements can simply grant themselves — or an account they control — access to whatever the platform holds, turning a low-privilege account into an effectively administrative one. <b>Broad blast radius:</b> entitlements cover applications, services, resources and data, so the impact is not one record but whatever the platform's access model protects. <b>Persistence by design:</b> a granted entitlement looks legitimate to the system, so it survives password changes and is easy to overlook in an audit — the access was 'granted', just by the wrong person. That is why the report is rated Critical 9.0 even though the public text is a single paragraph: the capability it describes is the keys to the building. No bounty figure is shown on the public report, and no fix is mentioned.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Enforce authorisation on the entitlement-management endpoints themselves, not only in the UI: every grant, revoke or assignment call must verify the caller holds the admin role before it touches anything. A button hidden from ordinary users is not a control.</li>
+<li>Log every entitlement change with the acting user and the grantee, and alert on grants made outside the normal admin workflow — an entitlement assigned by a non-admin account should be impossible, and if it ever happens, it should be loud.</li>
+<li>Audit existing entitlements after the fix: any grant made while the check was missing may still be live, and it will look legitimate until someone reviews it. (For another 'the check covered the outer object, not the inner one' access-control gap, see <a href="/writeups/h1-weblate-linked-component-access">the Weblate linked-component leak</a> — and for a check that existed on one login path and not another, <a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass">the Nextcloud user_saml WebDAV bypass</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>broken access control</i> — the app never asks 'are you allowed to do this?' before doing it. An entitlement is just a permission slip, and this bug let anyone hand out permission slips. The scariest admin bugs are not the ones that read data — they are the ones that <i>grant</i> access, because the grant itself becomes the attacker's credential.</p>
+<p><b>The signal to look for:</b> an admin-only action that works when you call its endpoint directly as a normal user. Find the request the admin panel sends (create role, assign permission, add user to group), replay it with a low-privilege session, and compare: 403 means the check exists; 200 with the change applied means it does not. Also watch for the pattern in this report — a vendor summary with no PoC — and learn to read it as 'the class is confirmed, the details are private'.</p>
+<p><b>Where to practice legally:</b> this is a lab story — install an open-source platform with role-based access (Nextcloud, a self-hosted admin panel, or any app with an admin role), create a low-privilege account, and try its admin endpoints directly. PortSwigger Academy's access-control labs teach the same 'the button is hidden, is the endpoint protected?' test. (For another admin-function access-control read, see <a href="/writeups/h1-shopify-theme-access-scope">the Shopify theme-access report</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4180378, 'Bulk Entitlement Management Vulnerability' — reported to IBM, disclosed 3 Dec 2026, Critical (9.0), weakness CWE-200, no CVE. The disclosed page shows no researcher name and no report body beyond IBM's one-paragraph summary; no endpoint, steps, PoC, bounty figure or fix is shown. Original report: <a href="https://hackerone.com/reports/4180378">hackerone.com/reports/4180378</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
