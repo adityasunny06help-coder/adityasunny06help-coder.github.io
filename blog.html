@@ -64,9 +64,34 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
 <main class="grid"><article class="post"><a href="/writeups/wekan-listlockmovebleed-rest-swimlane-move"><img src="/img/wekan.jpg" alt="Two dark kanban boards with a task card flying across a glowing gap between them" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-08 · Wekan · GHSA-394w-8q99-q4qx</p>
-<h3><a href="/writeups/wekan-listlockmovebleed-rest-swimlane-move">Wekan: The Swimlane That Escaped Its Locked List — ListLockMoveBleed</a></h3>
-<p>A board admin refused a role write access in one list — but the REST swimlane-move route checked only board access, never the per-list gate. A normal member moved the whole swimlane to another board and deleted the locked list's cards there. GHSA-394w-8q99-q4qx, Moderate 6.5, verified on v13.27, fixed in 13.28.</p>
+<h3><a href="/writeups/wekan-listlockmovebleed-rest-swimlane-move">Wekan: The Swimlane That Escaped Its Locked List — ListLockMoveBleed (GHSA-394w-8q99-q4qx)</a></h3>
+<p>A normal Wekan member could move a whole swimlane out of a list they were refused write access to — the REST swimlane-move route checked board access but never the per-list gate. GHSA-394w-8q99-q4qx, Moderate 6.5, verified on v13.27, fixed in 13.28.</p>
 <a href="/writeups/wekan-listlockmovebleed-rest-swimlane-move">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-curl-xoauth2-crlf-disputed"><img src="/img/h1-curl-crlf-disputed.jpg" alt="One header line splitting into two, the second half glowing lime" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · curl · CRLF Injection · CWE-113</p>
+<h3><a href="/writeups/h1-curl-xoauth2-crlf-disputed">CRLF Injection in curl XOAUTH2: The Disputed Report the Vendor Closed as Not Applicable</a></h3>
+<p>A HackerOne report claimed CRLF in CURLOPT_XOAUTH2_BEARER lets an attacker inject headers and split HTTP/1.1 requests. curl&#x27;s security team closed it as Not Applicable: passing CRLF in data is documented behaviour, not an injection. Report #4260460 by imattas, disclosed 2 Dec 2026 — a lesson in what counts as a vulnerability.</p>
+<a href="/writeups/h1-curl-xoauth2-crlf-disputed">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-django-dot-segment-cache-poisoning"><img src="/img/h1-django-cache-poisoning.jpg" alt="Two grey URL paths converging into one lime response arrow" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Django · Cache Poisoning · CWE-41</p>
+<h3><a href="/writeups/h1-django-dot-segment-cache-poisoning">Cache Poisoning in Django: Dot-Segment URLs Served the Wrong Page — CVE-2026-125673</a></h3>
+<p>Django&#x27;s build_absolute_uri() normalised &#x27;.&#x27; and &#x27;..&#x27; segments, so /test/../test/ and /test/test/ shared a cache entry — poison one URL form and the wrong response reached real users. CVE-2026-125673, fixed in 6.1.4, 6.0.11 and 5.2.20. Report #4089063 by danderson, disclosed 2 Dec 2026.</p>
+<a href="/writeups/h1-django-dot-segment-cache-poisoning">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-o2-draft-disclosure"><img src="/img/h1-wordpress-o2-draft.jpg" alt="A stack of pages, the bottom draft page glowing lime" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · WordPress · Missing Authorization · CWE-862</p>
+<h3><a href="/writeups/h1-wordpress-o2-draft-disclosure">Missing Authorization in WordPress: o2 Read API Leaked Draft and Trashed Posts — $50 Bounty</a></h3>
+<p>make.wordpress.org&#x27;s o2 read API returned draft posts to anyone, and ?suppress_filters=1 bypassed the filter that kept trashed posts hidden. Report #4145445 by dhaneshrajkumar, Medium 4.0, $50 bounty, disclosed 4 Dec 2026.</p>
+<a href="/writeups/h1-wordpress-o2-draft-disclosure">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-ibm-cloud-pak-entitlement"><img src="/img/h1-ibm-entitlement.jpg" alt="Two overlapping circles, a lime key passing from the grey circle into the lime one" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · IBM · Broken Access Control · CWE-200</p>
+<h3><a href="/writeups/h1-ibm-cloud-pak-entitlement">Broken Access Control in IBM Cloud Pak for Data: Unauthorised Entitlement Assignment — Critical 9.0</a></h3>
+<p>IBM Cloud Pak for Data let users assign entitlements to users and groups without authorisation — a Critical (9.0) broken-access-control flaw disclosed as HackerOne #4180378. The public report carries only IBM&#x27;s one-paragraph summary; no PoC or steps were published.</p>
+<a href="/writeups/h1-ibm-cloud-pak-entitlement">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-essity-sequential-order-idor"><img src="/img/h1-essity-order-idor.jpg" alt="A row of order cards, one lime card sitting in another customer&#x27;s slot" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Essity · IDOR · CWE-359</p>
+<h3><a href="/writeups/h1-essity-sequential-order-idor">IDOR in Essity: Sequential Order Numbers Leaked Every Customer&#x27;s PII — High 7.1</a></h3>
+<p>Essity&#x27;s order-details page returned any customer&#x27;s full order — name, email, address, phone — to any logged-in customer who changed the order number in the URL. Report #4205414 by eizaaa, High 7.1, disclosed 7 Dec 2026.</p>
+<a href="/writeups/h1-essity-sequential-order-idor">Read the full writeup →</a></div></article>
 <article class="post"><a href="/writeups/fake-mcp-servers-apiiro"><img src="/img/fake-mcp-servers-apiiro.jpg" alt="A dark puzzle plugin piece with a glowing lime hook stealing through it" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-08 · Claude/Cursor/Cline users · Malicious MCP Server</p>
 <h3><a href="/writeups/fake-mcp-servers-apiiro">Fake MCP Servers on GitHub Drop Beretta Stealer on Claude and Cursor Users</a></h3>
