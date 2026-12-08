@@ -62,7 +62,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/fake-mcp-servers-apiiro"><img src="/img/fake-mcp-servers-apiiro.jpg" alt="A dark puzzle plugin piece with a glowing lime hook stealing through it" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/wekan-listlockmovebleed-rest-swimlane-move"><img src="/img/wekan.jpg" alt="Two dark kanban boards with a task card flying across a glowing gap between them" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Wekan · GHSA-394w-8q99-q4qx</p>
+<h3><a href="/writeups/wekan-listlockmovebleed-rest-swimlane-move">Wekan: The Swimlane That Escaped Its Locked List — ListLockMoveBleed</a></h3>
+<p>A board admin refused a role write access in one list — but the REST swimlane-move route checked only board access, never the per-list gate. A normal member moved the whole swimlane to another board and deleted the locked list's cards there. GHSA-394w-8q99-q4qx, Moderate 6.5, verified on v13.27, fixed in 13.28.</p>
+<a href="/writeups/wekan-listlockmovebleed-rest-swimlane-move">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/fake-mcp-servers-apiiro"><img src="/img/fake-mcp-servers-apiiro.jpg" alt="A dark puzzle plugin piece with a glowing lime hook stealing through it" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-08 · Claude/Cursor/Cline users · Malicious MCP Server</p>
 <h3><a href="/writeups/fake-mcp-servers-apiiro">Fake MCP Servers on GitHub Drop Beretta Stealer on Claude and Cursor Users</a></h3>
 <p>Apiiro&#x27;s MIOU research (26 Nov 2026) found fake MCP servers on GitHub posing as crypto trading helpers for Lighter and Aster that drop the Beretta info-stealer and a clipboard hijacker on Windows the moment an AI coding assistant loads them — before any tool approval. 36 repos were reported to GitHub; a StepSecurity follow-up on 4 Dec found 910 repos still carrying the loader. No CVE — the danger is trust, not a bug in Claude or Cursor.</p>
