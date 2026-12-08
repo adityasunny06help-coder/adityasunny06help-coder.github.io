@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/wekan-listlockmovebleed-rest-swimlane-move"><img src="/img/wekan.jpg" alt="Two dark kanban boards with a task card flying across a glowing gap between them" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/nhn-payco-breach"><img src="/img/nhn-payco-breach.jpg" alt="A dark wallet and payment card with a glowing lime crack and data leaking out" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · NHN Payco · 5.7M users + 360K merchants</p>
+<h3><a href="/writeups/nhn-payco-breach">NHN Payco Breach: Data of 5.7 Million Users and 360,000 Merchants Exposed — Check If You Were Hit</a></h3>
+<p>NHN Payco disclosed 8 Dec 2026 that a cyberattack exposed personal data of about 5.7 million individual users and 360,000 merchant members (~6.06 million total): names, addresses, phone numbers and bank account numbers, plus some resident registration numbers and ID document images. Login IDs/passwords, payment passwords and card info were not compromised. Attack ran 29 Nov–5 Dec via NHN Cloud infrastructure.</p>
+<a href="/writeups/nhn-payco-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/us-state-dept-shifts-breach"><img src="/img/us-state-dept-shifts-breach.jpg" alt="A dark globe with a glowing lime payment arrow cut off mid-flight" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · US State Department · SHIFTS</p>
+<h3><a href="/writeups/us-state-dept-shifts-breach">US State Department SHIFTS Breach: The Payment System for Every US Embassy Went Dark</a></h3>
+<p>NBC News reported 7 Dec 2026 that the US State Department&#x27;s SHIFTS payment tool — the centralised hub that pays housing, transport, schools and payroll for diplomats worldwide, plus payments for CIA, FBI and DoD staff abroad — was breached about two weeks earlier and shut down. It was still offline on 7 Dec; no attacker, vector or data taken has been confirmed.</p>
+<a href="/writeups/us-state-dept-shifts-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/pnpm-cve-2026-145650"><img src="/img/pnpm-cve-2026-145650.jpg" alt="A dark package box with a glowing lime path climbing out of the store" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · pnpm · Path Traversal → RCE</p>
+<h3><a href="/writeups/pnpm-cve-2026-145650">CVE-2026-145650: pnpm&#x27;s 10.0 Path Traversal Writes Files Anywhere at Install Time — Update to 12.10.0</a></h3>
+<p>CVE-2026-145650 (CVSS 4.0 and 3.1 both 10.0 Critical, VulnCheck&#x27;s scores) is a path traversal in pnpm 12.0.0–12.9.x: with the global virtual store on, a dependency&#x27;s version string is pasted into the store path unchecked, so a malicious package writes files outside the store — into .git/hooks, node_modules/.bin or a shell profile — at install time. Fixed in 12.10.0 (6 Oct 2026).</p>
+<a href="/writeups/pnpm-cve-2026-145650">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/azure-sap-cve-2026-133300"><img src="/img/azure-sap-cve-2026-133300.jpg" alt="A dark cloud with a glowing lime key slipping through a gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · Azure Center for SAP Solutions · Incorrect Authorization → RCE</p>
+<h3><a href="/writeups/azure-sap-cve-2026-133300">CVE-2026-133300: Azure Center for SAP Solutions Has a 10.0 RCE — Microsoft Fixed It Server-Side</a></h3>
+<p>CVE-2026-133300 (CVSS 3.1 10.0 Critical, Microsoft&#x27;s score as CNA) is an incorrect-authorization flaw in Azure Center for SAP Solutions that lets an unauthenticated attacker execute code over the network — no account, no click, scope changed. Microsoft remediated it server-side; customerActionRequired: false — no patch to download. Published 3 Dec 2026; no confirmed exploitation.</p>
+<a href="/writeups/azure-sap-cve-2026-133300">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/manageengine-applications-manager-cve-2026-121827"><img src="/img/manageengine-applications-manager-cve-2026-121827.jpg" alt="A dark server tower with a glowing lime socket plug and command arrow" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · ManageEngine Applications Manager · Unauthenticated RCE</p>
+<h3><a href="/writeups/manageengine-applications-manager-cve-2026-121827">CVE-2026-121827: ManageEngine Applications Manager Has an Unauthenticated RCE — Upgrade to Build 182900</a></h3>
+<p>CVE-2026-121827 (CVSS 3.1 9.8 Critical, Zohocorp&#x27;s score as CNA) is an unauthenticated remote command execution in ManageEngine Applications Manager: a management socket on all interfaces takes requests with no authentication, and some operations run the request string as an OS command. Affected: build 182800 and below; fixed in 182900+ (3 Nov 2026).</p>
+<a href="/writeups/manageengine-applications-manager-cve-2026-121827">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/osticket-cve-2026-144337"><img src="/img/osticket-cve-2026-144337.jpg" alt="A dark helpdesk ticket window with a glowing lime script bolt escaping through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · osTicket · Stored XSS → Admin Takeover</p>
+<h3><a href="/writeups/osticket-cve-2026-144337">CVE-2026-144337: One Email Gives an Attacker an osTicket Admin Account — Update to 1.17.9 / 1.18.5</a></h3>
+<p>CVE-2026-144337 (CVSS 3.1 9.3 Critical, VulnCheck&#x27;s score) is an unauthenticated stored XSS in osTicket: a double-encoded display name in an email&#x27;s To/Cc header survives the sanitizer, is stored as live HTML, and runs when staff preview the ticket — letting the attacker create a persistent admin account. Fixed in 1.17.9 / 1.18.5 on 2 Dec 2026.</p>
+<a href="/writeups/osticket-cve-2026-144337">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/woocommerce-multilingual-cve-2026-141060"><img src="/img/woocommerce-multilingual-cve-2026-141060.jpg" alt="A dark storefront shelf with a glowing lime file slipping through a crack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-08 · WooCommerce Multilingual · Code Injection</p>
+<h3><a href="/writeups/woocommerce-multilingual-cve-2026-141060">CVE-2026-141060: WooCommerce Multilingual Has a 9.4 Unauthenticated Code Injection — Update to 5.9.2</a></h3>
+<p>CVE-2026-141060 (CVSS 3.1 9.4 Critical, Patchstack&#x27;s score as CNA) is an unauthenticated code injection (CWE-94) in the WooCommerce Multilingual &amp; Multicurrency plugin — 100,000+ WordPress stores affected, fixed in 5.9.2 on 2 Dec 2026. No login needed; the exact vulnerable endpoint has not been disclosed.</p>
+<a href="/writeups/woocommerce-multilingual-cve-2026-141060">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/wekan-listlockmovebleed-rest-swimlane-move"><img src="/img/wekan.jpg" alt="Two dark kanban boards with a task card flying across a glowing gap between them" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-08 · Wekan · GHSA-394w-8q99-q4qx</p>
 <h3><a href="/writeups/wekan-listlockmovebleed-rest-swimlane-move">Wekan: The Swimlane That Escaped Its Locked List — ListLockMoveBleed (GHSA-394w-8q99-q4qx)</a></h3>
 <p>A normal Wekan member could move a whole swimlane out of a list they were refused write access to — the REST swimlane-move route checked board access but never the per-list gate. GHSA-394w-8q99-q4qx, Moderate 6.5, verified on v13.27, fixed in 13.28.</p>
