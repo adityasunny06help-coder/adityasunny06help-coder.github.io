@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Microsoft December 2026 Patch Tuesday: 1,329 Fixes, Two Exploited Zero-Days, One .NET RCE to Patch First — Aditya Sunny</title>
+<meta name="description" content="Microsoft&#x27;s December 2026 Patch Tuesday (8 Dec) fixes 1,329 CVEs, 107–108 of them Critical. Two flaws are already exploited — Azure APIM CVE-2026-139934 and Exchange CVE-2026-145693. The one to patch first after those: .NET Framework RCE CVE-2026-142748 (9.8, &#x27;Exploitation More Likely&#x27;), plus Entra Connect &#x27;Syncjacking&#x27; CVE-2026-20961.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/microsoft-december-2026-patch-tuesday">
+<meta property="og:type" content="article"><meta property="og:title" content="Microsoft December 2026 Patch Tuesday: 1,329 Fixes, Two Exploited Zero-Days, One .NET RCE to Patch First">
+<meta property="og:description" content="Microsoft&#x27;s December 2026 Patch Tuesday (8 Dec) fixes 1,329 CVEs, 107–108 of them Critical. Two flaws are already exploited — Azure APIM CVE-2026-139934 and Exchange CVE-2026-145693. The one to patch first after those: .NET Framework RCE CVE-2026-142748 (9.8, &#x27;Exploitation More Likely&#x27;), plus Entra Connect &#x27;Syncjacking&#x27; CVE-2026-20961.">
+<meta property="og:image" content="https://adityasunny06.cv/img/microsoft-december-2026-patch-tuesday.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Microsoft December 2026 Patch Tuesday: 1,329 Fixes, Two Exploited Zero-Days, One .NET RCE to Patch First", "description": "Microsoft's December 2026 Patch Tuesday (8 Dec) fixes 1,329 CVEs, 107\u2013108 of them Critical. Two flaws are already exploited \u2014 Azure APIM CVE-2026-139934 and Exchange CVE-2026-145693. The one to patch first after those: .NET Framework RCE CVE-2026-142748 (9.8, 'Exploitation More Likely'), plus Entra Connect 'Syncjacking' CVE-2026-20961.", "image": "https://adityasunny06.cv/img/microsoft-december-2026-patch-tuesday.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-09", "mainEntityOfPage": "https://adityasunny06.cv/writeups/microsoft-december-2026-patch-tuesday"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How big is the December 2026 Patch Tuesday?", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft's MSRC release notes list 1,329 Microsoft-assigned CVEs: Windows 811, Office 220, SQL Server 104, Developer Tools 78, SharePoint Server 43, Azure 13, Exchange Server 16, and the rest across Defender and other products. Of those, 107\u2013108 are rated Critical (the count varies slightly by source \u2014 see the note below) and about 1,220 are Important. It is the second-largest Patch Tuesday of 2026, behind October's roughly 1,410. Some tallies quote 1,541 \u2014 that figure includes fixes shipped earlier in the month and vulnerabilities carrying more than one classification, while the MSRC table counts 1,329."}}, {"@type": "Question", "name": "Which flaws are already being exploited?", "acceptedAnswer": {"@type": "Answer", "text": "Two: CVE-2026-139934 (Azure API Management elevation of privilege, 9.8) and CVE-2026-145693 (Exchange Server Outlook on the web spoofing, 9.3). Both have dedicated writeups on this blog. The Exchange flaw still has no permanent patch \u2014 CISA added it to the KEV catalog with a federal mitigation deadline of 10 December \u2014 while the Azure flaw is patched and needs key rotation as a separate step."}}, {"@type": "Question", "name": "What is Entra Connect 'Syncjacking' (CVE-2026-20961)?", "acceptedAnswer": {"@type": "Answer", "text": "An elevation-of-privilege flaw in Microsoft Entra Connect Sync, publicly disclosed before the patch. An attacker with certain on-premises Active Directory permissions could delete the local account linked to a cloud admin account, then apply that cloud admin's sourceAnchor attribute to another local account under their control \u2014 and Entra Connect would helpfully link the cloud admin account to the attacker's account. Two permissions were enough to reach tenant administrator. The December update blocks the hard match when the target cloud account has an assigned or eligible Entra role, or is already linked to another on-premises object. CVSS 7.2 \u2014 the score understates it, because the impact is full tenant admin."}}, {"@type": "Question", "name": "Which flaw should admins patch first after the two exploited ones?", "acceptedAnswer": {"@type": "Answer", "text": "CVE-2026-142748, a .NET Framework remote code execution flaw (9.8) in the ASP.NET runtime compilation pipeline, which Microsoft marks 'Exploitation More Likely' and which affects IIS servers running ASP.NET with default configurations. It is fixed by the December .NET Framework cumulative updates, including KB5137299 for Windows 11 26H2. After that: Windows Kerberos RCE CVE-2026-132566 (9.8), Windows OLE CVE-2026-135353 (9.8, also 'Exploitation More Likely'), Intune RCE CVE-2026-145700 (9.8) and AKS elevation of privilege CVE-2026-136558 (9.9)."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Patch Tuesday · December 2026</p>
+<h1>1,329 fixes — <em>here is the order that matters</em></h1>
+<div class="meta"><span class="pill">Product: Microsoft</span><span class="pill">Class: Patch Tuesday</span><span class="pill">Severity: Multiple Critical</span><span class="pill">December 2026 · 1,329 CVEs</span></div>
+<img class="hero" src="/img/microsoft-december-2026-patch-tuesday.jpg" alt="A dark calendar grid with one glowing lime patch square sealing a crack" loading="eager">
+<p class="cap">The biggest Patch Tuesday of the year by count — and most of it can wait. Five flaws cannot.</p>
+<div class="tldr"><b>TL;DR —</b> Microsoft's <b>December 2026 Patch Tuesday</b> (released <b>8 December</b>) fixes <b>1,329 CVEs</b> — 107–108 Critical, ~1,220 Important — the second-largest release of the year. <b>Two flaws are already exploited in the wild:</b> <b>CVE-2026-139934</b> (Azure API Management, 9.8) and <b>CVE-2026-145693</b> (Exchange Server OWA, 9.3) — both have dedicated posts on this blog, and the Exchange flaw still has no permanent patch, with a CISA KEV deadline of <b>10 December</b>. Two more were publicly known before the patch: <b>CVE-2026-20961</b> (Entra Connect "Syncjacking", 7.2 — on-prem AD rights to cloud Global Admin) and <b>CVE-2026-135312</b> (Windows Narrator lock-screen bypass, 6.8). The flaw to patch first after the exploited two is <b>CVE-2026-142748</b>, a <b>.NET Framework RCE (9.8, "Exploitation More Likely")</b> in ASP.NET runtime compilation. The rest — 736 Windows fixes and all — belongs in the regular deployment window.</div>
+<h2>The numbers, with the disagreement stated honestly</h2>
+<p>You will see two totals quoted today: <b>1,329</b> and <b>1,541</b>. Neither is wrong — they count different scopes. Microsoft's MSRC release table says 1,329 Microsoft-assigned CVEs. The larger figure includes fixes that shipped earlier in the month and vulnerabilities that carry more than one classification. This post uses the MSRC table (1,329) and flags the other number wherever it appears. The Critical count has the same small wobble: 107 in one tally, 108 in another. By product family (MSRC table): Windows 811, Office 220, SQL Server 104, Developer Tools 78, SharePoint Server 43, Exchange Server 16, Azure 13, and 41 in other products. By type: elevation of privilege 564, remote code execution 394, information disclosure 224, denial of service 76, security feature bypass 28, spoofing 27. Microsoft's annual disclosure total for 2026 now stands at 6,861 — up more than 439% on 2025. No Edge (Chromium-based) vulnerabilities were addressed in this release.</p>
+<h2>The priority order</h2>
+<table><tr><th>#</th><th>CVE</th><th>What it is</th><th>Score</th><th>Status</th></tr>
+<tr><td>1</td><td><b>CVE-2026-145693</b></td><td>Exchange Server OWA spoofing — arbitrary script in the victim's session</td><td>9.3</td><td><b>Exploited; no patch yet; KEV deadline 10 Dec</b></td></tr>
+<tr><td>2</td><td><b>CVE-2026-139934</b></td><td>Azure API Management elevation of privilege</td><td>9.8</td><td><b>Exploited; patch + rotate keys</b></td></tr>
+<tr><td>3</td><td><b>CVE-2026-142748</b></td><td>.NET Framework RCE — code injection in ASP.NET runtime compilation</td><td>9.8</td><td>Exploitation More Likely</td></tr>
+<tr><td>4</td><td><b>CVE-2026-20961</b></td><td>Entra Connect "Syncjacking" — on-prem rights to cloud tenant admin</td><td>7.2</td><td>Publicly disclosed; patch + verify sync</td></tr>
+<tr><td>5</td><td><b>CVE-2026-132566</b></td><td>Windows Kerberos RCE</td><td>9.8</td><td>Patch in Windows cumulative update</td></tr>
+<tr><td>6</td><td><b>CVE-2026-135353</b></td><td>Windows OLE flaw</td><td>9.8</td><td>Exploitation More Likely</td></tr>
+<tr><td>7</td><td><b>CVE-2026-145700</b></td><td>Microsoft Intune RCE</td><td>9.8</td><td>Patch</td></tr>
+<tr><td>8</td><td><b>CVE-2026-136558</b></td><td>Azure Kubernetes Service elevation of privilege</td><td>9.9</td><td>Patch</td></tr></table>
+<p>The two exploited flaws have full dedicated writeups here: <a href="/writeups/exchange-owa-cve-2026-145693">CVE-2026-145693: Exchange OWA Zero-Day Exploited in the Wild — No Patch Yet</a> and <a href="/writeups/azure-apim-cve-2026-139934">CVE-2026-139934: Azure API Management</a>. The highest-scoring flaw in the whole release is actually neither of them: <b>CVE-2026-133300</b>, a 10.0 RCE in Azure Center for SAP Solutions, was fixed server-side by Microsoft and needs no customer action — <a href="/writeups/azure-sap-cve-2026-133300">its writeup is here</a>. The Narrator flaw (CVE-2026-135312, 6.8) is the odd one out: it needs physical access and lets someone use Narrator from the lock screen to bypass sign-in — the FastUnlock bypass that circulated on GitHub in November, now fixed in the Windows updates.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>6 Dec 2026</td><td>Microsoft discloses the exploited Exchange flaw CVE-2026-145693; re-enables the emergency CSP mitigation.</td></tr>
+<tr><td>7 Dec 2026</td><td>CISA adds CVE-2026-145693 to the KEV catalog; federal deadline set for 10 Dec.</td></tr>
+<tr><td>8 Dec 2026</td><td>December Patch Tuesday released: 1,329 CVEs, incl. the two exploited flaws and the two publicly disclosed ones. Windows 11 cumulative KB5135566 ships (builds 26100.10248 / 26200.10248 / 26300.10248).</td></tr>
+<tr><td>9 Dec 2026</td><td>This writeup. Exchange still has no permanent patch.</td></tr>
+<tr><td>10 Dec 2026</td><td>CISA KEV deadline for federal agencies to mitigate CVE-2026-145693.</td></tr>
+<tr><td>Jan 2027</td><td>.NET Framework 4.6.2 receives its final update.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>A Patch Tuesday is not a vulnerability — it is a triage problem, and the honest thing to say is that most of these 1,329 flaws will never be exploited against you. The exploitability index is the tool that separates the five that matter from the 1,324 that can wait: "Exploitation More Likely" on the .NET and OLE flaws is Microsoft telling you where the next PoCs will land. The Entra Connect flaw is the one people will get wrong, because patching is not the end of it — the update blocks the bad hard match, but if the attack already happened, the linked account stays linked, and you have to check for InvalidHardMatch sync errors to find it. And the Exchange flaw is the one that breaks the usual rule: there is no patch, only a mitigation, and the deadline is tomorrow. Rank by exploitability and by whether a patch even exists — not by CVSS alone, and never by count.</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>Today — Exchange:</b> apply Microsoft's emergency CSP mitigation for CVE-2026-145693 and check for prior compromise. The CISA deadline is 10 December; a patch does not exist yet.</li>
+<li><b>Today — Azure APIM:</b> patch CVE-2026-139934 and <b>rotate the related keys</b> — key rotation is a separate step and the one that gets forgotten.</li>
+<li><b>This week — .NET on IIS:</b> apply the December .NET Framework cumulative updates (incl. KB5137299 for Windows 11 26H2) on every server hosting ASP.NET apps, then restart them.</li>
+<li><b>This week — Entra Connect:</b> update, then watch for InvalidHardMatch sync errors — they are the signal that a bad hard match was attempted or already happened.</li>
+<li><b>This week — Windows:</b> deploy cumulative update KB5135566 (24H2/25H2/26H2), which carries the Kerberos, OLE and Narrator fixes.</li>
+<li><b>Regular window:</b> the remaining Windows, Office, SQL Server and SharePoint fixes — deploy on schedule, not in a panic.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The concept, in simple words:</b> <i>Patch Tuesday</i> is Microsoft's monthly release day — the second Tuesday of each month — when it ships fixes for everything it found since the last one. The number looks terrifying (1,329!) because it counts every supported product and every severity, including flaws that need physical access or an already-logged-in attacker. Your job is not to patch 1,329 things; it is to read the exploitability index and the KEV list, and patch the five that attackers will actually use.</p>
+<p><b>The signal to look for:</b> three fields decide priority on any Patch Tuesday: "Exploited in the wild" (patch now), "Publicly disclosed" (patch this week — the details are already out), and "Exploitation More Likely" (patch this week — the PoC is coming). Everything else is routine. Learning to read those three fields is worth more than memorising any single CVE.</p>
+<p><b>Where to practice legally:</b> build a lab VM with Windows 11 and an IIS server running a small ASP.NET app, then practise the full cycle: read the MSRC security update guide, find the KB for your build, install it, and verify the build number changed. On the identity side, set up a test Entra Connect sync in a lab tenant and watch what a hard match does — Microsoft's own documentation explains sourceAnchor matching, and breaking it in a lab is the fastest way to understand Syncjacking. Never test any of this against a production tenant.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Microsoft Security Response Center December 2026 release notes (via Rapid7 — <a href="https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026/">rapid7.com</a>; Qualys — <a href="https://blog.qualys.com/vulnerabilities-threat-research/2026/12/08/microsoft-patch-tuesday-december-2026-security-update-review">blog.qualys.com</a>; SecurityOnline; Dark Reading; WindowsForum megathread). Totals disagree between sources (1,329 MSRC vs 1,541 press tally; 107 vs 108 Critical) — both figures are stated with the explanation above. CVE-2026-139934 and CVE-2026-145693 details are in their dedicated posts on this blog. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
