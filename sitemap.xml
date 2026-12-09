@@ -137,4 +137,5 @@
 <url><loc>https://adityasunny06.cv/writeups/p7zip-cve-2026-138296</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/java4shell-siemens-cve-2026-114938</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/microsoft-december-2026-patch-tuesday</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/nektos-act-json-log-secret-leak</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
