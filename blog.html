@@ -62,7 +62,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/microsoft-december-2026-patch-tuesday"><img src="/img/microsoft-december-2026-patch-tuesday.jpg" alt="A dark calendar grid with one glowing lime patch square sealing a crack" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/nektos-act-json-log-secret-leak"><img src="/img/nektos-act-json-log-secret-leak.jpg" alt="A dark terminal showing JSON log lines where one line glows lime, exposing a secret token in its arg and raw fields while the message shows masked stars" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · nektos/act · GHSA-f6r7-ghpj-6p4f</p>
+<h3><a href="/writeups/nektos-act-json-log-secret-leak">nektos/act: Secrets Leaked Into --json Logs Through Unmasked logrus Fields (GHSA-f6r7-ghpj-6p4f)</a></h3>
+<p>When nektos/act ran with --json, secret values were written to the JSON log in plain text — not in the message (masked correctly) but in the logrus fields attached to the same line. GHSA-f6r7-ghpj-6p4f, Moderate 4.7 (CWE-532), verified end-to-end on v0.2.98, fixed in v0.2.99.</p>
+<a href="/writeups/nektos-act-json-log-secret-leak">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/microsoft-december-2026-patch-tuesday"><img src="/img/microsoft-december-2026-patch-tuesday.jpg" alt="A dark calendar grid with one glowing lime patch square sealing a crack" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-09 · Microsoft · Patch Tuesday</p>
 <h3><a href="/writeups/microsoft-december-2026-patch-tuesday">Microsoft December 2026 Patch Tuesday: 1,329 Fixes, Two Exploited Zero-Days, One .NET RCE to Patch First</a></h3>
 <p>Microsoft&#x27;s December 2026 Patch Tuesday (8 Dec) fixes 1,329 CVEs, 107–108 of them Critical. Two flaws are already exploited — Azure APIM CVE-2026-139934 and Exchange CVE-2026-145693. The one to patch first after those: .NET Framework RCE CVE-2026-142748 (9.8, &#x27;Exploitation More Likely&#x27;), plus Entra Connect &#x27;Syncjacking&#x27; CVE-2026-20961.</p>
