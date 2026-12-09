@@ -5,6 +5,12 @@
 <url><loc>https://adityasunny06.cv/tools</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/recon-toolkit</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/terminal</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/windows-ole-cve-2026-135353</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/windows-kerberos-cve-2026-132566</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/openssh-windows-cve-2026-125570</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/windows-dns-cve-2026-122851</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/microsoft-quic-cve-2026-135352</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/syncjacking-cve-2026-20961</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/nemesiis-cve-2026-142748</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/sharepoint-cve-2026-130196</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/gitlab-cve-2026-109113</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

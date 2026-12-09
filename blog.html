@@ -62,7 +62,37 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/nemesiis-cve-2026-142748"><img src="/img/nemesiis-cve-2026-142748.jpg" alt="A dark web server rack with a glowing lime arrow entering a single open port and turning into code" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/windows-ole-cve-2026-135353"><img src="/img/windows-ole-cve-2026-135353.jpg" alt="A dark document with a glowing lime crack running through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Windows OLE · Out-of-Bounds Write</p>
+<h3><a href="/writeups/windows-ole-cve-2026-135353">CVE-2026-135353: Windows OLE Remote Code Execution (9.8) — The Wormable Patch Tuesday Flaw to Patch First</a></h3>
+<p>CVE-2026-135353 is a critical out-of-bounds write (CWE-787) in Windows OLE that lets an unauthenticated attacker run code remotely — no login, no click needed. Microsoft rates exploitation &#x27;More Likely&#x27; and ZDI calls it potentially wormable, making it the top patching priority for anyone not running on-prem Exchange.</p>
+<a href="/writeups/windows-ole-cve-2026-135353">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/windows-kerberos-cve-2026-132566"><img src="/img/windows-kerberos-cve-2026-132566.jpg" alt="A dark ticket stamped by a glowing lime key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Windows Kerberos · Out-of-Bounds Write</p>
+<h3><a href="/writeups/windows-kerberos-cve-2026-132566">CVE-2026-132566: Windows Kerberos RCE (9.8) — No Login, No Click, Domain Controller at Risk</a></h3>
+<p>CVE-2026-132566 is a Critical out-of-bounds write (CWE-787) in Windows Kerberos, scored CVSS 9.8, that lets an unauthenticated attacker execute code over the network — no login and no user interaction needed. Kerberos is the authentication backbone of every Active Directory domain, so domain controllers are the patch-first priority; fixed 8 Dec 2026, no known exploitation yet.</p>
+<a href="/writeups/windows-kerberos-cve-2026-132566">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/openssh-windows-cve-2026-125570"><img src="/img/openssh-windows-cve-2026-125570.jpg" alt="A dark terminal window with a glowing lime keyhole" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · OpenSSH for Windows · Stack Buffer Overflow</p>
+<h3><a href="/writeups/openssh-windows-cve-2026-125570">CVE-2026-125570: OpenSSH for Windows RCE (9.8) — Pre-Auth Bug in the Login Handshake</a></h3>
+<p>CVE-2026-125570 is a stack-based buffer overflow (CWE-121) in Microsoft&#x27;s OpenSSH for Windows that lets an unauthenticated attacker run code remotely — no login, no click needed. Microsoft patched it on 8 Dec 2026; CVSS 9.8 Critical, but Microsoft&#x27;s own label is &#x27;Important&#x27; and exploitation is rated &#x27;Less Likely&#x27;.</p>
+<a href="/writeups/openssh-windows-cve-2026-125570">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/windows-dns-cve-2026-122851"><img src="/img/windows-dns-cve-2026-122851.jpg" alt="A dark globe with a glowing lime lightning strike over a DNS hierarchy" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Windows DNS Server · Heap Buffer Overflow</p>
+<h3><a href="/writeups/windows-dns-cve-2026-122851">CVE-2026-122851: Windows DNS Flaw (9.8) Lets Unauthenticated Attackers Gain SYSTEM on Domain Controllers</a></h3>
+<p>CVE-2026-122851 is a heap-based buffer overflow (CWE-122) in Windows DNS, CVSS 9.8, letting an unauthenticated attacker gain SYSTEM privileges via a crafted DNS response during DNSSEC validation. It affects Windows Server 2016–2025; Microsoft patched it on 8 Dec 2026 — patch DNS servers first, because they often run on domain controllers.</p>
+<a href="/writeups/windows-dns-cve-2026-122851">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/microsoft-quic-cve-2026-135352"><img src="/img/microsoft-quic-cve-2026-135352.jpg" alt="Fast lime packet arrows racing through a dark tunnel" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Microsoft QUIC (MsQuic) · Use-After-Free</p>
+<h3><a href="/writeups/microsoft-quic-cve-2026-135352">CVE-2026-135352: Microsoft QUIC RCE (9.8) — Use-After-Free Lets Attackers Run Code With No Login</a></h3>
+<p>CVE-2026-135352 is a Critical 9.8 use-after-free flaw in Microsoft QUIC (MsQuic) that lets an unauthenticated attacker run code over the network — no login, no click. It affects Windows 11, Windows Server 2022/2025, .NET 10.0/11.0 and Visual Studio; fixed in the 8 December 2026 Patch Tuesday.</p>
+<a href="/writeups/microsoft-quic-cve-2026-135352">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/syncjacking-cve-2026-20961"><img src="/img/syncjacking-cve-2026-20961.jpg" alt="Two identity cards swapping places between an on-premises server and a cloud" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Microsoft Entra Connect · Privilege Escalation</p>
+<h3><a href="/writeups/syncjacking-cve-2026-20961">CVE-2026-20961 Syncjacking: How Entra Connect Hard Matching Lets Attackers Take Over Entra ID Admin Accounts</a></h3>
+<p>Syncjacking (CVE-2026-20961, CVSS 7.2 High) abuses Microsoft Entra Connect &#x27;hard matching&#x27; so an attacker with modest on-premises AD rights can take over any synced Entra ID account — including an Active Global Administrator. Reported in 2022 and dismissed as &#x27;by design&#x27;, it was fixed in Microsoft&#x27;s 8 December 2026 update.</p>
+<a href="/writeups/syncjacking-cve-2026-20961">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/nemesiis-cve-2026-142748"><img src="/img/nemesiis-cve-2026-142748.jpg" alt="A dark web server rack with a glowing lime arrow entering a single open port and turning into code" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-09 · ASP.NET / IIS · Code Injection RCE</p>
 <h3><a href="/writeups/nemesiis-cve-2026-142748">CVE-2026-142748 (NemesIIS): One HTTP Request, No Login — Critical ASP.NET RCE on Default IIS</a></h3>
 <p>CVE-2026-142748 (NemesIIS) is a critical 9.8 (CVSS 3.1) unauthenticated RCE in classic ASP.NET on .NET Framework — one crafted HTTP request runs code on a default IIS install. Affected: .NET Framework 3.5 and 4.6.2–4.8.1 (Windows Server 2016–2025, Windows 10/11). Fixed in the 8 Dec 2026 .NET Framework security updates; .NET 5+ / ASP.NET Core NOT affected.</p>
