@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/h1-curl-set-cookie-domain-parser"><img src="/img/h1-curl-set-cookie-domain.jpg" alt="A cookie jar with one lime cookie half-dropped out" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/nemesiis-cve-2026-142748"><img src="/img/nemesiis-cve-2026-142748.jpg" alt="A dark web server rack with a glowing lime arrow entering a single open port and turning into code" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · ASP.NET / IIS · Code Injection RCE</p>
+<h3><a href="/writeups/nemesiis-cve-2026-142748">CVE-2026-142748 (NemesIIS): One HTTP Request, No Login — Critical ASP.NET RCE on Default IIS</a></h3>
+<p>CVE-2026-142748 (NemesIIS) is a critical 9.8 (CVSS 3.1) unauthenticated RCE in classic ASP.NET on .NET Framework — one crafted HTTP request runs code on a default IIS install. Affected: .NET Framework 3.5 and 4.6.2–4.8.1 (Windows Server 2016–2025, Windows 10/11). Fixed in the 8 Dec 2026 .NET Framework security updates; .NET 5+ / ASP.NET Core NOT affected.</p>
+<a href="/writeups/nemesiis-cve-2026-142748">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/sharepoint-cve-2026-130196"><img src="/img/sharepoint-cve-2026-130196.jpg" alt="A dark document library with a glowing lime package bursting open into code" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · SharePoint Server · Deserialization RCE</p>
+<h3><a href="/writeups/sharepoint-cve-2026-130196">CVE-2026-130196: SharePoint Server Has a 9.8 Unauthenticated RCE — Install KB5002953</a></h3>
+<p>CVE-2026-130196 is a critical 9.8 (CVSS 3.1) unauthenticated RCE in SharePoint Server Subscription Edition — a deserialization flaw (CWE-502) that lets a remote attacker run code with no login. Fixed in KB5002953 (build 16.0.20326.20440), released 8 Dec 2026. No exploitation reported yet; Microsoft rates exploitation &#x27;More Likely&#x27;.</p>
+<a href="/writeups/sharepoint-cve-2026-130196">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/gitlab-cve-2026-109113"><img src="/img/gitlab-cve-2026-109113.jpg" alt="A dark code repository with a glowing lime merge-request arrow slipping past a locked gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · GitLab CE/EE · Incorrect Authorization</p>
+<h3><a href="/writeups/gitlab-cve-2026-109113">CVE-2026-109113: GitLab Merge Request Pipelines Leak Protected-Branch Secrets — Update to 19.6.3</a></h3>
+<p>GitLab 19.6.3 / 19.5.10 / 19.4.12 (9 Dec 2026) fixes 30 vulnerabilities in GitLab CE/EE, worst CVE-2026-109113 (CVSS 8.5, CWE-863) — an authenticated low-privileged user can run merge request pipelines with protected-branch secrets and runners. GitLab.com is already patched; self-managed instances must upgrade immediately.</p>
+<a href="/writeups/gitlab-cve-2026-109113">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/kubernetes-cve-2026-124275"><img src="/img/kubernetes-cve-2026-124275.jpg" alt="A dark ship&#x27;s wheel of containers with a glowing lime thread tangling between two pods" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Kubernetes · Data Race + SSRF</p>
+<h3><a href="/writeups/kubernetes-cve-2026-124275">CVE-2026-124275: Kubernetes kube-apiserver RCE via CRD JSONPath Data Race — Patch to 1.37.4</a></h3>
+<p>Kubernetes disclosed two High flaws on 8 Dec 2026: CVE-2026-124275 (CVSS 8.0) — a data race in the JSONPath evaluator lets an authenticated CRD author run code as kube-apiserver; and CVE-2026-126533 (CVSS 8.8) — crafted ownerReferences leak the garbage collector&#x27;s cluster-wide service account token. Fixed in v1.37.4 / v1.36.8 / v1.35.12.</p>
+<a href="/writeups/kubernetes-cve-2026-124275">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/chrome-cve-2026-147933"><img src="/img/chrome-cve-2026-147933.jpg" alt="A dark browser window with a glowing lime graphics chip and cracked glass" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Google Chrome · Buffer Overflow</p>
+<h3><a href="/writeups/chrome-cve-2026-147933">CVE-2026-147933: Chrome 159 Fixes 273 Flaws — Critical ANGLE Buffer Overflow Leads the Pack</a></h3>
+<p>Google&#x27;s Chrome 159 stable update fixes 273 security flaws, led by six Critical bugs including CVE-2026-147933, an ANGLE buffer overflow rated 9.6 (SecurityOnline) / 9.1 (PatchBriefing). A crafted webpage could crash Chrome or run code — update to 159.0.8154.58/.59 now.</p>
+<a href="/writeups/chrome-cve-2026-147933">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/fortra-cobalt-strike-license-revocation"><img src="/img/fortra-cobalt-strike-license-revocation.jpg" alt="A dark red-team console with a glowing lime key being snapped in half" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Cobalt Strike · Vendor Incident</p>
+<h3><a href="/writeups/fortra-cobalt-strike-license-revocation">Fortra Revokes All Cobalt Strike License Keys After AI-Driven Cyberattack — Upgrade to 4.13.1</a></h3>
+<p>Fortra has revoked every current Cobalt Strike license key after what it calls an AI-driven cybersecurity event, and shipped Cobalt Strike 4.13.1, which rejects all old keys. Customers must migrate with a newly issued license; the download server is back after a 9-day outage.</p>
+<a href="/writeups/fortra-cobalt-strike-license-revocation">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/latitude-sh-security-incident"><img src="/img/latitude-sh-security-incident.jpg" alt="A dark server hall with a glowing lime warning triangle over a powered-down rack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Latitude.sh · Provider Breach</p>
+<h3><a href="/writeups/latitude-sh-security-incident">Latitude.sh Security Incident: All Customer VMs Shut Down After Breach — Rotate Passwords and SSH Keys</a></h3>
+<p>Latitude.sh took its API offline and shut down all customer VMs after a security incident on 7 Dec 2026. A back-office database was accessed and 5 of 20 accessed servers were compromised — customers must change root passwords, review SSH keys and rotate secrets.</p>
+<a href="/writeups/latitude-sh-security-incident">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-curl-set-cookie-domain-parser"><img src="/img/h1-curl-set-cookie-domain.jpg" alt="A cookie jar with one lime cookie half-dropped out" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-09 · curl · Cookie Parser Correctness · RFC 6265</p>
 <h3><a href="/writeups/h1-curl-set-cookie-domain-parser">Cookie Parser Bug in curl: Duplicate Domain Attribute Dropped the Whole Set-Cookie — Low, Informative</a></h3>
 <p>curl dropped a Set-Cookie entirely when its first Domain attribute did not match, even though a later Domain did — RFC 6265 says the last Domain wins. Found by fuzzing: 87.7 million executions, zero crashes. Report #4257154 by 0xzackary, Low, Informative, disclosed 2 Dec 2026.</p>
