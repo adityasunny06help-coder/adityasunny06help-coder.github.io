@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Latitude.sh Security Incident: All Customer VMs Shut Down After Breach — Rotate Passwords and SSH Keys — Aditya Sunny</title>
+<meta name="description" content="Latitude.sh took its API offline and shut down all customer VMs after a security incident on 7 Dec 2026. A back-office database was accessed and 5 of 20 accessed servers were compromised — customers must change root passwords, review SSH keys and rotate secrets.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/latitude-sh-security-incident">
+<meta property="og:type" content="article"><meta property="og:title" content="Latitude.sh Security Incident: All Customer VMs Shut Down After Breach — Rotate Passwords and SSH Keys">
+<meta property="og:description" content="Latitude.sh took its API offline and shut down all customer VMs after a security incident on 7 Dec 2026. A back-office database was accessed and 5 of 20 accessed servers were compromised — customers must change root passwords, review SSH keys and rotate secrets.">
+<meta property="og:image" content="https://adityasunny06.cv/img/latitude-sh-security-incident.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Latitude.sh Security Incident: All Customer VMs Shut Down After Breach \u2014 Rotate Passwords and SSH Keys", "description": "Latitude.sh took its API offline and shut down all customer VMs after a security incident on 7 Dec 2026. A back-office database was accessed and 5 of 20 accessed servers were compromised \u2014 customers must change root passwords, review SSH keys and rotate secrets.", "image": "https://adityasunny06.cv/img/latitude-sh-security-incident.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-09", "mainEntityOfPage": "https://adityasunny06.cv/writeups/latitude-sh-security-incident"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Latitude.sh still down?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. As of 9 Dec 2026, 05:47 UTC the API and portal are back online with some functionality limitations, but VMs, dashboard, deploy automation, IPMI, remote access and private networks are still listed as a major outage. Bare-metal servers that were already running never went down."}}, {"@type": "Question", "name": "Was customer data stolen?", "acceptedAnswer": {"@type": "Answer", "text": "The company says a back-office database with limited customer information was accessed and 5 physical servers were compromised. It has not said what customer data was taken. Impacted customers have been notified directly."}}, {"@type": "Question", "name": "What must Latitude.sh customers do right now?", "acceptedAnswer": {"@type": "Answer", "text": "Change root passwords, check SSH keys for unexpected entries, rotate secrets stored on servers, and watch accounts and servers for suspicious activity \u2014 even before VM access returns."}}, {"@type": "Question", "name": "Did this affect Megaport's network or Fly.io?", "acceptedAnswer": {"@type": "Answer", "text": "Megaport says its core network is separate and unimpacted. Fly.io, which rents bare metal from Latitude.sh, says it has not confirmed any impact on its hosts or customer workloads and is checking for indicators of compromise."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Breach · Latitude.sh</p>
+<h1>Your cloud provider got breached — <em>and switched off your VMs</em></h1>
+<div class="meta"><span class="pill">Product: Latitude.sh</span><span class="pill">Class: Provider Breach</span><span class="pill">Severity: Incident — No CVE</span><span class="pill">Status: Restoring</span></div>
+<img class="hero" src="/img/latitude-sh-security-incident.jpg" alt="A dark server hall with a glowing lime warning triangle over a powered-down rack" loading="eager">
+<p class="cap">The API went dark, then every virtual machine was switched off — and the company still has not said how the attackers got in.</p>
+<div class="tldr"><b>TL;DR —</b> Cloud provider <b>Latitude.sh</b> took its <b>API offline on 7 December 2026</b> and then <b>switched off every customer virtual machine</b> as a precaution after a security incident. A <b>back-office database with limited customer information was accessed</b>, and of the physical servers reviewed so far, <b>20 were accessed and 5 compromised</b>. The company has disclosed <b>no root cause, no attack vector and no attacker</b>. Customers are told to <b>change root passwords, review SSH keys and rotate secrets</b> — even before their VMs come back.</div>
+<h2>What happened</h2>
+<p>Latitude.sh is a bare-metal cloud and AI-hosting provider owned by Australian company Megaport (acquired November 2025). On Monday 7 December its management API went offline at 15:16 UTC — which also killed the dashboard, CLI and Terraform provider, so customers could not deploy, reinstall or power-cycle anything. Later that day the company switched off all virtual machines as a precaution. Bare-metal servers that were already running stayed online, and Megaport says its core network — on separate systems — was not impacted.</p>
+<p>The impact figures come from the company's own status page on 9 December (00:35 UTC): logs for about 13,000 of its 16,000+ servers had been reviewed, 20 physical servers were accessed and 5 were compromised, and impacted customers had been notified. An external cybersecurity firm has been engaged. One honest caveat: social-media posts quoted by some outlets claim users' server files were stolen and crypto wallets kept on hosts were drained. The company has <b>not</b> confirmed data theft or wallet theft — treat those as unconfirmed user reports, not facts.</p>
+<h2>Status — what is up and what is still down</h2>
+<table><tr><th>Service</th><th>Status (9 Dec, 05:47 UTC)</th></tr>
+<tr><td>API + portal</td><td><b>Back online</b> with some functionality limitations</td></tr>
+<tr><td>Virtual machines</td><td><b>Still major outage</b> — access suspended since 7 Dec evening</td></tr>
+<tr><td>Dashboard, deploy automation, IPMI, remote access, private networks</td><td><b>Still major outage</b></td></tr>
+<tr><td>Bare-metal servers already running</td><td>Not affected — stayed online</td></tr>
+<tr><td>Megaport core network</td><td>Not impacted</td></tr>
+<tr><td>Object / Block / File storage, Kubernetes (LKS), website, docs</td><td>Operational</td></tr></table>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>7 Dec 2026, 15:16 UTC</td><td>Latitude.sh API taken offline; dashboard, CLI and Terraform provider unavailable.</td></tr>
+<tr><td>7 Dec 2026, 20:50–21:16 UTC</td><td>All VMs to be temporarily turned off; VM access suspended until further notice. Bare metal unaffected.</td></tr>
+<tr><td>8 Dec 2026, 01:16 UTC</td><td>Customer precautions published: root passwords, SSH keys, secrets, monitoring.</td></tr>
+<tr><td>8 Dec 2026, 10:17 UTC</td><td>External cybersecurity firm engaged; Megaport network confirmed separate and operational.</td></tr>
+<tr><td>9 Dec 2026, 00:35 UTC</td><td>First impact detail: back-office database accessed; ~13,000 of 16,000+ servers reviewed; 20 accessed, 5 compromised; impacted customers notified.</td></tr>
+<tr><td>9 Dec 2026, 05:47 UTC</td><td>APIs and portal back online with limitations; restoration described as careful and systematic; next update within 6 hours.</td></tr>
+<tr><td>9 Dec 2026 (ASX)</td><td>Megaport shares fell as much as 15.6% before trading was halted pending an announcement.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>There is no CVE and no CVSS here — this is an incident, not a disclosed software vulnerability — so do not look for a number. The honest ranking is about <i>blast radius</i>: a provider breach is worse than a single-server breach because one incident touches thousands of customers at once, and because the provider itself switched the machines off, customers lost both their servers <i>and</i> the control plane to fix them. The mitigating facts: bare metal stayed up, the core network was separate, and the confirmed compromise count (5 servers) is small relative to the fleet — but the count may rise as the remaining logs are analysed, and the root cause is still undisclosed. Treat your own boxes as potentially compromised until you have checked them. (For another vendor-side incident this week, see <a href="/writeups/fortra-cobalt-strike-license-revocation">Fortra's Cobalt Strike license revocation</a>; and for a breach where the data taken is confirmed, see <a href="/writeups/nhn-payco-breach">the NHN Payco breach</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>Latitude.sh customers — act now:</b> change root passwords; review <code>~/.ssh/authorized_keys</code> for unknown keys; rotate every secret and API key stored on servers; check account login history for unknown IPs; back up important data before making changes.</li>
+<li><b>If you run bare metal with Latitude.sh:</b> check hosts for indicators of compromise even though they stayed online — Fly.io is doing exactly this on the machines it rents.</li>
+<li><b>Do not store crypto wallet keys or hot wallets on rented cloud servers</b> — keep them on local hardware wallets. This incident is a live example of why.</li>
+<li><b>Watch the status page</b> (status.latitude.sh) — restoration is phased and some functions are still limited; expect updates roughly every 6 hours.</li>
+<li><b>General lesson:</b> a provider outage can lock you out of your own VMs — keep off-provider backups and a runbook for "the control plane is gone".</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The incident class, in simple words:</b> a <i>security incident at a cloud provider</i> — not a bug in your code, but a supply-chain / third-party risk. Your servers can be hurt by someone else's breach, the same way a break-in at your landlord's office can expose your flat's spare key.</p>
+<p><b>The signal to look for:</b> your cloud dashboard and API suddenly unreachable, VMs powered off by the provider, a status-page incident, and a "rotate your credentials" notice arriving together. That combination means treat it as a possible compromise of your own boxes, not just an outage.</p>
+<p><b>Where to practice legally:</b> never probe a provider's infrastructure yourself. Practise incident response at home instead: set up a VM, simulate "the provider is down", and rehearse backups and key rotation. Learn SSH key management (<code>ssh-keygen</code>, auditing <code>authorized_keys</code>) on your own lab server.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Latitude.sh status page (primary) — <a href="https://status.latitude.sh/">status.latitude.sh</a>; The Hacker News, 8 Dec 2026 — <a href="https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html">thehackernews.com</a>; SecurityOnline, 8 Dec 2026 — <a href="https://securityonline.info/latitude-sh-security-incident-ssh-keys/">securityonline.info</a>. Crypto-wallet theft claims are unconfirmed social-media reports, flagged above. "1,150 customers / 7,700 servers" are company figures from the November 2025 acquisition, not the incident's affected count. This post is an original beginner-oriented summary; read the status page for the authoritative current state.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
