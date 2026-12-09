@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Missing Authentication in Essity: Unauthenticated SOAP Services Exposed a Hidden B2B Directory — High — Aditya Sunny</title>
+<meta name="description" content="Essity&#x27;s ASP.NET SOAP services answered anonymous requests: the full 51-record B2B distributor directory and 739,813 download-analytics records across 50 markets, plus internal infrastructure details. Report #3794259 by deivizzzz, High, disclosed 3 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-essity-soap-services-missing-auth">
+<meta property="og:type" content="article"><meta property="og:title" content="Missing Authentication in Essity: Unauthenticated SOAP Services Exposed a Hidden B2B Directory — High">
+<meta property="og:description" content="Essity&#x27;s ASP.NET SOAP services answered anonymous requests: the full 51-record B2B distributor directory and 739,813 download-analytics records across 50 markets, plus internal infrastructure details. Report #3794259 by deivizzzz, High, disclosed 3 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-essity-soap-services.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Missing Authentication in Essity: Unauthenticated SOAP Services Exposed a Hidden B2B Directory \u2014 High", "description": "Essity's ASP.NET SOAP services answered anonymous requests: the full 51-record B2B distributor directory and 739,813 download-analytics records across 50 markets, plus internal infrastructure details. Report #3794259 by deivizzzz, High, disclosed 3 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-essity-soap-services.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-09", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-essity-soap-services-missing-auth"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a SOAP service, and why was it exposed?", "acceptedAnswer": {"@type": "Answer", "text": "SOAP services are old-style API endpoints, here ASP.NET ASMX files under /api/services/. They were reachable by anonymous requests with no token, cookie or login at all \u2014 the authentication check simply was not there."}}, {"@type": "Question", "name": "What exactly leaked?", "acceptedAnswer": {"@type": "Answer", "text": "The full B2B distributor directory (51 records with company name, address, city, ZIP, business email, phone, GPS and ERP data) and global download analytics \u2014 739,813 records across 50 markets, about 134 MB unfiltered \u2014 plus internal details like an Azure origin and an internal IP address."}}, {"@type": "Question", "name": "The directory was hidden in the UI \u2014 how was it still reachable?", "acceptedAnswer": {"@type": "Answer", "text": "The site config had isDistributorVisible set to 'false', so visitors never saw the directory in the interface. But the backend service that served it never checked anything, so the same data came back to a direct request. Hiding a feature in the UI is not access control."}}, {"@type": "Question", "name": "How was it fixed?", "acceptedAnswer": {"@type": "Answer", "text": "Essity removed the services: the endpoints now return 404, and the exposed origin value is gone from the homepage config. The researcher re-tested and confirmed the fix on 3 December 2026, the day it was disclosed."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Essity · Missing Authentication</p>
+<h1>The services that <em>answered anyone who asked</em></h1>
+<div class="meta"><span class="pill">Program: Essity</span><span class="pill">Class: Missing Authentication for Critical Function</span><span class="pill">Severity: High</span><span class="pill">HackerOne #3794259</span></div>
+<img class="hero" src="/img/h1-essity-soap-services.jpg" alt="A stack of service panels, one glowing lime and standing ajar" loading="eager">
+<p class="cap">No token, no cookie, no login — one anonymous request listed the whole distributor directory.</p>
+<div class="tldr"><b>TL;DR —</b> On an <b>Essity</b> site, ASP.NET <b>SOAP services</b> under <code>/api/services/</code> answered <b>anonymous requests</b> — no token, no cookie, no login. One call listed the entire <b>B2B distributor directory</b> (51 records with names, addresses, business emails and phones) even though the directory was hidden in the UI, and another returned <b>global download analytics — 739,813 records across 50 markets</b>. Researcher <b>deivizzzz</b> reported it as <b>HackerOne #3794259</b> (High, Missing Authentication for Critical Function), disclosed <b>3 December 2026</b>. Essity removed the services the same day.</div>
+<h2>What the bug was</h2>
+<p>The site served ASP.NET ASMX SOAP services — DistributorService, TrackingService, RedisService and SearchService — to anyone who asked, with no authentication of any kind. Calling <code>DistributorService.GetDistributors</code> returned the full distributor directory: 51 records, each with company name, address, city, ZIP, business email and phone, plus GPS coordinates and ERP 'soldTo' data. The directory was hidden in the interface — the site config had <code>isDistributorVisible</code> set to <code>false</code> — but the backend never enforced that hiding; the service simply served the data. The public WSDL documents (the machine-readable service descriptions) were also available for all four services, so an attacker did not even have to guess the method names. TrackingService's <code>GetAllDownloadsInfo</code> returned global download analytics across all 50 markets — 739,813 records, about 134 MB unfiltered — which the researcher sampled per market rather than pulling in full. On top of the data, the homepage configuration exposed the Azure origin host, and RedisService echoed the internal caller IP (a private RFC1918 address) in plaintext.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Spot the old services.</b> The researcher found ASP.NET ASMX SOAP endpoints under <code>/api/services/</code> and <code>/api/Services/</code> and tried them with no credentials at all — no token, no cookie, no Referer header. They answered.</li>
+<li><b>Read the WSDLs.</b> The public WSDL files listed every service and method, so the researcher could see exactly what was callable: DistributorService, TrackingService, RedisService and SearchService. Other services just returned HTTP 500.</li>
+<li><b>Call the directory.</b> <code>DistributorService.GetDistributors</code> returned all 51 distributor records in one response. The responses were gzipped, so the researcher used curl's <code>--compressed</code> flag.</li>
+<li><b>Call the analytics.</b> <code>TrackingService.GetAllDownloadsInfo</code> returned download counts per market and per document; the researcher demonstrated it with a per-market call to avoid downloading the full 134 MB set.</li>
+<li><b>Note the infrastructure leaks.</b> The homepage config exposed the Azure origin, and RedisService returned the internal caller IP — small details that help an attacker map the infrastructure behind the site.</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Full B2B directory harvest:</b> one anonymous request enumerated every distributor — names, addresses, business emails and phones — and the emails were natural-person business contacts, which the researcher flagged as relevant under Brazilian data-protection law (LGPD). <b>Competitive intelligence:</b> 739,813 download records across 50 markets reveal per-market and per-document volumes — exactly the kind of business data a competitor would pay for. <b>Infrastructure mapping:</b> the exposed Azure origin and internal IP give an attacker a head start on the next step. <b>The hidden-UI trap:</b> the directory was 'hidden' only in the interface; the backend served it to anyone. No bounty figure is visible on the public report (shown as Hidden).</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Authenticate every service endpoint, including legacy ones: Essity's fix was to remove the services entirely — the endpoints now return 404 and the origin value is gone from the homepage config, which the researcher verified on 3 December 2026. Removing an unneeded service is the strongest fix there is.</li>
+<li>Never rely on UI hiding as access control: if data exists behind a service, the service itself must check the caller. A config flag that hides a page does nothing for the API underneath it.</li>
+<li>Stop publishing WSDLs and service listings for internal services, and audit old endpoints on every site migration — ASMX services are exactly the kind of surface that survives a redesign unnoticed. (For another Essity report where a hidden check was missing, see <a href="/writeups/h1-essity-sequential-order-idor">the Essity sequential-order IDOR</a> — and for a different unauthenticated-service leak, <a href="/writeups/h1-ssrf-ipv6-private-address-bypass">the SSRF IPv6 private-address bypass</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>missing authentication for a critical function</i> — a door with no lock at all. SOAP services are an older way of building APIs, and this one simply never asked who was calling. The key lesson is the UI trap: hiding a page from the menu does not hide the data — the backend must check the caller on every request, including requests to old endpoints nobody remembers.</p>
+<p><b>The signal to look for:</b> old-style endpoints (.asmx, .svc, /api/services/) and public WSDL files on a site — they are a map of callable methods. Try them with no credentials: a 200 with data means the check is missing. The second signal is any feature 'hidden' by a config flag or CSS — always test the underlying endpoint directly.</p>
+<p><b>Where to practice legally:</b> set up a local ASP.NET or old-style API lab, expose a service with no auth, and practise enumerating it from its WSDL — then add authentication and watch the same calls fail. PortSwigger Academy's API and access-control labs teach the same 'call the endpoint directly, with no session' test. Never probe a real company's legacy services outside an in-scope program. (For another report where the check existed on one path and not another, see <a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass">the Nextcloud user_saml WebDAV bypass</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3794259, 'Unauthenticated .NET SOAP services on www.[redacted] expose a hidden B2B distributor directory and global download analytics' — reported by <a href="https://hackerone.com/deivizzzz">deivizzzz</a> to Essity, disclosed 3 Dec 2026, High, weakness Missing Authentication for Critical Function, no CVE. The target host, distributor names, emails, IPs and origin host are redacted on the page; bounty is shown as Hidden. The researcher summary on the page is auto-generated. Original report: <a href="https://hackerone.com/reports/3794259">hackerone.com/reports/3794259</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

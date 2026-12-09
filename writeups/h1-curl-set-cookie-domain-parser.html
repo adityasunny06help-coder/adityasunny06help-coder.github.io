@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Cookie Parser Bug in curl: Duplicate Domain Attribute Dropped the Whole Set-Cookie — Low, Informative — Aditya Sunny</title>
+<meta name="description" content="curl dropped a Set-Cookie entirely when its first Domain attribute did not match, even though a later Domain did — RFC 6265 says the last Domain wins. Found by fuzzing: 87.7 million executions, zero crashes. Report #4257154 by 0xzackary, Low, Informative, disclosed 2 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-curl-set-cookie-domain-parser">
+<meta property="og:type" content="article"><meta property="og:title" content="Cookie Parser Bug in curl: Duplicate Domain Attribute Dropped the Whole Set-Cookie — Low, Informative">
+<meta property="og:description" content="curl dropped a Set-Cookie entirely when its first Domain attribute did not match, even though a later Domain did — RFC 6265 says the last Domain wins. Found by fuzzing: 87.7 million executions, zero crashes. Report #4257154 by 0xzackary, Low, Informative, disclosed 2 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-curl-set-cookie-domain.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cookie Parser Bug in curl: Duplicate Domain Attribute Dropped the Whole Set-Cookie \u2014 Low, Informative", "description": "curl dropped a Set-Cookie entirely when its first Domain attribute did not match, even though a later Domain did \u2014 RFC 6265 says the last Domain wins. Found by fuzzing: 87.7 million executions, zero crashes. Report #4257154 by 0xzackary, Low, Informative, disclosed 2 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-curl-set-cookie-domain.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-09", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-curl-set-cookie-domain-parser"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did curl get wrong?", "acceptedAnswer": {"@type": "Answer", "text": "A Set-Cookie with two Domain attributes \u2014 the first not matching, the second matching \u2014 was dropped entirely, leaving the cookie jar empty. RFC 6265 section 5.3 says the domain is the value of the LAST Domain attribute, so the matching last value should have decided."}}, {"@type": "Question", "name": "Is this a security vulnerability?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a Low-severity correctness and interoperability issue, closed Informative by the maintainer. The impact is availability: a server or CDN sending a duplicate Domain attribute costs curl users their session cookie \u2014 a silent re-login loop \u2014 while browsers keep working."}}, {"@type": "Question", "name": "How was it found?", "acceptedAnswer": {"@type": "Answer", "text": "By fuzzing: the researcher ran libFuzzer against six curl parser targets with ASAN enabled \u2014 87,711,819 executions in total, zero crashes. The finding came from a custom Set-Cookie harness, not from a crash: a logic difference the fuzzer surfaced, confirmed against Chrome's behaviour."}}, {"@type": "Question", "name": "Why was it closed on HackerOne instead of fixed there?", "acceptedAnswer": {"@type": "Answer", "text": "Maintainer Daniel Stenberg replied that, as a LOW or MEDIUM severity issue, it belongs in curl's public issue tracker on GitHub \u2014 or as a pull request \u2014 and would not be managed privately on HackerOne. He closed it Informative and disclosed it the same day under curl's transparency policy."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · curl · Cookie Parser</p>
+<h1>The cookie that <em>vanished over one wrong label</em></h1>
+<div class="meta"><span class="pill">Program: curl</span><span class="pill">Class: Cookie Parser Correctness · RFC 6265</span><span class="pill">Severity: Low · Informative</span><span class="pill">HackerOne #4257154</span></div>
+<img class="hero" src="/img/h1-curl-set-cookie-domain.jpg" alt="A cookie jar with one lime cookie half-dropped out" loading="eager">
+<p class="cap">One mismatched Domain label, and curl threw the whole cookie away — while browsers kept it. An RFC-reading lesson found by fuzzing.</p>
+<div class="tldr"><b>TL;DR —</b> In <b>curl</b>, a <code>Set-Cookie</code> header with <b>two Domain attributes</b> — the first not matching, the second matching — was <b>dropped entirely</b>, leaving the cookie jar empty. <b>RFC 6265 section 5.3</b> says the domain is the value of the <b>last</b> Domain attribute, so the matching last value should have decided; Chrome kept the cookie in the same setup. Researcher <b>0xzackary (Zack)</b> found it by <b>fuzzing</b> — 87.7 million executions, zero crashes — and reported it as <b>HackerOne #4257154</b> (Low, Informative), disclosed <b>2 December 2026</b>. This is a correctness lesson, not an exploitable vulnerability: the maintainer closed it Informative and routed it to the public issue tracker.</div>
+<h2>What the bug was</h2>
+<p>A server can send a Set-Cookie header with more than one Domain attribute. RFC 6265 section 5.3 step 4 is explicit: the domain attribute is the value of the <i>last</i> Domain attribute in the list. curl's parser did not follow that. In <code>lib/cookie.c</code>, the <code>parse_domain()</code> function is called per attribute and returns FALSE for the first, non-matching value — aborting the whole Set-Cookie. So a header with a non-matching first Domain followed by a matching second Domain was discarded completely, and the jar stayed empty. The researcher confirmed the difference against Chrome: in the same setup, Chrome kept the cookie (visible in <code>document.cookie</code>) for both the single-matching-Domain case and the duplicate-Domain case. The decision should have been deferred to the final Domain value instead of being made on the first one.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Fuzz the parsers.</b> The researcher ran libFuzzer against six curl parser targets — URL parsing, setopt, DoH, a custom Set-Cookie harness, a 64-cookie eviction harness, and a URL round-trip oracle — with ASAN enabled, on curl commit b8dc8c61 (28 November 2026). Total: 87,711,819 executions, zero ASAN reports, plus a live round-trip oracle with 2,670 real comparisons.</li>
+<li><b>Notice the non-crash difference.</b> The finding did not come from a crash — it came from the custom cookie harness: a Set-Cookie with a single matching Domain was stored, but the same cookie with a non-matching Domain first and a matching Domain second was dropped entirely.</li>
+<li><b>Check against the RFC and a browser.</b> The researcher read RFC 6265 section 5.3 and confirmed the last-Domain-wins rule, then reproduced the same two cases in Chrome — Chrome kept the cookie in both. That turned a curiosity into a confirmed deviation.</li>
+<li><b>Supply a reproduction.</b> A reproduction script with a local duplicate-domain server was supplied (no DNS needed), and the researcher anticipated the maintainer's objection — that a duplicate Domain is a server bug and dropping it is conservative — noting related known behaviour, like Domain=.co.uk being accepted cross-site without libpsl.</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Silent re-login loops:</b> a server or CDN emitting a duplicate Domain attribute costs curl users their session cookie, so sessions silently fail while browsers keep working — an availability and interoperability problem, not a confidentiality one. <b>No memory bug:</b> the researcher rated confidence high on 'no memory bug' and medium-high on the cookie claim, and low severity overall — 87.7 million fuzz executions with zero crashes is the evidence. <b>Process, not just code:</b> maintainer Daniel Stenberg replied that a LOW or MEDIUM issue like this should be submitted publicly in curl's GitHub issue tracker, or as a pull request, and would not be managed privately on HackerOne. He closed it Informative on 2 December 2026 and disclosed it the same day under curl's transparency policy. There is no bounty — curl pays no monetary rewards for vulnerabilities of any severity — and no CVE or CWE.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Defer the decision to the last attribute: parse all Domain attributes first, then apply the RFC 6265 last-wins rule to the final value — never abort the whole header on an early, non-matching attribute. The same pattern applies to Expires and Path, which the RFC also treats as last-wins.</li>
+<li>Fuzz the parsers, not just the happy path: this finding came from a custom harness aimed at one header, not from a crash. Parser code is where small logic deviations hide, and a fuzzer with an oracle (here, a browser's behaviour) turns them into findings.</li>
+<li>Read the RFC before deciding what is a bug: the researcher's case rested on section 5.3 step 4, not on an opinion. (For another curl report where the claim did not survive scrutiny, see <a href="/writeups/h1-curl-xoauth2-crlf-disputed">the curl XOAUTH2 CRLF dispute</a> — and for a fuzzing-adjacent parser lesson, <a href="/writeups/h1-django-dot-segment-cache-poisoning">the Django dot-segment cache poisoning</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>parser correctness</i> — not a vulnerability in the usual sense, but a place where the code disagrees with the specification. An RFC is a contract: 'the last Domain wins' is a rule, and curl broke it by deciding on the first Domain instead. The lesson for hunters is that not every finding is an exploit — a provable deviation from a spec, with a real-world effect, is a finding too, and it is often closed as Informative rather than paid.</p>
+<p><b>The signal to look for:</b> duplicate attributes in a header — two Domain values, two Expires values — and a parser that decides early instead of last. The test is always a comparison: feed the same input to two implementations (here, curl and Chrome) and watch where they disagree. The second signal is the fuzzing setup itself: custom harnesses aimed at one parser, with an oracle to compare against, find logic bugs that crash-hunting misses.</p>
+<p><b>Where to practice legally:</b> clone curl's curl-fuzzer repo, build the cookie harness, and reproduce this case locally — then try writing your own harness for a parser you use. RFC 6265 is short and readable; reading section 5.3 end to end is a genuinely useful hour for any beginner. (For another report that teaches reading the spec before filing, see <a href="/writeups/h1-curl-xoauth2-crlf-disputed">the curl XOAUTH2 CRLF dispute</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4257154, 'Set-Cookie whose first Domain attribute does not match is dropped whole, discarding the matching later Domain (RFC 6265 5.3)' — reported by <a href="https://hackerone.com/0xzackary">0xzackary</a> to curl, disclosed 2 Dec 2026, Low, Informative, no CVE, no CWE. Maintainer Daniel Stenberg (bagder) closed it Informative on 2 Dec 2026 and routed it to curl's public GitHub issue tracker; curl pays no monetary rewards for vulnerabilities. Original report: <a href="https://hackerone.com/reports/4257154">hackerone.com/reports/4257154</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

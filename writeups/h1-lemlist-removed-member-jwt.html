@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Insufficient Session Expiration in lemlist: Removed Team Member Kept API Read/Write Access — Medium 6.4 — Aditya Sunny</title>
+<meta name="description" content="A team member removed from lemlist could keep using API credentials issued before removal, with read/write access. Report #4246282 by audion, Medium 6.4, disclosed 8 Dec 2026 — a thin vendor-only summary that still teaches a classic session-revocation lesson.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-lemlist-removed-member-jwt">
+<meta property="og:type" content="article"><meta property="og:title" content="Insufficient Session Expiration in lemlist: Removed Team Member Kept API Read/Write Access — Medium 6.4">
+<meta property="og:description" content="A team member removed from lemlist could keep using API credentials issued before removal, with read/write access. Report #4246282 by audion, Medium 6.4, disclosed 8 Dec 2026 — a thin vendor-only summary that still teaches a classic session-revocation lesson.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-lemlist-removed-member-jwt.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Insufficient Session Expiration in lemlist: Removed Team Member Kept API Read/Write Access \u2014 Medium 6.4", "description": "A team member removed from lemlist could keep using API credentials issued before removal, with read/write access. Report #4246282 by audion, Medium 6.4, disclosed 8 Dec 2026 \u2014 a thin vendor-only summary that still teaches a classic session-revocation lesson.", "image": "https://adityasunny06.cv/img/h1-lemlist-removed-member-jwt.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-09", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-lemlist-removed-member-jwt"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does 'insufficient session expiration' mean here?", "acceptedAnswer": {"@type": "Answer", "text": "A team member who was removed from lemlist could still use API credentials issued before the removal, with read/write access. The credentials were not revoked when the person left, so they stayed usable until their own expiry."}}, {"@type": "Question", "name": "Why is removing a user not enough on its own?", "acceptedAnswer": {"@type": "Answer", "text": "Removing someone from a team usually flips a flag in the user database. API tokens and JWTs are often checked only for a valid signature and expiry \u2014 if the check never asks 'is this person still a member?', the token keeps working even after the membership is gone."}}, {"@type": "Question", "name": "Why is there no step-by-step PoC in this post?", "acceptedAnswer": {"@type": "Answer", "text": "The disclosed HackerOne page carries only a short vendor summary and the timeline \u2014 no researcher report body, no endpoints, no token lifetime and no fix description were published. This post teaches the class honestly instead of inventing steps that were never disclosed."}}, {"@type": "Question", "name": "How do you test this class of bug?", "acceptedAnswer": {"@type": "Answer", "text": "With two accounts: issue a token, remove the account from the team or org, then try the token again. If it still works, the revocation path is missing. Always test with your own test accounts on a lab or an in-scope program \u2014 never with a real teammate's access."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · lemlist · Insufficient Session Expiration</p>
+<h1>The key that <em>kept working after the door closed</em></h1>
+<div class="meta"><span class="pill">Program: lemlist</span><span class="pill">Class: Insufficient Session Expiration</span><span class="pill">Severity: Medium 6.4</span><span class="pill">HackerOne #4246282</span></div>
+<img class="hero" src="/img/h1-lemlist-removed-member-jwt.jpg" alt="A lime key still turning in a door that should have been locked" loading="eager">
+<p class="cap">Remove the person, revoke the keys — lemlist forgot the second half, and the old tokens kept working.</p>
+<div class="tldr"><b>TL;DR —</b> On <b>lemlist</b>, a team member who had been <b>removed from the team</b> could still use <b>API credentials issued before the removal</b>, keeping <b>read/write API access</b> they should no longer have had. Researcher <b>audion</b> reported it as <b>HackerOne #4246282</b> (Medium 6.4, Insufficient Session Expiration), disclosed <b>8 December 2026</b>. The disclosed page is a thin vendor-only summary — no report body, endpoints, token lifetime or fix description were published — so this post is honest about that and teaches the class instead of inventing detail.</div>
+<h2>What the bug was</h2>
+<p>When a team member leaves — or is removed — every credential they were ever issued should stop working at that moment. In lemlist's case it did not: API credentials issued before the removal stayed valid afterwards, with read and write access to the API. That is the whole disclosed finding, and it is a classic one: the membership was revoked, but the tokens were not. Tokens like these are typically validated by checking their signature and their own expiry date; if the validation never asks whether the person is still a member of the team, the token outlives the membership. The disclosed page does not state the token lifetime, the API endpoints involved, or exactly where the revocation gap sat, so this post does not pretend to know those details.</p>
+<h2>How the hunter found it</h2>
+<p>Not disclosed in detail. The public page shows only the vendor summary and the timeline: reported 27 November 2026, triaged 30 November, closed Resolved 7 December 2026, disclosure agreed 8 December. What the class usually looks like in practice is simple to describe: create a team, issue API credentials to a member, remove that member, then try the old credentials again. If the API still answers, the revocation is missing. No bounty figure is shown on the public report.</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Access after offboarding:</b> a former team member — possibly one removed for cause — keeps read/write API access to the workspace, able to read data and change things after they were supposed to be cut off. <b>Silent persistence:</b> the access looks legitimate to the system, because the token itself was genuinely issued; nothing in the logs screams 'intruder'. <b>The gap is the window:</b> the risk lasts until the token's own expiry, which the report does not state — with long-lived API keys that window can be months. The severity is Medium 6.4: real access, but it requires an issued credential in the first place, so it is an offboarding failure rather than an unauthenticated break-in.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Revoke on removal, everywhere: when a member is removed, invalidate every token, API key and session tied to that member — not just their login. The revocation must be a server-side event, not a UI change.</li>
+<li>Check membership at request time, not only at issue time: an API gateway that verifies the caller is still a member on each request closes this class by construction. Short token lifetimes and a revocation list (or token versioning per user) make the check cheap.</li>
+<li>Audit tokens after any offboarding incident: any credential issued before the fix may still be live, and it will look legitimate until someone reviews it. (For another 'the old credential kept working' story, see <a href="/writeups/viator-session-token-exfiltration">the Viator session-token report</a> — and for a check that existed on one path and not another, <a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass">the Nextcloud user_saml WebDAV bypass</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>insufficient session expiration</i> — a credential that should have died when the person left, but didn't. Think of it as a hotel key card: checking out should deactivate the card, and if the lock never gets the message, the old card still opens the door. The bug is not in the token itself — it is in the missing 'revoke everything' step at removal time.</p>
+<p><b>The signal to look for:</b> any lifecycle event — removal from a team, role change, password reset, account deactivation — after which an old token, key or session should stop working. Test the old credential after the event and compare: 401 means revocation works; 200 with data means it doesn't. The second signal is long-lived tokens with no revocation list at all.</p>
+<p><b>Where to practice legally:</b> build a tiny app with login + API keys, add a 'remove member' action, and test whether the member's old key still works — then fix it with a revocation list and re-test. PortSwigger Academy's authentication labs cover session handling and token lifecycle on purpose-built apps. Never test this with a real colleague's access or on a production workspace. (For another access-control read where the check was missing, see <a href="/writeups/h1-shopify-theme-access-scope">the Shopify theme-access report</a>.)</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4246282, 'Removed lemlist team member retains API read/write access via JWTs issued before removal' — reported by <a href="https://hackerone.com/audion">audion</a> to lemlist, disclosed 8 Dec 2026, Medium (6.4), weakness Insufficient Session Expiration, no CVE. The disclosed page shows only a vendor summary and the timeline; no researcher report body, endpoints, token lifetime, bounty figure or fix description is shown. Original report: <a href="https://hackerone.com/reports/4246282">hackerone.com/reports/4246282</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
