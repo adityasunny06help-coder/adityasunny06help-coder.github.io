@@ -3,7 +3,7 @@
 <url><loc>https://adityasunny06.cv/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
 <url><loc>https://adityasunny06.cv/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/tools</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://adityasunny06.cv/recon-toolkit</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://adityasunny06.cv/recon-toolkit</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/terminal</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/bseb-certin-disclosure</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -138,4 +138,9 @@
 <url><loc>https://adityasunny06.cv/writeups/java4shell-siemens-cve-2026-114938</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/microsoft-december-2026-patch-tuesday</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/nektos-act-json-log-secret-leak</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-lemlist-removed-member-jwt</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-essity-soap-services-missing-auth</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-typo3-femanager-auth-bypass-cve-2023-45023</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-typo3-femanager-stored-xss</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-curl-set-cookie-domain-parser</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

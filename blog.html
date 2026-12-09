@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/nektos-act-json-log-secret-leak"><img src="/img/nektos-act-json-log-secret-leak.jpg" alt="A dark terminal showing JSON log lines where one line glows lime, exposing a secret token in its arg and raw fields while the message shows masked stars" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-curl-set-cookie-domain-parser"><img src="/img/h1-curl-set-cookie-domain.jpg" alt="A cookie jar with one lime cookie half-dropped out" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · curl · Cookie Parser Correctness · RFC 6265</p>
+<h3><a href="/writeups/h1-curl-set-cookie-domain-parser">Cookie Parser Bug in curl: Duplicate Domain Attribute Dropped the Whole Set-Cookie — Low, Informative</a></h3>
+<p>curl dropped a Set-Cookie entirely when its first Domain attribute did not match, even though a later Domain did — RFC 6265 says the last Domain wins. Found by fuzzing: 87.7 million executions, zero crashes. Report #4257154 by 0xzackary, Low, Informative, disclosed 2 Dec 2026.</p>
+<a href="/writeups/h1-curl-set-cookie-domain-parser">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-typo3-femanager-stored-xss"><img src="/img/h1-typo3-femanager-stored-xss.jpg" alt="A registration form whose lime ink snakes out toward the admin&#x27;s desk" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Essity · Stored XSS</p>
+<h3><a href="/writeups/h1-typo3-femanager-stored-xss">Stored XSS in Essity TYPO3: Unsanitized Registration Fields Executed in the Admin Backend — Medium</a></h3>
+<p>A script placed in a femanager registration name field was rendered unsanitized in the TYPO3 backend Users list, executing in the reviewing administrator&#x27;s browser. Report #3986667 by tenzai, Medium, disclosed 3 Dec 2026 — proved by out-of-band signals, not by watching the admin session.</p>
+<a href="/writeups/h1-typo3-femanager-stored-xss">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-typo3-femanager-auth-bypass-cve-2023-45023"><img src="/img/h1-typo3-femanager-auth-bypass.jpg" alt="Two ID cards, the lime one sitting in the wrong person&#x27;s slot" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Essity · Authentication Bypass · CVE-2023-45023</p>
+<h3><a href="/writeups/h1-typo3-femanager-auth-bypass-cve-2023-45023">Authentication Bypass in Essity TYPO3: Known CVE-2023-45023 in femanager Let Any User Become Admin — Medium</a></h3>
+<p>Essity&#x27;s TYPO3 site ran femanager 7.1, vulnerable to CVE-2023-45023: changing one profile parameter let a normal user reset any account&#x27;s password — including the admin&#x27;s — and open the TYPO3 backend. Report #3986567 by tenzai, Medium, disclosed 3 Dec 2026.</p>
+<a href="/writeups/h1-typo3-femanager-auth-bypass-cve-2023-45023">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-essity-soap-services-missing-auth"><img src="/img/h1-essity-soap-services.jpg" alt="A stack of service panels, one glowing lime and standing ajar" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Essity · Missing Authentication for Critical Function</p>
+<h3><a href="/writeups/h1-essity-soap-services-missing-auth">Missing Authentication in Essity: Unauthenticated SOAP Services Exposed a Hidden B2B Directory — High</a></h3>
+<p>Essity&#x27;s ASP.NET SOAP services answered anonymous requests: the full 51-record B2B distributor directory and 739,813 download-analytics records across 50 markets, plus internal infrastructure details. Report #3794259 by deivizzzz, High, disclosed 3 Dec 2026.</p>
+<a href="/writeups/h1-essity-soap-services-missing-auth">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-lemlist-removed-member-jwt"><img src="/img/h1-lemlist-removed-member-jwt.jpg" alt="A lime key still turning in a door that should have been locked" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · lemlist · Insufficient Session Expiration</p>
+<h3><a href="/writeups/h1-lemlist-removed-member-jwt">Insufficient Session Expiration in lemlist: Removed Team Member Kept API Read/Write Access — Medium 6.4</a></h3>
+<p>A team member removed from lemlist could keep using API credentials issued before removal, with read/write access. Report #4246282 by audion, Medium 6.4, disclosed 8 Dec 2026 — a thin vendor-only summary that still teaches a classic session-revocation lesson.</p>
+<a href="/writeups/h1-lemlist-removed-member-jwt">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/nektos-act-json-log-secret-leak"><img src="/img/nektos-act-json-log-secret-leak.jpg" alt="A dark terminal showing JSON log lines where one line glows lime, exposing a secret token in its arg and raw fields while the message shows masked stars" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-09 · nektos/act · GHSA-f6r7-ghpj-6p4f</p>
 <h3><a href="/writeups/nektos-act-json-log-secret-leak">nektos/act: Secrets Leaked Into --json Logs Through Unmasked logrus Fields (GHSA-f6r7-ghpj-6p4f)</a></h3>
 <p>When nektos/act ran with --json, secret values were written to the JSON log in plain text — not in the message (masked correctly) but in the logrus fields attached to the same line. GHSA-f6r7-ghpj-6p4f, Moderate 4.7 (CWE-532), verified end-to-end on v0.2.98, fixed in v0.2.99.</p>
