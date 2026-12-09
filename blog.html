@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/telegram-voice-message-rce"><img src="/img/telegram-voice-message-rce.jpg" alt="A dark messaging app with a glowing lime voice-message waveform breaking out of its bubble" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/microsoft-december-2026-patch-tuesday"><img src="/img/microsoft-december-2026-patch-tuesday.jpg" alt="A dark calendar grid with one glowing lime patch square sealing a crack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Microsoft · Patch Tuesday</p>
+<h3><a href="/writeups/microsoft-december-2026-patch-tuesday">Microsoft December 2026 Patch Tuesday: 1,329 Fixes, Two Exploited Zero-Days, One .NET RCE to Patch First</a></h3>
+<p>Microsoft&#x27;s December 2026 Patch Tuesday (8 Dec) fixes 1,329 CVEs, 107–108 of them Critical. Two flaws are already exploited — Azure APIM CVE-2026-139934 and Exchange CVE-2026-145693. The one to patch first after those: .NET Framework RCE CVE-2026-142748 (9.8, &#x27;Exploitation More Likely&#x27;), plus Entra Connect &#x27;Syncjacking&#x27; CVE-2026-20961.</p>
+<a href="/writeups/microsoft-december-2026-patch-tuesday">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/java4shell-siemens-cve-2026-114938"><img src="/img/java4shell-siemens-cve-2026-114938.jpg" alt="A dark factory floor grid with a chip and a glowing lime fault line" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Siemens Industrial Edge · Heap Overflow</p>
+<h3><a href="/writeups/java4shell-siemens-cve-2026-114938">CVE-2026-114938 (Java4Shell): Siemens Industrial Edge Patched — But the Factory Floor Still Has a Gap</a></h3>
+<p>CVE-2026-114938 (Java4Shell, CVSS 8.1) is a heap overflow in Java&#x27;s hardware-accelerated Base64 decoder. Siemens fixed Industrial Edge Management Pro/Virtual on 1 Dec 2026, and CISA republished the advisory (ICSA-26-342-07) on 8 Dec — but Siveillance Control has no fix yet, and the flaw needs four conditions to line up before it bites.</p>
+<a href="/writeups/java4shell-siemens-cve-2026-114938">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/p7zip-cve-2026-138296"><img src="/img/p7zip-cve-2026-138296.jpg" alt="A dark archive box with its lid blown open and glowing lime overflow spilling out" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · 7-Zip / p7zip · Heap Overflow</p>
+<h3><a href="/writeups/p7zip-cve-2026-138296">CVE-2026-138296: Six 7-Zip Bugs Were Fixed Silently for Years — p7zip Users Are Still Exposed</a></h3>
+<p>Researcher Sujit Jaunjal disclosed six memory-safety flaws (CVE-2026-138296 and five more) on 7 Dec 2026: 7-Zip fixed them silently between 2016 and 2024, but p7zip 16.02 — still shipped by major Linux distributions — never got the fixes. 7-Zip 24.05 and later is safe; check your p7zip now.</p>
+<a href="/writeups/p7zip-cve-2026-138296">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/whatsup-gold-cve-2026-124048"><img src="/img/whatsup-gold-cve-2026-124048.jpg" alt="A dark network monitor hub with nodes and a glowing lime line breaching it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · WhatsUp Gold · Deserialization RCE</p>
+<h3><a href="/writeups/whatsup-gold-cve-2026-124048">CVE-2026-124048: WhatsUp Gold&#x27;s Backup Service Lets Strangers Run Code — Upgrade to 26.1.0</a></h3>
+<p>CVE-2026-124048 (CVSS 3.1 9.8) is an unauthenticated insecure-deserialization RCE in Progress WhatsUp Gold&#x27;s backup service, disclosed 7 Dec 2026. All versions before 26.1.0 are affected; the fix is a full-installer upgrade to 26.1.0, which also closes 14 other flaws. No workaround exists.</p>
+<a href="/writeups/whatsup-gold-cve-2026-124048">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/calico-cve-2026-129109"><img src="/img/calico-cve-2026-129109.jpg" alt="A dark container box breaking out of a hexagon pod with a glowing lime arrow" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Tigera Calico · Container Escape</p>
+<h3><a href="/writeups/calico-cve-2026-129109">CVE-2026-129109: Calico FlexVolume Bug Lets Any Pod Creator Escape to Node Root — Update to 3.32.4</a></h3>
+<p>CVE-2026-129109 (CVSS 4.0 9.4) is a path traversal flaw in Calico&#x27;s FlexVolume driver: a user who can create pods can bind-mount the node&#x27;s root filesystem read-write into their container and escape to root. Fixed in Calico 3.32.4 / 3.33.1 — but the fix shipped silently in November, and the CVE only went public on 4 Dec.</p>
+<a href="/writeups/calico-cve-2026-129109">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/ivanti-itsm-cve-2026-126124"><img src="/img/ivanti-itsm-cve-2026-126124.jpg" alt="A dark service-desk gear with a glowing lime crack running through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Ivanti ITSM · Deserialization RCE</p>
+<h3><a href="/writeups/ivanti-itsm-cve-2026-126124">CVE-2026-126124: Ivanti ITSM Has a CVSS 10.0 Unauthenticated RCE — Patch Now</a></h3>
+<p>CVE-2026-126124 (CVSS 3.1 10.0) is an unauthenticated deserialization RCE in Ivanti IT Service Management, disclosed 8 Dec 2026. Cloud tenants were auto-updated to 2026.3.1.3; on-prem servers need the November 2026 Security Patch. No exploitation is known yet — Ivanti flaws do not stay unexploited for long.</p>
+<a href="/writeups/ivanti-itsm-cve-2026-126124">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/jira-cve-2026-21606"><img src="/img/jira-cve-2026-21606.jpg" alt="A dark issue-tracker board with a glowing lime arrow escaping the frame" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-09 · Jira Data Center · Path Traversal</p>
+<h3><a href="/writeups/jira-cve-2026-21606">CVE-2026-21606: Jira Data Center Path Traversal Is Being Exploited — Patch to 11.3.13 / 10.3.27</a></h3>
+<p>CVE-2026-21606 and CVE-2026-21607 (CVSS 8.7) are unauthenticated path traversal flaws in Jira Data Center 10.3.26 and 11.3.12 that let an attacker read private webapp files with no login. A public PoC is out, Shadowserver sees live exploitation attempts, and the fix is 11.3.13 / 10.3.27.</p>
+<a href="/writeups/jira-cve-2026-21606">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/telegram-voice-message-rce"><img src="/img/telegram-voice-message-rce.jpg" alt="A dark messaging app with a glowing lime voice-message waveform breaking out of its bubble" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-08 · Telegram · RCE (claimed)</p>
 <h3><a href="/writeups/telegram-voice-message-rce">Telegram Voice Message RCE Claim: One Tap on a Voice Note, and a Public Dispute Over the Fix</a></h3>
 <p>On 7 Dec 2026 researcher Kirill Firsov disclosed a Telegram voice-message RCE: tap Play on a crafted M4A and code runs on the device — video shows macOS Calculator launching. Telegram founder Pavel Durov says it was an FFmpeg bug fixed in 8.1.2 months ago and updated apps are safe. No CVE assigned, no root cause confirmed, and the two sides disagree on timing. Update Telegram either way.</p>
