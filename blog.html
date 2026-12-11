@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/windows-ole-cve-2026-135353"><img src="/img/windows-ole-cve-2026-135353.jpg" alt="A dark document with a glowing lime crack running through it" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/glibc-cve-2026-136270"><img src="/img/glibc-cve-2026-136270.jpg" alt="A dark old library book with a glowing lime sprout of roots growing from it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · GNU C Library (glibc) · Privilege Escalation</p>
+<h3><a href="/writeups/glibc-cve-2026-136270">CVE-2026-136270: 26-Year-Old glibc Flaw Lets Local Users Escalate via setuid — Patch and Reboot</a></h3>
+<p>CVE-2026-136270 (CVSS 7.8) is a glibc privilege-escalation flaw present since glibc 2.2 (Nov 2000): OUTPUT_CHARSET was missing from the AT_SECURE strip-list, surviving into setuid programs and enabling format-string attacks via charset conversion. Affects glibc 2.2-2.44; Ubuntu/Debian fixes shipped 8 Dec 2026.</p>
+<a href="/writeups/glibc-cve-2026-136270">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/apache-httpd-cve-2026-137827"><img src="/img/apache-httpd-cve-2026-137827.jpg" alt="A dark server stack with a glowing lime stream cutting diagonally through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · Apache HTTP Server · Heap Corruption / Race</p>
+<h3><a href="/writeups/apache-httpd-cve-2026-137827">CVE-2026-137827: Apache HTTP Server mod_http2 Critical Flaw — Upgrade to 2.4.72</a></h3>
+<p>CVE-2026-137827 (Apache severity Critical; NVD CVSS 9.8) is a heap-corruption flaw in Apache HTTP Server mod_http2 affecting 2.4.17-2.4.71 when HTTP/2 and reverse-DNS lookups are both enabled. Fixed in 2.4.72 (9 Dec 2026), the only critical among 14 CVEs in the release. No exploitation known.</p>
+<a href="/writeups/apache-httpd-cve-2026-137827">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/iis-cve-2026-105519"><img src="/img/iis-cve-2026-105519.jpg" alt="Two dark paths merging into the same door, one path glowing lime" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · Microsoft IIS / Windows · Path Equivalence Bypass</p>
+<h3><a href="/writeups/iis-cve-2026-105519">CVE-2026-105519: Microsoft IIS Zero-Day Exploited — Out-of-Band Patch Released 10 Dec</a></h3>
+<p>CVE-2026-105519 (CVSS 8.1, Microsoft severity Critical) is an improper path-equivalence flaw (CWE-41) in IIS: an unauthenticated crafted request bypasses access restrictions on ASP.NET Forms-auth apps, up to RCE. Exploited in the wild; out-of-band patch 10 Dec 2026; CISA KEV deadline 13 Dec.</p>
+<a href="/writeups/iis-cve-2026-105519">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/panos-cve-2026-0342"><img src="/img/panos-cve-2026-0342.jpg" alt="A dark wax-seal ring with a glowing lime check mark forged inside it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · Palo Alto PAN-OS · SAML Signature Verification</p>
+<h3><a href="/writeups/panos-cve-2026-0342">CVE-2026-0342: PAN-OS SAML Signature Flaw Under Attack — Patch or Replace SAML Profiles</a></h3>
+<p>CVE-2026-0342 (vendor CVSS v4.0 8.3; NVD v3.1 7.5) is an improper SAML signature verification flaw (CWE-347) in Palo Alto PAN-OS: a crafted SAML response can DoS the firewall or make it send unauthorized requests to internal services. Exploit attempts observed; CISA KEV deadline 24 Dec 2026.</p>
+<a href="/writeups/panos-cve-2026-0342">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/cisco-seg-cve-2026-131530"><img src="/img/cisco-seg-cve-2026-131530.jpg" alt="A dark envelope with glowing lime code braces escaping from inside it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · Cisco Secure Email Gateway · Eval Injection RCE</p>
+<h3><a href="/writeups/cisco-seg-cve-2026-131530">CVE-2026-131530: Cisco Secure Email Gateway Root RCE via Crafted Email — Update Anti-Spam Engine to 3.13.3-118</a></h3>
+<p>CVE-2026-131530 (CVSS 6.5, Cisco SIR Critical) is an eval-injection chain in the Cisco Secure Email Gateway Anti-Spam engine: a crafted email&#x27;s SMTP headers yield root command execution, regardless of configuration. Actively exploited; CISA KEV deadline 12 Dec 2026. Fix: Anti-Spam engine 3.13.3-118+, no workaround.</p>
+<a href="/writeups/cisco-seg-cve-2026-131530">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/f5-bigip-cve-2026-145717"><img src="/img/f5-bigip-cve-2026-145717.jpg" alt="A dark load-balancer diagram with a glowing lime path cutting through the centre node" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · F5 BIG-IP APM · Eval Injection RCE</p>
+<h3><a href="/writeups/f5-bigip-cve-2026-145717">CVE-2026-145717: F5 BIG-IP APM Unauthenticated RCE Exploited — Install the Engineering Hotfix</a></h3>
+<p>CVE-2026-145717 (CVSS v3.1 9.8, v4.0 9.3) is an eval-injection RCE in F5 BIG-IP APM with a VDI profile: an unauthenticated attacker makes TMM run their code. F5 confirms exploitation; CISA KEV deadline 12 Dec 2026. Fixed via engineering hotfixes for 21.1.0, 17.5.x and 17.1.x.</p>
+<a href="/writeups/f5-bigip-cve-2026-145717">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/fortimanager-cve-2026-147577"><img src="/img/fortimanager-cve-2026-147577.jpg" alt="A dark shield wall with a glowing lime crack running through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · FortiManager / FortiAnalyzer · Auth Bypass</p>
+<h3><a href="/writeups/fortimanager-cve-2026-147577">CVE-2026-147577: FortiManager Auth Bypass Exploited in the Wild — Upgrade to 8.0.3 / 7.6.9</a></h3>
+<p>CVE-2026-147577 (Fortinet CVSS 9.6; NVD/CISA-ADP 9.8) is an improper-authentication flaw in FortiManager and FortiAnalyzer 8.0.1-8.0.2 and 7.6.8, exploited in the wild on FortiManager. Fixed in 8.0.3 and 7.6.9; CISA KEV deadline 13 Dec 2026.</p>
+<a href="/writeups/fortimanager-cve-2026-147577">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/windows-ole-cve-2026-135353"><img src="/img/windows-ole-cve-2026-135353.jpg" alt="A dark document with a glowing lime crack running through it" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-09 · Windows OLE · Out-of-Bounds Write</p>
 <h3><a href="/writeups/windows-ole-cve-2026-135353">CVE-2026-135353: Windows OLE Remote Code Execution (9.8) — The Wormable Patch Tuesday Flaw to Patch First</a></h3>
 <p>CVE-2026-135353 is a critical out-of-bounds write (CWE-787) in Windows OLE that lets an unauthenticated attacker run code remotely — no login, no click needed. Microsoft rates exploitation &#x27;More Likely&#x27; and ZDI calls it potentially wormable, making it the top patching priority for anyone not running on-prem Exchange.</p>
