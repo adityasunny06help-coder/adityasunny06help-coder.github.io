@@ -5,6 +5,13 @@
 <url><loc>https://adityasunny06.cv/tools</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/recon-toolkit</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/terminal</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/fortimanager-cve-2026-147577</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/f5-bigip-cve-2026-145717</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/cisco-seg-cve-2026-131530</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/panos-cve-2026-0342</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/iis-cve-2026-105519</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/apache-httpd-cve-2026-137827</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/glibc-cve-2026-136270</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/windows-ole-cve-2026-135353</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/windows-kerberos-cve-2026-132566</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/openssh-windows-cve-2026-125570</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
