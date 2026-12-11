@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/h1-duckduckgo-dependabot-poisoned-pipeline"><img src="/img/h1-duckduckgo-poisoned-pipeline.jpg" alt="A pipeline of lime nodes with one oversized key hanging from the chain" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/nestle-data-breach-december-2026"><img src="/img/nestle-data-breach-december-2026.jpg" alt="A dark nest-like ring of branches with a glowing lime crack through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · Nestlé · Data Breach / Extortion Claims</p>
+<h3><a href="/writeups/nestle-data-breach-december-2026">Nestlé Data Breach Confirmed: Employee, Consumer and Partner Data Accessed — Attacker Claims Unverified</a></h3>
+<p>Nestlé confirmed on 10 Dec 2026 that a third party accessed some company data including employee information and certain consumer and partner data, with containment under way and operations unaffected. Two extortion groups claim roughly 988,000 records and an $80 million demand — those numbers are attacker claims, not confirmed by Nestlé, and are labelled as such throughout this post.</p>
+<a href="/writeups/nestle-data-breach-december-2026">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/turntag-ics-malware-rockwell-plc"><img src="/img/turntag-ics-malware-rockwell-plc.jpg" alt="A dark industrial controller with glowing lime dials turned out of range" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · Rockwell MicroLogix / CompactLogix PLCs · ICS Malware (no CVE)</p>
+<h3><a href="/writeups/turntag-ics-malware-rockwell-plc">TURNTAG ICS Malware: Rockwell PLCs at Water Utilities Reprogrammed at Scale — Get Controllers Off the Internet</a></h3>
+<p>TURNTAG, the tenth known ICS malware per Dragos, was used by the STRUVITE group in July 2026 against internet-exposed Rockwell Automation PLCs: roughly 1,800 to nearly 2,000 MicroLogix controllers at over 100 US water utilities, then over 300 CompactLogix PLCs with values altered on about 97%. No exploit or credentials needed. There is no CVE — the fix is removing controllers from the internet and enabling CIP Security where supported.</p>
+<a href="/writeups/turntag-ics-malware-rockwell-plc">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/f5-ai-guardrails-cve-2026-144435"><img src="/img/f5-ai-guardrails-cve-2026-144435.jpg" alt="A dark shield over circuit nodes with a glowing lime arrow bending inward" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · F5 AI Guardrails / AI Red Team · SSRF (CWE-918)</p>
+<h3><a href="/writeups/f5-ai-guardrails-cve-2026-144435">CVE-2026-144435: F5 AI Guardrails SSRF Exploited — Upgrade to 10.160.5.1</a></h3>
+<p>CVE-2026-144435 (CVSS v3.1 6.5 Medium; CVSS v4.0 8.5 High) is a server-side request forgery (CWE-918) in F5 AI Guardrails and F5 AI Red Team 10.102.0-10.160.5, requiring a non-default private-URL setting and high-level admin access. Fixed in 10.160.5.1. F5 confirms exploitation; CISA KEV deadline 23 Dec 2026.</p>
+<a href="/writeups/f5-ai-guardrails-cve-2026-144435">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/iis2bleed-cve-2026-145705"><img src="/img/iis2bleed-cve-2026-145705.jpg" alt="A dark file page with a glowing lime strip reading beyond its edge" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · Windows HTTP.sys / IIS · Out-of-Bounds Read (CWE-125)</p>
+<h3><a href="/writeups/iis2bleed-cve-2026-145705">IIS2Bleed CVE-2026-145705: HTTP.sys Over-Read Leaks ASP.NET machineKey to RCE — Patch Windows</a></h3>
+<p>CVE-2026-145705 IIS2Bleed (Microsoft CVSS 7.5 High; researchers score 9.8 Critical on IIS — both shown) is an out-of-bounds read (CWE-125) in Windows HTTP.sys range handling over HTTP/2 and HTTP/3 that can leak web.config and the ASP.NET machineKey, leading to ViewState forgery and RCE. Fixed in the 8 Dec 2026 Windows cumulative updates; not exploited, not in KEV.</p>
+<a href="/writeups/iis2bleed-cve-2026-145705">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/citrix-netscaler-cve-2026-141111"><img src="/img/citrix-netscaler-cve-2026-141111.jpg" alt="A dark gateway arch with twelve glowing lime cracks across it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · Citrix NetScaler ADC / Gateway / SVM · Memory Overflow (CWE-119)</p>
+<h3><a href="/writeups/citrix-netscaler-cve-2026-141111">CVE-2026-141111: Citrix NetScaler Gateway RCE Risk in 12-Flaw Bulletin CTX697390 — Upgrade Now</a></h3>
+<p>CVE-2026-141111 (CVSS v4.0 9.3 Critical) leads Citrix bulletin CTX697390 (10 Dec 2026): 12 NetScaler ADC/Gateway/SVM flaws, 4 critical, including unauthenticated memory overflows in Gateway/AAA vservers with DoS and potential RCE. Fixed in 14.1-73.64 and 13.1-64.43. No exploitation reported as of 10-11 Dec; not in CISA KEV.</p>
+<a href="/writeups/citrix-netscaler-cve-2026-141111">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/linux-kernel-cve-2026-52910"><img src="/img/linux-kernel-cve-2026-52910.jpg" alt="A dark penguin-like silhouette beside a glowing lime race track loop" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · Linux Kernel · Race Condition / Use-After-Free</p>
+<h3><a href="/writeups/linux-kernel-cve-2026-52910">CVE-2026-52910: Linux Kernel BPF Race Condition in CISA KEV — Patch the Host Kernel</a></h3>
+<p>CVE-2026-52910 (CVSS 7.8 High in one scoring, 6.4 Medium in another — both shown) is a BPF reuseport race condition / use-after-free in the Linux kernel since 4.5, enabling local privilege escalation and container escape. Fixed upstream in 5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94 and later lines. CISA KEV since 9 Dec 2026, federal deadline 12 Dec.</p>
+<a href="/writeups/linux-kernel-cve-2026-52910">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/vite-cve-2026-140097"><img src="/img/vite-cve-2026-140097.jpg" alt="A dark lightning bolt over a glowing lime terminal window" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · Vite Dev Server · Code Injection RCE</p>
+<h3><a href="/writeups/vite-cve-2026-140097">CVE-2026-140097: Vite Dev Server RCE Exploited in the Wild — Upgrade to 8.3.7 / 7.3.8 / 6.4.6</a></h3>
+<p>CVE-2026-140097 (CVSS v4.0 9.1 Critical, GHSA-p4f5-76q4-ffq7) is a code-injection flaw in the Vite dev server affecting 4.0.0-6.4.5, 7.0.0-7.3.7, 8.0.0-8.1.6, 8.2.0-8.2.4 and 8.3.0-8.3.6 when exposed with --host. Fixed in 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7; exploited in the wild per Unit 42.</p>
+<a href="/writeups/vite-cve-2026-140097">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-duckduckgo-dependabot-poisoned-pipeline"><img src="/img/h1-duckduckgo-poisoned-pipeline.jpg" alt="A pipeline of lime nodes with one oversized key hanging from the chain" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-11 · DuckDuckGo · Poisoned Pipeline Execution</p>
 <h3><a href="/writeups/h1-duckduckgo-dependabot-poisoned-pipeline">Poisoned Pipeline Execution in DuckDuckGo: Dependabot Workflow Ran With write-all Permissions — Low</a></h3>
 <p>A DuckDuckGo Dependabot workflow declared permissions: write-all and ran npm ci, so a compromised upstream package could execute in CI with a full write token. Report #3949474 by rathoreratog, Low, disclosed 9 Dec 2026.</p>
