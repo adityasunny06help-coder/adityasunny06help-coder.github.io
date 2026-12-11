@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Race Condition in WordPress CampTix: Parallel Partial Refunds Refunded the Whole Order — Medium — Aditya Sunny</title>
+<meta name="description" content="CampTix partial refunds had no locking: firing many parallel refund requests for one ticket refunded the whole multi-ticket order while the other tickets stayed valid. Report #4127368 by 4yub1k, Medium, disclosed 10 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-wordpress-camptix-refund-race-condition">
+<meta property="og:type" content="article"><meta property="og:title" content="Race Condition in WordPress CampTix: Parallel Partial Refunds Refunded the Whole Order — Medium">
+<meta property="og:description" content="CampTix partial refunds had no locking: firing many parallel refund requests for one ticket refunded the whole multi-ticket order while the other tickets stayed valid. Report #4127368 by 4yub1k, Medium, disclosed 10 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-wordpress-camptix-refund-race.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Race Condition in WordPress CampTix: Parallel Partial Refunds Refunded the Whole Order \u2014 Medium", "description": "CampTix partial refunds had no locking: firing many parallel refund requests for one ticket refunded the whole multi-ticket order while the other tickets stayed valid. Report #4127368 by 4yub1k, Medium, disclosed 10 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-wordpress-camptix-refund-race.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-11", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-wordpress-camptix-refund-race-condition"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a race condition in refunds?", "acceptedAnswer": {"@type": "Answer", "text": "The refund flow checks 'is this ticket refundable, and for how much?' and then acts. If many identical requests arrive at the same moment, each can pass the check before the others record the refund, so the same ticket gets refunded many times over."}}, {"@type": "Question", "name": "What exactly happened in CampTix?", "acceptedAnswer": {"@type": "Answer", "text": "Parallel partial-refund requests for a single ticket in a multi-ticket order refunded effectively the whole order value through the gateway, while the other tickets in the order remained valid and usable."}}, {"@type": "Question", "name": "What is the correct fix?", "acceptedAnswer": {"@type": "Answer", "text": "Make the operation atomic: lock the order/ticket row during refund, use idempotency keys so duplicate requests collapse into one, and enforce a database constraint that total refunds can never exceed the order value."}}, {"@type": "Question", "name": "How do you practice race conditions legally?", "acceptedAnswer": {"@type": "Answer", "text": "On your own lab shop or PortSwigger Academy's race-condition labs, where parallel requests against a test balance are the intended exercise. Never race real payment or refund endpoints outside an in-scope program."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · WordPress · Race Condition</p>
+<h1>Refund one ticket, <em>keep the rest — and the money</em></h1>
+<div class="meta"><span class="pill">Program: WordPress</span><span class="pill">Class: Race Condition</span><span class="pill">Severity: Medium</span><span class="pill">HackerOne #4127368</span></div>
+<img class="hero" src="/img/h1-wordpress-camptix-refund-race.jpg" alt="Parallel lime arrows racing toward a single ticket stub" loading="eager">
+<p class="cap">Every parallel request passed the eligibility check before any of them committed — so all of them paid out.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Race condition in WordPress CampTix</b>: the partial-refund feature checked refund eligibility per ticket <b>without locking or idempotency</b>, so sending many <b>parallel refund requests for one ticket</b> in a multi-ticket order refunded <b>effectively the whole order</b> — while the other tickets stayed valid. Researchers <b>4yub1k</b> and <b>leogregianin</b> reported it as <b>HackerOne #4127368</b>, Medium, disclosed <b>10 December 2026</b>.</div>
+<h2>What the bug was</h2>
+<p>CampTix is the ticketing system behind WordCamp event sites. Its partial-refund feature (tracked as #2185) lets an organizer refund one ticket from a multi-ticket order instead of the whole order. The flaw was in how that refund was processed: eligibility and amount were checked, then the gateway refund was issued, without a lock or idempotency guard tying the check to the commit. That gap is a classic time-of-check/time-of-use window. Fire enough identical refund requests in parallel and each one reads the pre-refund state, each passes the check, and each instructs the gateway to pay — until the total refunded equals the whole order, even though only one ticket was ever meant to be refunded and the remaining tickets were never cancelled.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Create a multi-ticket order</b> in a test CampTix/WordCamp setup, so there is a legitimate partial refund to capture.</li>
+<li><b>Capture the legitimate request</b> for refunding a single ticket — the exact request a normal organizer action produces.</li>
+<li><b>Replay it in parallel.</b> Instead of sending the refund once, send many copies at the same moment so they race through the check-then-act window together.</li>
+<li><b>Observe the state:</b> multiple/full-order refunds issued by the gateway, while the other tickets in the order remained valid. Money back plus tickets kept is the proof.</li>
+</ol>
+<p>The full hunter report is public and detailed. Amounts in the proof were test-order amounts, not production losses, and bounty amounts for both researchers are hidden.</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Direct financial loss:</b> an event organizer refunds the full order value while attendees keep valid tickets — the worst of both worlds. <b>Repeatable per order:</b> nothing in the flow stopped the same trick on the next order. <b>Detection difficulty:</b> each individual refund looks legitimate in isolation; only the aggregate — refunds exceeding the refunded tickets' value — reveals the abuse. Severity is Medium: real money movement, but it needs a purchasable multi-ticket order and a refundable ticket to start from. (For another money-logic read, see <a href="/writeups/h1-solidus-variant-price-swap">the Solidus variant price-swap report</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Make check-and-refund atomic: lock the order/ticket record (or use a conditional update) so only the first request can transition it to refunded; later duplicates see the committed state and stop.</li>
+<li>Add idempotency keys to refund operations so retries and parallel duplicates collapse into a single gateway call.</li>
+<li>Enforce the invariant in the database: total refunds for an order can never exceed the order total, and refunding a ticket must invalidate exactly that ticket. WordPress/CampTix resolved the issue in the partial-refund flow before disclosure. (For a different timing lesson, see <a href="/writeups/adobe-race-condition">the Adobe race-condition writeup</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> a <i>race condition</i> — the server checks a fact, then acts on it, and in the gap between check and act the fact changes. It is like two cashiers both seeing the same gift card balance and both honouring it. Single-threaded testing never sees this; the bug only exists when requests overlap.</p>
+<p><b>The signal to look for:</b> any one-time or limited action — refunds, coupon redemption, balance spends, ticket claims, vote/like limits — where the limit is enforced by reading state and then writing it. If there is no lock, idempotency key or unique constraint, parallel replay is worth testing in a lab.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy's race-condition labs are built exactly for this, with test balances meant to be raced. Or build a tiny shop with a refund endpoint, race it with parallel requests, then add locking and watch the duplicates fail. Never race real payment endpoints outside an in-scope program.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4127368 — reported by <a href="https://hackerone.com/4yub1k">4yub1k</a> with collaborator leogregianin to WordPress, disclosed 10 Dec 2026, Medium, weakness Race Condition, no CVE, bounty hidden. Original report: <a href="https://hackerone.com/reports/4127368">hackerone.com/reports/4127368</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

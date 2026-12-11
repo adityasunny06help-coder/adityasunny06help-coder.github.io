@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Authentication Bypass in WordPress CampTix: Overriding tix_action Skipped the Login Requirement — Medium — Aditya Sunny</title>
+<meta name="description" content="CampTix read the action from $_REQUEST for its login gate but $_GET for dispatch — overriding tix_action in the POST body let anonymous visitors complete ticket checkout. Report #4118800 by 4yub1k, Medium, disclosed 10 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-wordpress-camptix-login-bypass">
+<meta property="og:type" content="article"><meta property="og:title" content="Authentication Bypass in WordPress CampTix: Overriding tix_action Skipped the Login Requirement — Medium">
+<meta property="og:description" content="CampTix read the action from $_REQUEST for its login gate but $_GET for dispatch — overriding tix_action in the POST body let anonymous visitors complete ticket checkout. Report #4118800 by 4yub1k, Medium, disclosed 10 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-wordpress-camptix-login-bypass.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Authentication Bypass in WordPress CampTix: Overriding tix_action Skipped the Login Requirement \u2014 Medium", "description": "CampTix read the action from $_REQUEST for its login gate but $_GET for dispatch \u2014 overriding tix_action in the POST body let anonymous visitors complete ticket checkout. Report #4118800 by 4yub1k, Medium, disclosed 10 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-wordpress-camptix-login-bypass.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-11", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-wordpress-camptix-login-bypass"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a parameter-source mismatch?", "acceptedAnswer": {"@type": "Answer", "text": "In PHP, $_GET reads the URL query string, $_POST reads the request body, and $_REQUEST merges both. If a security check reads a parameter from one source and the code that acts reads it from another, an attacker can send two different values and satisfy the check while triggering the action."}}, {"@type": "Question", "name": "What did the bypass achieve?", "acceptedAnswer": {"@type": "Answer", "text": "Anonymous visitors on WordCamp sites with 'require login' enabled could reach and complete ticket checkout without an account, creating attendee records with an empty username. The report notes no data exposure."}}, {"@type": "Question", "name": "How was it fixed?", "acceptedAnswer": {"@type": "Answer", "text": "CampTix was changed to read the action consistently from $_GET (fix PR #2210), resolved three days after the report on 19 October 2026."}}, {"@type": "Question", "name": "How do beginners test this class?", "acceptedAnswer": {"@type": "Answer", "text": "In a local PHP lab: write a gate that reads $_REQUEST and a dispatcher that reads $_GET, then send conflicting values in query string and body. PortSwigger Academy's authentication labs cover the surrounding concepts."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · WordPress · Authentication Bypass</p>
+<h1>Two readers, <em>two different answers</em></h1>
+<div class="meta"><span class="pill">Program: WordPress</span><span class="pill">Class: Improper Authentication</span><span class="pill">Severity: Medium</span><span class="pill">HackerOne #4118800</span></div>
+<img class="hero" src="/img/h1-wordpress-camptix-login-bypass.jpg" alt="A gate reading one lime sign while the road behind it follows another" loading="eager">
+<p class="cap">The login gate and the dispatcher read the same parameter from different places — so they disagreed.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Authentication bypass in WordPress CampTix</b>: the 'require login' gate read the action parameter from <code>$_REQUEST</code> while the dispatcher read it from <code>$_GET</code>. By putting one <code>tix_action</code> value in the URL and overriding it in the POST body, an <b>anonymous visitor</b> satisfied the gate and still ran the <b>ticket checkout</b> flow on WordCamp sites. Researchers <b>4yub1k</b> and <b>leogregianin</b> reported it as <b>HackerOne #4118800</b>, Medium, disclosed <b>10 December 2026</b>.</div>
+<h2>What the bug was</h2>
+<p>PHP gives a request three overlapping parameter bags: <code>$_GET</code> (URL query string), <code>$_POST</code> (request body) and <code>$_REQUEST</code> (a merge of both, where one source wins depending on configuration). CampTix used them inconsistently. The check that enforces 'require login' before checkout looked at the action through <code>$_REQUEST</code>, so a value in the POST body could override what the gate saw. The dispatcher that actually decided which flow to run read the action from <code>$_GET</code> — the URL. Send a request whose URL says checkout but whose body says something harmless like a payment-notification action, and the gate waves it through as a non-checkout request while the dispatcher happily runs checkout. Neither component was wrong in isolation; the disagreement between them was the vulnerability.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Baseline:</b> on live WordCamp sites named in the report, the normal anonymous checkout URL redirected to login (302) — the gate working as intended.</li>
+<li><b>Spot the mismatch:</b> reading the flow showed the gate and the dispatcher sourcing <code>tix_action</code> differently.</li>
+<li><b>Craft the conflicting request:</b> checkout action in the query string, an overriding action plus a dummy payment token in the POST body. The crafted request returned 200 and reached checkout instead of the login redirect.</li>
+<li><b>Prove completion in a lab:</b> in a local CampTix install, the hunter completed full anonymous checkout, creating a published attendee record with an empty username.</li>
+</ol>
+<p>Reported 16 October 2026, resolved 19 October via fix PR #2210, disclosed 10 December 2026. The exact bounty is not cleanly disclosed on the page.</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Login requirement bypassed:</b> sites that deliberately required an account for ticket purchase/registration could be registered on anonymously. <b>Attendee-list spam and free-ticket abuse:</b> automated anonymous registrations pollute organizer data and can grab limited tickets. <b>Honest limits:</b> the report explicitly notes no data exposure — this is an authentication-gate bypass, not an account takeover. Severity Medium fits: a real access-control failure with bounded impact. (For a heavier auth-bypass read, see <a href="/writeups/h1-typo3-femanager-auth-bypass-cve-2023-45023">the TYPO3 femanager authentication bypass</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Read each parameter from exactly one source, everywhere: CampTix now reads the action consistently from <code>$_GET</code> (PR #2210). Consistency, not the specific choice, is the fix.</li>
+<li>Avoid <code>$_REQUEST</code> for security decisions entirely — its merge order is configuration-dependent and invites exactly this confusion.</li>
+<li>Enforce authentication at the action handler, not only at a routing gate, so even a misrouted request hits the check. (For another gate-versus-handler mismatch, see <a href="/writeups/h1-nextcloud-usersaml-webdav-group-bypass">the Nextcloud user_saml WebDAV bypass</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>improper authentication via parameter-source mismatch</i> — two parts of the same app read 'what is the user trying to do?' from different places, so the attacker gives each part a different answer. The guard hears 'just a notification', the worker hears 'checkout'.</p>
+<p><b>The signal to look for:</b> in PHP code, mixed use of <code>$_REQUEST</code>, <code>$_GET</code> and <code>$_POST</code> for the same parameter name, especially where one read guards and another dispatches. In any stack, the general form is: check reads input A, action reads input B, attacker controls both.</p>
+<p><b>Where to practice legally:</b> build the two-reader pattern in a local PHP lab and exploit your own gate, then fix it to a single source. PortSwigger Academy's authentication and access-control labs teach the surrounding testing method. Only test conflicting-parameter tricks on systems you own or that are in scope.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4118800 — reported by <a href="https://hackerone.com/4yub1k">4yub1k</a> with collaborator leogregianin to WordPress, disclosed 10 Dec 2026, Medium, weakness Improper Authentication, no CVE, bounty not cleanly disclosed. Original report: <a href="https://hackerone.com/reports/4118800">hackerone.com/reports/4118800</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
