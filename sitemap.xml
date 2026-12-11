@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://adityasunny06.cv/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/azuracast-mount-config-injection-ssrf-redirect</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-duckduckgo-dependabot-poisoned-pipeline</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-rockstar-games-invite-name-spoofing-idor</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-login-bypass</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-refund-race-condition</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-hackerone-apollo-upload-dos-cve-2021-39880</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/tools</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/recon-toolkit</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

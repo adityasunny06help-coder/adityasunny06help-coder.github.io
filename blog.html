@@ -62,7 +62,37 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/glibc-cve-2026-136270"><img src="/img/glibc-cve-2026-136270.jpg" alt="A dark old library book with a glowing lime sprout of roots growing from it" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-duckduckgo-dependabot-poisoned-pipeline"><img src="/img/h1-duckduckgo-poisoned-pipeline.jpg" alt="A pipeline of lime nodes with one oversized key hanging from the chain" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · DuckDuckGo · Poisoned Pipeline Execution</p>
+<h3><a href="/writeups/h1-duckduckgo-dependabot-poisoned-pipeline">Poisoned Pipeline Execution in DuckDuckGo: Dependabot Workflow Ran With write-all Permissions — Low</a></h3>
+<p>A DuckDuckGo Dependabot workflow declared permissions: write-all and ran npm ci, so a compromised upstream package could execute in CI with a full write token. Report #3949474 by rathoreratog, Low, disclosed 9 Dec 2026.</p>
+<a href="/writeups/h1-duckduckgo-dependabot-poisoned-pipeline">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-rockstar-games-invite-name-spoofing-idor"><img src="/img/h1-rockstar-invite-spoofing.jpg" alt="A game invite card with a lime name tag peeled over the real one" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · Rockstar Games · IDOR</p>
+<h3><a href="/writeups/h1-rockstar-games-invite-name-spoofing-idor">IDOR in Rockstar Games: Spoofed Names in In-Game Overlay Game Invites — Medium</a></h3>
+<p>Rockstar&#x27;s in-game overlay trusted a client-supplied display name in invite data instead of the authoritative account name, so received invites could show any spoofed sender. Report #4172573, Medium, disclosed 9 Dec 2026.</p>
+<a href="/writeups/h1-rockstar-games-invite-name-spoofing-idor">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-camptix-login-bypass"><img src="/img/h1-wordpress-camptix-login-bypass.jpg" alt="A gate reading one lime sign while the road behind it follows another" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · WordPress · Improper Authentication</p>
+<h3><a href="/writeups/h1-wordpress-camptix-login-bypass">Authentication Bypass in WordPress CampTix: Overriding tix_action Skipped the Login Requirement — Medium</a></h3>
+<p>CampTix read the action from $_REQUEST for its login gate but $_GET for dispatch — overriding tix_action in the POST body let anonymous visitors complete ticket checkout. Report #4118800 by 4yub1k, Medium, disclosed 10 Dec 2026.</p>
+<a href="/writeups/h1-wordpress-camptix-login-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-camptix-refund-race-condition"><img src="/img/h1-wordpress-camptix-refund-race.jpg" alt="Parallel lime arrows racing toward a single ticket stub" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · WordPress · Race Condition</p>
+<h3><a href="/writeups/h1-wordpress-camptix-refund-race-condition">Race Condition in WordPress CampTix: Parallel Partial Refunds Refunded the Whole Order — Medium</a></h3>
+<p>CampTix partial refunds had no locking: firing many parallel refund requests for one ticket refunded the whole multi-ticket order while the other tickets stayed valid. Report #4127368 by 4yub1k, Medium, disclosed 10 Dec 2026.</p>
+<a href="/writeups/h1-wordpress-camptix-refund-race-condition">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-hackerone-apollo-upload-dos-cve-2021-39880"><img src="/img/h1-hackerone-apollo-upload-dos.jpg" alt="A small upload arrow inflating into an oversized lime memory block" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · HackerOne · Uncontrolled Resource Consumption</p>
+<h3><a href="/writeups/h1-hackerone-apollo-upload-dos-cve-2021-39880">Uncontrolled Resource Consumption in HackerOne: Apollo GraphQL Upload DoS (CVE-2021-39880) — Medium</a></h3>
+<p>HackerOne&#x27;s own Apollo GraphQL upload handling matched CVE-2021-39880: one crafted multipart upload could force huge memory allocation, crash the process and leak internal errors. Report #3989292 by daveaitel, Medium, disclosed 10 Dec 2026.</p>
+<a href="/writeups/h1-hackerone-apollo-upload-dos-cve-2021-39880">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/azuracast-mount-config-injection-ssrf-redirect"><img src="/img/azuracast-advisories.jpg" alt="A glowing lime radio broadcast tower and audio waveform on a dark background, with an open padlock and a bent arrow bypassing a shield" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-11 · AzuraCast · GHSA-x26x-pwg9-3xmr · GHSA-5p2m-qpw2-g94h</p>
+<h3><a href="/writeups/azuracast-mount-config-injection-ssrf-redirect">AzuraCast: Mount Config Injection (GHSA-x26x-pwg9-3xmr) and SSRF Redirect Bypass (GHSA-5p2m-qpw2-g94h)</a></h3>
+<p>Two published AzuraCast advisories from my reports: a MountPoints-only user injecting Icecast config via frontend_config (GHSA-x26x-pwg9-3xmr, High 8.5) and an SSRF filter bypass via HTTP redirects in remote playlists and relays (GHSA-5p2m-qpw2-g94h, Moderate 4.3). Verified on 0.24.1.</p>
+<a href="/writeups/azuracast-mount-config-injection-ssrf-redirect">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/glibc-cve-2026-136270"><img src="/img/glibc-cve-2026-136270.jpg" alt="A dark old library book with a glowing lime sprout of roots growing from it" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-11 · GNU C Library (glibc) · Privilege Escalation</p>
 <h3><a href="/writeups/glibc-cve-2026-136270">CVE-2026-136270: 26-Year-Old glibc Flaw Lets Local Users Escalate via setuid — Patch and Reboot</a></h3>
 <p>CVE-2026-136270 (CVSS 7.8) is a glibc privilege-escalation flaw present since glibc 2.2 (Nov 2000): OUTPUT_CHARSET was missing from the AT_SECURE strip-list, surviving into setuid programs and enabling format-string attacks via charset conversion. Affects glibc 2.2-2.44; Ubuntu/Debian fixes shipped 8 Dec 2026.</p>
