@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Nestlé Data Breach Confirmed: Employee, Consumer and Partner Data Accessed — Attacker Claims Unverified — Aditya Sunny</title>
+<meta name="description" content="Nestlé confirmed on 10 Dec 2026 that a third party accessed some company data including employee information and certain consumer and partner data, with containment under way and operations unaffected. Two extortion groups claim roughly 988,000 records and an $80 million demand — those numbers are attacker claims, not confirmed by Nestlé, and are labelled as such throughout this post.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/nestle-data-breach-december-2026">
+<meta property="og:type" content="article"><meta property="og:title" content="Nestlé Data Breach Confirmed: Employee, Consumer and Partner Data Accessed — Attacker Claims Unverified">
+<meta property="og:description" content="Nestlé confirmed on 10 Dec 2026 that a third party accessed some company data including employee information and certain consumer and partner data, with containment under way and operations unaffected. Two extortion groups claim roughly 988,000 records and an $80 million demand — those numbers are attacker claims, not confirmed by Nestlé, and are labelled as such throughout this post.">
+<meta property="og:image" content="https://adityasunny06.cv/img/nestle-data-breach-december-2026.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Nestl\u00e9 Data Breach Confirmed: Employee, Consumer and Partner Data Accessed \u2014 Attacker Claims Unverified", "description": "Nestl\u00e9 confirmed on 10 Dec 2026 that a third party accessed some company data including employee information and certain consumer and partner data, with containment under way and operations unaffected. Two extortion groups claim roughly 988,000 records and an $80 million demand \u2014 those numbers are attacker claims, not confirmed by Nestl\u00e9, and are labelled as such throughout this post.", "image": "https://adityasunny06.cv/img/nestle-data-breach-december-2026.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-11", "mainEntityOfPage": "https://adityasunny06.cv/writeups/nestle-data-breach-december-2026"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What has Nestl\u00e9 actually confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "In its 10 Dec 2026 update, Nestl\u00e9 said it identified unauthorized third-party access to some company data, including information on employees as well as certain consumer and partner data. Containment steps were taken, external cybersecurity specialists are engaged, business operations are unaffected, and relevant authorities and, where appropriate, individuals are being informed. That is the confirmed core \u2014 access, not a record count."}}, {"@type": "Question", "name": "What do the attackers claim?", "acceptedAnswer": {"@type": "Answer", "text": "Two groups, Emperador and The Cabal, claim to hold roughly 988,000 and over 987,000 records respectively, allegedly from a Microsoft Azure Active Directory / Entra directory, with Emperador demanding $80 million in Bitcoin or Monero by 26 Dec and claiming 51 GB including ID photos and payment-system data. None of this is verified by Nestl\u00e9. A secondary sample review reportedly found the listing displaying 17 GB rather than 51 GB, many sampled accounts belonging to external guests, and no full card numbers \u2014 reasons to treat the headline numbers as inflated until proven otherwise."}}, {"@type": "Question", "name": "How many people are affected?", "acceptedAnswer": {"@type": "Answer", "text": "Unknown. Nestl\u00e9 has not disclosed a number of impacted people, exact data categories beyond employee/consumer/partner, the intrusion date, the initial-access vector, or whether data was exfiltrated as opposed to accessed. Anyone quoting a precise victim count today is repeating an extortion claim."}}, {"@type": "Question", "name": "What should individuals do?", "acceptedAnswer": {"@type": "Answer", "text": "Follow Nestl\u00e9's own advice: stay alert to unexpected emails, texts or calls asking for login or payment details, and do not click suspicious links or attachments from unknown senders. If Nestl\u00e9 contacts you directly through official channels, act on that \u2014 not on leak-site claims. Enable MFA on important accounts and watch for phishing that uses real names, titles and office locations."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Nestlé Data Breach · December 2026</p>
+<h1>Nestlé confirms the access — <em>the big numbers are still just claims</em></h1>
+<div class="meta"><span class="pill">Company: Nestlé</span><span class="pill">Type: Data Breach / Extortion Claims</span><span class="pill">Confirmed: Employee + Consumer + Partner Data Accessed</span><span class="pill">10 Dec 2026 · Investigation Ongoing</span></div>
+<img class="hero" src="/img/nestle-data-breach-december-2026.jpg" alt="A dark nest-like ring of branches with a glowing lime crack through it" loading="eager">
+<p class="cap">Two extortion groups claim the same roughly one-million-record directory. Nestlé confirms access, not their numbers.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>Nestlé data breach</b> is confirmed, but only in outline. On <b>10 December 2026</b> Nestlé stated it had identified <b>unauthorized third-party access</b> to some company data, including <b>employee information and certain consumer and partner data</b>, with containment under way, external specialists engaged, <b>operations unaffected</b>, and authorities and affected individuals being informed. Everything bigger than that — <b>roughly 988,000 records, 51 GB, an $80 million ransom demand</b> — comes from <b>two extortion groups, Emperador and The Cabal, and is unverified</b>. Nestlé has disclosed <b>no victim count, no intrusion date and no initial-access vector</b>. This post keeps confirmed facts and attacker claims in separate, labelled boxes.</div>
+<h2>What happened</h2>
+<p>The public story started on the extortion side. Over the weekend of 5–6 December 2026, a group calling itself Emperador listed Nestlé on a Tor leak site, claiming tens of gigabytes taken from a Microsoft Azure Active Directory environment — close to 988,000 employee records, over 138,000 ID photos, financial and benefits details, and payment-system data — with an $80 million Bitcoin-or-Monero demand and a 26 December publication deadline. A second group, The Cabal, then claimed the same breach with a strikingly similar count — over 987,000 user records of staff, guests and partners: names, emails, phone numbers, titles, office locations, account status. Two near-identical directory-sized claims suggest a shared initial-access broker, overlapping affiliates, or one group republishing the other's data; Emperador says it is not affiliated with The Cabal. Nestlé's first statement on 7 December said only that it was investigating indications of an incident with third-party experts and no operational impact. Three days later came the confirmation: unauthorized access to employee and certain consumer and partner data, containment, specialists engaged, notifications under way. Note what confirmation does not do — it validates access, not exfiltration volume, not the directory source, not a single attacker number. A secondary review of a sample reportedly found Microsoft accounts for employees and guests, mentions of AWS and internal services and a payment provider — but also a listing displaying 17 GB against the claimed 51 GB, a majority of sampled accounts being external guests, and no full card numbers or usable CVVs. Directory counts inflate easily: guests, contractors and stale accounts all look like employees in a headline.</p>
+<h2>Scope — confirmed versus claimed</h2>
+<table><tr><th>Item</th><th>Status</th></tr>
+<tr><td>Unauthorized third-party access to company data</td><td><b>Confirmed by Nestlé, 10 Dec 2026</b></td></tr>
+<tr><td>Employee + certain consumer and partner data accessed</td><td><b>Confirmed by Nestlé</b></td></tr>
+<tr><td>Operations unaffected; containment; external specialists</td><td><b>Confirmed by Nestlé</b></td></tr>
+<tr><td>~988,000 / ~987,000 records; 51 GB; 138,000+ ID photos</td><td>Attacker claims — <b>unverified</b></td></tr>
+<tr><td>$80M demand, 26 Dec deadline, payment-system data</td><td>Attacker claims — <b>unverified</b></td></tr>
+<tr><td>Victim count, intrusion date, access vector, exfiltration</td><td><b>Not disclosed</b></td></tr></table>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>5–6 Dec 2026</td><td>Emperador leak-site listing; $80M demand claimed (attacker claim).</td></tr>
+<tr><td>7 Dec 2026</td><td>Nestlé: investigating indications of an incident; no operational impact.</td></tr>
+<tr><td>7–8 Dec 2026</td><td>The Cabal claims the same breach (sources disagree on the exact day).</td></tr>
+<tr><td>10 Dec 2026</td><td>Nestlé confirms unauthorized access to employee and certain consumer/partner data; containment and notifications under way.</td></tr>
+<tr><td>26 Dec 2026</td><td>Emperador's threatened publication deadline (attacker claim).</td></tr></table>
+<h2>Honest scoring</h2>
+<p>There is no CVSS for a breach, so the honest exercise is evidence grading. Confirmed: access happened, three data populations are involved, operations run, investigators are in. Claimed: everything with a number on it. The near-identical record counts from two groups cut both ways — they corroborate that a directory-like dataset exists, while undermining each group's claim of exclusive possession. And a directory export is a peculiar kind of loot: names, titles, emails and phone numbers are phishing ammunition rather than direct financial theft, which is why Nestlé's public advice focuses on unexpected login and payment requests. If ID photos and payment logs are genuinely in the set, severity rises sharply — but that if is doing heavy lifting, and the one sample review available points toward inflation. Wait for Nestlé's notifications and regulator filings before sizing this breach. (Earlier Nestlé extortion coverage: <a href="/writeups/nestle-emperador-ransom">the Emperador ransom claim</a>; for another breach where claims outran confirmation, see <a href="/writeups/doordash-data-breach-ai-attack">the DoorDash data breach</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>For individuals:</b> treat unexpected login/payment requests as hostile, verify through official channels, enable MFA, and watch for phishing using real names, titles and locations.</li>
+<li><b>For directory owners (analysis, not Nestlé's statement):</b> an Entra ID / Azure AD directory is a high-value target — monitor bulk enumeration and export, prune guest-account sprawl, and review who can read ID-photo and payment-log stores.</li>
+<li><b>Prepare for extortion mechanics:</b> leak-site monitoring, a holding statement that confirms only what is known, and notification workflows for authorities and individuals — Nestlé's 7-to-10 December sequence is a reasonable template.</li>
+<li><b>Do not pay or negotiate on the basis of unverified claims</b> without legal and law-enforcement involvement; two competing claimants complicate every assumption.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> unknown — and saying so is the lesson. No initial-access vector has been disclosed, so any post naming one is speculating. What we can study is the extortion model: steal data, list the victim, set a deadline, let media pressure do the negotiating.</p>
+<p><b>The signal to look for:</b> in breach reporting, separate three layers — what the victim confirms, what attackers claim, and what independent reviewers verify in samples. Record counts near a company's total directory size, including guests, should trigger scepticism, not headlines.</p>
+<p><b>Where to practice legally:</b> build a free Microsoft Entra ID tenant of your own, populate test users and guests, and learn what directory exports contain and which audit logs record them. That defensive literacy is the legal version of this story.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Nestlé official statement, updated 10 Dec 2026 (primary) — <a href="https://www.nestle.com/ask-nestle/our-company/answers/cyber-security-incident">nestle.com</a>; SecurityWeek — <a href="https://www.securityweek.com/nestle-investigating-potential-cyberattack-as-hackers-claim-data-theft/">securityweek.com</a>; SecurityAffairs, 10 Dec 2026 — <a href="https://securityaffairs.com/205204/data-breach/nestle-confirms-data-breach-after-two-hacking-groups-claim-to-have-stolen-nearly-one-million-records.html">securityaffairs.com</a>; SecurityAffairs, 8 Dec 2026 — <a href="https://securityaffairs.com/205011/data-breach/two-hacking-groups-claim-to-have-stolen-nearly-one-million-nestle-records.html">securityaffairs.com</a>; The Block, 10 Dec 2026 — <a href="https://www.theblock.co/news/business/2026-12-10-nestle-confirms-data-breach-hackers-demand-80-million-bitcoin-monero-454288">theblock.co</a>; Reuters via Euronext — <a href="https://live.euronext.com/en/financial-news/nestle-says-employee-consumer-data-accessed-cybersecurity-incident">live.euronext.com</a>. All attacker figures labelled unverified above. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
