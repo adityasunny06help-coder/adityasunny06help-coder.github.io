@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>AzuraCast: Mount Config Injection (GHSA-x26x-pwg9-3xmr) and SSRF Redirect Bypass (GHSA-5p2m-qpw2-g94h) — Aditya Sunny</title>
+<meta name="description" content="Two published AzuraCast advisories from my reports: a MountPoints-only user injecting Icecast config via frontend_config (GHSA-x26x-pwg9-3xmr, High 8.5) and an SSRF filter bypass via HTTP redirects in remote playlists and relays (GHSA-5p2m-qpw2-g94h, Moderate 4.3). Verified on 0.24.1.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/azuracast-mount-config-injection-ssrf-redirect">
+<meta property="og:type" content="article"><meta property="og:title" content="AzuraCast: Mount Config Injection (GHSA-x26x-pwg9-3xmr) and SSRF Redirect Bypass (GHSA-5p2m-qpw2-g94h)">
+<meta property="og:description" content="Two published AzuraCast advisories from my reports: a MountPoints-only user injecting Icecast config via frontend_config (GHSA-x26x-pwg9-3xmr, High 8.5) and an SSRF filter bypass via HTTP redirects in remote playlists and relays (GHSA-5p2m-qpw2-g94h, Moderate 4.3). Verified on 0.24.1.">
+<meta property="og:image" content="https://adityasunny06.cv/img/azuracast-advisories.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AzuraCast: Mount Config Injection (GHSA-x26x-pwg9-3xmr) and SSRF Redirect Bypass (GHSA-5p2m-qpw2-g94h)", "description": "Two published AzuraCast advisories from my reports: a MountPoints-only user injecting Icecast config via frontend_config (GHSA-x26x-pwg9-3xmr, High 8.5) and an SSRF filter bypass via HTTP redirects in remote playlists and relays (GHSA-5p2m-qpw2-g94h, Moderate 4.3). Verified on 0.24.1.", "image": "https://adityasunny06.cv/img/azuracast-advisories.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-11", "mainEntityOfPage": "https://adityasunny06.cv/writeups/azuracast-mount-config-injection-ssrf-redirect"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are GHSA-x26x-pwg9-3xmr and GHSA-5p2m-qpw2-g94h?", "acceptedAnswer": {"@type": "Answer", "text": "Two published GitHub Security Advisories for AzuraCast from my reports. GHSA-x26x-pwg9-3xmr (High 8.5, CWE-15/CWE-862) is mount-level frontend_config Icecast config injection by a user holding only the MountPoints permission. GHSA-5p2m-qpw2-g94h (Moderate 4.3, CWE-918) is an SSRF filter bypass via HTTP redirects in the remote playlist fetch and remote relay NowPlaying sync. Both were verified on AzuraCast 0.24.1."}}, {"@type": "Question", "name": "Is there a CVE?", "acceptedAnswer": {"@type": "Answer", "text": "No CVE was assigned for either advisory. For GHSA-x26x-pwg9-3xmr the maintainer explicitly said it is not a CVE; the fix shipped in AzuraCast's Rolling Release, restricting consequential Mount Point settings to users with the Manage Broadcasting permission. GHSA-5p2m-qpw2-g94h was published 29 November 2026 with reporter credit and no CVE."}}, {"@type": "Question", "name": "How were they verified?", "acceptedAnswer": {"@type": "Answer", "text": "On a local build of AzuraCast 0.24.1 (commit f8b98eb0) with positive and negative controls. For the config injection, a MountPoints-only demo user created a mount whose frontend_config landed verbatim in the generated icecast.xml, including a listener-authentication block pointing at a tester URL \u2014 while the same user could not set the station-level equivalent, proving the earlier GHSA-2wcv fix held there. For the SSRF, the app's own HTTP client, queue builder and Icecast adapter followed a 302 redirect from a public URL to a loopback listener, while direct internal URLs were rejected by UserUrlFilter."}}, {"@type": "Question", "name": "What should AzuraCast operators do?", "acceptedAnswer": {"@type": "Answer", "text": "Update to the current Rolling Release. Review who holds MountPoints, Playlists and Remote Relays permissions on each station, and audit existing mounts for unexpected frontend_config values \u2014 especially authentication, fallback-mount and on-connect directives."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">GitHub Advisories · AzuraCast · GHSA-x26x-pwg9-3xmr + GHSA-5p2m-qpw2-g94h</p>
+<h1>The radio station where a <em>junior DJ</em> rewrote the transmitter config</h1>
+<div class="meta"><span class="pill">Project: AzuraCast</span><span class="pill">Advisories: GHSA-x26x-pwg9-3xmr · GHSA-5p2m-qpw2-g94h</span><span class="pill">Severity: High 8.5 + Moderate 4.3</span><span class="pill">Status: Published, fix in Rolling Release</span></div>
+<img class="hero" src="/img/azuracast-advisories.jpg" alt="A glowing lime radio broadcast tower and audio waveform on a dark background, with an open padlock and a bent arrow bypassing a shield" loading="eager">
+<p class="cap">Two residual holes in AzuraCast 0.24.1 — one in who may write Icecast config, one in which URLs the server will fetch.</p>
+<div class="tldr"><b>TL;DR —</b> AzuraCast is the self-hosted web-radio suite behind a lot of independent stations. In November 2026 I reported two residual holes in <b>0.24.1</b>, both left behind by earlier fixes. <b>GHSA-x26x-pwg9-3xmr</b> (High <b>8.5</b>, CWE-15/CWE-862): a station user with only the <code>MountPoints</code> permission could inject arbitrary Icecast configuration through a mount's <code>frontend_config</code> field — including a listener-authentication block that sends listener credentials to an attacker URL. <b>GHSA-5p2m-qpw2-g94h</b> (Moderate <b>4.3</b>, CWE-918): the SSRF guard validated only the first URL, so a public URL answering with a redirect to an internal address was followed by the remote-playlist fetch and the remote-relay sync. Both advisories are published; the mount-settings fix shipped in the Rolling Release. No CVE was assigned for either.</div>
+<h2>Why these two belong in one post</h2>
+<p>Both bugs are the same shape: <b>a fix that covered one surface and left its sibling open</b>. AzuraCast had already locked station-level custom frontend config behind the Broadcasting permission (GHSA-2wcv-vv3g-g86q, CVE-2026-121427) and had already disabled redirect-following in its webhook connectors after an SSRF advisory (GHSA-3mcm-xm6c-fj44, CVE-2026-124442). In each case the boundary was vendor-recognised and correctly enforced — on one path. My job was to walk the neighbouring paths and check whether the same capability was reachable by a lower role, or the same request was made by a different client.</p>
+<h2>Finding 1 — Mount-level frontend_config injection (GHSA-x26x-pwg9-3xmr, High 8.5)</h2>
+<p>AzuraCast stations have mount points (the stream endpoints listeners connect to), and each mount has a <code>frontend_config</code> field whose contents are merged into the generated <code>icecast.xml</code>. The station-level equivalent, <code>frontend_config.custom_config</code>, is only accepted from users in the broadcast-manager serializer group — that was the GHSA-2wcv fix. But <code>StationMount::$frontend_config</code> is a plain text column with <b>no serializer groups</b>, and the mount CRUD controller denormalizes the request body with no groups context. The mount route requires only the <code>MountPoints</code> permission. So the lower role could write what the higher role was supposed to own.</p>
+<p>Verification, on a local 0.24.1 build (commit <code>f8b98eb0</code>), as a demo user with MountPoints but no Broadcasting permission:</p>
+<ol>
+<li><code>POST /api/station/2/mounts</code> with a <code>frontend_config</code> containing a <code>stream-name</code> marker and an <code>authentication</code> block of type <code>url</code> pointing <code>listener_add</code> at a tester address → <code>200</code>, value stored verbatim in the database.</li>
+<li>Triggering the frontend config write produced an <code>icecast.xml</code> whose mount contained the injected <code>&lt;stream-name&gt;</code> and <code>&lt;authentication type="url"&gt;</code> block exactly as supplied.</li>
+<li><b>Negative control:</b> the same user trying the station-level <code>frontend_config.custom_config</code> got a <code>200</code> but the value was <i>not</i> stored — the GHSA-2wcv fix holds at station level.</li>
+<li><b>Positive control:</b> an admin setting the station-level value stored it normally — the capability is real, and gated correctly on that path.</li>
+</ol>
+<p>Impact is why this scored 8.5 with scope change: the injected config is consumed by the Icecast daemon, not the web app. A URL-type <code>authentication</code> block makes Icecast post every listener's username and password to the attacker's server and lets it admit or deny listeners at will. <code>fallback-mount</code> hijacks listeners to another mount; <code>on-connect</code>/<code>on-disconnect</code> can run a pre-existing script. One honest limitation, stated in the report: the config-write step was driven through the app container's Icecast adapter rather than a started station, because the sandbox station had never been started — same production generation code, same input, same output file; in production the write happens on the next station restart or profile save.</p>
+<p>Maintainer Buster Neece accepted and published the advisory on 28 November 2026. The fix, in the Rolling Release, restricts consequential Mount Point settings to users with the <b>Manage Broadcasting</b> permission. He was explicit that no CVE would be requested — "This isn't a CVE at all" — and the advisory stands published with the fix. That is a fair outcome: the boundary is now enforced where it matters.</p>
+<h2>Finding 2 — SSRF filter bypass via redirect (GHSA-5p2m-qpw2-g94h, Moderate 4.3)</h2>
+<p>AzuraCast's <code>UserUrlFilter</code> exists so station users cannot make the server contact loopback, private or link-local addresses with URLs they control. It resolves and range-checks the <i>user-supplied</i> URL — and has no redirect handling. The webhook fix disabled redirect-following in the connector base class only. Two other consumers of the same guard fetch with the shared, application-default Guzzle client, which follows up to five redirects with no per-hop re-validation:</p>
+<ul>
+<li><b>Remote playlist fetch (AutoDJ):</b> <code>QueueBuilder::getMediaFromRemoteUrl()</code> filters a playlist's <code>remote_url</code>, then fetches and parses it as a playlist — automatically, during queue building.</li>
+<li><b>Remote relay NowPlaying sync:</b> <code>AbstractRemote::getNowPlayingAsync()</code> filters a relay URL, then the Icecast/Shoutcast adapters request it with the same client on every sync; parsed status fields land in the station's public NowPlaying output, giving partial read-back.</li>
+</ul>
+<p>So a station user with Playlists or Remote Relays permission points the URL at a public address that answers <code>302 → http://127.0.0.1/…</code> (or the cloud metadata address). The first hop passes the filter because its host is public; the redirect target is never checked. Verification used the application's own client, queue builder, filter and Icecast adapter on a live 0.24.1 instance: direct internal URLs were rejected with the filter's <code>LogicException</code> and no request issued (negative control), while the redirect chain reached the loopback listener and its marker playlist/status was consumed and parsed. The report stated its limitation plainly — the sandbox could not host a literal public first hop in a single run, so each link was executed with the app's own components and the halves meet at the identical client configuration. The advisory was published on 29 November 2026, Moderate 4.3, with reporter credit.</p>
+<h2>Disclosure timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>22 Nov 2026</td><td>SSRF redirect bypass verified on 0.24.1; filed via GitHub private vulnerability reporting as GHSA-5p2m-qpw2-g94h, reporter credit accepted</td></tr>
+<tr><td>26 Nov 2026</td><td>Mount frontend_config injection filed as GHSA-x26x-pwg9-3xmr (High 8.5)</td></tr>
+<tr><td>28 Nov 2026</td><td>GHSA-x26x-pwg9-3xmr published; fix in Rolling Release (Manage Broadcasting required for consequential Mount Point settings); no CVE, per maintainer</td></tr>
+<tr><td>29 Nov 2026</td><td>GHSA-5p2m-qpw2-g94h published, Moderate 4.3, CWE-918, no CVE</td></tr>
+<tr><td>11 Dec 2026</td><td>This writeup</td></tr></table>
+<h2>Lessons</h2>
+<ul>
+<li><b>When a vendor fixes a boundary, re-test the siblings.</b> Station-level config was gated; mount-level was not. Webhook redirects were disabled; playlist and relay fetches were not. Residual halves of published fixes are the highest-yield hunting ground I know. (Same pattern: <a href="/writeups/nektos-act-json-log-secret-leak">nektos/act's unmasked JSON log fields</a> and <a href="/writeups/kitchenowl-household-recipe-search-idor">KitchenOwl's household search</a>.)</li>
+<li><b>Serializer groups are authorization.</b> A field with no groups, denormalized with no context, is writable by whoever reaches the route. Audit the field list, not just the route permission.</li>
+<li><b>Validate every hop, or follow none.</b> An SSRF guard on the first URL plus a redirect-following client is not a guard. Either disable redirects on user-URL fetches or re-validate each hop.</li>
+<li><b>State your verification limits in the report.</b> Both reports named exactly which step was harness-driven and why. That honesty is part of why they were accepted cleanly.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln classes, in simple words:</b> <i>missing authorization</i> (CWE-862) plus <i>external control of a configuration setting</i> (CWE-15) — a junior role could write settings only a senior role should touch, and those settings were copied into a daemon's config file. And <i>SSRF</i> (CWE-918) — tricking the server into making requests to internal addresses it was explicitly configured not to contact, by hiding the internal address behind a redirect from a public one.</p>
+<p><b>The signal to look for:</b> a recent security fix. Read what it changed, list every other place the same capability or the same guard is used, and test those. Fixes are maps to their own residual bugs.</p>
+<p><b>Where to practice legally:</b> run your own AzuraCast (or any multi-role app) in a VM, create a low-privilege station user, and compare what each role can write via the API versus the UI. For SSRF, PortSwigger Academy's SSRF labs cover redirect-based filter bypasses safely.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: <a href="https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-x26x-pwg9-3xmr">GHSA-x26x-pwg9-3xmr</a> (published 28 Nov 2026, High 8.5, CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:H/A:N, CWE-15/CWE-862, affected 0.24.1, no CVE); <a href="https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-5p2m-qpw2-g94h">GHSA-5p2m-qpw2-g94h</a> (published 29 Nov 2026, Moderate 4.3, CWE-918, affected &lt;= 0.24.1, reporter credit adityasunny06help-coder, no CVE) — both re-verified via the GitHub advisory API on 11 Dec 2026; dynamic verification on AzuraCast 0.24.1 (commit f8b98eb0) with positive and negative controls, evidence in the campaign drafts azuracast/REPORT-DRAFT-C6-mount-frontend-config-injection.md and azuracast/REPORT-DRAFT-F1-ssrf-redirect-remote-surfaces.md. This post is an original writeup of my own reported findings.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
