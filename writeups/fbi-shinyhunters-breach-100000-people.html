@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>FBI ShinyHunters Breach: At Least 100,000 People Exposed After a Patch Was Left Off for Two Months — Aditya Sunny</title>
+<meta name="description" content="The FBI&#x27;s September 2026 ShinyHunters breach of FBIJobs.gov exposed personal information of at least 100,000 people, likely significantly more, including FBI and law-enforcement personnel records and security clearance files on White House staff, federal judges and congressional staff. A congressional letter says systems were restored without Oracle&#x27;s June patch, leaving the gap open over two months.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/fbi-shinyhunters-breach-100000-people">
+<meta property="og:type" content="article"><meta property="og:title" content="FBI ShinyHunters Breach: At Least 100,000 People Exposed After a Patch Was Left Off for Two Months">
+<meta property="og:description" content="The FBI&#x27;s September 2026 ShinyHunters breach of FBIJobs.gov exposed personal information of at least 100,000 people, likely significantly more, including FBI and law-enforcement personnel records and security clearance files on White House staff, federal judges and congressional staff. A congressional letter says systems were restored without Oracle&#x27;s June patch, leaving the gap open over two months.">
+<meta property="og:image" content="https://adityasunny06.cv/img/fbi-shinyhunters-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "FBI ShinyHunters Breach: At Least 100,000 People Exposed After a Patch Was Left Off for Two Months", "description": "The FBI's September 2026 ShinyHunters breach of FBIJobs.gov exposed personal information of at least 100,000 people, likely significantly more, including FBI and law-enforcement personnel records and security clearance files on White House staff, federal judges and congressional staff. A congressional letter says systems were restored without Oracle's June patch, leaving the gap open over two months.", "image": "https://adityasunny06.cv/img/fbi-shinyhunters-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-11", "mainEntityOfPage": "https://adityasunny06.cv/writeups/fbi-shinyhunters-breach-100000-people"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened in the FBI ShinyHunters breach?", "acceptedAnswer": {"@type": "Answer", "text": "In September 2026 the ShinyHunters group breached FBIJobs.gov. A 9 December 2026 letter from Rep. Jamie Raskin, quoting an FBI report to Congress, says personal information of at least 100,000 people was compromised and the total will likely be significantly higher. Data includes personnel records of FBI agents and other law-enforcement officers, plus security clearance investigation materials on White House personnel, federal judges and congressional staff."}}, {"@type": "Question", "name": "How did the attackers get in?", "acceptedAnswer": {"@type": "Answer", "text": "Per the letter: Oracle issued a public warning and patch in June 2026 for a critical vulnerability in software used by FBIJobs.gov, and CISA ordered federal agencies to patch within three days. The FBI and its contractor took systems offline, then about a month later restored them on a different software version without Oracle's patch, leaving the gap open over two months until the hack was discovered. ShinyHunters claimed a new zero-day \u2014 that claim is unconfirmed and contradicted by the letter's account. No CVE ID is named in the letter."}}, {"@type": "Question", "name": "What data was taken?", "acceptedAnswer": {"@type": "Answer", "text": "Names, home addresses, job titles, Social Security numbers and family contact information are reported, plus sensitive assignment details. Attacker claims of 2-3 TB stolen, nearly the whole ~35,000-person FBI workforce, and medical records are unconfirmed, though small samples were partially authenticated by reporters."}}, {"@type": "Question", "name": "Has everyone been notified?", "acceptedAnswer": {"@type": "Answer", "text": "Not as of the congressional briefing described in the letter: tens of thousands affected had not yet been notified, and the FBI said establishing the full extent and notifying people would take months. The FBI says it informed Congress before the mandated timeline and did not hide anything; the letter's negligence and cover-up characterisations are allegations the FBI disputes."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Data Breach · FBI / ShinyHunters</p>
+<h1>The patch existed since June — <em>the restored system did not have it</em></h1>
+<div class="meta"><span class="pill">Organisation: FBI (FBIJobs.gov)</span><span class="pill">Class: Unpatched Known Vulnerability</span><span class="pill">Scale: At least 100,000 people</span><span class="pill">Breached Sep 2026 · Scale revealed 9-10 Dec</span></div>
+<img class="hero" src="/img/fbi-shinyhunters-breach.jpg" alt="A dark shield badge silhouette with a glowing lime crack" loading="eager">
+<p class="cap">Personnel and clearance files of the people who investigate crime — taken through a known, patched flaw.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>September 2026 ShinyHunters breach of FBIJobs.gov</b> exposed personal information of <b>at least 100,000 people</b> — and the FBI's own report to Congress says the total <b>"will likely be significantly higher"</b>. The data includes <b>personnel records of FBI agents and other law-enforcement officers</b> and <b>security clearance investigation files on White House staff, federal judges and congressional staff</b>. The entry point, per a 9 December congressional letter, was not a zero-day: <b>Oracle patched the critical flaw in June, CISA ordered agencies to patch in three days, and the FBI's contractor restored the system a month later without the patch</b>, leaving the hole open for over two months.</div>
+<h2>What happened</h2>
+<p>The timeline is the indictment. In June 2026 Oracle publicly warned of a critical vulnerability in software used by FBIJobs.gov and shipped a patch; CISA ordered federal agencies to apply it within three days. The FBI and its contractor took systems offline — then, about a month later, restored them running a different software version that did not include Oracle's patch. The gap stayed open for more than two months, closing only after the FBI discovered it had been hacked. In September, ShinyHunters breached the portal and claimed the theft; the FBI acknowledged investigating the theft of very sensitive data on thousands of agents and applicants. Weeks later the FBI briefed Congress: at least 100,000 people affected, likely significantly more, tens of thousands not yet notified, full accounting expected to take months. On 9 December Rep. Jamie Raskin wrote to FBI Director Kash Patel demanding testimony by year-end (letter released 10 December), calling the failure extreme negligence — his characterisation, labelled as such. The FBI responded that it informed Congress before the mandated timeline and "did not hide ANYTHING". ShinyHunters, for its part, claimed a new Oracle PeopleSoft zero-day and lateral movement into AWS GovCloud; that claim is unconfirmed and sits against the letter's patched-flaw account. Some secondary outlets name CVE-2026-35273; the primary letter names no CVE, so neither does this post as fact. Reported fields include names, home addresses, job titles, SSNs and family contact info, plus sensitive assignments such as countering Chinese spies and drug cartels. Clearance files are the deepest cut: they surface exactly the personal vulnerabilities — debts, affairs, addictions — that coercion and recruitment run on, which is why experts quoted by Reuters called it a counterintelligence disaster. Attacker claims of 2–3 TB and nearly the entire ~35,000-person workforce remain unconfirmed; reporters partially authenticated small samples, including medical material. A separate November NCIC breach (18M+ records) appears in the same letter with no indication of a ShinyHunters link — do not merge the two numbers.</p>
+<h2>What is known vs claimed</h2>
+<table><tr><th>Confirmed / primary</th><th>Attacker claim / unconfirmed</th></tr>
+<tr><td>At least 100,000 people; likely significantly higher (FBI to Congress)</td><td>2–3 TB stolen</td></tr>
+<tr><td>Personnel + clearance files incl. White House, judges, congressional staff</td><td>Nearly all ~35,000 FBI workforce + applicants</td></tr>
+<tr><td>June Oracle patch; restored system lacked it; gap open 2+ months</td><td>New zero-day; AWS GovCloud lateral movement</td></tr>
+<tr><td>Tens of thousands not yet notified at briefing</td><td>Medical records system (FBI MedLink) fully taken</td></tr></table>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>Jun 2026</td><td>Oracle warns and patches critical flaw; CISA orders 3-day federal patching.</td></tr>
+<tr><td>~Jul 2026</td><td>Systems restored on a version without the patch (per letter).</td></tr>
+<tr><td>Sep 2026</td><td>ShinyHunters breaches FBIJobs.gov; FBI acknowledges investigation. (Claim date reported as 22 and 23 Sep — sources disagree.)</td></tr>
+<tr><td>9–10 Dec 2026</td><td>Raskin letter dated 9 Dec, released 10 Dec; 100,000+ figure becomes public.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>Strip the politics and the technical verdict is brutal because it is ordinary: a known critical flaw, a public patch, a three-day federal order — and a restore that silently dropped the fix. No zero-day required. That is the most common real-world breach pattern there is, executed against the one organisation whose personnel files are a counterintelligence goldmine. Honest limits: the FBI-to-Congress report is known only through Raskin quoting it; no public FBI technical report exists; negligence and cover-up are allegations in a partisan letter, disputed by the FBI; and the final victim count is genuinely unknown. None of that softens the patch-management failure if the letter's sequence is accurate — and the FBI's response, notably, disputes concealment rather than the restore sequence. (For the week's other identity-data breach, see <a href="/writeups/changi-airport-data-breach-1-7-million-passports">Changi Airport breach</a>; for a breach with extortion claims, see <a href="/writeups/nestle-data-breach-december-2026">Nestlé data breach</a>.)</p>
+<h2>What to do</h2>
+<ul>
+<li><b>Every organisation:</b> a restore/rollback must re-verify patch level against current advisories — "back online" is not "back to secure". Add patch-state checks to restore runbooks.</li>
+<li><b>Contractor-managed systems</b> need the same patch SLA evidence as in-house ones; "the vendor handles it" is where this failed.</li>
+<li><b>Affected individuals</b> (agents, applicants, clearance holders): expect targeted phishing and possible coercion approaches using real assignment and family details; report approaches through official channels.</li>
+<li><b>Watch for the final count</b> and notification completion — "significantly higher" is doing heavy lifting until numbers land.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> <i>known-vulnerability exploitation after a bad restore.</i> Most breaches are not genius zero-days; they are patched bugs on systems somebody forgot, rolled back, or assumed a contractor had covered. Patch management and asset inventory are unglamorous — and they are where this battle was lost.</p>
+<p><b>The signal to look for:</b> in authorised assessments, restored, migrated and "temporary" systems are prime targets — they inherit old versions and old configs. In defence, the signal is any internet-facing system whose patch state nobody can prove today, not at install time.</p>
+<p><b>Where to practice legally:</b> build a lab VM, snapshot it, patch it, restore the snapshot and watch the vulnerability return — then write the checklist that would catch it. Vulnerability-management labs and CTFs teach the scanning side. Never test government systems without explicit authorisation.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Raskin letter to Patel, 9 Dec 2026 (primary) — <a href="https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/evo-media-document/2026-12-09-raskin-to-patel-fbi-re-cyber-breaches.pdf">democrats-judiciary.house.gov</a>; House Judiciary Democrats release — <a href="https://democrats-judiciary.house.gov/media-center/press-releases/ranking-member-raskin-demands-fbi-director-patel-testify-before-year-s-end-on-two-fbi-cybersecurity-breaches">democrats-judiciary.house.gov</a>; BleepingComputer — <a href="https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/">bleepingcomputer.com</a>; TechCrunch — <a href="https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says/">techcrunch.com</a>. Claim date 22 vs 23 Sep differs between outlets. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

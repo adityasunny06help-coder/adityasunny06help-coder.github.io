@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Changi Airport Data Breach: Passport Details of About 1.7 Million Passengers Exfiltrated — Aditya Sunny</title>
+<meta name="description" content="Changi Airport Group confirmed on 10 December 2026 that unauthorised access to one cloud environment hosting support systems, detected 6 December, exfiltrated personal data tied to flight bookings including passport information of about 1.7 million passengers. Credit card and banking details were not compromised; flight operations and safety were unaffected.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/changi-airport-data-breach-1-7-million-passports">
+<meta property="og:type" content="article"><meta property="og:title" content="Changi Airport Data Breach: Passport Details of About 1.7 Million Passengers Exfiltrated">
+<meta property="og:description" content="Changi Airport Group confirmed on 10 December 2026 that unauthorised access to one cloud environment hosting support systems, detected 6 December, exfiltrated personal data tied to flight bookings including passport information of about 1.7 million passengers. Credit card and banking details were not compromised; flight operations and safety were unaffected.">
+<meta property="og:image" content="https://adityasunny06.cv/img/changi-airport-data-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Changi Airport Data Breach: Passport Details of About 1.7 Million Passengers Exfiltrated", "description": "Changi Airport Group confirmed on 10 December 2026 that unauthorised access to one cloud environment hosting support systems, detected 6 December, exfiltrated personal data tied to flight bookings including passport information of about 1.7 million passengers. Credit card and banking details were not compromised; flight operations and safety were unaffected.", "image": "https://adityasunny06.cv/img/changi-airport-data-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-11", "mainEntityOfPage": "https://adityasunny06.cv/writeups/changi-airport-data-breach-1-7-million-passports"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at Changi Airport?", "acceptedAnswer": {"@type": "Answer", "text": "Changi Airport Group detected unauthorised access on 6 December 2026 to one of its cloud-based computing environments hosting support systems, and confirmed on 10 December that personal data tied to flight bookings, including passport information of about 1.7 million passengers, was exfiltrated. The figure comes from initial checks and may change."}}, {"@type": "Question", "name": "Were payment details or flights affected?", "acceptedAnswer": {"@type": "Answer", "text": "No. Changi Airport Group says credit card and banking details were not compromised, no critical airport systems were affected, and flight operations and safety were unaffected."}}, {"@type": "Question", "name": "Who was behind it and how did they get in?", "acceptedAnswer": {"@type": "Answer", "text": "Unknown. No attacker, motive, ransom demand, entry vector or cloud provider has been disclosed. Detection date is not intrusion start \u2014 dwell time is unknown. Anyone naming a group or a vulnerability is speculating."}}, {"@type": "Question", "name": "What should passengers do?", "acceptedAnswer": {"@type": "Answer", "text": "Follow the official advice: remain vigilant against identity fraud and phishing, and be cautious of unsolicited emails, calls or messages purporting to be from airlines, airport operators or government agencies. Passport numbers cannot be rotated like passwords, so treat convincing travel-themed messages with suspicion."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Data Breach · Changi Airport</p>
+<h1>Flights ran normally while <em>1.7 million passport records left</em></h1>
+<div class="meta"><span class="pill">Organisation: Changi Airport Group</span><span class="pill">Class: Cloud Data Exfiltration</span><span class="pill">Scale: ~1.7M passengers</span><span class="pill">Detected 6 Dec · Disclosed 10 Dec 2026</span></div>
+<img class="hero" src="/img/changi-airport-data-breach.jpg" alt="A dark airport control tower silhouette with a glowing lime departure arc" loading="eager">
+<p class="cap">A support-system cloud environment held booking-linked passport data — and someone copied it out.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Changi Airport Group</b> confirmed on <b>10 December 2026</b> that unauthorised access to <b>one cloud environment hosting support systems</b> — detected <b>6 December</b> — <b>exfiltrated personal data tied to flight bookings, including passport information of about 1.7 million passengers</b>. <b>Credit card and banking details were not compromised</b>, no critical airport systems were affected, and flights ran normally. The attacker, entry point and dwell time are <b>not disclosed</b>. Singapore's aviation authority told the whole air hub to step up vigilance; the privacy regulator PDPC is investigating.</div>
+<h2>What happened</h2>
+<p>Changi is one of the world's busiest international airports — about 70 million passengers in 2025 — which is why "support systems" deserves a hard look. The breached environment was not air-traffic or flight operations; it was a cloud environment hosting support systems, and it held booking-linked personal data including passport information at a scale of roughly 1.7 million people. That is the story in one line: the system that does not fly planes held the data that identifies passengers. Changi says it isolated affected systems, informed authorities, and brought in external cybersecurity specialists alongside its internal team; it apologised and says investigation is ongoing. The Civil Aviation Authority of Singapore instructed all air-hub stakeholders to strengthen monitoring of IT and operational systems, the Personal Data Protection Commission is aware and investigating, and the Cyber Security Agency offered assistance. Exact fields beyond booking-linked personal data and passport information have not been itemised — names, dates of birth, contact details, booking references and travel dates are plausible booking data but are <b>not confirmed</b> here, and this post will not list them as fact. Headlines vary between "stolen", "exposed" and "leaked"; the operator's own verb is exfiltrated — copied out. There is no statement that the data has been published or sold.</p>
+<h2>What is known vs not known</h2>
+<table><tr><th>Confirmed</th><th>Not disclosed</th></tr>
+<tr><td>Detected 6 Dec, disclosed 10 Dec 2026</td><td>Attacker, motive, ransom</td></tr>
+<tr><td>One cloud environment, support systems</td><td>Entry vector, cloud provider, named system</td></tr>
+<tr><td>~1.7M passengers' booking-linked data incl. passport info exfiltrated (initial checks)</td><td>Exact fields, booking period, airlines, nationalities</td></tr>
+<tr><td>No card/banking data; operations and safety unaffected</td><td>Intrusion start / dwell time; direct notification status</td></tr></table>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>6 Dec 2026</td><td>Unauthorised access detected; containment including isolating systems.</td></tr>
+<tr><td>10 Dec 2026</td><td>Changi Airport Group confirms exfiltration publicly; CAAS vigilance instruction; PDPC investigating.</td></tr>
+<tr><td>11 Dec 2026</td><td>This writeup. Investigation ongoing; figure still preliminary.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>There is no CVSS for a breach, so score the harm plainly. Passport information is high-value identity data: unlike a password it cannot be reset by Friday, and paired with booking context it makes phishing and identity fraud convincing — a message that knows you flew, and where, does not look like spam. Against that, payment data was not taken and operations were untouched, and disclosure came four days after detection with regulators visibly engaged. The open questions are the ones that decide final severity: how long the intruder was inside, exactly which fields and years of bookings, and whether the data surfaces for sale. Until Changi answers those, "about 1.7 million, preliminary" is the honest number. (For another confirmed-this-week breach with attacker claims attached, see <a href="/writeups/nestle-data-breach-december-2026">Nestlé data breach</a>; for a finance-sector leak, see <a href="/writeups/hyundai-card-breach">Hyundai Card breach</a>.)</p>
+<h2>What to do</h2>
+<ul>
+<li><b>Passengers:</b> be suspicious of unsolicited emails, calls and messages claiming to be airlines, the airport or government agencies — especially any asking for payment or document uploads.</li>
+<li><b>Verify through official channels</b> you navigate to yourself, never links in the message.</li>
+<li><b>Watch for identity misuse</b> and keep the breach in mind when travel-themed offers arrive; passport data has a long shelf life.</li>
+<li><b>Organisations:</b> inventory what personal data your "support" and analytics cloud environments actually hold — classification by system criticality is not classification by data sensitivity.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> <i>exfiltration from a non-critical system.</i> Attackers do not need the crown-jewel operational network if a support cloud environment stores identity data at scale. Defenders tier systems by "can planes fly without it"; attackers tier by "what can I copy out".</p>
+<p><b>The signal to look for:</b> in any organisation you assess with permission, map where personal data actually lives — exports, support tools, analytics buckets, vendor clouds — not just where the architecture diagram says it should. Data gravity beats system labels.</p>
+<p><b>Where to practice legally:</b> cloud-security labs and CTFs (for example deliberately vulnerable cloud exercises you deploy in your own account) teach storage and identity misconfigurations safely. Never test airport or airline systems without explicit authorisation — critical infrastructure is not a playground.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Changi Airport Group newsroom statement, 10 Dec 2026 (primary) — <a href="https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html">changiairport.com</a>; CNA — <a href="https://www.channelnewsasia.com/singapore/changi-airport-cybersecurity-data-passport-6688226">channelnewsasia.com</a>; The Straits Times — <a href="https://www.straitstimes.com/singapore/changi-airport-group-probing-cyberattack-passport-info-of-1-7m-passengers-exposed">straitstimes.com</a>. Statement content cross-checked via direct CAG quotes in CNA and ST. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
