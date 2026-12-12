@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://adityasunny06.cv/writeups/whatsapp-cve-2026-23871</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/sharepoint-cve-2026-56164-plume-castle-netscaler-flashhill</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/hestia-control-panel-cve-2026-84976</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/chaos-ransomware-operation-checkmate-takedown</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/github-4300-internal-repositories-nx-console-cve-2026-48027</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/czech-interior-ministry-cyberattack-december-2026</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/fortiweb-cve-2026-142383</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/fortimanager-cve-2026-149137</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/fortiauthenticator-cve-2026-149138</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

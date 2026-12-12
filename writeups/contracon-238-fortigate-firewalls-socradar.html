@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Contracon: Exposed Ransomware Server Reveals 238 Compromised FortiGate Firewalls in 27 Countries — Aditya Sunny</title>
+<meta name="description" content="SOCRadar found a ransomware affiliate&#x27;s exposed staging server holding admin sessions for 238 FortiGate firewalls across 27 countries, 60 exported configs, planted backdoor accounts and Automation Stitches restoring rogue admins daily. Encryptors branded Contracon, built on The Gentlemen. Initial access unknown.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar">
+<meta property="og:type" content="article"><meta property="og:title" content="Contracon: Exposed Ransomware Server Reveals 238 Compromised FortiGate Firewalls in 27 Countries">
+<meta property="og:description" content="SOCRadar found a ransomware affiliate&#x27;s exposed staging server holding admin sessions for 238 FortiGate firewalls across 27 countries, 60 exported configs, planted backdoor accounts and Automation Stitches restoring rogue admins daily. Encryptors branded Contracon, built on The Gentlemen. Initial access unknown.">
+<meta property="og:image" content="https://adityasunny06.cv/img/contracon-fortigate-238.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Contracon: Exposed Ransomware Server Reveals 238 Compromised FortiGate Firewalls in 27 Countries", "description": "SOCRadar found a ransomware affiliate's exposed staging server holding admin sessions for 238 FortiGate firewalls across 27 countries, 60 exported configs, planted backdoor accounts and Automation Stitches restoring rogue admins daily. Encryptors branded Contracon, built on The Gentlemen. Initial access unknown.", "image": "https://adityasunny06.cv/img/contracon-fortigate-238.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-12", "mainEntityOfPage": "https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did SOCRadar find?", "acceptedAnswer": {"@type": "Answer", "text": "A ransomware operator's working directory exposed through an unauthenticated Python HTTP server. Collected 3\u20137 October 2026, it held stolen administrator sessions for 238 FortiGate devices in 27 countries, 60 exported firewall configurations, corporate credentials, stolen data and Windows/ESXi encryptors branded Contracon."}}, {"@type": "Question", "name": "How did they stay inside firewalls?", "acceptedAnswer": {"@type": "Answer", "text": "More than half the exported configs (34 of 59) used planted backdoor admin accounts with service-impersonating names like forticloud-sync. Eighteen configs contained malicious FortiOS Automation Stitches \u2014 a legitimate feature abused to recreate the rogue admin and password every day, surviving password resets."}}, {"@type": "Question", "name": "How did they get in initially?", "acceptedAnswer": {"@type": "Answer", "text": "Unknown. SOCRadar found no exploit or brute-force tooling on the server and could not determine initial access. Known FortiGate auth-bypass flaws were mentioned as context, not proven as the entry. Fortinet was notified before publication."}}, {"@type": "Question", "name": "What is Contracon?", "acceptedAnswer": {"@type": "Answer", "text": "Previously unreported Windows and VMware ESXi encryptors, modified builds of The Gentlemen's ransomware, using extension .t3zkep and README-CONTRACON.txt. With no leak site found, SOCRadar assesses Contracon as an affiliate's private brand, also using Krybit exfiltration tooling."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Ransomware Campaign · FortiGate / Contracon</p>
+<h1>The attacker left their server open — <em>238 firewalls were inside</em></h1>
+<div class="meta"><span class="pill">Campaign: Contracon affiliate</span><span class="pill">Class: Edge Device Compromise</span><span class="pill">Scale: 238 FortiGates, 27 countries</span><span class="pill">SOCRadar report, Dec 2026</span></div>
+<img class="hero" src="/img/contracon-fortigate-238.jpg" alt="A dark firewall wall with a glowing lime backdoor" loading="eager">
+<p class="cap">Backdoor admins that reinstall themselves every day, courtesy of a legitimate feature.</p>
+<div class="tldr"><b>TL;DR —</b> SOCRadar found a ransomware affiliate's <b>exposed staging server</b> holding admin sessions for <b>238 FortiGate firewalls across 27 countries</b> and <b>60 exported configurations</b>. Over half were exported via <b>planted backdoor admin accounts</b>; <b>18 configs had Automation Stitches recreating the rogue admin daily</b>. The encryptors are branded <b>Contracon</b>, rebuilt from <b>The Gentlemen</b>. <b>Audit your FortiGate for rogue admins and stitches today — patching alone does not remove them.</b></div>
+<h2>What happened</h2>
+<p>The operator exposed their working directory through an unauthenticated Python HTTP server; SOCRadar collected the files between 3 and 7 October 2026 and published in December after notifying Fortinet. Inside: hundreds of FortiGate admin session cookie jars covering 238 devices, configurations exported between early September and 6 October, VPN and corporate credentials, and tooling to steal more credentials, reach VMware vCenter, exploit Veeam backups and disable endpoint security. The operator logged into each management interface with administrator accounts and exported the full configuration — in 34 of 59 analysed configs using planted backdoor accounts named to impersonate services, such as forticloud-sync. Eighteen configurations carried malicious Automation Stitches, FortiOS's legitimate trigger-action automation, set to restore the rogue account and password every day: change the password, and tomorrow the backdoor is back. The server also held preparation for encrypting 14 ESXi hosts at a textile manufacturer (preparation, not proven encryption) and Krybit data-theft tooling aimed at Malaysia's Main Place Mall, later listed on a leak site. How the firewalls were first compromised is genuinely unknown — no exploit or brute-force tools were on the server.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>Early Sep – 6 Oct 2026</td><td>FortiGate configurations exported.</td></tr>
+<tr><td>3–7 Oct 2026</td><td>SOCRadar collects exposed server files.</td></tr>
+<tr><td>24 Oct 2026</td><td>Main Place Mall appears on Krybit leak portal.</td></tr>
+<tr><td>Dec 2026</td><td>SOCRadar publishes; Fortinet pre-notified.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>238 is devices with stolen sessions, not 238 encrypted networks — keep the number honest. The terrifying part is persistence design: backdoor accounts plus self-healing automation means organisations that 'remediated' by patching and resetting passwords may still be owned. Initial access unknown is the other honest gap; do not let anyone sell you a specific CVE as proven here. (Related: <a href="/writeups/fortimanager-cve-2026-147577">FortiManager CVE-2026-147577</a> and <a href="/writeups/chaos-ransomware-operation-checkmate-takedown">Chaos ransomware takedown</a>.)</p>
+<h2>What to do</h2>
+<ul><li><b>Audit every FortiGate:</b> list admin accounts, hunt service-impersonating names, review Automation Stitches and config-export logs.</li>
+<li>Rotate admin and VPN credentials, enforce MFA and trusted-host restrictions on management interfaces, and keep management off the public internet.</li>
+<li>Patch FortiOS, then verify persistence is gone — order matters: evict first, or the stitch re-adds the account.</li></ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> <i>living off the land persistence.</i> Attackers abuse legitimate features — automation rules, service accounts, config export — so their foothold looks like administration and survives routine cleanup.</p>
+<p><b>The signal to look for:</b> accounts and automation you cannot attribute to a person and a change ticket, especially on edge devices nobody logs into daily.</p>
+<p><b>Where to practice legally:</b> FortiGate VM evaluation images in your own lab; practice auditing admins and stitches. Never scan or log into other people's firewalls.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: SOCRadar report via Neowin — <a href="https://www.neowin.net/news/ransomware-operator-leaves-server-exposed-revealing-compromised-fortigate-firewalls/">neowin.net</a>; BleepingComputer summary via OSINTSights — <a href="https://osintsights.com/ransomware-server-exposes-238-compromised-fortigate-firewalls-worldwide">osintsights.com</a>; detailed analysis — <a href="https://jedi-sec.com/2026/12/10/contracon-ransomware-exposed-affiliate-server-reveals-ties-to-the-gentlemen-and-krybit/">jedi-sec.com</a>. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
