@@ -62,7 +62,37 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/pangolin-cve-2026-149967-authorization-bypass"><img src="/img/pangolin-cve-2026-149967-authorization-bypass.jpg" alt="A dark tunnel entrance with a glowing lime path crossing into a neighbouring tunnel" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/kubio-extendthemes-feed-hijack-hidden-admins"><img src="/img/kubio-extendthemes-feed-hijack.jpg" alt="Dark dashboard notice panel with glowing lime waves reaching a user silhouette" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-12 · Kubio / ExtendThemes plugins · Supply-chain feed hijack → stored XSS → admin takeover</p>
+<h3><a href="/writeups/kubio-extendthemes-feed-hijack-hidden-admins">Kubio ExtendThemes Feed Hijack: Poisoned Notices Created Hidden WordPress Admins</a></h3>
+<p>Wordfence disclosed 6 Dec 2026 that attackers poisoned ExtendThemes&#x27; remote notice feeds; Kubio (80,000+ installs) printed notices unescaped, so opening wp-admin ran attacker script that created visible and hidden administrator accounts. Wordfence corrected score to 4.7 Medium, Patchstack 5.8 known-exploited; no CVE. Check window 5-7 Dec; update alone does not clean a hit site.</p>
+<a href="/writeups/kubio-extendthemes-feed-hijack-hidden-admins">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/modi-visa-nigeria-immigration-breach-eaton-zveare"><img src="/img/modi-visa-nigeria-immigration-breach.jpg" alt="Dark passport booklet with glowing lime globe and arrow" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-12 · Nigeria + 5 countries&#x27; immigration · Eaton Zveare, Black Hat Europe</p>
+<h3><a href="/writeups/modi-visa-nigeria-immigration-breach-eaton-zveare">Modi Visa Records in Nigeria Immigration Breach: What Is Confirmed vs Claimed</a></h3>
+<p>Researcher Eaton Zveare disclosed at Black Hat Europe on 10 Dec 2026 that broken access control in six countries&#x27; immigration systems exposed millions of passport/visa records, including a claimed PM Modi diplomatic visa record via Nigeria. Nigeria&#x27;s Immigration Service confirmed a 2025 cyberattack during upgrades; India (MeitY) is probing via Nigeria. Counts disagree (830k vs 370k) and documents are not independently verified.</p>
+<a href="/writeups/modi-visa-nigeria-immigration-breach-eaton-zveare">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/nazara-kiddopia-paper-boat-apps-breach"><img src="/img/nazara-kiddopia-paper-boat-breach.jpg" alt="Dark cloud outline with a glowing lime keyhole" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-12 · Nazara / Paper Boat Apps (Kiddopia) · Exposed credentials → cloud systems</p>
+<h3><a href="/writeups/nazara-kiddopia-paper-boat-apps-breach">Nazara Kiddopia Breach: Paper Boat Apps Cloud Hit via Exposed Credentials</a></h3>
+<p>Nazara Technologies disclosed on 11 Dec 2026 that subsidiary Paper Boat Apps (Kiddopia) suffered unauthorised access to certain cloud systems using exposed credentials. Potentially accessed: contact, account and transaction info, limited payment card data (no full card numbers), and in a small number of cases bank/identity details. Contained; CERT-In, UK ICO and Ireland DPC notified; EY forensics ongoing. Affected count not disclosed.</p>
+<a href="/writeups/nazara-kiddopia-paper-boat-apps-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/kenya-airways-everest-ransomware-244gb-claim"><img src="/img/kenya-airways-everest-ransomware.jpg" alt="Dark aircraft silhouette over stacked glowing lime folders" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-12 · Kenya Airways · Everest (claim)</p>
+<h3><a href="/writeups/kenya-airways-everest-ransomware-244gb-claim">Kenya Airways Everest Ransomware Claim: 244.33GB Alleged, Airline Says Contained</a></h3>
+<p>Everest ransomware listed Kenya Airways on 10 Dec 2026 claiming 244.33GB (116,116 files) including safety audits and medical records, with a ~13 Dec publish deadline. Kenya Airways confirmed 11 Dec it detected and contained unauthorised activity on an internal platform, with no customer-information impact identified so far. The 244GB figure is an unverified attacker claim.</p>
+<a href="/writeups/kenya-airways-everest-ransomware-244gb-claim">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/alinext-cve-2026-148824-unauthenticated-lfi"><img src="/img/alinext-cve-2026-148824-lfi.jpg" alt="Dark folder path with glowing lime traversal dots climbing upward" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-12 · AliNext (WordPress/WooCommerce) · Local File Inclusion (CWE-98)</p>
+<h3><a href="/writeups/alinext-cve-2026-148824-unauthenticated-lfi">CVE-2026-148824: AliNext Unauthenticated LFI (8.1) — Update or Deactivate</a></h3>
+<p>CVE-2026-148824 (CVSS 8.1 High, CWE-98) is an unauthenticated local file inclusion flaw in the AliNext AliExpress Dropshipping plugin for WooCommerce, versions up to 3.7.6, via the controller parameter. Wordfence is CNA; a VulnCheck exploited signal appeared 11 Dec 2026, not in CISA KEV. Update to 3.7.7+ if offered or deactivate.</p>
+<a href="/writeups/alinext-cve-2026-148824-unauthenticated-lfi">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/magnolia-cms-cve-2026-141170-freemarker-ssti"><img src="/img/magnolia-cve-2026-141170-freemarker.jpg" alt="Dark template braces with a glowing lime path into a server box" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-12 · Magnolia DX Core / CMS · SSTI — FreeMarker (CWE-1336)</p>
+<h3><a href="/writeups/magnolia-cms-cve-2026-141170-freemarker-ssti">CVE-2026-141170: Magnolia CMS FreeMarker SSTI RCE (9.8) — Apply the Service Pack</a></h3>
+<p>CVE-2026-141170 (CVSS 9.8 Critical, CWE-1336) is an unauthenticated server-side template injection flaw in Magnolia DX Core and CMS Community Edition e-mail rendering (FreeMarker). Affected: 6.2.0 to before 6.2.78-sp1, 6.3.0 to before 6.3.28-sp1, 6.4.0 to before 6.4.11-sp1. EU/VulnCheck list it as exploited; not in CISA KEV. Patch now.</p>
+<a href="/writeups/magnolia-cms-cve-2026-141170-freemarker-ssti">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/pangolin-cve-2026-149967-authorization-bypass"><img src="/img/pangolin-cve-2026-149967-authorization-bypass.jpg" alt="A dark tunnel entrance with a glowing lime path crossing into a neighbouring tunnel" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-12 · Pangolin (fosrl) · Incorrect Authorization / Tenant Isolation (CWE-863)</p>
 <h3><a href="/writeups/pangolin-cve-2026-149967-authorization-bypass">CVE-2026-149967: Pangolin Cross-Organization Target Binding — Upgrade to 1.27.0</a></h3>
 <p>CVE-2026-149967 (CVSS v4.0 9.3 Critical; v3.1 9.6) is an incorrect-authorization flaw (CWE-863) in Pangolin before 1.27.0: createTarget()/updateTarget() never check that the supplied site belongs to the resource&#x27;s organization, letting a low-privilege API-key holder bind a resource to another organization&#x27;s site and pivot through its tunnel to private hosts. Fixed in 1.27.0.</p>
