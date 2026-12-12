@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Modi Visa Records in Nigeria Immigration Breach: What Is Confirmed vs Claimed — Aditya Sunny</title>
+<meta name="description" content="Researcher Eaton Zveare disclosed at Black Hat Europe on 10 Dec 2026 that broken access control in six countries&#x27; immigration systems exposed millions of passport/visa records, including a claimed PM Modi diplomatic visa record via Nigeria. Nigeria&#x27;s Immigration Service confirmed a 2025 cyberattack during upgrades; India (MeitY) is probing via Nigeria. Counts disagree (830k vs 370k) and documents are not independently verified.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/modi-visa-nigeria-immigration-breach-eaton-zveare">
+<meta property="og:type" content="article"><meta property="og:title" content="Modi Visa Records in Nigeria Immigration Breach: What Is Confirmed vs Claimed">
+<meta property="og:description" content="Researcher Eaton Zveare disclosed at Black Hat Europe on 10 Dec 2026 that broken access control in six countries&#x27; immigration systems exposed millions of passport/visa records, including a claimed PM Modi diplomatic visa record via Nigeria. Nigeria&#x27;s Immigration Service confirmed a 2025 cyberattack during upgrades; India (MeitY) is probing via Nigeria. Counts disagree (830k vs 370k) and documents are not independently verified.">
+<meta property="og:image" content="https://adityasunny06.cv/img/modi-visa-nigeria-immigration-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Modi Visa Records in Nigeria Immigration Breach: What Is Confirmed vs Claimed", "description": "Researcher Eaton Zveare disclosed at Black Hat Europe on 10 Dec 2026 that broken access control in six countries' immigration systems exposed millions of passport/visa records, including a claimed PM Modi diplomatic visa record via Nigeria. Nigeria's Immigration Service confirmed a 2025 cyberattack during upgrades; India (MeitY) is probing via Nigeria. Counts disagree (830k vs 370k) and documents are not independently verified.", "image": "https://adityasunny06.cv/img/modi-visa-nigeria-immigration-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-12", "mainEntityOfPage": "https://adityasunny06.cv/writeups/modi-visa-nigeria-immigration-breach-eaton-zveare"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did the researcher claim?", "acceptedAnswer": {"@type": "Answer", "text": "US researcher Eaton Zveare presented 'God Mode at the Border' at Black Hat Europe, London, on 10 December 2026, claiming over a year of work found missing/broken authentication and access control in immigration systems of six countries \u2014 Nigeria, Ethiopia, Ghana, Zambia, Fiji and Sri Lanka \u2014 exposing millions of passport, visa and passenger records. He published redacted images including what he described as PM Narendra Modi's diplomatic visa application. He asserts all flaws are fixed and no active threat remains."}}, {"@type": "Question", "name": "What is actually confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "Nigeria's Immigration Service confirmed late on 10 December 2026 that a 2025 cyberattack during system upgrades/maintenance exposed border-control vulnerabilities, and said multiple security layers and an Integrated Operations Centre were added. It did not name the researcher, give counts, or confirm any individual's record. India's MeitY has reportedly reached out to the Nigerian government and is examining dark-web circulation (12 Dec, single-source official via NDTV). The Modi/Macron documents have not been independently verified by AP, NDTV, Al Jazeera, BBC or AFP."}}, {"@type": "Question", "name": "How many records? Why do numbers disagree?", "acceptedAnswer": {"@type": "Answer", "text": "Claimed Nigeria figures include 830,000 international passport applications in the researcher's summary \u2014 but his own body text says 370,000 as of 30 January 2026, which Al Jazeera reports; both are shown with dates. Visa figures of 400k+ vs 700k+ reflect 404k visa applications alone versus adding 304k e-visa. Other claims: 2.47M domestic passport applications, ~5M passenger records, Ethiopia 1.3M e-visa, Ghana up to 1.5M. None are independently verified counts."}}, {"@type": "Question", "name": "Was Indian government data breached?", "acceptedAnswer": {"@type": "Answer", "text": "No evidence of that. Reporting frames this as a foreign (Nigerian) system holding a visa application record, not a breach of Indian databases. Whether data was exfiltrated or misused by anyone, and whether travellers will be notified, remains unknown. The researcher also claimed evidence of prior attackers in some systems, so exclusive access is not established."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Nigeria Immigration · Visa Data</p>
+<h1>A researcher's 'God Mode at the Border' — <em>and a PM's visa record</em></h1>
+<div class="meta"><span class="pill">Systems: Nigeria + 5 countries' immigration</span><span class="pill">Researcher: Eaton Zveare, Black Hat Europe</span><span class="pill">Confirmed: NIS 2025 cyberattack admission</span><span class="pill">Claimed: Millions of records; Modi record unverified</span></div>
+<img class="hero" src="/img/modi-visa-nigeria-immigration-breach.jpg" alt="Dark passport booklet with glowing lime globe and arrow" loading="eager">
+<p class="cap">Broken access control in border systems, a confirmed Nigerian admission, and unverified high-profile records.</p>
+<div class="tldr"><b>TL;DR —</b> Researcher <b>Eaton Zveare</b> disclosed at <b>Black Hat Europe (10 Dec 2026)</b> that <b>broken authentication/access control</b> in <b>six countries' immigration systems</b> — Nigeria worst affected — exposed <b>millions of passport, visa and passenger records</b>, including a claimed <b>PM Modi diplomatic visa record</b> from Nigeria's system. <b>Nigeria's Immigration Service confirmed a 2025 cyberattack</b> during upgrades; <b>India's MeitY is probing</b> via Nigeria (12 Dec). But <b>counts disagree (830k vs 370k)</b>, high-profile documents are <b>not independently verified</b>, and there is <b>no evidence Indian databases were breached</b>.</div>
+<h2>Why it matters</h2>
+<p>Border systems concentrate the most sensitive identity data a state holds: passport applications, visa files with photos, watchlists, passenger movements. If access control fails there, the blast radius is national and diplomatic at once — hence a Prime Minister's visa record becoming the headline. The deeper story for defenders is mundane: missing/broken authentication, unauthenticated APIs, and client-side role manipulation (Keycloak roles trusted from the browser) in systems that should be the hardest targets in government. The researcher also claims signs of prior attackers in some systems, which — if true — turns a disclosure story into a 'who else was inside' story.</p>
+<h2>Confirmed vs claimed</h2>
+<table><tr><th>Confirmed</th><th>Claimed / unverified</th></tr>
+<tr><td>NIS: 2025 cyberattack during upgrades/maintenance; border-control vulnerabilities exposed; new security layers + Integrated Operations Centre</td><td>Record counts per country (millions); Modi/Macron documents genuine</td></tr>
+<tr><td>Zveare's Black Hat Europe talk + blog, 10 Dec 2026; six countries named</td><td>All flaws fixed, no active threat (researcher's assertion)</td></tr>
+<tr><td>MeitY outreach to Nigeria reported 12 Dec (unnamed official, single-source)</td><td>Prior-attacker evidence; exfiltration/misuse; traveller notification</td></tr></table>
+<p>Count discipline: Nigeria international passport applications are <b>830,000</b> in the researcher's summary and NDTV, but <b>370,000 as of 30 Jan 2026</b> in his own body text (Al Jazeera uses 370k) — both printed, neither crowned. Visa totals split as <b>404k</b> alone vs <b>700k+</b> with 304k e-visa added. Fiji appears as 24k and ~26k. Only corroboration for any named individual: OpenAI confirmed Sam Altman was affected and replaced his passport — that verifies nothing about Modi's record.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>Fall 2025</td><td>Research begins (researcher).</td></tr>
+<tr><td>8 Dec 2025</td><td>Nigeria findings reported via US CISA to ngCERT (researcher).</td></tr>
+<tr><td>12-14 Dec 2025</td><td>NIS 'routine maintenance' period later linked to the attack window.</td></tr>
+<tr><td>10 Dec 2026</td><td>Black Hat Europe disclosure + blog; NIS confirms 2025 cyberattack late that day.</td></tr>
+<tr><td>12 Dec 2026</td><td>MeitY probe via Nigerian government reported; dark-web circulation being examined.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>No CVE/CVSS — grade the evidence. Strong: a named researcher, a public talk, a government admission of a 2025 attack. Weak: exact counts, individual documents, 'all fixed', prior-attacker claims. The responsible headline is not 'Modi data leaked' as settled fact; it is 'a claimed Modi visa record from a system Nigeria admits was attacked, under probe'. Precision is not pedantry when heads of government are named. (For passport-data exposure at an airport, see <a href="/writeups/changi-airport-data-breach-1-7-million-passports">the Changi Airport breach</a>; for a large claimed breach, see <a href="/writeups/fbi-shinyhunters-breach-100000-people">the ShinyHunters case</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>Travellers:</b> you cannot patch a foreign border system; monitor for passport/visa phishing, and replace documents only on official advice.</li>
+<li><b>Government system owners:</b> server-side authorisation on every API (never trust client-side roles), auth on 'internal' endpoints, and audit logs that can answer 'who read which record' years later.</li>
+<li><b>Disclosure handling:</b> a year-long multi-country finding needs coordinated notification and traveller-notification decisions — silence on notification is itself a finding.</li>
+</ul>
+<h2>Hunter's takeaway</h2>
+<p>The bug class is the oldest in web security: broken access control. Client-side role flags, APIs that skip auth because the UI hides the button, sequential record IDs. In authorised work, test every role boundary server-side — and with government identity data, disclosure ethics and coordinated reporting matter more than the demo screenshot.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The class, in simple words:</b> <i>broken access control</i>. The system checks who you are (or does not), then fails to check what you are allowed to see — so changing a role value or record ID in a request returns someone else's passport file.</p>
+<p><b>The signal to look for:</b> roles/permissions stored client-side, APIs returning records without auth, IDs that increment predictably, admin functions reachable by editing a request.</p>
+<p><b>Where to practice legally:</b> PortSwigger's Academy access-control labs are free and exactly this class. Never probe real immigration/government systems — that is critical infrastructure, not a lab.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Eaton Zveare, 'God Mode at the Border', 10 Dec 2026 — <a href="https://eaton-works.com/2026/12/10/god-mode-at-the-border/">eaton-works.com</a>; The Hindu on NIS confirmation — <a href="https://www.thehindu.com/news/national/nigerian-authorities-confirm-large-scale-data-breach-of-world-leaders-travel-documents-including-pm-modis/article71803437.ece">thehindu.com</a>; NDTV on MeitY probe — <a href="https://www.ndtv.com/india-news/india-reaches-out-to-nigerian-government-to-trace-pm-modis-visa-data-breach-12453615">ndtv.com</a>; Al Jazeera count check. Disagreements shown. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
