@@ -190,4 +190,9 @@
 <url><loc>https://adityasunny06.cv/writeups/meta-admin-removal</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/bseb-certin-disclosure</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-ibm-dns-rebinding-database-tools</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-rtlo-filename-spoofing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-sql-injection-array-keys</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-reflected-xss-macro-reinjection</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-vast-xml-injection</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
