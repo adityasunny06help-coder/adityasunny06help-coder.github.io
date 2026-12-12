@@ -7,6 +7,7 @@
 <url><loc>https://adityasunny06.cv/writeups/acronis-cve-2026-87887</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adamnetworks-host-header-and-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-race-condition</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/alinext-cve-2026-148824-unauthenticated-lfi</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/all-in-one-wp-migration-cve-2026-136104</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/antifox-ai-iis-aws-intrusions</loc></url>
@@ -116,8 +117,10 @@
 <url><loc>https://adityasunny06.cv/writeups/java4shell-siemens-cve-2026-114938</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/jetty-ghsa-453j</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/jira-cve-2026-21606</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/kenya-airways-everest-ransomware-244gb-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-cve-2026-124275</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/kubio-extendthemes-feed-hijack-hidden-admins</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/latitude-sh-security-incident</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lg-energy-solution-cyberattack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/liberty-mutual-redwire-extortion</loc></url>
@@ -126,6 +129,7 @@
 <url><loc>https://adityasunny06.cv/writeups/linux-netfilter-cve-2026-139281</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/litellm-cve-2026-145672</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lunex-stealer-fake-google-translate</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/magnolia-cms-cve-2026-141170-freemarker-ssti</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/manage-my-health-kazu-arrest-99416-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/manageengine-applications-manager-cve-2026-121827</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/memphis-cve-2026-145825</loc></url>
@@ -137,10 +141,12 @@
 <url><loc>https://adityasunny06.cv/writeups/microsoft-quic-cve-2026-135352</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mitel-micollab-misa-2026-0015</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mixpanel-second-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/modi-visa-nigeria-immigration-breach-eaton-zveare</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/movable-type-cve-2026-125615</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/n8n-cve-2026-65014</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nable-ncentral-cve-2026-90436</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/napkin-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nazara-kiddopia-paper-boat-apps-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nektos-act-json-log-secret-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nemesiis-cve-2026-142748</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nestle-data-breach-december-2026</loc></url>
