@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>DNS Rebinding in IBM Database Tools: A Website Could Control a Localhost MCP Endpoint — Critical 9.6 — Aditya Sunny</title>
+<meta name="description" content="An IBM database-management tool exposed a local MCP endpoint without Host/Origin checks or auth, so DNS rebinding let any visited website drive it with stored DB credentials. Report #3883762 by avishaigonen, Critical 9.6, disclosed 1 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-ibm-dns-rebinding-database-tools">
+<meta property="og:type" content="article"><meta property="og:title" content="DNS Rebinding in IBM Database Tools: A Website Could Control a Localhost MCP Endpoint — Critical 9.6">
+<meta property="og:description" content="An IBM database-management tool exposed a local MCP endpoint without Host/Origin checks or auth, so DNS rebinding let any visited website drive it with stored DB credentials. Report #3883762 by avishaigonen, Critical 9.6, disclosed 1 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-ibm-dns-rebinding.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DNS Rebinding in IBM Database Tools: A Website Could Control a Localhost MCP Endpoint \u2014 Critical 9.6", "description": "An IBM database-management tool exposed a local MCP endpoint without Host/Origin checks or auth, so DNS rebinding let any visited website drive it with stored DB credentials. Report #3883762 by avishaigonen, Critical 9.6, disclosed 1 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-ibm-dns-rebinding.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-12", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-ibm-dns-rebinding-database-tools"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is DNS rebinding?", "acceptedAnswer": {"@type": "Answer", "text": "An attacker controls a domain whose DNS answer changes over time: first a public IP so the page loads normally, then 127.0.0.1. Because browsers enforce the same-origin policy by name, JavaScript from that domain can then talk to a service on the victim's localhost as if it were same-origin."}}, {"@type": "Question", "name": "Why was the IBM tool exploitable?", "acceptedAnswer": {"@type": "Answer", "text": "Its local MCP endpoint reportedly had no Host or Origin validation and, in the reported configuration, authentication mode was none. So a rebound origin could initialise a session, list tools and invoke database functions using the tool's configured credentials."}}, {"@type": "Question", "name": "Is binding to localhost enough protection?", "acceptedAnswer": {"@type": "Answer", "text": "No. Localhost stops direct remote connections, but the victim's own browser is already inside that boundary. Local services still need authentication, Host/Origin allow-listing and DNS-rebinding defences."}}, {"@type": "Question", "name": "How can beginners practice DNS rebinding safely?", "acceptedAnswer": {"@type": "Answer", "text": "Run a deliberately vulnerable local HTTP service in your own lab, point a test domain you control at it with a short TTL, and observe the browser behaviour. PortSwigger Academy's SSRF and access-control labs cover the surrounding concepts. Never rebind against services you do not own."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · IBM · DNS Rebinding / Improper Authentication</p>
+<h1>Localhost is not a wall. <em>DNS can walk around it.</em></h1>
+<div class="meta"><span class="pill">Program: IBM</span><span class="pill">Class: DNS Rebinding</span><span class="pill">Severity: Critical 9.6</span><span class="pill">HackerOne #3883762</span></div>
+<img class="hero" src="/img/h1-ibm-dns-rebinding.jpg" alt="A public globe with a lime arrow bending back toward a local database stack" loading="eager">
+<p class="cap">The browser trusted a name; the name quietly changed its address to the victim's own machine.</p>
+<div class="tldr"><b>TL;DR —</b> <b>DNS rebinding in IBM database management tools</b>: a local <b>MCP endpoint</b> with no Host/Origin validation and, in the reported configuration, <b>no authentication</b>, could be driven from any website a developer or DBA visited, using the tool's own stored database credentials. Researcher <b>avishaigonen</b> reported it as <b>HackerOne #3883762</b>, <b>Critical 9.6</b>, disclosed <b>1 December 2026</b>. The public page is a vendor/researcher summary with a video demo, not a full PoC text.</div>
+<h2>What the bug was</h2>
+<p>Modern database tooling increasingly exposes a local server — here an MCP (Model Context Protocol) endpoint — so editors and AI assistants can call database tools on the developer's machine. That server listens on localhost, which feels safe: nobody on the internet can connect to it directly. The flaw is that the victim's browser can. Browsers decide trust by origin name, not by IP address. With DNS rebinding, an attacker domain first resolves to the attacker's public server so the malicious page loads, then re-resolves to 127.0.0.1. The page's JavaScript is still, in the browser's eyes, talking to its own origin — but the packets now land on the local tool. If that tool does not validate the Host or Origin header and does not require a token, it cannot tell a legitimate local client from a rebound website.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Map the local surface:</b> identify the local MCP endpoint and note the missing Host/Origin checks and the no-auth configuration.</li>
+<li><b>Host a rebinding domain</b> whose DNS answer flips from a public address to 127.0.0.1 after the page loads.</li>
+<li><b>Visit the page with the tool running,</b> then from JavaScript initialise an MCP session against the rebound origin and enumerate the available tools.</li>
+<li><b>Prove control harmlessly:</b> the demo used a canary-style schema-listing call rather than a destructive action, while showing that the same channel could run SQL with the tool's configured database credentials.</li>
+</ol>
+<p>Reported 23 July 2026, triaged 27 July, resolved 28 August, disclosed 1 December 2026. No bounty or CVE is shown publicly. (For the server-side cousin of this trick, see <a href="/writeups/h1-vercel-webhook-ssrf-dns-rebinding">the Vercel webhook SSRF via DNS rebinding</a>.)</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Silent database control from a web page:</b> any site visited while the tool ran could read or modify data — potentially destructive SQL — with credentials the user had entrusted to the tool. <b>Developer machines are high-value:</b> the people running database tools hold production-adjacent access, so one browser tab becomes a bridge into internal data. <b>No user interaction beyond visiting:</b> no download, no prompt, no visible sign. That combination is why this scored Critical 9.6 despite the service never leaving localhost.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Require authentication even locally: a per-install random token that websites cannot guess or read.</li>
+<li>Validate Host and Origin against an allow-list on every request; a rebound request carries the attacker's hostname in Host, which is exactly the tell.</li>
+<li>Never ship a no-auth mode as a reachable default, and warn loudly when a user enables it. IBM analysed and remediated the issue and closed the report Resolved; no detailed patch version is given in the public summary. (For another missing-authentication surface, see <a href="/writeups/h1-essity-soap-services-missing-auth">the Essity SOAP services report</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>DNS rebinding</i> — the browser checks the name on the door, and the attacker changes which house that name points to after being let in. Localhost binding only stops strangers knocking directly; it does nothing about the victim's own browser being used as the courier.</p>
+<p><b>The signal to look for:</b> any local agent, dashboard, MCP server or dev tool listening on localhost — ask whether it checks Host/Origin and whether it demands a token. If both answers are no, a rebound website is a realistic attacker.</p>
+<p><b>Where to practice legally:</b> build a tiny local HTTP service with no Host check in your own lab, control a test domain with a short TTL, and watch your browser reach it; then add Host validation and a token and repeat. PortSwigger Academy's SSRF labs teach the adjacent server-side version. Only ever rebind against systems you own.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3883762 — reported by <a href="https://hackerone.com/avishaigonen">avishaigonen</a> to IBM, disclosed 1 Dec 2026, Critical 9.6, weakness Improper Authentication, no CVE or bounty shown. The disclosed page is a summary with a video demo; the full report text is not public. Original report: <a href="https://hackerone.com/reports/3883762">hackerone.com/reports/3883762</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
