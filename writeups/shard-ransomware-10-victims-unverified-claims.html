@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Shard Ransomware: 10 Victims Listed at Once, Zero Proof — How to Read an Unverified Leak-Site Claim — Aditya Sunny</title>
+<meta name="description" content="Shard ransomware listed 10 organisations in about 11 minutes on 11 Dec 2026 evening — City of Moraine, Santa Clara Pueblo, CommunityHealth, Industries of the Blind and six more — with no data sizes, samples or deadlines. None confirmed. Industries of the Blind filed a Massachusetts breach notice on 1 Dec; any link to Shard is unverified.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/shard-ransomware-10-victims-unverified-claims">
+<meta property="og:type" content="article"><meta property="og:title" content="Shard Ransomware: 10 Victims Listed at Once, Zero Proof — How to Read an Unverified Leak-Site Claim">
+<meta property="og:description" content="Shard ransomware listed 10 organisations in about 11 minutes on 11 Dec 2026 evening — City of Moraine, Santa Clara Pueblo, CommunityHealth, Industries of the Blind and six more — with no data sizes, samples or deadlines. None confirmed. Industries of the Blind filed a Massachusetts breach notice on 1 Dec; any link to Shard is unverified.">
+<meta property="og:image" content="https://adityasunny06.cv/img/shard-ransomware-10-victims-unverified-claims.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Shard Ransomware: 10 Victims Listed at Once, Zero Proof \u2014 How to Read an Unverified Leak-Site Claim", "description": "Shard ransomware listed 10 organisations in about 11 minutes on 11 Dec 2026 evening \u2014 City of Moraine, Santa Clara Pueblo, CommunityHealth, Industries of the Blind and six more \u2014 with no data sizes, samples or deadlines. None confirmed. Industries of the Blind filed a Massachusetts breach notice on 1 Dec; any link to Shard is unverified.", "image": "https://adityasunny06.cv/img/shard-ransomware-10-victims-unverified-claims.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-12", "mainEntityOfPage": "https://adityasunny06.cv/writeups/shard-ransomware-10-victims-unverified-claims"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Did Shard ransomware really breach 10 organisations?", "acceptedAnswer": {"@type": "Answer", "text": "Nobody has verified that. On the evening of Friday 11 December 2026, trackers recorded a newly observed group called Shard listing 10 organisations within about 11 minutes. The entries carried no data sizes, file types, samples or publication deadlines, and none of the named organisations had confirmed an incident at publication. A leak-site listing is an attacker's claim, not proof of a breach."}}, {"@type": "Question", "name": "Which organisations did Shard list?", "acceptedAnswer": {"@type": "Answer", "text": "City of Moraine (Ohio), Santa Clara Pueblo (New Mexico), CommunityHealth (Chicago free-clinic network), Industries of the Blind (Greensboro, North Carolina), plus Brazosport, CONSPEC Controls, American Global Logistics, Circuit Tech Inc, Supply Chain Services International and Madrone Environmental Services. Tracker data puts eight in the US and two in Canada."}}, {"@type": "Question", "name": "Is Industries of the Blind really a Shard victim?", "acceptedAnswer": {"@type": "Answer", "text": "Unverified. It is the one listing with a nearby paper trail: the organisation filed a Massachusetts breach notice on 1 December 2026 (Mass.gov list entry 2026-2131) saying a security incident may have involved names with Social Security numbers, driver's licence numbers or government ID documents, with no evidence of misuse. That filing does not mention Shard, so the two may be unrelated."}}, {"@type": "Question", "name": "What should a listed organisation do?", "acceptedAnswer": {"@type": "Answer", "text": "Treat it as an unverified claim but a real signal: preserve logs, check for intrusion and exfiltration indicators, prepare a holding statement, and do not pay or engage on the strength of a name on a website. Watch for the first proof signals \u2014 samples, size claims, deadlines \u2014 which separate a real extortion from a bluff or a recycled list."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Shard Ransomware · Unverified Claims</p>
+<h1>10 victims, 11 minutes, zero proof — <em>claim hi khabar hai</em></h1>
+<div class="meta"><span class="pill">Group: Shard (Newly Observed)</span><span class="pill">Class: Extortion Leak-Site Claims</span><span class="pill">Scale: 10 Listings · 0 Confirmed</span><span class="pill">Status: Unverified — No Samples/Sizes</span></div>
+<img class="hero" src="/img/shard-ransomware-10-victims-unverified-claims.jpg" alt="Ten dark glass shards floating over a black background with one lime-green edge lit" loading="eager">
+<p class="cap">A brand-new extortion name, ten organisations, no evidence: this is what the first day of a ransomware brand actually looks like.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Shard ransomware</b> appeared from nowhere on the evening of <b>Friday 11 December 2026</b> and listed <b>10 organisations in about 11 minutes</b> — City of Moraine, Santa Clara Pueblo, CommunityHealth, Industries of the Blind and six others — with <b>no data sizes, no samples, no file types and no deadlines</b>. <b>None of the ten had confirmed an incident</b> at publication, and no researcher write-up, malware sample or prior victim is tied to the name. The honest headline is not '10 breached'; it is <b>'10 claimed, zero verified'</b>. One listing, Industries of the Blind, has a real Massachusetts breach notice dated <b>1 December</b> nearby — but that filing never mentions Shard, so even that link is <b>unverified</b>.</div>
+<h2>Why it matters</h2>
+<p>Because the first day of a ransomware brand is when the most misinformation gets created. A leak site costs almost nothing to stand up, and listing recognisable names — a city government, a tribal government, a free-clinic network, a nonprofit employing blind workers — buys instant attention from trackers, journalists and, crucially, the named organisations' leadership. Some new groups are real operations with real access launching with a backlog. Some are rebrands. Some are bluffers recycling names from older breaches, hoping one victim panics and pays to make a listing disappear. From outside, on day one, these look identical — which is exactly why the framing matters. Contrast a verified extortion story like our <a href="/writeups/liberty-mutual-redwire-extortion">Liberty Mutual RedWire extortion writeup</a> or the <a href="/writeups/chaos-ransomware-operation-checkmate-takedown">Chaos ransomware takedown</a>, where samples, statements or law-enforcement action anchor the claim. Shard currently has none of those anchors.</p>
+<h2>What happened — the claim, precisely</h2>
+<p>Ransomware trackers recorded ten Shard listings in a tight burst on Friday evening US time (RansomLook timestamps run 01:26-01:37 UTC on 12 December, which is the same evening in the US). The names: City of Moraine in Montgomery County, Ohio; Santa Clara Pueblo, a tribal government in New Mexico; CommunityHealth, a volunteer-based free clinic network in Chicago; Industries of the Blind, a Greensboro, North Carolina manufacturer employing people who are blind or visually impaired; and Brazosport, CONSPEC Controls, American Global Logistics, Circuit Tech Inc, Supply Chain Services International and Madrone Environmental Services, whose locations the entries do not state (tracker data suggests eight US and two Canadian organisations overall). BreachNews found no disruption notices, outage reports or statements from Moraine, Santa Clara Pueblo or CommunityHealth. The Brazosport entry is actively ambiguous: Brazosport College in Texas disclosed unauthorised network access between 2 and 10 August and was claimed by the Qilin group in August — nothing links that incident to Shard, and it is not even clear the listing means the same institution. A recycled or mistaken name in a day-one list is a classic bluff tell, though it does not prove the other nine are false.</p>
+<h2>The one paper trail — Industries of the Blind</h2>
+<table><tr><th>Item</th><th>What is actually known</th></tr>
+<tr><td>Massachusetts notice</td><td>Filed <b>1 Dec 2026</b>; Mass.gov December list entry <b>2026-2131</b></td></tr>
+<tr><td>Data possibly involved</td><td>Name + SSN, driver's licence no. and/or government ID documents</td></tr>
+<tr><td>Misuse evidence</td><td>Organisation said <b>no evidence of misuse</b></td></tr>
+<tr><td>Scale in filing</td><td>1 Massachusetts resident listed; total notified not published</td></tr>
+<tr><td>Link to Shard</td><td><b>None stated</b> — filing does not name any attacker</td></tr></table>
+<p>So there was a real security incident at one listed organisation, disclosed ten days before Shard appeared. That could mean Shard is the actor behind it, an opportunist who read the same public filing you just did, or a coincidence. Anyone telling you which one, today, is guessing.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>2-10 Aug 2026</td><td>Brazosport College unauthorised access window (later claimed by Qilin) — possibly unrelated name reuse.</td></tr>
+<tr><td>1 Dec 2026</td><td>Industries of the Blind Massachusetts breach notice filed.</td></tr>
+<tr><td>11 Dec 2026 evening (US)</td><td>Shard first observed; 10 listings in ~11 minutes; no proof attached.</td></tr>
+<tr><td>12 Dec 2026</td><td>Trackers flag Shard as new/active; ransomware.live cautions claims are unverified; no victim confirmation.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>Claim credibility today: <b>low-unproven</b>. Ten simultaneous victims with zero artefacts is either a backlog launch by a real crew or a marketing exercise, and the evidence cannot separate them yet. Potential impact if real: <b>moderate-high</b>, because the list includes a city, a tribal government and a healthcare provider — sectors where extortion hurts public services, not just balance sheets. What would raise the score: a sample with verifiable internal documents, a victim statement, a regulator filing naming the incident window, or a size/deadline post. What would lower it: silence, recycled data from old breaches, or listings quietly disappearing.</p>
+<h2>Defender actions</h2>
+<p>If your organisation is listed by any new group: do not pay, do not negotiate, and do not announce a breach you have not confirmed. Preserve logs and images first, hunt for exfiltration (large outbound transfers, archive creation, rclone-style tooling), check identity logs for impossible travel and dormant-account use, and brief leadership with the exact sentence 'unverified claim, investigation open'. If you are a customer or patient of a listed org, the basics still apply — unique passwords, MFA, watch for phishing that name-drops the incident — but panic is the product being sold here; do not buy it.</p>
+<h2>Hunter's takeaway</h2>
+<p>Threat-intel hygiene is a hunting skill: grade every claim by its evidence, not its volume. A leak-site name is a lead, the same way a scanner banner is a lead — you verify before you report. The researchers who build reputations in this space are the ones who wrote 'unverified' on day one and updated when proof arrived, not the ones who tweeted '10 victims breached' for reach.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Vuln class, aasan me:</b> ye abhi vulnerability ki khabar hi nahi hai — ye extortion claim hai. Ransomware group ek website pe naam likh deta hai: 'humne data churaya, paisa do warna publish karenge.' Naam likhna proof nahi hota; sample data, victim ka statement, ya regulator filing proof hota hai. <b>Signal kaise pakda:</b> yahan signal ulta hai — 11 minute me 10 naam, lekin ek bhi sample, size ya deadline nahi. Asli groups aam taur par proof dikhate hain taaki victim dare; bina proof wala batch bluff ya rebrand bhi ho sakta hai. <b>Legal practice kahan:</b> RansomLook aur ransomware.live jaise public trackers padhna seekho, har claim ko 'claimed vs confirmed' me baanto, aur apni notes me source + date likho. Dark-web leak sites par jaake stolen data download karna practice nahi hai — wo legal risk hai, aur is blog par hum wo kabhi recommend nahi karenge.</p>
+<p><b>Sources:</b> <a href="https://breachnews.com/ransomware/shard-ransomware-group-leak-site-10-organizations/">BreachNews — Shard lists 10 organisations, no proof</a> · <a href="https://www.mass.gov/lists/data-breach-notification-letters-december-2026">Mass.gov — December 2026 breach letters, entry 2026-2131 Industries of the Blind</a> · <a href="https://classactionu.org/current-data-breaches/industries-of-the-blind/">ClassActionU tracker — Industries of the Blind notice details</a> · <a href="https://www.ransomlook.io/recent?window=30">RansomLook — listing timestamps</a></p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
