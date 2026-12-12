@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Kubio ExtendThemes Feed Hijack: Poisoned Notices Created Hidden WordPress Admins — Aditya Sunny</title>
+<meta name="description" content="Wordfence disclosed 6 Dec 2026 that attackers poisoned ExtendThemes&#x27; remote notice feeds; Kubio (80,000+ installs) printed notices unescaped, so opening wp-admin ran attacker script that created visible and hidden administrator accounts. Wordfence corrected score to 4.7 Medium, Patchstack 5.8 known-exploited; no CVE. Check window 5-7 Dec; update alone does not clean a hit site.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/kubio-extendthemes-feed-hijack-hidden-admins">
+<meta property="og:type" content="article"><meta property="og:title" content="Kubio ExtendThemes Feed Hijack: Poisoned Notices Created Hidden WordPress Admins">
+<meta property="og:description" content="Wordfence disclosed 6 Dec 2026 that attackers poisoned ExtendThemes&#x27; remote notice feeds; Kubio (80,000+ installs) printed notices unescaped, so opening wp-admin ran attacker script that created visible and hidden administrator accounts. Wordfence corrected score to 4.7 Medium, Patchstack 5.8 known-exploited; no CVE. Check window 5-7 Dec; update alone does not clean a hit site.">
+<meta property="og:image" content="https://adityasunny06.cv/img/kubio-extendthemes-feed-hijack.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Kubio ExtendThemes Feed Hijack: Poisoned Notices Created Hidden WordPress Admins", "description": "Wordfence disclosed 6 Dec 2026 that attackers poisoned ExtendThemes' remote notice feeds; Kubio (80,000+ installs) printed notices unescaped, so opening wp-admin ran attacker script that created visible and hidden administrator accounts. Wordfence corrected score to 4.7 Medium, Patchstack 5.8 known-exploited; no CVE. Check window 5-7 Dec; update alone does not clean a hit site.", "image": "https://adityasunny06.cv/img/kubio-extendthemes-feed-hijack.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-12", "mainEntityOfPage": "https://adityasunny06.cv/writeups/kubio-extendthemes-feed-hijack-hidden-admins"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened with Kubio / ExtendThemes?", "acceptedAnswer": {"@type": "Answer", "text": "Wordfence disclosed on 6 December 2026 (updated 9 Dec) that attackers compromised the remote promotional-notification feeds used by ExtendThemes plugins. Kubio AI Page Builder fetched notices from kubiobuilder.com and printed the message without escaping, so a poisoned notice containing a hidden image with an onerror handler executed script in wp-admin. Legacy companions fetched from extendthemes.com over plain HTTP. No plugin code on WordPress.org was altered."}}, {"@type": "Question", "name": "What did the script do?", "acceptedAnswer": {"@type": "Answer", "text": "In a logged-in admin's browser it created visible rogue administrator accounts (four within about 30 seconds on the reporter's site, with credentials and the real login URL sent to attacker infrastructure), then uploaded a fake inactive plugin 'WP Object Cache Extension' whose file created a backdated hidden admin, plus an XOR-encrypted must-use plugin that cloaked that account from the Users screen, counts and Wordfence's list. Updating the plugin does not remove these."}}, {"@type": "Question", "name": "Which plugins/versions and scores?", "acceptedAnswer": {"@type": "Answer", "text": "Affected up to: Kubio 2.9.5 (80,000+ installs), Colibri 1.0.392, Mesmerize Companion 1.6.179, One Page Express Companion 1.6.55, Materialis Companion 1.3.61, SiteLeads 1.3.0, iConvert Email Marketer 1.2.1, iConvert Promoter 1.3.0. Wordfence originally scored 5.4 and corrected to 4.7 Medium on 9 Dec; Patchstack scores 5.8 and marks it known-exploited. No CVE was assigned as of 9 Dec and it is not in CISA KEV. The low scores rate the XSS primitive; observed impact was full admin takeover."}}, {"@type": "Question", "name": "Am I affected? What do I do?", "acceptedAnswer": {"@type": "Answer", "text": "Risk window: an administrator opened wp-admin between 5 Dec 20:25 and 7 Dec 14:18 UTC while a vulnerable version was active (exploitation observed via Kubio; the legacy-feed notice failed a date check and was not observed executing). Audit administrators directly in the database (cloaking defeats the Users screen), hunt for wp-content/plugins/wp-object-cache-ext and unexpected mu-plugins, update to fixed versions (e.g. Kubio 2.9.5.1/2.9.6, One Page Express 1.6.58, iConvert Email Marketer 1.2.2) or deactivate, and if hit: remove rogue accounts/files, rotate admin passwords, invalidate sessions, regenerate salts."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Kubio · WordPress Supply Chain</p>
+<h1>A dashboard notice became <em>four new administrators</em></h1>
+<div class="meta"><span class="pill">Product: Kubio / ExtendThemes plugins</span><span class="pill">Class: Supply-chain feed hijack → stored XSS → admin takeover</span><span class="pill">Severity: 4.7 Wordfence (corrected) / 5.8 Patchstack</span><span class="pill">Status: Exploited in wild; no CVE assigned</span></div>
+<img class="hero" src="/img/kubio-extendthemes-feed-hijack.jpg" alt="Dark dashboard notice panel with glowing lime waves reaching a user silhouette" loading="eager">
+<p class="cap">No plugin code was altered — the remote notice feed was poisoned and printed without escaping.</p>
+<div class="tldr"><b>TL;DR —</b> Attackers <b>poisoned ExtendThemes' remote notice feeds</b>; <b>Kubio</b> (80,000+ installs) printed feed messages <b>unescaped</b> in wp-admin, so an admin merely opening the dashboard ran attacker script that created <b>visible and hidden administrator accounts</b> plus a cloaking must-use plugin. Wordfence disclosed <b>6 December 2026</b>; exploitation ran <b>5 Dec 20:25 – 7 Dec 14:18 UTC</b>. Scores: <b>Wordfence 4.7 Medium (corrected from 5.4), Patchstack 5.8 known-exploited; no CVE</b>. <b>Updating does not clean a hit site — audit admins in the database.</b></div>
+<h2>Why it matters</h2>
+<p>This is supply-chain compromise without touching the supply chain anyone monitors: plugin code on WordPress.org was clean, hashes matched, and the malicious payload arrived through a marketing-notice feed the plugin trusted completely. Eight ExtendThemes plugins were closed on WordPress.org on 6 December; install estimates run about 225,000 for the five main plugins (Wordfence) to roughly 238,000 across all eight (Ostorlab, 7 Dec) — labelled sets, both shown. Worse, the payload was built for persistence and invisibility: a backdated hidden admin, cloaked from the Users screen and security-plugin lists, survives the patch that closes the entry hole. Sites that 'updated and moved on' may still be owned.</p>
+<h2>The mechanism</h2>
+<p>Kubio polled kubiobuilder.com over HTTPS for notices; four legacy companions polled extendthemes.com over <b>plain HTTP</b>. Plugins printed the notice <code>message</code> via <code>wpautop()</code> without escaping. The poisoned Kubio notice (no expiry) carried an off-screen image with an invalid source; its <code>onerror</code> handler loaded a script from attacker infrastructure into the admin session. That script ran two chains: create visible rogue admins and exfiltrate their credentials plus the real login URL; and upload a fake, never-activated plugin (<code>wp-object-cache-ext</code>) whose directly-called file created a second, backdated hidden admin, with an XOR-encrypted MU-plugin cloaking it. The legacy feed's notice carried a 1 Jan 1970 date, failed the expiry check, and was <b>not observed executing</b> there — lab-confirmed vulnerable if correctly dated. How the feeds themselves were compromised is not publicly described; that unknown is flagged, not filled.</p>
+<h2>Affected / fixed</h2>
+<table><tr><th>Plugin</th><th>Affected up to</th><th>Fixed / status (date-stamped)</th></tr>
+<tr><td>Kubio AI Page Builder</td><td>2.9.5</td><td>2.9.5.1 patch; 2.9.6 removes notifications (11 Dec reporting); listing closed 6 Dec</td></tr>
+<tr><td>One Page Express Companion</td><td>1.6.55</td><td><b>1.6.58</b> (7 Dec, notice code removed), reopened</td></tr>
+<tr><td>iConvert Email Marketer</td><td>1.2.1</td><td><b>1.2.2</b> (7 Dec), reopened</td></tr>
+<tr><td>Colibri / Mesmerize / Materialis / SiteLeads / iConvert Promoter</td><td>1.0.392 / 1.6.179 / 1.3.61 / 1.3.0 / 1.3.0</td><td>Still closed at 9-11 Dec checks; .1 patches via vendor download service per Ostorlab</td></tr></table>
+<h2>Timeline (UTC)</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>5 Dec 20:25</td><td>Malicious notice starts serving.</td></tr>
+<tr><td>6 Dec 09:13</td><td>First confirmed compromise: dashboard open, four admins in ~30 seconds.</td></tr>
+<tr><td>6 Dec</td><td>Wordfence PSA; vendor + WordPress.org notified; all eight plugins closed.</td></tr>
+<tr><td>7 Dec 14:18</td><td>Last cached notices expire; notifications switched off; auto-update pushed.</td></tr>
+<tr><td>9 Dec</td><td>Wordfence corrects score 5.4 → 4.7; two plugins back with fixes, six still closed.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>4.7/5.8 for 'full admin takeover' looks broken until you see what CVSS is scoring: a stored XSS needing an admin to open wp-admin (UI:R, AC:H in Wordfence's corrected vector). The score rates the primitive; the campaign's impact was persistence-grade compromise. Both statements are true, and defenders who triage by score alone would have skipped this. No CVE, no KEV — another reminder that catalogues lag campaigns. (For account-takeover via a plugin this week, see <a href="/writeups/givewp-cve-2026-136028-account-takeover">GiveWP CVE-2026-136028</a>; for supply-chain patterns, see <a href="/writeups/cicd-takeover-supply-chain">the CI/CD takeover writeup</a>.)</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>Determine exposure:</b> vulnerable version active + admin in wp-admin 5-7 Dec window = treat as compromised until cleared.</li>
+<li><b>Audit admins in the database directly</b> — cloaking and backdating defeat the Users screen and counts.</li>
+<li><b>Hunt artefacts:</b> <code>wp-content/plugins/wp-object-cache-ext</code>, unexpected mu-plugins, suspicious options/transients referencing the loader domain, odd 404 chains in logs.</li>
+<li><b>Update to fixed versions or deactivate</b> and block the notice feeds; delete notification transients.</li>
+<li><b>If hit:</b> remove rogue accounts/files, rotate all admin passwords, invalidate sessions, regenerate salts/keys, review content and scheduled posts.</li>
+</ul>
+<h2>Hunter's takeaway</h2>
+<p>Audit every remote fetch a plugin makes — notices, licence checks, template libraries, 'recommended plugins' — and trace whether the response is escaped before printing. Remote content plus unescaped output in an admin context equals stored XSS with a supply-chain trigger. Plain-HTTP feeds are a finding on their own.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The class, in simple words:</b> <i>supply-chain stored XSS</i>. The plugin trusted a remote feed and printed its text as HTML. Whoever controlled the feed controlled script execution in every admin dashboard that loaded it.</p>
+<p><b>The signal to look for:</b> plugins fetching remote messages and echoing them without <code>esc_html</code>/<code>wp_kses</code>; HTTP (not HTTPS) feed URLs; dashboard notices that can contain markup.</p>
+<p><b>Where to practice legally:</b> build a toy WordPress plugin locally that fetches a notice from your own server, print it unescaped, watch your own payload run — then fix it with escaping. Never test feed injection on real sites.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Wordfence PSA, 6 Dec 2026, updated 9 Dec (primary) — <a href="https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/">wordfence.com</a>; Ostorlab analysis — <a href="https://blog.ostorlab.co/kubio-extendthemes-admin-takeover.html">blog.ostorlab.co</a>; Corgea, 11 Dec. Feed-compromise method undisclosed; Patchstack score via secondary reporting. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
