@@ -17,6 +17,7 @@
 <url><loc>https://adityasunny06.cv/writeups/apereo-cas-ai-intrusion-mfa-seeds</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/automatorwp-cve-2026-141082-object-injection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/avant-data-breach-10-986-148-vendor-credentials</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azuracast-mount-config-injection-ssrf-redirect</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-apim-cve-2026-139934</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-sap-cve-2026-133300</loc></url>
@@ -106,12 +107,14 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gatherpress-meeting-url</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-o2-draft-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hestia-control-panel-cve-2026-84976</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hpe-central-cve-2026-137285</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hyundai-card-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/idunno-anticsrf-cve-2026-131914</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/iis-cve-2026-105519</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/iis2bleed-cve-2026-145705</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/incus-cve-2026-150339-restricted-project-host-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ivanti-itsm-cve-2026-126124</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/java4shell-siemens-cve-2026-114938</loc></url>
@@ -122,6 +125,7 @@
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-cve-2026-124275</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubio-extendthemes-feed-hijack-hidden-admins</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/latitude-sh-security-incident</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/ledger-taproot-bitcoin-app-2-6-0-private-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lg-energy-solution-cyberattack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/liberty-mutual-redwire-extortion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linktree-cicd-takeover</loc></url>
@@ -149,6 +153,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nazara-kiddopia-paper-boat-apps-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nektos-act-json-log-secret-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nemesiis-cve-2026-142748</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nemesiis-cve-2026-142748-artex-ransomware-update</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nestle-data-breach-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nestle-emperador-ransom</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nhn-payco-breach</loc></url>
@@ -168,6 +173,7 @@
 <url><loc>https://adityasunny06.cv/writeups/praisonai-cve-2026-48169</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/ryanair-apexx-data-breach-500000-passengers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sap-december-patch-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sbi-data-breach-arrest-375-lakh-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sglang-cve-2026-5760</loc></url>
@@ -186,6 +192,7 @@
 <url><loc>https://adityasunny06.cv/writeups/tesco-whoosh-data-breach-delivery-partner</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/turntag-ics-malware-rockwell-plc</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/typo3-cve-2026-125160</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/ukaea-cyber-incident-microsoft-services-offline</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ultramob-spyware-app-store-mysupport</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/unhcr-refugee-health-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/us-state-dept-shifts-breach</loc></url>
