@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://adityasunny06.cv/</loc></url>
 <url><loc>https://adityasunny06.cv/blog</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/9gag-data-breach-names-emails-dates-of-birth</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/abb-nextjs-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/acronis-backup-cve-2026-87887</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/acronis-cve-2026-87887</loc></url>
@@ -21,6 +22,7 @@
 <url><loc>https://adityasunny06.cv/writeups/azuracast-mount-config-injection-ssrf-redirect</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-apim-cve-2026-139934</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-sap-cve-2026-133300</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/better-auth-cve-2026-150674-emailotp-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bolt-cms-blind-sqli-traversal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/boots-online-doctor-data-breach-health-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bseb-certin-disclosure</loc></url>
@@ -54,6 +56,7 @@
 <url><loc>https://adityasunny06.cv/writeups/f5-bigip-cve-2026-145717</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fake-mcp-servers-apiiro</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fbi-shinyhunters-breach-100000-people</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/fnatic-data-breach-269727-emails-hashed-passwords</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fog-project-lowpriv-ad-join-password</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fortiauthenticator-cve-2026-149138</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fortimanager-cve-2026-147577</loc></url>
@@ -71,6 +74,7 @@
 <url><loc>https://adityasunny06.cv/writeups/google-drive-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/google-drive-keyword-side-channel</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/google-idx-xss-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/greece-pharmacies-ransomware-lurk</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/gskill-website-backdoor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-hsts-use-after-free</loc></url>
@@ -139,6 +143,7 @@
 <url><loc>https://adityasunny06.cv/writeups/linux-kernel-cve-2026-52910</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-netfilter-cve-2026-139281</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/litellm-cve-2026-145672</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/lot-polish-airlines-claims-supplier-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lunex-stealer-fake-google-translate</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/magnolia-cms-cve-2026-141170-freemarker-ssti</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/manage-my-health-kazu-arrest-99416-records</loc></url>
@@ -178,6 +183,7 @@
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pingidm-cve-2026-80325</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pnpm-cve-2026-145650</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/posthog-mcp-breach-329-ai-provider-keys</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/praisonai-cve-2026-48169</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
