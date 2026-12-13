@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Stored HTML Injection in Essity Contact Form: Your First Name Became Markup in a Brand Email — Medium — Aditya Sunny</title>
+<meta name="description" content="Essity&#x27;s contact form embedded the First Name field into the HTML confirmation email without encoding, so submitted markup rendered inside a genuine brand email. Report #3761455 by oxel2rsh, Medium, disclosed 30 Nov 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-essity-stored-html-injection-contact-form">
+<meta property="og:type" content="article"><meta property="og:title" content="Stored HTML Injection in Essity Contact Form: Your First Name Became Markup in a Brand Email — Medium">
+<meta property="og:description" content="Essity&#x27;s contact form embedded the First Name field into the HTML confirmation email without encoding, so submitted markup rendered inside a genuine brand email. Report #3761455 by oxel2rsh, Medium, disclosed 30 Nov 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-essity-stored-html.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Stored HTML Injection in Essity Contact Form: Your First Name Became Markup in a Brand Email \u2014 Medium", "description": "Essity's contact form embedded the First Name field into the HTML confirmation email without encoding, so submitted markup rendered inside a genuine brand email. Report #3761455 by oxel2rsh, Medium, disclosed 30 Nov 2026.", "image": "https://adityasunny06.cv/img/h1-essity-stored-html.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-13", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-essity-stored-html-injection-contact-form"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is HTML injection different from XSS?", "acceptedAnswer": {"@type": "Answer", "text": "XSS executes JavaScript in a victim's browser. HTML injection inserts markup \u2014 headings, images, links, forms \u2014 without necessarily running script. In email, where script is usually blocked, injected HTML is the realistic weapon: phishing content inside a genuine message."}}, {"@type": "Question", "name": "Who received the injected email?", "acceptedAnswer": {"@type": "Answer", "text": "The confirmation email went to the address submitted in the form, so the immediate target is the submitter \u2014 useful for convincing phishing setups. If submissions are also viewed in an internal panel that renders HTML, the risk extends to staff."}}, {"@type": "Question", "name": "How was it fixed?", "acceptedAnswer": {"@type": "Answer", "text": "Essity implemented a fix by 6 August 2026; the hunter retested and confirmed the injection no longer reproduced, and the report was resolved 7 August 2026."}}, {"@type": "Question", "name": "How do beginners test this class?", "acceptedAnswer": {"@type": "Answer", "text": "In forms you own or that are in scope, put harmless markup in name and greeting fields, then check every place that value lands \u2014 confirmation emails, admin panels, PDFs. PortSwigger Academy's XSS labs cover the encoding principles."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Essity · Stored HTML Injection</p>
+<h1>Dear &lt;your markup here&gt;. <em>The brand email rendered it.</em></h1>
+<div class="meta"><span class="pill">Program: Essity</span><span class="pill">Class: Stored HTML Injection</span><span class="pill">Severity: Medium</span><span class="pill">HackerOne #3761455</span></div>
+<img class="hero" src="/img/h1-essity-stored-html.jpg" alt="An envelope opening to reveal a lime heading and image frame inside the letter" loading="eager">
+<p class="cap">The name field was pasted into an HTML email exactly as typed — tags and all.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Stored HTML injection in Essity contact form</b>: the <b>First Name</b> field was embedded into the <b>HTML body of the confirmation email</b> without encoding, so markup typed into the form <b>rendered as real HTML inside a genuine brand email</b>. Researcher <b>oxel2rsh</b> (Hesham Ashraf) reported it as <b>HackerOne #3761455</b>, <b>Medium</b>, disclosed <b>30 November 2026</b>. The full report is public; the target URL is redacted.</div>
+<h2>What the bug was</h2>
+<p>Contact forms greet you by name, and that greeting is assembled by dropping your submitted name into an email template. Essity's confirmation email — the German "please check your email address" message — is an HTML email, and the First Name value was inserted into that HTML without sanitisation or output encoding. Type a name, get a greeting. Type markup, get markup: an image element and a heading submitted as a "first name" arrived rendered in the recipient's inbox, inside an email that genuinely came from the brand, with its real sending infrastructure and reputation. The form stored the value, the template trusted it, and the mail client rendered it.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Pick the field that gets echoed:</b> name fields in contact forms almost always reappear in confirmation emails and admin views.</li>
+<li><b>Submit harmless markup</b> as the First Name — an image tag plus a heading carrying the researcher's handle, nothing malicious.</li>
+<li><b>Open the confirmation email:</b> the markup rendered as formatted HTML instead of literal text, proving the injection.</li>
+</ol>
+<p>Reported 25 May 2026, triaged next day, fix implemented and hunter-verified 6 August, resolved 7 August, disclosed 30 November 2026. Bounty hidden. (For a stored-content cousin that did execute script, see <a href="/writeups/h1-typo3-femanager-stored-xss">the TYPO3 femanager stored XSS report</a>.)</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Phishing with a genuine sender:</b> injected links, headings and formatting inside a real brand email pass the checks users are taught — correct domain, real template — while the content argues for clicking somewhere else. <b>Honest limits:</b> the confirmation goes to the submitted address, so mass-targeting needs the attacker to drive submissions to victim addresses, and email clients block script, keeping this at HTML injection rather than XSS. The darker path — submissions rendered in an internal CRM or admin panel — would raise it to stored XSS against staff; the report flags that possibility without claiming it. Medium fits.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Encode every user-supplied value for its output context: HTML-escape names before they enter an email template, exactly as you would for a web page.</li>
+<li>Audit all echo points of form data — confirmation emails, notifications, admin panels, exports — not just the page the form lives on.</li>
+<li>Keep the plain-text alternative part of emails truly plain, and test templates with markup-bearing test names. Essity fixed it and the hunter confirmed the fix. (For another Essity trust-boundary lesson, see <a href="/writeups/h1-essity-sequential-order-idor">the Essity sequential-ID IDOR report</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>stored HTML injection</i> — your input is saved and later displayed as code instead of text. The browser is not the only renderer: email clients, admin panels and PDF generators all interpret markup, and each one is a place encoding can be forgotten.</p>
+<p><b>The signal to look for:</b> any field that comes back to you — greetings, confirmations, "we received your message" emails. Submit a harmless tag and see whether it arrives as text or as formatting.</p>
+<p><b>Where to practice legally:</b> your own form plus a local mail catcher, or PortSwigger Academy's XSS labs for the encoding discipline. On real programs, only where the scope allows it, and only with harmless markup to your own inbox.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3761455 — reported by <a href="https://hackerone.com/oxel2rsh">oxel2rsh</a> (Hesham Ashraf) to Essity, disclosed 30 Nov 2026, Medium, weakness XSS Targeting HTML Attributes, no CVE shown, bounty hidden. Full report public, target URL redacted. Original report: <a href="https://hackerone.com/reports/3761455">hackerone.com/reports/3761455</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
