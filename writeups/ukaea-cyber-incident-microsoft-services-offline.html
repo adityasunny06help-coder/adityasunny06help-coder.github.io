@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>UKAEA Cyber Incident: UK Fusion Lab Takes Microsoft Services Offline — Aditya Sunny</title>
+<meta name="description" content="UKAEA cyber incident: the UK Atomic Energy Authority closed some Microsoft services as a precaution after a 9 Dec 2026 incident, with email and Teams still down on 12 Dec. Sites safe, NCSC involved, phased recovery underway. Data access and attacker unknown.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/ukaea-cyber-incident-microsoft-services-offline">
+<meta property="og:type" content="article"><meta property="og:title" content="UKAEA Cyber Incident: UK Fusion Lab Takes Microsoft Services Offline">
+<meta property="og:description" content="UKAEA cyber incident: the UK Atomic Energy Authority closed some Microsoft services as a precaution after a 9 Dec 2026 incident, with email and Teams still down on 12 Dec. Sites safe, NCSC involved, phased recovery underway. Data access and attacker unknown.">
+<meta property="og:image" content="https://adityasunny06.cv/img/ukaea-cyber-incident.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "UKAEA Cyber Incident: UK Fusion Lab Takes Microsoft Services Offline", "description": "UKAEA cyber incident: the UK Atomic Energy Authority closed some Microsoft services as a precaution after a 9 Dec 2026 incident, with email and Teams still down on 12 Dec. Sites safe, NCSC involved, phased recovery underway. Data access and attacker unknown.", "image": "https://adityasunny06.cv/img/ukaea-cyber-incident.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-13", "mainEntityOfPage": "https://adityasunny06.cv/writeups/ukaea-cyber-incident-microsoft-services-offline"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at UKAEA?", "acceptedAnswer": {"@type": "Answer", "text": "After a cyber security incident on Wednesday 9 December 2026, the UK Atomic Energy Authority closed some Microsoft services as a precaution. Its 10 December notice says operational sites and activity remain safe and secure, it is working with the NCSC and external experts, and phased recovery was underway by 11-12 December."}}, {"@type": "Question", "name": "Is UKAEA a nuclear weapons or power site?", "acceptedAnswer": {"@type": "Answer", "text": "No. UKAEA is the UK's national fusion research laboratory (Culham, West Burton, Cumbria sites). It does not run nuclear weapons or existing electricity supply, which bounds the worst-case impact of an IT incident."}}, {"@type": "Question", "name": "Was data stolen or is it ransomware?", "acceptedAnswer": {"@type": "Answer", "text": "Unknown. UKAEA has not said whether data was accessed, named no attacker, and no ransomware claim was found. A spokesperson told The Times the incident is contained and there is no evidence of hostile-state or criminal-network involvement \u2014 early assessments via press, not in UKAEA's own notices."}}, {"@type": "Question", "name": "Is this linked to NemesIIS?", "acceptedAnswer": {"@type": "Answer", "text": "No evidence links UKAEA to CVE-2026-142748/NemesIIS despite the same-week NCSC warning. The Times mentioned a Microsoft vulnerability in leaked documents, unconfirmed. Do not assume the connection."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Cyber Incident · UKAEA</p>
+<h1>Britain's fusion lab pulled its own email offline — <em>and will not say what got in</em></h1>
+<div class="meta"><span class="pill">Organisation: UKAEA</span><span class="pill">Class: Cyber Incident</span><span class="pill">Impact: Microsoft services closed</span><span class="pill">Incident 9 Dec 2026</span></div>
+<img class="hero" src="/img/ukaea-cyber-incident.jpg" alt="A dark fusion ring with a glowing lime segment switched off" loading="eager">
+<p class="cap">Operational sites safe, Microsoft services closed — the precaution is the story so far.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>UKAEA cyber incident</b> began <b>Wednesday 9 December 2026</b>; the UK Atomic Energy Authority <b>closed some Microsoft services as a precaution</b>, says <b>operational sites remain safe</b>, and is recovering in phases with the <b>NCSC</b>. Staff email and Teams were still down on <b>Saturday 12 December</b> per FT reporting. <b>Attacker, entry method and data access are all undisclosed</b> — anyone naming ransomware or a state actor is guessing.</div>
+<h2>What happened</h2>
+<p>UKAEA's own notices are short: 10 December, 'following a cyber security incident, we have closed some of our Microsoft services as a precautionary measure. All our operational sites and activity remain safe and secure,' working with NCSC and external experts; 11 December update adds carefully managed phased return, with the page updated again 12 December. The texture comes from press: a staff memo quoted by The Independent dates the incident to Wednesday 9 December and says Microsoft 365 services were blocked; FT sources told Reuters staff still could not use email and Teams on Saturday; The Times, citing leaked documents, reported suspended operations, cancelled external Culham meetings and disruption likely into the week of 14 December. A spokesperson told The Times the incident is contained and UKAEA told press there is no evidence of hostile-state or criminal-network involvement. Honest gaps: 'some Microsoft services' (UKAEA) versus general Microsoft 365 block (staff memo) are not reconciled; 'contained' never appears on ukaea.org; whether data was accessed is unstated either way. Secondary claims like 2,600 staff affected are unverified and omitted here.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>Wed 9 Dec 2026</td><td>Incident occurs (staff memo/FT); Microsoft 365 blocked.</td></tr>
+<tr><td>Thu 10 Dec 2026</td><td>UKAEA notice: some Microsoft services closed, sites safe.</td></tr>
+<tr><td>Fri 11 Dec 2026</td><td>Phased recovery underway; disruption into next week reported.</td></tr>
+<tr><td>Sat 12 Dec 2026</td><td>Email/Teams still down per FT via Reuters.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>Precautionary shutdown of collaboration services at a national lab is defensible incident response, and fusion research IT is not weapons or grid control — keep the stakes accurate. The communication, though, leaves a vacuum that speculation fills: no data-access statement, no containment claim on the official page, no restoration estimate. Compare Czechia's ministry briefing the same week for a fuller model. (Related: <a href="/writeups/czech-interior-ministry-cyberattack-december-2026">Czech Interior Ministry cyberattack</a> and <a href="/writeups/us-state-dept-shifts-breach">US State Dept SHIFTS breach</a>.)</p>
+<h2>What to do</h2>
+<ul><li><b>UKAEA partners/public:</b> expect email delays; verify unexpected messages claiming to be UKAEA through ukaea.org, since outage phishing is standard.</li>
+<li><b>Research/government IT:</b> segment collaboration suites from operational networks and rehearse phased restoration order before you need it.</li>
+<li>Publish containment and data-access status on your own page — press quotes are not a disclosure strategy.</li></ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> <i>containment by service shutdown.</i> Closing Microsoft 365 cuts attacker access to mail, files and identity tokens in one move, at the cost of productivity. The trade is deliberate: availability now versus confidentiality forever.</p>
+<p><b>The signal to look for:</b> in tabletop exercises, whether identity/collaboration platforms are treated as critical infrastructure with a pre-approved kill switch and recovery sequence.</p>
+<p><b>Where to practice legally:</b> blue-team incident-response labs and NCSC exercise-in-a-box scenarios on your own tenant. Never probe government or lab systems during an incident.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: UKAEA notices (primary) — <a href="https://www.ukaea.org/news/incident/">ukaea.org/news/incident</a> and <a href="https://www.ukaea.org/news/incident-update/">ukaea.org/news/incident-update</a>; Reuters — <a href="https://www.reuters.com/business/energy/uk-atomic-energy-authority-hit-by-cyber-incident-ft-reports-2026-12-12/">reuters.com</a>; Search&amp;Shield analysis — <a href="https://searchandshield.com/news/ukaea-cyberattack">searchandshield.com</a>. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
