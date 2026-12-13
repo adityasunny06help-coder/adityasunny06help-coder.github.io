@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Ledger Taproot Warning: Bitcoin App Below 2.6.0 Can Leak Your Private Key — Move Funds — Aditya Sunny</title>
+<meta name="description" content="Ledger Taproot accounts that sent bitcoin (bc1p) with Bitcoin app older than 2.6.0 may have a recoverable private key. Update to 2.6.0 first, then move funds to a new recovery phrase. Nano S users: move to bc1q now. No CVE or CVSS published.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/ledger-taproot-bitcoin-app-2-6-0-private-key">
+<meta property="og:type" content="article"><meta property="og:title" content="Ledger Taproot Warning: Bitcoin App Below 2.6.0 Can Leak Your Private Key — Move Funds">
+<meta property="og:description" content="Ledger Taproot accounts that sent bitcoin (bc1p) with Bitcoin app older than 2.6.0 may have a recoverable private key. Update to 2.6.0 first, then move funds to a new recovery phrase. Nano S users: move to bc1q now. No CVE or CVSS published.">
+<meta property="og:image" content="https://adityasunny06.cv/img/ledger-taproot-bitcoin-app.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Ledger Taproot Warning: Bitcoin App Below 2.6.0 Can Leak Your Private Key \u2014 Move Funds", "description": "Ledger Taproot accounts that sent bitcoin (bc1p) with Bitcoin app older than 2.6.0 may have a recoverable private key. Update to 2.6.0 first, then move funds to a new recovery phrase. Nano S users: move to bc1q now. No CVE or CVSS published.", "image": "https://adityasunny06.cv/img/ledger-taproot-bitcoin-app.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-13", "mainEntityOfPage": "https://adityasunny06.cv/writeups/ledger-taproot-bitcoin-app-2-6-0-private-key"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who must move funds?", "acceptedAnswer": {"@type": "Answer", "text": "Anyone who sent bitcoin from a Taproot account (addresses starting bc1p) using a Ledger Bitcoin app older than 2.6.0. Ledger says treat the whole account as potentially at risk. Taproot accounts that only received, Native SegWit bc1q, nested SegWit (3...) and Legacy accounts, and your 24-word recovery phrase are not affected."}}, {"@type": "Question", "name": "What is the correct order?", "acceptedAnswer": {"@type": "Answer", "text": "On Nano S Plus, Nano X, Nano Gen5, Flex and Stax: update the Bitcoin app to 2.6.0 first (Ledger OS update first if required), only then move Taproot funds \u2014 ideally to a new 24-word recovery phrase generated on the updated device. Moving to the next address in the same Taproot account is not enough. Nano S has no 2.6.0: move Taproot funds now to a bc1q account."}}, {"@type": "Question", "name": "What went wrong technically?", "acceptedAnswer": {"@type": "Answer", "text": "A randomness API in the Ledger SDK produced one-time signing values (nonces) that were not uniformly distributed. The bias is small, but enough signatures from the same key can let an attacker recover that key. The Secure Element hardware RNG and recovery-phrase generation are not the cause."}}, {"@type": "Question", "name": "How much bitcoin was stolen?", "acceptedAnswer": {"@type": "Answer", "text": "Estimates disagree: Ledger identified about 1 BTC in transactions consistent with potential exploitation; Galaxy Research reported 25 withdrawals worth 5.67 BTC; Bitquery counted 1.19 BTC plus 2.03 BTC after the warning. On-chain data cannot prove which device signed, so treat all as estimates, not confirmed theft."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Ledger · Bitcoin Taproot</p>
+<h1>Your hardware wallet signed — <em>and the signature may give away the key</em></h1>
+<div class="meta"><span class="pill">Product: Ledger Bitcoin App</span><span class="pill">Class: Weak Randomness / Nonce Bias</span><span class="pill">Severity: Funds at risk</span><span class="pill">Fixed: Bitcoin app 2.6.0</span></div>
+<img class="hero" src="/img/ledger-taproot-bitcoin-app.jpg" alt="A dark hardware wallet shape with a glowing lime key leaking from it" loading="eager">
+<p class="cap">The seed phrase is safe. Signatures made with old app versions may not be.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Ledger Taproot</b> users who <b>sent</b> bitcoin from a <b>bc1p</b> account with <b>Bitcoin app older than 2.6.0</b> should treat the <b>whole account as potentially at risk</b> and move funds. A biased randomness API in the Ledger SDK weakened the one-time values used in signatures, and enough signatures can reveal the private key. <b>Update to Bitcoin app 2.6.0 first, then move to a new recovery phrase. Nano S: move to bc1q now.</b> No CVE or CVSS has been published.</div>
+<h2>What happened</h2>
+<p>Ledger updated its support guidance on 11 December 2026 after a public warning by Satflow co-founder Robert Clarke roughly 11 hours earlier. The flaw is not in the Secure Element chip and not in seed generation: software converting hardware randomness into the range needed for signing produced values with a small bias. In Schnorr-style Taproot signatures, the secret one-time nonce must be perfectly unpredictable; collect enough signatures with slightly biased nonces and mathematics (lattice attacks) can recover the private key from public blockchain data alone. That is why receive-only Taproot accounts are safe — no signatures, no leak — and why sending even once with an old app puts the account in scope: Ledger gives no safe signature count. Galaxy Research observed keys apparently exposed after roughly 55 signed inputs from one address, but that is an outside observation, not a Ledger threshold. The fix already existed quietly: Bitcoin app 2.6.0 (changelog dated 12 November, code merged 19 October) derives the one-time value from the message plus extra randomness, as BIP-340 recommends. Ledger called it general hardening at the time; users were not told in November to move funds, and Ledger has not said when it first learned of the weakness.</p>
+<h2>Who is affected</h2>
+<table><tr><th>Case</th><th>Status</th><th>Action</th></tr>
+<tr><td>Taproot bc1p, sent with app &lt;2.6.0</td><td><b>At risk</b></td><td>Update to 2.6.0, move to new seed phrase</td></tr>
+<tr><td>Taproot, receive-only</td><td>Not affected</td><td>Update app anyway</td></tr>
+<tr><td>bc1q / 3... / Legacy</td><td>Not affected</td><td>None</td></tr>
+<tr><td>Nano S Taproot</td><td>No 2.6.0 available</td><td>Move to bc1q now, high fee</td></tr>
+<tr><td>Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, Solar apps</td><td>Also named by Ledger</td><td>Update Ledger OS + apps, move if many signatures</td></tr></table>
+<p>Count discrepancy, stated honestly: Ledger's main account named seven additional apps; Ledger Support reportedly also listed Decred as an eighth. Both versions are shown here until Ledger explains. Ordinals/Inscriptions/Runes holders should move those first to a new phrase with an Ordinals-aware wallet.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>19 Oct 2026</td><td>Taproot signing fix merged in app code.</td></tr>
+<tr><td>12 Nov 2026</td><td>Bitcoin app 2.6.0 changelog date; no warning to move funds.</td></tr>
+<tr><td>11 Dec 2026</td><td>Public warning, then Ledger confirms: update + move.</td></tr>
+<tr><td>13 Dec 2026</td><td>This writeup; technical report still promised, not published.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>For affected Taproot senders this is critical regardless of any score: the attack is passive, retroactive and works from public signatures — patching the app does not un-leak old signatures, only moving funds helps. Loss numbers genuinely disagree (Ledger ~1 BTC; Galaxy 5.67 BTC; Bitquery 1.19 + 2.03 BTC; at-risk upper bounds 1,211–1,646 BTC from two firms) and none is proven theft. The uncomfortable question is disclosure timing: a fix shipped in November without a move-funds warning. (Related: <a href="/writeups/hashicorp-github-signing-keys-breach">HashiCorp signing keys breach</a> and <a href="/writeups/github-4300-internal-repositories-nx-console-cve-2026-48027">GitHub 4,300 repos via Nx Console</a>.)</p>
+<h2>What to do</h2>
+<ul><li><b>Update first, move second</b> — moving with the old app creates more biased signatures. Verify the destination address on the device screen.</li>
+<li>Use a <b>new 24-word recovery phrase</b> generated on the updated device; same-account next address does not help.</li>
+<li>Never enter your seed phrase into a website or app claiming to 'check' exposure — that is the phishing wave this news will trigger.</li></ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> <i>nonce reuse/bias in signatures.</i> Every signature mixes your private key with a secret one-time number. If that number is predictable or biased, each signature leaks a tiny equation about your key; enough equations solve for the key itself.</p>
+<p><b>The signal to look for:</b> any signing code rolling its own randomness instead of deterministic RFC 6979 / BIP-340 style derivation, and RNG APIs that convert ranges with modulo bias.</p>
+<p><b>Where to practice legally:</b> reproduce nonce-bias key recovery on test keys you generate yourself in a local Python lab; study BIP-340. Never analyse other people's on-chain signatures to extract keys.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Ledger support (primary) — <a href="https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot">support.ledger.com</a>; The Hacker News — <a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html">thehackernews.com</a>; OnchainBeat quoting Ledger updates — <a href="https://onchainbeat.com/news/2026/12/ledger-security-update-randomness-flaw-hits-seven-more-device-apps/">onchainbeat.com</a>. Loss estimates disagree between Ledger, Galaxy and Bitquery as shown above. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
