@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Principal Financial Cyber Incident: 401(k) Accounts Locked for Over a Week — Aditya Sunny</title>
+<meta name="description" content="Principal Financial cyber incident: suspicious activity found late 2 Dec 2026, customer systems taken offline 3 Dec, retirement transactions still not processing on 11 Dec. 42,000 plans, 11.3 million participants. Ransomware is NOT confirmed — Principal has not named the attack type.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage">
+<meta property="og:type" content="article"><meta property="og:title" content="Principal Financial Cyber Incident: 401(k) Accounts Locked for Over a Week">
+<meta property="og:description" content="Principal Financial cyber incident: suspicious activity found late 2 Dec 2026, customer systems taken offline 3 Dec, retirement transactions still not processing on 11 Dec. 42,000 plans, 11.3 million participants. Ransomware is NOT confirmed — Principal has not named the attack type.">
+<meta property="og:image" content="https://adityasunny06.cv/img/principal-financial-outage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Principal Financial Cyber Incident: 401(k) Accounts Locked for Over a Week", "description": "Principal Financial cyber incident: suspicious activity found late 2 Dec 2026, customer systems taken offline 3 Dec, retirement transactions still not processing on 11 Dec. 42,000 plans, 11.3 million participants. Ransomware is NOT confirmed \u2014 Principal has not named the attack type.", "image": "https://adityasunny06.cv/img/principal-financial-outage.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-13", "mainEntityOfPage": "https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at Principal Financial?", "acceptedAnswer": {"@type": "Answer", "text": "Principal identified suspicious activity in its technology environment late on 2 December 2026, took back-end systems offline, then took customer-facing systems offline on 3 December to protect customer data. On 11 December it told the SEC it had contained the activity, but retirement-account transactions were still not processing and there was no confirmed full-restoration date."}}, {"@type": "Question", "name": "Was it ransomware?", "acceptedAnswer": {"@type": "Answer", "text": "That is not confirmed. Principal has only said 'suspicious activity' and has not named an attack type, actor or entry method. Any report calling it ransomware is going beyond the evidence available on 13 December."}}, {"@type": "Question", "name": "Was customer data stolen?", "acceptedAnswer": {"@type": "Answer", "text": "Unknown. On 6 December Principal said it had found no impact to customer data or accounts; by 11 December its position was that the scope investigation continues and it will notify individuals if personal information was affected. Treat 'no data impact' as not final."}}, {"@type": "Question", "name": "How big is Principal?", "acceptedAnswer": {"@type": "Answer", "text": "About 42,000 defined-contribution plans covering 11.3 million eligible participants and $625.3 billion in those plans (end of FY2025 figures). That is the exposed platform size, not a count of people locked out \u2014 CNN estimated tens of thousands or perhaps millions unable to access accounts."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Cyber Incident · Principal Financial</p>
+<h1>Your retirement savings are invested — <em>you just cannot touch them</em></h1>
+<div class="meta"><span class="pill">Organisation: Principal Financial</span><span class="pill">Class: Cyber Incident / Outage</span><span class="pill">Scale: 42,000 plans, 11.3M participants</span><span class="pill">Since 2 Dec 2026</span></div>
+<img class="hero" src="/img/principal-financial-outage.jpg" alt="A dark vault door with a glowing lime padlock and a stopped clock" loading="eager">
+<p class="cap">Nine days locked out of 401(k) accounts, and still no restoration date on 11 December.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>Principal Financial cyber incident</b> began with <b>suspicious activity late on 2 December 2026</b>; customer-facing systems went offline <b>3 December</b> and on <b>11 December retirement transactions were still not processing</b>, with <b>no restoration date</b>. Principal runs <b>42,000 plans / 11.3 million participants</b>. <b>Ransomware is not confirmed</b> — Principal has not named the attack type — and whether personal data was affected is <b>still under investigation</b>.</div>
+<h2>What happened</h2>
+<p>Principal Financial Group is one of the biggest US retirement-plan recordkeepers, so its outage froze real life: participants could not view 401(k) balances, change contributions or investments, or take loans, distributions and hardship withdrawals. Employers including American Express, McCormick, Casey's General Stores and First Community Bankshares declared blackout periods. Two participants sued on 9 December alleging ERISA violations — one said he could not withdraw $6,900 for rent and a family move. The US Labor Department's Employee Benefits Security Administration confirmed an open investigation. By 11 December, automated ACH payments for pension and annuity customers were restored and insurance claims were processing, but paper checks were delayed because Principal could not print and mail them, and the core retirement-transaction engine was still down. CEO Deanna Strable said savings remain secure and invested. In its SEC Form 8-K (Item 8.01, not the cybersecurity item), Principal said it does not believe the incident has had or is reasonably likely to have a material impact on the company — a statement about Principal's finances, not about participants' week. Share-price falls were reported differently (CNN: −6% Friday after −9% Thursday; Morningstar: −8.6% Friday) — both are shown rather than merged.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>Late 2 Dec 2026</td><td>Suspicious activity identified; back-end systems offline.</td></tr>
+<tr><td>3 Dec 2026</td><td>Customer-facing systems taken offline.</td></tr>
+<tr><td>6 Dec 2026</td><td>'No impact to customer data found' (later softened).</td></tr>
+<tr><td>9 Dec 2026</td><td>Proposed ERISA class action filed.</td></tr>
+<tr><td>11 Dec 2026</td><td>SEC 8-K: contained; ACH restored; retirement transactions still down.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>Containment by total shutdown protects data and destroys availability — for a recordkeeper, availability is the product. The communication gap is the story: nine days without a restoration date, an attack type never named, and a data-impact position that shifted from 'none found' to 'will notify if affected'. That may all be honest forensics, but participants making rent decisions needed firmer answers. Do not let anyone sell you certainty here: no ransomware claim, actor or data theft is established. (Related: <a href="/writeups/ukaea-cyber-incident-microsoft-services-offline">UKAEA incident, Microsoft services offline</a> and <a href="/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach">HashiCorp HCP Terraform breach</a>.)</p>
+<h2>What to do</h2>
+<ul><li><b>Participants:</b> document any transaction you could not make and any loss; keep employer blackout notices; watch for phishing impersonating Principal.</li>
+<li><b>Employers:</b> confirm blackout notices and fiduciary records are complete while the recordkeeper is down.</li>
+<li><b>Defenders:</b> rehearse the 'take everything offline' decision before you need it — including paper-check and call-centre fallbacks.</li></ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> <i>availability is a security property.</i> The CIA triad is confidentiality, integrity and availability — an incident can hurt millions without stealing a single record, simply by locking the door.</p>
+<p><b>The signal to look for:</b> single-vendor concentration (one recordkeeper, thousands of employers) and recovery plans that assume the main system returns quickly.</p>
+<p><b>Where to practice legally:</b> tabletop incident exercises and business-continuity planning for systems you run. Study SEC 8-K filings to learn how companies must describe incidents.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Principal SEC Form 8-K (primary) — <a href="https://www.sec.gov/Archives/edgar/data/1126328/000110465926136587/tm2631756d2_8k.htm">sec.gov</a>; CEO letter — <a href="https://www.principal.com/letter-from-our-ceo">principal.com</a>; CNN — <a href="https://www.cnn.com/2026/12/11/investing/millions-of-customers-locked-out-of-their-savings-after-service-disruption-at-401-k-investment-firm?cid=external-feeds_iluminar_meta">cnn.com</a>; Morningstar — <a href="https://www.morningstar.com/news/marketwatch/20261211437/principal-financials-stock-tumbles-as-wall-street-wakes-up-to-cyber-incident-locking-thousands-of-employees-from-their-401k-plans">morningstar.com</a>. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
