@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>HCSEC-2026-64: HashiCorp HCP Terraform Breach — Customers Impacted, Service Suspended — Aditya Sunny</title>
+<meta name="description" content="HCSEC-2026-64: HashiCorp found unauthorized access in HCP Terraform, suspended the service on 9 Dec 2026, and confirmed 11 Dec that a small subset of customers was impacted and notified. Self-managed Terraform/Vault not impacted. No CVE published.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach">
+<meta property="og:type" content="article"><meta property="og:title" content="HCSEC-2026-64: HashiCorp HCP Terraform Breach — Customers Impacted, Service Suspended">
+<meta property="og:description" content="HCSEC-2026-64: HashiCorp found unauthorized access in HCP Terraform, suspended the service on 9 Dec 2026, and confirmed 11 Dec that a small subset of customers was impacted and notified. Self-managed Terraform/Vault not impacted. No CVE published.">
+<meta property="og:image" content="https://adityasunny06.cv/img/hashicorp-hcp-terraform-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "HCSEC-2026-64: HashiCorp HCP Terraform Breach \u2014 Customers Impacted, Service Suspended", "description": "HCSEC-2026-64: HashiCorp found unauthorized access in HCP Terraform, suspended the service on 9 Dec 2026, and confirmed 11 Dec that a small subset of customers was impacted and notified. Self-managed Terraform/Vault not impacted. No CVE published.", "image": "https://adityasunny06.cv/img/hashicorp-hcp-terraform-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-13", "mainEntityOfPage": "https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is HCSEC-2026-64?", "acceptedAnswer": {"@type": "Answer", "text": "HashiCorp's bulletin on malicious activity in its CI systems found 5 December 2026, which expanded on 9 December to unauthorized access inside HCP Terraform (formerly Terraform Cloud). HashiCorp suspended HCP Terraform to contain it, and on 11 December confirmed a small subset of customers was impacted and notified directly."}}, {"@type": "Question", "name": "Are Terraform releases or signing keys compromised?", "acceptedAnswer": {"@type": "Answer", "text": "HashiCorp says no evidence published releases were compromised and no evidence the Signore1 signing key was compromised or exfiltrated; releases on releases.hashicorp.com and HashiCorp-maintained providers were verified authentic. This is a different incident from the earlier HCSEC-2026-33 signing-keys breach."}}, {"@type": "Question", "name": "Who is not impacted?", "acceptedAnswer": {"@type": "Answer", "text": "Self-managed/on-premises Vault, Terraform, Packer, Boundary, Consul and Nomad customers, per HashiCorp. Third-party/community providers do not use HashiCorp CI and are out of scope."}}, {"@type": "Question", "name": "What is still unknown?", "acceptedAnswer": {"@type": "Answer", "text": "How many customers are in the small subset, what impacted means, whether state files, variables or tokens were accessed, how the attacker got in, and whether the CI and HCP Terraform access are the same actor. No restoration date was given; HCP Terraform was still suspended on 12 December."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · HCSEC-2026-64 · HashiCorp HCP Terraform</p>
+<h1>The cloud that runs your infrastructure — <em>switched off by its own breach</em></h1>
+<div class="meta"><span class="pill">Product: HCP Terraform</span><span class="pill">Class: CI + SaaS Intrusion</span><span class="pill">Severity: Service suspended</span><span class="pill">Bulletin: HCSEC-2026-64</span></div>
+<img class="hero" src="/img/hashicorp-hcp-terraform-breach.jpg" alt="Dark infrastructure blocks with one glowing lime block switched off" loading="eager">
+<p class="cap">CI compromise on 5 December, HCP Terraform suspended on the 9th, customers confirmed impacted on the 11th.</p>
+<div class="tldr"><b>TL;DR —</b> <b>HCSEC-2026-64</b>: HashiCorp found malicious activity in its <b>CI systems on 5 December 2026</b>, then <b>unauthorized access inside HCP Terraform</b> and <b>suspended the service on 9 December</b>. On <b>11 December</b> it confirmed <b>a small subset of customers was impacted</b> and notified directly. Published releases and the Signore1 signing key show <b>no evidence of compromise</b>; self-managed products are not impacted. <b>Pin versions, avoid automated upgrades, and treat HCP tokens/state as sensitive until HashiCorp says more.</b></div>
+<h2>What happened</h2>
+<p>The bulletin evolved in public. 5 December: potentially malicious CI activity, possible access to build/signing/distribution credentials, new releases restricted, credentials rotating. 7 December: no evidence published community or enterprise releases were compromised; IoCs published (including 154.192.25[.]245 and euploading[.]com); customers told to pin dependencies with lock files and avoid automated upgrades. 8 December: the Signore1 signing-key review completed with no evidence of compromise or exfiltration, release-signing activity 4–8 December showed no unauthorized successful signing, and Vault binaries verified clean — with HashiCorp's own caveat that this covered only the systems examined. 9 December changed the story: unauthorized access within the HCP Terraform environment, services suspended for containment. 11 December, 18:25 UTC: a small subset of customers impacted and notified, service still suspended for security hardening. Independent status checks on 12 December showed HCP Terraform still in full outage with no restoration date, while releases.hashicorp.com served normally. Independent reporting describes two HashiCorp GitHub bot accounts pushing malicious workflows into a dozen repositories on 5 December — that detail is not in HashiCorp's bulletin, and the bulletin never explicitly states the CI and HCP access are the same actor.</p>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>5 Dec 2026</td><td>Malicious CI activity identified; releases restricted.</td></tr>
+<tr><td>7–8 Dec 2026</td><td>Bulletin + IoCs; signing key/releases verified, no compromise evidence.</td></tr>
+<tr><td>9 Dec 2026</td><td>Unauthorized HCP Terraform access; service suspended.</td></tr>
+<tr><td>11 Dec 2026</td><td>Small subset of customers confirmed impacted, notified.</td></tr>
+<tr><td>12 Dec 2026</td><td>Still suspended, no restoration date.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>HCP Terraform holds the crown jewels of cloud estates: state files, workspace variables and provider credentials that can rebuild — or destroy — production. 'Small subset impacted' without saying whether state or tokens were touched leaves every customer unable to scope their own risk; not-notified means not-affected only so far. Credit for suspending a flagship SaaS and updating one bulletin daily; the gap is impact specificity. Do not confuse this with the earlier signing-keys incident. (Related: <a href="/writeups/hashicorp-github-signing-keys-breach">HashiCorp GitHub signing keys breach (HCSEC-2026-33)</a> and <a href="/writeups/cicd-takeover-supply-chain">CI/CD takeover supply chain</a>.)</p>
+<h2>What to do</h2>
+<ul><li><b>HCP Terraform customers:</b> inventory workspace variables, state sensitivity and provider credentials; plan rotation of cloud keys reachable from workspaces once service returns, especially if notified.</li>
+<li><b>Everyone:</b> pin Terraform/provider versions with lock files, use official registry channels, pause automated upgrades per HashiCorp guidance.</li>
+<li>Search logs for the published IoCs and review GitHub Actions workflow changes in your own orgs — bot-account workflow pushes are the reported pattern.</li></ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> <i>CI/CD is production.</i> The systems that build, sign and deploy software — and the SaaS that holds infrastructure state — are higher-value targets than any single server, because compromising them compromises everything downstream.</p>
+<p><b>The signal to look for:</b> bot accounts modifying workflow files, unexpected signing activity, state/variable access outside normal runs, and automation credentials with broader scope than their job.</p>
+<p><b>Where to practice legally:</b> build a lab GitHub Actions pipeline, scope its tokens minimally, and audit what a compromised workflow could reach. Study HCSEC-2026-64's IoC list defensively.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HashiCorp bulletin HCSEC-2026-64 (primary) — <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844">discuss.hashicorp.com</a>; Scalr independent analysis — <a href="https://scalr.com/learning-center/hashicorp-ci-breach-what-terraform-users-should-do">scalr.com</a>. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
