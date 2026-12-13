@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>PostHog MCP Breach: 329 AI Provider Keys Stolen From Plain-Text Traces — Aditya Sunny</title>
+<meta name="description" content="PostHog MCP breach disclosed 11 Dec 2026 (PSA-2026-00003, Critical): attacker chained an MCP server bug, a deprecated-endpoint SQL injection and a validation bug to steal 329 AI provider keys (Google 250, OpenAI 26, Anthropic 25) and view 321 customers&#x27; names and emails. No CVE published.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/posthog-mcp-breach-329-ai-provider-keys">
+<meta property="og:type" content="article"><meta property="og:title" content="PostHog MCP Breach: 329 AI Provider Keys Stolen From Plain-Text Traces">
+<meta property="og:description" content="PostHog MCP breach disclosed 11 Dec 2026 (PSA-2026-00003, Critical): attacker chained an MCP server bug, a deprecated-endpoint SQL injection and a validation bug to steal 329 AI provider keys (Google 250, OpenAI 26, Anthropic 25) and view 321 customers&#x27; names and emails. No CVE published.">
+<meta property="og:image" content="https://adityasunny06.cv/img/posthog-mcp-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PostHog MCP Breach: 329 AI Provider Keys Stolen From Plain-Text Traces", "description": "PostHog MCP breach disclosed 11 Dec 2026 (PSA-2026-00003, Critical): attacker chained an MCP server bug, a deprecated-endpoint SQL injection and a validation bug to steal 329 AI provider keys (Google 250, OpenAI 26, Anthropic 25) and view 321 customers' names and emails. No CVE published.", "image": "https://adityasunny06.cv/img/posthog-mcp-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-13", "mainEntityOfPage": "https://adityasunny06.cv/writeups/posthog-mcp-breach-329-ai-provider-keys"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened in the PostHog breach?", "acceptedAnswer": {"@type": "Answer", "text": "PostHog disclosed on 11 December 2026 (advisory PSA-2026-00003, Critical) that an attacker chained a bug in its MCP server, a SQL injection in a deprecated internal endpoint, and a validation-logic bug to reach internal systems between 6 and 8 December UTC, then searched 14 days of query logs and internal AI traces for secrets."}}, {"@type": "Question", "name": "What was stolen from PostHog?", "acceptedAnswer": {"@type": "Answer", "text": "329 third-party AI provider keys in plain text \u2014 Google 250, OpenAI 26, Anthropic 25, Groq 13, OpenRouter 12, xAI 3 \u2014 plus names and email addresses for 321 customers. Fewer than 0.5% of organisations were affected. PostHog says there is no evidence analytics events or session recordings were downloaded, but its logs do not show every attacker action."}}, {"@type": "Question", "name": "Where did the AI keys come from?", "acceptedAnswer": {"@type": "Answer", "text": "Not from an encrypted vault. Customers pasted keys into the setup wizard or SQL queries, end users' keys sat inside LLM traces sent to PostHog, and PostHog's own AI features copied traces into its internal project. PostHog worked with providers to revoke the 329 keys."}}, {"@type": "Question", "name": "What should PostHog users do?", "acceptedAnswer": {"@type": "Answer", "text": "Follow any email from security@posthog.com, replace AI provider keys saved in AI Observability settings if notified (2,365 owners/admins were told to, as a precaution), delete unused API keys and connected services, and never paste a secret into a prompt, event or trace \u2014 rotate any that was."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Data Breach · PostHog MCP</p>
+<h1>The AI keys were in the traces — <em>the attacker just searched them</em></h1>
+<div class="meta"><span class="pill">Organisation: PostHog</span><span class="pill">Class: MCP Bug + SQL Injection Chain</span><span class="pill">Scale: 329 AI keys, 321 customers</span><span class="pill">Disclosed 11 Dec 2026</span></div>
+<img class="hero" src="/img/posthog-mcp-breach.jpg" alt="A dark key ring with glowing lime keys hanging from it" loading="eager">
+<p class="cap">329 third-party AI keys, copied into logs and traces in plain text, then searched at leisure.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>PostHog MCP breach</b>, disclosed <b>11 December 2026</b> as advisory <b>PSA-2026-00003 (Critical)</b>, chained an <b>MCP server bug</b>, a <b>SQL injection in a deprecated internal endpoint</b> and a <b>validation bug</b> to steal <b>329 AI provider keys</b> (Google 250, OpenAI 26, Anthropic 25, Groq 13, OpenRouter 12, xAI 3) and view <b>321 customers' names and emails</b>. <b>No CVE or CVSS has been published.</b> The keys were <b>plain text in traces and logs</b> — rotate anything you ever pasted into a prompt.</div>
+<h2>What happened</h2>
+<p>PostHog is a product-analytics platform whose AI features store full prompt and response text. That design decision is the whole story: secrets people pasted into setup wizards, SQL queries and LLM traces sat in plain text, and PostHog's own AI features copied some traces into its internal project. The attacker, after probing PostHog's public source code for an extended period, got a first successful request through the MCP server — the connector that lets AI assistants query PostHog — on 6 December at 19:35 UTC, using it to send requests to internal services. (PostHog does not name the bug class; calling it SSRF is an independent inference from the behaviour, not PostHog's wording.) On 7 December the attacker reached a deprecated internal endpoint with a SQL injection flaw, ran 32 queries against the US database, gained elevated access, then used a validation-logic bug to raise it further. From a data-warehouse server they searched 14 days of query logs and internal AI traces for secrets. Containment on 8 December was sweeping: deprecated endpoint closed, MCP server blocked from internal systems, everyone in the US and EU signed out, connected-app tokens revoked (including 5,000 EU tokens), warehouse passwords changed. PostHog notified 760 people whose projects sent an exposed key, 2,365 owners/admins whose encrypted saved keys it treats as exposed, and the 321 customers whose details were viewed — then disclosed publicly on 11 December. Honest caveat, in PostHog's own words: its logs don't show every action the attacker made, and some services had no logs. So 329 is the confirmed list, not a guaranteed final scope.</p>
+<h2>What was exposed</h2>
+<table><tr><th>Data</th><th>Status</th></tr>
+<tr><td>329 AI provider keys (Google 250, OpenAI 26, Anthropic 25, Groq 13, OpenRouter 12, xAI 3)</td><td><b>Stolen, since revoked with providers</b></td></tr>
+<tr><td>Names + emails of 321 customers</td><td><b>Viewed</b></td></tr>
+<tr><td>Encrypted AI Observability keys, sessions, webhook-header secrets</td><td>Potentially accessed, no evidence; treated as exposed</td></tr>
+<tr><td>Analytics events, session recordings</td><td>No evidence downloaded (logs incomplete)</td></tr>
+<tr><td>CVE / CVSS / affected versions</td><td>None published</td></tr></table>
+<h2>Timeline</h2>
+<table><tr><th>When (UTC)</th><th>What</th></tr>
+<tr><td>6 Dec 19:35</td><td>First success via MCP server bug into internal services.</td></tr>
+<tr><td>7 Dec 17:30–23:50</td><td>Deprecated-endpoint SQL injection, 32 queries, elevated access.</td></tr>
+<tr><td>7–8 Dec</td><td>Validation bug raises access; 14 days of logs/traces searched.</td></tr>
+<tr><td>8 Dec</td><td>Containment: endpoint closed, MCP isolated, mass sign-out, tokens revoked.</td></tr>
+<tr><td>11 Dec 2026</td><td>Public disclosure after notifying affected users.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>Three ordinary bugs chained into a critical breach because the blast radius was pre-built: an MCP connector that could reach internal services, a forgotten deprecated endpoint still wired to the database, a service credential with full read across all tables, and a warehouse full of other people's secrets in plain text. PostHog's disclosure is unusually detailed and its fixes target exactly those layers — ingest-time secret redaction, internal traffic blocked by default, least-privilege database credentials, more logging. The lesson for every AI product is brutal and simple: whatever users paste into prompts becomes your secret store, whether you planned it or not. (Related: <a href="/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach">HashiCorp HCP Terraform breach</a> and <a href="/writeups/github-4300-internal-repositories-nx-console-cve-2026-48027">GitHub 4,300 internal repos breach</a>.)</p>
+<h2>What to do</h2>
+<ul><li><b>If PostHog emailed you:</b> replace the named keys now; security mail only comes from security@posthog.com — anything else is phishing.</li>
+<li><b>Everyone:</b> never put a secret in a prompt, trace, event or SQL query; rotate any key that ever touched one.</li>
+<li><b>Builders:</b> redact secrets at ingest, isolate MCP/tool servers from internal networks by default, kill deprecated endpoints, and scope service credentials per table.</li></ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> <i>bug chaining.</i> No single flaw here was the breach — an internal-reach bug plus SQL injection plus a privilege bug, each modest alone, composed into full internal access.</p>
+<p><b>The signal to look for:</b> new AI connectors (MCP servers) with network reach into internal systems, deprecated endpoints nobody remembers, and logs/traces quietly accumulating secrets.</p>
+<p><b>Where to practice legally:</b> build a lab MCP server, then try to make it call internal-only services you own; practise secret-scanning your own logs with tools like gitleaks.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: PostHog disclosure (primary) — <a href="https://posthog.com/blog/posthog-attack-dec-2026.md">posthog.com</a>; advisory PSA-2026-00003 — <a href="https://posthog.com/handbook/company/security-advisories">posthog.com</a>; independent analysis — <a href="https://www.beri.net/article/posthog-breach-mcp-server-sql-injection-329-ai-provider-keys-llm-traces-rotate-redact-trace-store-checklist">beri.net</a>. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
