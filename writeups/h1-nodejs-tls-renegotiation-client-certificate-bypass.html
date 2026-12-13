@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Client Certificate Authentication Bypass in Node.js: TLS 1.2 Renegotiation Changed the Servername (CVE-2026-123872) — High 8.1 — Aditya Sunny</title>
+<meta name="description" content="Node.js TLS servers with per-hostname client-certificate rules could be bypassed: TLS 1.2 renegotiation let a client change the SNI servername mid-connection and carry its approval to a stricter host. Report #3896425 by pimterry, High 8.1, CVE-2026-123872, disclosed 12 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-nodejs-tls-renegotiation-client-certificate-bypass">
+<meta property="og:type" content="article"><meta property="og:title" content="Client Certificate Authentication Bypass in Node.js: TLS 1.2 Renegotiation Changed the Servername (CVE-2026-123872) — High 8.1">
+<meta property="og:description" content="Node.js TLS servers with per-hostname client-certificate rules could be bypassed: TLS 1.2 renegotiation let a client change the SNI servername mid-connection and carry its approval to a stricter host. Report #3896425 by pimterry, High 8.1, CVE-2026-123872, disclosed 12 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-nodejs-tls-renegotiation.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Client Certificate Authentication Bypass in Node.js: TLS 1.2 Renegotiation Changed the Servername (CVE-2026-123872) \u2014 High 8.1", "description": "Node.js TLS servers with per-hostname client-certificate rules could be bypassed: TLS 1.2 renegotiation let a client change the SNI servername mid-connection and carry its approval to a stricter host. Report #3896425 by pimterry, High 8.1, CVE-2026-123872, disclosed 12 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-nodejs-tls-renegotiation.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-13", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-nodejs-tls-renegotiation-client-certificate-bypass"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is TLS renegotiation?", "acceptedAnswer": {"@type": "Answer", "text": "In TLS 1.2 a client and server can redo the handshake inside an existing connection, for example to request a client certificate after the connection starts. TLS 1.3 removed renegotiation. The danger is any security decision from the first handshake silently carrying into the second."}}, {"@type": "Question", "name": "Who was actually at risk?", "acceptedAnswer": {"@type": "Answer", "text": "Only Node.js TLS servers that apply different client-certificate (mTLS) policies per hostname/SNI context \u2014 for example a public host that needs no client certificate and an admin host on the same server that does. Single-policy servers were not meaningfully exposed."}}, {"@type": "Question", "name": "What versions fix it?", "acceptedAnswer": {"@type": "Answer", "text": "Node.js 22.23.5, 24.22.3 and 26.13.1 (November 2026 security releases). The fix stops SNI changes on renegotiation and resumption for these contexts."}}, {"@type": "Question", "name": "How can beginners practice this class?", "acceptedAnswer": {"@type": "Answer", "text": "Stand up your own Node TLS server with two SNI contexts and different client-certificate rules, then study how renegotiation and session resumption interact with per-host policy. PortSwigger Academy's authentication labs cover the surrounding access-control thinking. Only test servers you own."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Node.js · Authentication Bypass / TLS Renegotiation</p>
+<h1>Authenticated for one hostname. <em>Renegotiated into another.</em></h1>
+<div class="meta"><span class="pill">Program: Node.js</span><span class="pill">Class: Auth Bypass (mTLS)</span><span class="pill">Severity: High 8.1</span><span class="pill">HackerOne #3896425</span></div>
+<img class="hero" src="/img/h1-nodejs-tls-renegotiation.jpg" alt="A certificate seal sliding along a lime arc from one server door to a stricter second door" loading="eager">
+<p class="cap">The client-certificate check was bound to the first servername — renegotiation quietly swapped it.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Client certificate authentication bypass in Node.js</b>: on TLS servers with <b>different mTLS rules per hostname</b>, a client could use <b>TLS 1.2 renegotiation to change the SNI servername mid-connection</b> and carry its existing approval into a stricter host that should have demanded a valid client certificate. Researcher <b>pimterry</b> reported it as <b>HackerOne #3896425</b>, <b>High 8.1</b>, <b>CVE-2026-123872</b>, disclosed <b>12 December 2026</b>. The public page is a program summary; the full report is not public.</div>
+<h2>What the bug was</h2>
+<p>Node.js lets one TLS server serve many hostnames, each with its own secure context — its own certificate, its own CA list, and crucially its own decision about whether clients must present a certificate. The client states which hostname it wants via SNI in the first handshake, and Node applies that context's policy. TLS 1.2, unlike TLS 1.3, also allows renegotiation: a second handshake inside the same connection. The flaw was that during renegotiation the client could present a <i>different</i> servername, and the authentication state established under the first, weaker context was not re-evaluated against the new, stricter one. Connect as the host that asks for nothing, renegotiate as the host that asks for a client certificate, and the server treated you as already approved.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Notice the feature interaction:</b> per-hostname SNI contexts plus TLS 1.2 renegotiation is exactly the kind of seam where policy bound to handshake one leaks into handshake two.</li>
+<li><b>Build the two-context test:</b> one context with no client-certificate requirement, one that requires it — the realistic multi-tenant mTLS setup.</li>
+<li><b>Swap identity mid-connection:</b> connect under the permissive servername, renegotiate under the protected servername, and observe the connection accepted without a valid client certificate for the protected host.</li>
+</ol>
+<p>Reported 28 July 2026, triaged 30 July, resolved in the November security releases, disclosed 12 December 2026. Bounty is hidden. The step sequence above is the technique as described by the summary, not a reproduced PoC. (For another authentication boundary that failed at a seam, see <a href="/writeups/h1-wordpress-camptix-login-bypass">the WordPress CampTix login bypass</a>.)</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>mTLS is usually the front door to internal APIs:</b> services that rely on client certificates often treat a successful handshake as proof of identity for everything behind it. Bypassing that check on the strict hostname means reaching an interface designed to be unreachable without a certificate. <b>Honest limits:</b> the server must run multiple SNI contexts with different client-certificate policies and accept TLS 1.2 renegotiation — a specific but very real deployment pattern in multi-tenant and admin/public split setups. That specificity is why this is High 8.1, not Critical.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Upgrade to Node.js <b>22.23.5, 24.22.3 or 26.13.1</b> — the fix refuses SNI changes on renegotiation and resumption in these contexts.</li>
+<li>If you run per-host mTLS, audit whether TLS 1.2 is needed at all; TLS 1.3 has no renegotiation and removes the whole class.</li>
+<li>Never let authentication state from one security context silently satisfy another: re-check policy whenever identity inputs (hostname, certificate, session) change. (For a session-trust cousin, see <a href="/writeups/h1-lemlist-removed-member-jwt">the lemlist removed-member JWT report</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>authentication bypass via protocol renegotiation</i> — the server checked your ID at one door, then let you change which door you were standing at without checking again. Whenever a system lets you re-state who you are or what you are accessing mid-session, ask whether the original check still applies.</p>
+<p><b>The signal to look for:</b> per-tenant or per-hostname security policies on a shared listener, plus any mid-connection renegotiation, resumption or context-switch feature. Policy seams are where bypasses live.</p>
+<p><b>Where to practice legally:</b> your own Node.js lab with two SNI contexts and self-signed client certificates; break it, patch it, break it again. PortSwigger Academy's authentication and access-control labs build the mindset. Never probe mTLS endpoints you do not own.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3896425 — reported by <a href="https://hackerone.com/pimterry">pimterry</a> to Node.js, disclosed 12 Dec 2026, High 8.1, weakness Improper Authentication, CVE-2026-123872, bounty hidden. Program summary only. Fixed in Node.js 22.23.5 / 24.22.3 / 26.13.1 (November 2026 security releases). Original report: <a href="https://hackerone.com/reports/3896425">hackerone.com/reports/3896425</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
