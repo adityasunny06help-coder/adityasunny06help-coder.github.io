@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Boots Online Doctor Data Breach: Prescriptions and Consultation History May Have Been Accessed — Aditya Sunny</title>
+<meta name="description" content="Boots Online Doctor data breach disclosed 11 Dec 2026: a small proportion of customers had health information — medicines prescribed, consultation history, pharmacy — plus home address, security question and Advantage Card numbers possibly accessed. No evidence payment details or passwords were taken. Count undisclosed.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/boots-online-doctor-data-breach-health-data">
+<meta property="og:type" content="article"><meta property="og:title" content="Boots Online Doctor Data Breach: Prescriptions and Consultation History May Have Been Accessed">
+<meta property="og:description" content="Boots Online Doctor data breach disclosed 11 Dec 2026: a small proportion of customers had health information — medicines prescribed, consultation history, pharmacy — plus home address, security question and Advantage Card numbers possibly accessed. No evidence payment details or passwords were taken. Count undisclosed.">
+<meta property="og:image" content="https://adityasunny06.cv/img/boots-online-doctor-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Boots Online Doctor Data Breach: Prescriptions and Consultation History May Have Been Accessed", "description": "Boots Online Doctor data breach disclosed 11 Dec 2026: a small proportion of customers had health information \u2014 medicines prescribed, consultation history, pharmacy \u2014 plus home address, security question and Advantage Card numbers possibly accessed. No evidence payment details or passwords were taken. Count undisclosed.", "image": "https://adityasunny06.cv/img/boots-online-doctor-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-13", "mainEntityOfPage": "https://adityasunny06.cv/writeups/boots-online-doctor-data-breach-health-data"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at Boots Online Doctor?", "acceptedAnswer": {"@type": "Answer", "text": "Boots Online Doctor emailed affected customers on 11 December 2026 about an isolated cyber incident with unauthorised access to information relating to a small proportion of its customers. The website was shut down on detection, contained with external experts, and was back up after checks and extra protections the same day the statement was made."}}, {"@type": "Question", "name": "What data may have been accessed?", "acceptedAnswer": {"@type": "Answer", "text": "Health information: the service used, medicines prescribed, consultation history and outcomes, and the dispensing pharmacy selected. Personal information: home address, security question and answer, and Boots Advantage Card numbers. Boots says there is no evidence payment details or account passwords were accessed."}}, {"@type": "Question", "name": "How many people are affected?", "acceptedAnswer": {"@type": "Answer", "text": "Boots has not published a number \u2014 only 'a small proportion' of Online Doctor customers, all contacted directly by email. The main Boots.com website, Boots App and stores run on separate platforms and were unaffected."}}, {"@type": "Question", "name": "What should affected customers do?", "acceptedAnswer": {"@type": "Answer", "text": "Change your Boots Online Doctor password and update your security question \u2014 especially anywhere you reused the same question and answer, because that answer should now be treated as known. Watch for messages quoting your prescription or consultation details."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Data Breach · Boots Online Doctor</p>
+<h1>Your prescription history is health data — <em>and someone may have read it</em></h1>
+<div class="meta"><span class="pill">Organisation: Boots Online Doctor</span><span class="pill">Class: Health Data Breach</span><span class="pill">Scale: Small proportion, count undisclosed</span><span class="pill">Disclosed 11 Dec 2026</span></div>
+<img class="hero" src="/img/boots-online-doctor-breach.jpg" alt="A dark medicine cross with a glowing lime crack through it" loading="eager">
+<p class="cap">Medicines, consultation history, home address and security answers — the sensitive end of breach data.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>Boots Online Doctor data breach</b>, disclosed <b>11 December 2026</b>, exposed a <b>small proportion</b> of customers (exact count undisclosed) to possible access of <b>health information — medicines prescribed, consultation history and outcomes, dispensing pharmacy</b> — plus <b>home address, security question and answer, and Advantage Card numbers</b>. <b>No evidence</b> payment details or passwords were accessed. Main Boots.com, the app and stores were <b>unaffected</b>. <b>Change your password and security question now.</b></div>
+<h2>What happened</h2>
+<p>Boots Online Doctor lets patients get prescriptions through online consultations, which means its database links identity to medical detail — the most sensitive category of personal data. On Friday 11 December, affected customers received an email saying their data may have been included in a cyber incident. A spokesperson called it an isolated incident, said Boots immediately contained it with external cybersecurity experts, shut the Online Doctor website down while investigating, and brought it back after robust checks and additional protections. Honesty notes: no standalone Boots statement page was found — the facts come from the customer email and spokesperson quoted in PA Media reporting — and Boots has not disclosed when the intrusion happened, how the attacker got in, or who it was. There is no public evidence of ransomware or data publication, so this post does not call it either.</p>
+<h2>What was exposed</h2>
+<table><tr><th>Data</th><th>Status</th></tr>
+<tr><td>Service used, medicines prescribed, consultation history/outcomes, pharmacy</td><td><b>May have been accessed</b></td></tr>
+<tr><td>Home address, security question + answer, Advantage Card numbers</td><td><b>May have been accessed</b></td></tr>
+<tr><td>Payment details, account passwords</td><td>No evidence accessed</td></tr>
+<tr><td>Boots.com / Boots App / stores</td><td>Unaffected (separate platforms)</td></tr>
+<tr><td>Number affected, intrusion date, vector</td><td>Undisclosed</td></tr></table>
+<h2>Timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>Unknown</td><td>Unauthorised access (date and method undisclosed).</td></tr>
+<tr><td>11 Dec 2026</td><td>Customers emailed; site shut, contained, restored after checks.</td></tr>
+<tr><td>13 Dec 2026</td><td>This writeup; count and vector still undisclosed.</td></tr></table>
+<h2>Honest scoring</h2>
+<p>Health data cannot be reissued like a card. A prescription list reveals conditions people may not have told family or employers about, and paired with home address and security answers it becomes blackmail and account-recovery material. The security question and answer is the sleeper risk: that same answer often unlocks other accounts. Boots gets credit for same-day containment messaging and direct email, but 'small proportion' without a number, date or vector leaves affected people unable to judge their own risk. (Related: <a href="/writeups/avant-data-breach-10-986-148-vendor-credentials">Avant breach via vendor credentials</a> and <a href="/writeups/tesco-whoosh-data-breach-delivery-partner">Tesco Whoosh delivery-partner breach</a>.)</p>
+<h2>What to do</h2>
+<ul><li><b>If Boots emailed you:</b> change your Online Doctor password and security question, and change that security answer everywhere else you used it.</li>
+<li>Treat any message quoting your medicine or consultation as phishing until verified in the official site directly.</li>
+<li><b>Health platforms:</b> segment consultation data, minimise retention, and never store reusable security answers in recoverable form.</li></ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> <i>data sensitivity tiers.</i> Not all breaches are equal — health records, identity documents and security answers stay dangerous for years, while a card number can be cancelled in minutes.</p>
+<p><b>The signal to look for:</b> services collecting more sensitive data than their function needs, and legacy account-recovery (security questions) whose answers are facts about you that breaches keep exposing.</p>
+<p><b>Where to practice legally:</b> privacy threat-modelling on your own apps — map what you store, who can read it, and what happens if it leaks. Never probe real health platforms.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Boots customer email + spokesperson via PA Media / Glasgow Times — <a href="https://www.glasgowtimes.co.uk/news/26812321.boots-online-doctor-service-user-data-compromised-cyber-incident/">glasgowtimes.co.uk</a>; independent analysis CyPro — <a href="https://cypro.co.uk/insights/cyber-bulletins/boots-data-breach-online-doctor-incident-explained/">cypro.co.uk</a>. No standalone Boots notice page was found; count/vector undisclosed. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
