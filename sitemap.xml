@@ -78,9 +78,11 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-duckduckgo-dependabot-poisoned-pipeline</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-sequential-order-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-soap-services-missing-auth</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-essity-stored-html-injection-contact-form</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hackerone-apollo-upload-dos-cve-2021-39880</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-cloud-pak-entitlement</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-dns-rebinding-database-tools</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-ibm-ssrf-service-configuration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-lemlist-removed-member-jwt</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-mariadb-grant-option-enumeration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-caldav-calendar-takeover</loc></url>
@@ -89,6 +91,8 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-rtlo-filename-spoofing</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-usersaml-webdav-group-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-json-parse-wrong-keys</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-nodejs-proxy-credentials-error-message</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-nodejs-tls-renegotiation-client-certificate-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-phpbb-csrf-held-messages</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-reflected-xss-macro-reinjection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-sql-injection-array-keys</loc></url>
@@ -101,6 +105,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-typo3-femanager-auth-bypass-cve-2023-45023</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-typo3-femanager-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-vercel-webhook-ssrf-dns-rebinding</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-weblate-glossary-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-linked-component-access</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-login-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-refund-race-condition</loc></url>
