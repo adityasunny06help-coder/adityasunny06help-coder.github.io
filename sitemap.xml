@@ -36,6 +36,7 @@
 <url><loc>https://adityasunny06.cv/writeups/cisco-seg-cve-2026-131530</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/citrix-netscaler-cve-2026-141111</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/claude-dwarf-planet-tess-tno-2</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/cockpit-cms-cve-2026-150505</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/codesys-cve-2026-127148</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/convex-auth-ghsa-hmvv-g278-4x95-account-takeover</loc></url>
@@ -68,6 +69,7 @@
 <url><loc>https://adityasunny06.cv/writeups/fortiweb-cve-2026-142383</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fortra-cobalt-strike-license-revocation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/foxconn-whitearmor-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/fusionpbx-cve-2026-151154</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/gemini-cli-cve-2026-85259</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/geovision-cryptomining</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/github-4300-internal-repositories-nx-console-cve-2026-48027</loc></url>
@@ -177,6 +179,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nestle-emperador-ransom</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nhn-payco-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/openam-cve-2026-62261</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openemr-exploited</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openmage-zero-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/opensaml-cve-2026-145755</loc></url>
@@ -205,6 +208,7 @@
 <url><loc>https://adityasunny06.cv/writeups/sharepoint-cve-2026-56164-plume-castle-netscaler-flashhill</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shivam-medisoft-alleged-breach-13-6m-patients</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shop-apotheke-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/socket-proxy-cve-2026-150514</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/syncjacking-cve-2026-20961</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/synology-mailplus-cve-2026-13136</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tandoor-advisories</loc></url>
@@ -223,15 +227,18 @@
 <url><loc>https://adityasunny06.cv/writeups/vbulletin-cve-2026-137330</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/veeam-spc-cve-2026-58072</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/viator-session-token-exfiltration</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/vikappointments-cve-2026-141957</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vite-cve-2026-140097</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wekan-listlockmovebleed-rest-swimlane-move</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-admin-vulnerability</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-cve-2026-23871</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-ios-forced-update-coruna-darksword</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsup-gold-cve-2026-124048</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/wikijs-cve-2026-150511</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/windows-dns-cve-2026-122851</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/windows-kerberos-cve-2026-132566</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/windows-ole-cve-2026-135353</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/wizarr-cve-2026-150504</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wizz-air-data-breach-password-hashes</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/woocommerce-multilingual-cve-2026-141060</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/woolworths-breach</loc></url>
