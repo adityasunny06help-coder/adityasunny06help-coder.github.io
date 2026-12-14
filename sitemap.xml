@@ -83,11 +83,14 @@
 <url><loc>https://adityasunny06.cv/writeups/greece-pharmacies-ransomware-lurk</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/gskill-website-backdoor</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-basecamp-37signals-account-takeover-redirect-uri</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-hsts-use-after-free</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-set-cookie-domain-parser</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-xoauth2-crlf-disputed</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-django-dot-segment-cache-poisoning</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-duckduckgo-dependabot-poisoned-pipeline</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-essity-error-based-sql-injection-order-lookup</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-essity-idor-private-post-comments</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-sequential-order-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-soap-services-missing-auth</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-stored-html-injection-contact-form</loc></url>
@@ -95,6 +98,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-cloud-pak-entitlement</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-dns-rebinding-database-tools</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-ssrf-service-configuration</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-impresscms-reflected-xss-cookie</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-lemlist-removed-member-jwt</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-mariadb-grant-option-enumeration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-caldav-calendar-takeover</loc></url>
@@ -119,6 +123,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-vercel-webhook-ssrf-dns-rebinding</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-glossary-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-linked-component-access</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-weblate-removed-owner-regains-ownership</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-login-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-refund-race-condition</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gatherpress-meeting-url</loc></url>
