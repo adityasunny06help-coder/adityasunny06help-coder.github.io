@@ -32,11 +32,13 @@
 <url><loc>https://adityasunny06.cv/writeups/chaos-ransomware-operation-checkmate-takedown</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/chrome-cve-2026-147933</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cicd-takeover-supply-chain</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/circleci-mcp-cve-2026-95858</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cisco-seg-cve-2026-131530</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/citrix-netscaler-cve-2026-141111</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/claude-dwarf-planet-tess-tno-2</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/codesys-cve-2026-127148</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/convex-auth-ghsa-hmvv-g278-4x95-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/czech-interior-ministry-cyberattack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dark-side-of-bug-hunting</loc></url>
@@ -47,11 +49,13 @@
 <url><loc>https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/doordash-data-breach-ai-attack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/drupal-fail2install</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/dynamatic-technologies-orova-ransomware-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/entra-device-code-phishing</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/erlang-otp-cve-2026-124286</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/espocrm-stream-attachment-acl-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/eve-online-data-breach-character-real-names</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/exchange-owa-cve-2026-145693</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/exiftool-cve-2026-151084</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-ai-guardrails-cve-2026-144435</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-bigip-cve-2026-145717</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fake-mcp-servers-apiiro</loc></url>
@@ -131,6 +135,7 @@
 <url><loc>https://adityasunny06.cv/writeups/java4shell-siemens-cve-2026-114938</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/jetty-ghsa-453j</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/jira-cve-2026-21606</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/kargo-cve-2026-77624</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kenya-airways-everest-ransomware-244gb-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-cve-2026-124275</loc></url>
@@ -155,6 +160,7 @@
 <url><loc>https://adityasunny06.cv/writeups/microsoft-exchange-cve-2026-145693</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/microsoft-openvmm-netvsp</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/microsoft-quic-cve-2026-135352</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/midea-whitearmor-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mitel-micollab-misa-2026-0015</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mixpanel-second-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/modi-visa-nigeria-immigration-breach-eaton-zveare</loc></url>
@@ -202,6 +208,7 @@
 <url><loc>https://adityasunny06.cv/writeups/syncjacking-cve-2026-20961</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/synology-mailplus-cve-2026-13136</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tandoor-advisories</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/tceq-shard-ransomware-claim-692gb</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/teamcity-cve-2026-136858</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/teamviewer-cve-2026-125690</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/telegram-voice-message-rce</loc></url>
