@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/exiftool-cve-2026-151084"><img src="/img/exiftool-cve-2026-151084.jpg" alt="A dark photo frame crossed by a lime diagonal line" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/socket-proxy-cve-2026-150514"><img src="/img/socket-proxy-cve-2026-150514.jpg" alt="Container outline with a lime ring on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · Wollomatic socket-proxy · Incorrect Authorization CWE-863</p>
+<h3><a href="/writeups/socket-proxy-cve-2026-150514">CVE-2026-150514: Wollomatic socket-proxy Bind-Mount Allowlist Bypass — Fixed in 1.13.0</a></h3>
+<p>CVE-2026-150514, CVSS v3.1 9.6 Critical (v4.0 9.4), affects Wollomatic socket-proxy 1.8.0-1.12.3 with -allowbindmountfrom enabled. Five bypasses reach host paths. Fixed in 1.13.0.</p>
+<a href="/writeups/socket-proxy-cve-2026-150514">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/wizarr-cve-2026-150504"><img src="/img/wizarr-cve-2026-150504.jpg" alt="Shield with a keyhole crossed by a diagonal line on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · Wizarr · Auth Bypass CWE-288</p>
+<h3><a href="/writeups/wizarr-cve-2026-150504">CVE-2026-150504: Wizarr Passkey 2FA Bypass via /complete-2fa — Fixed in 2026.12.0</a></h3>
+<p>CVE-2026-150504, CVSS v4.0 9.2 Critical (v3.1 8.1), affects Wizarr before 2026.12.0. Posting directly to /complete-2fa after the password step skips the passkey entirely. Admin password still required. Fixed in 2026.12.0.</p>
+<a href="/writeups/wizarr-cve-2026-150504">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/cockpit-cms-cve-2026-150505"><img src="/img/cockpit-cms-cve-2026-150505.jpg" alt="Dark content blocks with a lime upload arrow" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · Cockpit CMS · Unrestricted Upload CWE-434</p>
+<h3><a href="/writeups/cockpit-cms-cve-2026-150505">CVE-2026-150505: Cockpit CMS Assets Blocklist Gap Allows PHP Upload — Fixed in 2.14.2</a></h3>
+<p>CVE-2026-150505, CVSS v4.0 8.7 High (v3.1 8.8), affects Cockpit CMS before 2.14.2. Alternate PHP extensions php3/php5/php7/php8/pht bypass the Assets blocklist. Authenticated assets/upload permission required. Fixed in 2.14.2.</p>
+<a href="/writeups/cockpit-cms-cve-2026-150505">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/wikijs-cve-2026-150511"><img src="/img/wikijs-cve-2026-150511.jpg" alt="Open book with a lime looping arrow on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · Wiki.js · Link Following CWE-59</p>
+<h3><a href="/writeups/wikijs-cve-2026-150511">CVE-2026-150511: Wiki.js Git Storage Symlink Overwrites .git to RCE — Fixed in 3.3.1</a></h3>
+<p>CVE-2026-150511, CVSS v4.0 8.7 High (v3.1 8.8), affects Wiki.js 3.0.0 to before 3.3.1 with Git storage sync. A committed symlink into .git plus a page write overwrites .git/config for RCE. Fixed in 3.3.1.</p>
+<a href="/writeups/wikijs-cve-2026-150511">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/openam-cve-2026-62261"><img src="/img/openam-cve-2026-62261.jpg" alt="A lime key on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · OpenAM · Sandbox Escape CWE-94/693</p>
+<h3><a href="/writeups/openam-cve-2026-62261">CVE-2026-62261: OpenAM Groovy Sandbox Escape Gives Authenticated RCE — Fixed in 16.1.2</a></h3>
+<p>CVE-2026-62261, CVSS 3.1 9.9 Critical, affects OpenIdentityPlatform OpenAM before 16.1.2. Compile-time Groovy annotations @ASTTest/@Grab escape the runtime sandbox. Script validate rights in any realm are enough.</p>
+<a href="/writeups/openam-cve-2026-62261">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/vikappointments-cve-2026-141957"><img src="/img/vikappointments-cve-2026-141957.jpg" alt="Calendar page with a lime upload arrow on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · VikAppointments (Joomla) · Unrestricted Upload CWE-434</p>
+<h3><a href="/writeups/vikappointments-cve-2026-141957">CVE-2026-141957: VikAppointments Unauthenticated File Upload to RCE — Fixed in 1.7.12</a></h3>
+<p>CVE-2026-141957, CVSS v4.0 9.5 Critical, affects VikAppointments for Joomla 1.0.0-1.7.11 with a file-upload custom field allowing any type. Fixed in 1.7.12. Unauthenticated PHP upload into a web-accessible folder.</p>
+<a href="/writeups/vikappointments-cve-2026-141957">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/fusionpbx-cve-2026-151154"><img src="/img/fusionpbx-cve-2026-151154.jpg" alt="Phone signal waves in lime on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · FusionPBX · OS Command Injection CWE-78</p>
+<h3><a href="/writeups/fusionpbx-cve-2026-151154">CVE-2026-151154: FusionPBX Caller ID Name Command Injection in Fax Hook — Patch Commits Landed, No Fixed Release Named Yet</a></h3>
+<p>CVE-2026-151154, CVSS v3.1 9.8 Critical (v4.0 9.3), affects FusionPBX through 5.6.5. A crafted caller ID name on an inbound fax call reaches os.execute() in hangup_rx.lua. No fixed release named yet; upstream patch commits exist.</p>
+<a href="/writeups/fusionpbx-cve-2026-151154">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/exiftool-cve-2026-151084"><img src="/img/exiftool-cve-2026-151084.jpg" alt="A dark photo frame crossed by a lime diagonal line" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-14 · Image::ExifTool · Eval Injection CWE-95</p>
 <h3><a href="/writeups/exiftool-cve-2026-151084">CVE-2026-151084: ExifTool JSON Metadata Eval Injection Runs Code When Copying Tags — Fixed in 13.68</a></h3>
 <p>CVE-2026-151084 affects Image::ExifTool 13.20 through 13.67, fixed in 13.68. Crafted JSON metadata reaches Perl eval via -tagsFromFile or Struct mode. No CVSS assigned yet; no exploitation reported.</p>
