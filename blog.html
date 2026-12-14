@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/socket-proxy-cve-2026-150514"><img src="/img/socket-proxy-cve-2026-150514.jpg" alt="Container outline with a lime ring on a dark background" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-impresscms-reflected-xss-cookie"><img src="/img/h1-impresscms-reflected-xss.jpg" alt="A cookie disc reflecting lime script brackets back toward the viewer" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · ImpressCMS · Reflected XSS</p>
+<h3><a href="/writeups/h1-impresscms-reflected-xss-cookie">Reflected XSS in ImpressCMS 1.4.1: Cookie Value Reflected Without Encoding — Medium</a></h3>
+<p>ImpressCMS 1.4.1 reflected a cookie value into the page without adequate output encoding, so script markup carried in that value executed in the victim&#x27;s browser. Report #1051395 by not_hackerone_success, Medium, disclosed 14 Dec 2026.</p>
+<a href="/writeups/h1-impresscms-reflected-xss-cookie">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-essity-error-based-sql-injection-order-lookup"><img src="/img/h1-essity-error-based-sqli.jpg" alt="A lime query arrow cracking into stacked database cylinders" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · Essity · SQL Injection</p>
+<h3><a href="/writeups/h1-essity-error-based-sql-injection-order-lookup">SQL Injection in Essity: Error-Based Injection in the Order Lookup Parameter — Critical 9.4</a></h3>
+<p>An Essity order-lookup parameter was concatenated into a SQL query without parameterisation; crafted input triggered database errors that leaked structure and enabled error-based extraction. Report #4216475 by eizaaa, Critical 9.4, disclosed 25 Nov 2026.</p>
+<a href="/writeups/h1-essity-error-based-sql-injection-order-lookup">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-weblate-removed-owner-regains-ownership"><img src="/img/h1-weblate-removed-owner.jpg" alt="A lime crown inside a circular return arrow, symbolising ownership automatically restored" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · Weblate · Business Logic</p>
+<h3><a href="/writeups/h1-weblate-removed-owner-regains-ownership">Business Logic Flaw in Weblate: Removed Customer Owner Regained Ownership With One GET Request — Medium 6.8</a></h3>
+<p>Weblate kept a stale creator ID on the customer record; visiting a donation endpoint re-added the removed owner automatically, even after token rotation, letting them lock out legitimate owners. Report #4118627 by sujitjaunjal, Medium 6.8, disclosed 24 Nov 2026.</p>
+<a href="/writeups/h1-weblate-removed-owner-regains-ownership">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-essity-idor-private-post-comments"><img src="/img/h1-essity-private-comments-idor.jpg" alt="Private comment bubbles inside a locked panel with a lime arrow slipping in from an outsider figure" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · Essity · IDOR</p>
+<h3><a href="/writeups/h1-essity-idor-private-post-comments">IDOR in Essity: Private Post Comments Could Be Read and Written by Any Authenticated User — High</a></h3>
+<p>Essity&#x27;s private post correctly refused outsiders, but its comment endpoints never repeated the visibility check — any authenticated user could read and post in private threads by ID. Report #4191937 by matty69v, High, disclosed 23 Nov 2026.</p>
+<a href="/writeups/h1-essity-idor-private-post-comments">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-basecamp-37signals-account-takeover-redirect-uri"><img src="/img/h1-basecamp-37signals-redirect.jpg" alt="A verified identity seal following a lime redirect arrow out of a login panel into an outside page" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-14 · Basecamp · Account Takeover</p>
+<h3><a href="/writeups/h1-basecamp-37signals-account-takeover-redirect-uri">Account Takeover in Basecamp (37signals ID): Identity Signature Leaked in the redirect_uri Fragment, 2FA Bypassed — Medium</a></h3>
+<p>Basecamp&#x27;s 37signals ID Launchpad authenticate flow placed a signed identity assertion in the fragment of an attacker-controlled redirect_uri, letting a crafted link harvest it and replay it as the victim. Report #4211547 by matty69v, Medium, disclosed 13 Dec 2026.</p>
+<a href="/writeups/h1-basecamp-37signals-account-takeover-redirect-uri">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/socket-proxy-cve-2026-150514"><img src="/img/socket-proxy-cve-2026-150514.jpg" alt="Container outline with a lime ring on a dark background" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-14 · Wollomatic socket-proxy · Incorrect Authorization CWE-863</p>
 <h3><a href="/writeups/socket-proxy-cve-2026-150514">CVE-2026-150514: Wollomatic socket-proxy Bind-Mount Allowlist Bypass — Fixed in 1.13.0</a></h3>
 <p>CVE-2026-150514, CVSS v3.1 9.6 Critical (v4.0 9.4), affects Wollomatic socket-proxy 1.8.0-1.12.3 with -allowbindmountfrom enabled. Five bypasses reach host paths. Fixed in 1.13.0.</p>
