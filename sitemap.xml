@@ -149,6 +149,7 @@
 <url><loc>https://adityasunny06.cv/writeups/kubio-extendthemes-feed-hijack-hidden-admins</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/latitude-sh-security-incident</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ledger-taproot-bitcoin-app-2-6-0-private-key</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/letta-cve-2026-150649</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lg-energy-solution-cyberattack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/liberty-mutual-redwire-extortion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linktree-cicd-takeover</loc></url>
@@ -160,6 +161,7 @@
 <url><loc>https://adityasunny06.cv/writeups/magnolia-cms-cve-2026-141170-freemarker-ssti</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/manage-my-health-kazu-arrest-99416-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/manageengine-applications-manager-cve-2026-121827</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/mcp-memory-service-cve-2026-151186</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/memphis-cve-2026-145825</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/meta-admin-removal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/metro-gate-bypass</loc></url>
@@ -184,6 +186,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nestle-emperador-ransom</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nhn-payco-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/ntfy-cve-2026-150763</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openam-cve-2026-62261</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openemr-exploited</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openmage-zero-day</loc></url>
@@ -197,8 +200,10 @@
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pingidm-cve-2026-80325</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pnpm-cve-2026-145650</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/popup-maker-supply-chain-notice-feed-compromise</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/posthog-mcp-breach-329-ai-provider-keys</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/praisonai-cve-2026-48169</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/preface-hyflock-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
@@ -233,6 +238,7 @@
 <url><loc>https://adityasunny06.cv/writeups/veeam-spc-cve-2026-58072</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/viator-session-token-exfiltration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vikappointments-cve-2026-141957</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/vim-cve-2026-151185</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vite-cve-2026-140097</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wekan-listlockmovebleed-rest-swimlane-move</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-admin-vulnerability</loc></url>
