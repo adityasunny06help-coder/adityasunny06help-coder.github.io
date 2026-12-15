@@ -91,6 +91,7 @@
 <url><loc>https://adityasunny06.cv/writeups/greece-pharmacies-ransomware-lurk</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/gskill-website-backdoor</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-aws-mcp-sandbox-escape-python</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-37signals-account-takeover-redirect-uri</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-hsts-use-after-free</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-set-cookie-domain-parser</loc></url>
@@ -99,9 +100,11 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-duckduckgo-dependabot-poisoned-pipeline</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-error-based-sql-injection-order-lookup</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-idor-private-post-comments</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-essity-sap-oauth-default-credentials</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-sequential-order-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-soap-services-missing-auth</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-stored-html-injection-contact-form</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-evernote-xss-electron-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hackerone-apollo-upload-dos-cve-2021-39880</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-cloud-pak-entitlement</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-dns-rebinding-database-tools</loc></url>
@@ -113,6 +116,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-e2ee-metadata-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-mail-avatar-enumeration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-rtlo-filename-spoofing</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-subadmin-admin-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-usersaml-webdav-group-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-json-parse-wrong-keys</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-proxy-credentials-error-message</loc></url>
@@ -136,6 +140,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-refund-race-condition</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gatherpress-meeting-url</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-o2-draft-disclosure</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-updater-race-condition-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hestia-control-panel-cve-2026-84976</loc></url>
