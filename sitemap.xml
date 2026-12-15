@@ -30,8 +30,10 @@
 <url><loc>https://adityasunny06.cv/writeups/azuracast-mount-config-injection-ssrf-redirect</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-apim-cve-2026-139934</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-sap-cve-2026-133300</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/barnes-and-noble-yotpo-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/better-auth-cve-2026-150674-emailotp-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bolt-cms-blind-sqli-traversal</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/booba-project-healthcare-ransomware-extortion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/boots-online-doctor-data-breach-health-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bseb-certin-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/calico-cve-2026-129109</loc></url>
@@ -54,6 +56,7 @@
 <url><loc>https://adityasunny06.cv/writeups/delhi-nbfc-cyber-fraud-14-19-crore-arrests</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dell-order-without-payment</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/deloitte-employee-payroll-data-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/deutz-serdia-updater-supply-chain-credential-stealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/directus-ghsa-m6fh</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/django4shell-cve-2026-124827</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak</loc></url>
@@ -180,6 +183,7 @@
 <url><loc>https://adityasunny06.cv/writeups/manage-my-health-kazu-arrest-99416-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/manageengine-applications-manager-cve-2026-121827</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mcp-memory-service-cve-2026-151186</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/medcom-solutions-data-breach-503779</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/memphis-cve-2026-145825</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/meta-admin-removal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/metro-gate-bypass</loc></url>
@@ -225,6 +229,7 @@
 <url><loc>https://adityasunny06.cv/writeups/praisonai-cve-2026-48169</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/preface-hyflock-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/progress-sharefile-cve-2026-133833-storage-zones</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ryanair-apexx-data-breach-500000-passengers</loc></url>
@@ -250,6 +255,7 @@
 <url><loc>https://adityasunny06.cv/writeups/telegram-voice-message-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tesco-whoosh-data-breach-delivery-partner</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tooljet-cve-2026-151641-sql-injection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/trellix-hx-console-cve-2026-13403</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/turntag-ics-malware-rockwell-plc</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/typo3-cve-2026-125160</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ukaea-cyber-incident-microsoft-services-offline</loc></url>
