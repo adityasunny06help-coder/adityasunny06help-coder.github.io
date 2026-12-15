@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure"><img src="/img/siyuan-cve-2026-144211.jpg" alt="Abstract published document with hidden memo notes slipping out from behind it" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-aws-mcp-sandbox-escape-python"><img src="/img/h1-aws-mcp-sandbox-escape.jpg" alt="A lime pattern shape slipping through the bars of a code sandbox cage" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · AWS VDP · Sandbox Escape</p>
+<h3><a href="/writeups/h1-aws-mcp-sandbox-escape-python">Sandbox Escape in AWS MCP Server: Python Match Patterns Bypassed the AST Blocklist — Medium 6.4</a></h3>
+<p>The AWS MCP run_script sandbox blocklisted dangerous attribute access, but Python match/case class patterns perform implicit attribute lookups the AST checks never saw. Report #3891423 by xplo1t, Medium 6.4, disclosed 24 Nov 2026.</p>
+<a href="/writeups/h1-aws-mcp-sandbox-escape-python">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-subadmin-admin-takeover"><img src="/img/h1-nextcloud-subadmin-takeover.jpg" alt="A smaller key resetting a larger admin key while a lime IP gate stands open" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · Nextcloud · Privilege Escalation</p>
+<h3><a href="/writeups/h1-nextcloud-subadmin-admin-takeover">Privilege Escalation in Nextcloud: Subadmin Reset the Real Admin&#x27;s Password via IP-Gated Check — Medium 4.1</a></h3>
+<p>With allowed_admin_ranges configured, Nextcloud&#x27;s subadmin check classified the real admin as an ordinary user from a non-allowed IP — so a subadmin could reset the admin&#x27;s password. Report #4004074 by jakubk, Medium 4.1, disclosed 20 Nov 2026.</p>
+<a href="/writeups/h1-nextcloud-subadmin-admin-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-evernote-xss-electron-rce"><img src="/img/h1-evernote-xss-electron-rce.jpg" alt="A note page with a lime script spark jumping through a bridge into a desktop window" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · Evernote · XSS to RCE</p>
+<h3><a href="/writeups/h1-evernote-xss-electron-rce">XSS in Evernote Desktop App: Crafted Note Import Escalated to Local Code Execution — High 8.3</a></h3>
+<p>A crafted ENEX import abused the clipped-source title field; script executed in the Electron context and abused the app&#x27;s own bridge to launch a local program. Report #2119149 by astelynk, High 8.3, $2,000 bounty, disclosed 21 Nov 2026.</p>
+<a href="/writeups/h1-evernote-xss-electron-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-essity-sap-oauth-default-credentials"><img src="/img/h1-essity-sap-oauth-default.jpg" alt="A factory sample key card sliding into a production storefront lock, glowing lime" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · Essity · Default Credentials</p>
+<h3><a href="/writeups/h1-essity-sap-oauth-default-credentials">Default OAuth Credentials in Essity (SAP Commerce): Sample Client Granted Admin API Access — Medium</a></h3>
+<p>SAP Commerce Cloud&#x27;s published sample OAuth2 client was still enabled on production Essity storefronts, handing an admin-scoped token to anyone who asked. Report #3966705 by c5z5, Medium, CVE-2026-44761, disclosed 24 Nov 2026.</p>
+<a href="/writeups/h1-essity-sap-oauth-default-credentials">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-updater-race-condition-rce"><img src="/img/h1-wordpress-updater-race.jpg" alt="A lime clock hand sweeping past an open setup panel while a config file slips through" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · WordPress · Race Condition</p>
+<h3><a href="/writeups/h1-wordpress-updater-race-condition-rce">Race Condition in WordPress Core Updater: Pre-Auth Setup File Window Led to RCE — Low</a></h3>
+<p>During a full core update WordPress briefly extracted setup-config.php into a web-reachable folder; racing that window let an unauthenticated attacker plant a wp-config.php pointing at their own database. Report #3913508 by umutbayram3806, Low, disclosed 29 Nov 2026.</p>
+<a href="/writeups/h1-wordpress-updater-race-condition-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure"><img src="/img/siyuan-cve-2026-144211.jpg" alt="Abstract published document with hidden memo notes slipping out from behind it" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-15 · CVE-2026-144211 · Medium</p>
 <h3><a href="/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure">CVE-2026-144211: SiYuan Publish Readers Could Read Private Memos — My First Published CVE</a></h3>
 <p>CVE-2026-144211 — SiYuan through 3.8.12 let publish readers download raw .sy document files via POST /api/file/getFile, exposing editor-only block memos in the full AST JSON. Medium, fixed in 3.9.0. My first published CVE, reported as adityasunny06help-coder.</p>
