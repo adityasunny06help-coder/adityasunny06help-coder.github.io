@@ -62,7 +62,47 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/airflow-cve-2026-101030-connection-extras-redaction"><img src="/img/airflow-cve-2026-101030.jpg" alt="Abstract pipeline graph leaking secret fields from a connection card" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure"><img src="/img/siyuan-cve-2026-144211.jpg" alt="Abstract published document with hidden memo notes slipping out from behind it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · CVE-2026-144211 · Medium</p>
+<h3><a href="/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure">CVE-2026-144211: SiYuan Publish Readers Could Read Private Memos — My First Published CVE</a></h3>
+<p>CVE-2026-144211 — SiYuan through 3.8.12 let publish readers download raw .sy document files via POST /api/file/getFile, exposing editor-only block memos in the full AST JSON. Medium, fixed in 3.9.0. My first published CVE, reported as adityasunny06help-coder.</p>
+<a href="/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/etherscan-nemesiis-cve-2026-142748-iis2bleed"><img src="/img/etherscan-nemesiis-cve-2026-142748-iis2bleed.jpg" alt="Dark server stack with a broken lime chain link" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · ASP.NET / IIS · RCE + Memory Disclosure</p>
+<h3><a href="/writeups/etherscan-nemesiis-cve-2026-142748-iis2bleed">CVE-2026-142748 NemesIIS: Etherscan Confirms Exploitation on Its Servers, Rotates Keys</a></h3>
+<p>CVE-2026-142748 (NemesIIS, CVSS 9.8, CISA KEV) and CVE-2026-145705 (IIS2Bleed, Microsoft 7.5): Etherscan disclosed 14 December 2026 that review found exploitation instances on some servers. Patching and key rotation under way.</p>
+<a href="/writeups/etherscan-nemesiis-cve-2026-142748-iis2bleed">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/salesforce-activepipe-oauth-tokens-disabled"><img src="/img/salesforce-activepipe-oauth-tokens-disabled.jpg" alt="Dark cloud outline with a lime revoked-token cross" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · Salesforce Connected Apps · OAuth Token Exposure</p>
+<h3><a href="/writeups/salesforce-activepipe-oauth-tokens-disabled">Salesforce ActivePipe Disabled: OAuth Tokens Accessed, Connected App Suspended (Advisory 20000291)</a></h3>
+<p>Salesforce advisory 20000291: ActivePipe by MoxiWorks disabled effective 11 December 2026 after unauthorized access to OAuth tokens. No CVE, no CVSS, customer data access unconfirmed. Admins: review pre-11 December API activity.</p>
+<a href="/writeups/salesforce-activepipe-oauth-tokens-disabled">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/microsoft-365-softseal-adv260002-email-spoofing"><img src="/img/microsoft-365-softseal-adv260002-email-spoofing.jpg" alt="Dark envelope with a lime forged seal checkmark" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · Microsoft 365 Exchange Online · Email Spoofing</p>
+<h3><a href="/writeups/microsoft-365-softseal-adv260002-email-spoofing">ADV260002 SoftSeal: Microsoft 365 Flaw Forged Email From 101 Brands — SPF and DMARC Passed</a></h3>
+<p>Microsoft advisory ADV260002 (no CVE): the SoftSeal technique abused Exchange Online inbound connectors and Enhanced Filtering to forge email from 101 brands since October 2026, passing SPF/DMARC. Fixed 6 December, disclosed 14 December.</p>
+<a href="/writeups/microsoft-365-softseal-adv260002-email-spoofing">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/aws-systems-manager-chef-cve-2026-150272"><img src="/img/aws-systems-manager-chef-cve-2026-150272.jpg" alt="Dark cloud outline with a lime root key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · AWS Systems Manager · Missing Authentication</p>
+<h3><a href="/writeups/aws-systems-manager-chef-cve-2026-150272">CVE-2026-150272: AWS Systems Manager Chef Document Lets Local Users Become Root — Move to Chef 13+</a></h3>
+<p>CVE-2026-150272, CVSS v4.0 7.3 High (v3.1 7.0), affects AWS-ApplyChefRecipes with Chef Client 11 and 12 before 2026-11-03. A local unauthenticated server during runs allows root code execution. Bulletin 2026-215-AWS.</p>
+<a href="/writeups/aws-systems-manager-chef-cve-2026-150272">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/pnpm-cve-2026-151531-lockfile-bypass"><img src="/img/pnpm-cve-2026-151531-lockfile-bypass.jpg" alt="Dark lockfile document with a broken lime padlock" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · pnpm v11 · Lockfile Verification Bypass</p>
+<h3><a href="/writeups/pnpm-cve-2026-151531-lockfile-bypass">CVE-2026-151531: pnpm Lockfile Bypass Runs Malicious Scripts in CI — Upgrade to 11.28.5</a></h3>
+<p>CVE-2026-151531, CVSS v4.0 7.7 High (v3.1 7.5), affects pnpm 11.5.3 to 11.28.0: a crafted pnpm-lock.yaml impersonates an allowBuilds-approved package and runs lifecycle scripts. Fixed in 11.28.5.</p>
+<a href="/writeups/pnpm-cve-2026-151531-lockfile-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/axios-cve-2026-151510-151522"><img src="/img/axios-cve-2026-151510-151522.jpg" alt="Lime request arrow bouncing from one node to a subdomain node on dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · axios (npm) · Header Leak / DoS / Pollution</p>
+<h3><a href="/writeups/axios-cve-2026-151510-151522">CVE-2026-151510 to CVE-2026-151522: Axios 13-CVE Batch Leaks Auth Headers — Upgrade to 1.21.0 / 0.35.0</a></h3>
+<p>CVE-2026-151510 through CVE-2026-151522 in axios: 13 flaws, CVSS v4.0 up to 8.7 High, fixed in 1.21.0 and 0.35.0. CVE-2026-151513 leaks Authorization/Cookie on subdomain redirects; CVE-2026-151520 has no fixed version listed yet.</p>
+<a href="/writeups/axios-cve-2026-151510-151522">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/apple-cve-2026-132473-december-2026-updates"><img src="/img/apple-cve-2026-132473-december-2026-updates.jpg" alt="A cracked lime line across dark laptop and phone outlines" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-15 · Apple macOS / iOS · Path Handling RCE</p>
+<h3><a href="/writeups/apple-cve-2026-132473-december-2026-updates">CVE-2026-132473: Apple December 2026 Updates Fix 9.8 RCE — Update to 27.3 / 26.7.4 / 15.8.4</a></h3>
+<p>CVE-2026-132473, CVSS 3.1 9.8 Critical, is fixed in macOS Golden Gate 27.3 in Apple&#x27;s 14 December 2026 updates. CVE-2026-145393 (also 9.8) is fixed across all three macOS branches. No exploitation known.</p>
+<a href="/writeups/apple-cve-2026-132473-december-2026-updates">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/airflow-cve-2026-101030-connection-extras-redaction"><img src="/img/airflow-cve-2026-101030.jpg" alt="Abstract pipeline graph leaking secret fields from a connection card" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-15 · CVE-2026-101030 · Important</p>
 <h3><a href="/writeups/airflow-cve-2026-101030-connection-extras-redaction">CVE-2026-101030: Apache Airflow Connection Extras Leaked Secrets — My Own Finding, Fixed in 3.4.1</a></h3>
 <p>CVE-2026-101030 — Apache Airflow before 3.4.1 exposed provider-declared Connection extra secrets (kube_config, keytab, oauth, routing_key, write_key) in cleartext via the connections API. Severity Important, fixed in 3.4.1. Co-finder writeup by Aditay Kumar (Aditya Sunny).</p>

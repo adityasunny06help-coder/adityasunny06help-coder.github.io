@@ -17,9 +17,12 @@
 <url><loc>https://adityasunny06.cv/writeups/apache-ofbiz-december-2026-cves</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-submarine-cve-2026-129817</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apereo-cas-ai-intrusion-mfa-seeds</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/apple-cve-2026-132473-december-2026-updates</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/automatorwp-cve-2026-141082-object-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/avant-data-breach-10-986-148-vendor-credentials</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/aws-systems-manager-chef-cve-2026-150272</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/axios-cve-2026-151510-151522</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azuracast-mount-config-injection-ssrf-redirect</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-apim-cve-2026-139934</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-sap-cve-2026-133300</loc></url>
@@ -55,6 +58,7 @@
 <url><loc>https://adityasunny06.cv/writeups/entra-device-code-phishing</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/erlang-otp-cve-2026-124286</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/espocrm-stream-attachment-acl-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/etherscan-nemesiis-cve-2026-142748-iis2bleed</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/eve-online-data-breach-character-real-names</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/exchange-owa-cve-2026-145693</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/exiftool-cve-2026-151084</loc></url>
@@ -166,6 +170,7 @@
 <url><loc>https://adityasunny06.cv/writeups/memphis-cve-2026-145825</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/meta-admin-removal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/metro-gate-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/microsoft-365-softseal-adv260002-email-spoofing</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/microsoft-december-2026-patch-tuesday</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/microsoft-exchange-cve-2026-145693</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/microsoft-openvmm-netvsp</loc></url>
@@ -201,6 +206,7 @@
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pingidm-cve-2026-80325</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pnpm-cve-2026-145650</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/pnpm-cve-2026-151531-lockfile-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/popup-maker-supply-chain-notice-feed-compromise</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/posthog-mcp-breach-329-ai-provider-keys</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/praisonai-cve-2026-48169</loc></url>
@@ -209,6 +215,7 @@
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ryanair-apexx-data-breach-500000-passengers</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/salesforce-activepipe-oauth-tokens-disabled</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sap-december-patch-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sbi-data-breach-arrest-375-lakh-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sglang-cve-2026-5760</loc></url>
@@ -219,6 +226,7 @@
 <url><loc>https://adityasunny06.cv/writeups/sharepoint-cve-2026-56164-plume-castle-netscaler-flashhill</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shivam-medisoft-alleged-breach-13-6m-patients</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shop-apotheke-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/socket-proxy-cve-2026-150514</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/syncjacking-cve-2026-20961</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/synology-mailplus-cve-2026-13136</loc></url>
