@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://adityasunny06.cv/</loc></url>
-<url><loc>https://adityasunny06.cv/blog</loc></url>
+<url><loc>https://adityasunny06.cv/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://adityasunny06.cv/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/tools</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://adityasunny06.cv/recon-toolkit</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://adityasunny06.cv/terminal</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://adityasunny06.cv/writeups/9gag-data-breach-names-emails-dates-of-birth</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/abb-nextjs-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/acronis-backup-cve-2026-87887</loc></url>
