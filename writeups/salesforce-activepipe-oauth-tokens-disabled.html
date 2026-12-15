@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Salesforce ActivePipe Disabled: OAuth Tokens Accessed, Connected App Suspended (Advisory 20000291) — Aditya Sunny</title>
+<meta name="description" content="Salesforce advisory 20000291: ActivePipe by MoxiWorks disabled effective 11 December 2026 after unauthorized access to OAuth tokens. No CVE, no CVSS, customer data access unconfirmed. Admins: review pre-11 December API activity.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/salesforce-activepipe-oauth-tokens-disabled">
+<meta property="og:type" content="article"><meta property="og:title" content="Salesforce ActivePipe Disabled: OAuth Tokens Accessed, Connected App Suspended (Advisory 20000291)">
+<meta property="og:description" content="Salesforce advisory 20000291: ActivePipe by MoxiWorks disabled effective 11 December 2026 after unauthorized access to OAuth tokens. No CVE, no CVSS, customer data access unconfirmed. Admins: review pre-11 December API activity.">
+<meta property="og:image" content="https://adityasunny06.cv/img/salesforce-activepipe-oauth-tokens-disabled.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Salesforce ActivePipe Disabled: OAuth Tokens Accessed, Connected App Suspended (Advisory 20000291)", "description": "Salesforce advisory 20000291: ActivePipe by MoxiWorks disabled effective 11 December 2026 after unauthorized access to OAuth tokens. No CVE, no CVSS, customer data access unconfirmed. Admins: review pre-11 December API activity.", "image": "https://adityasunny06.cv/img/salesforce-activepipe-oauth-tokens-disabled.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-15", "mainEntityOfPage": "https://adityasunny06.cv/writeups/salesforce-activepipe-oauth-tokens-disabled"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened with Salesforce ActivePipe?", "acceptedAnswer": {"@type": "Answer", "text": "Salesforce disabled connections from the ActivePipe connected app, published by MoxiWorks, effective 11 December 2026 19:00 UTC, as a precaution after identifying unauthorized access to OAuth tokens associated with the third-party provider. Advisory 20000291 posted 14 December."}}, {"@type": "Question", "name": "Who is affected?", "acceptedAnswer": {"@type": "Answer", "text": "Salesforce customers who authorised the ActivePipe connected app. How many orgs, and whether tokens were used to read records, has not been stated."}}, {"@type": "Question", "name": "What is the fix?", "acceptedAnswer": {"@type": "Answer", "text": "Suspension revokes existing access and refresh tokens and blocks new authorisation. Restoration requires MoxiWorks remediation and review; admins must re-authorise carefully if it returns."}}, {"@type": "Question", "name": "Is customer data confirmed stolen?", "acceptedAnswer": {"@type": "Answer", "text": "No. Salesforce said it will notify affected customers if it finds unauthorized access to their data. No public MoxiWorks statement was found at publication."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Salesforce · OAuth</p>
+<h1>The tokens were touched, <em>so Salesforce pulled the plug</em></h1>
+<div class="meta"><span class="pill">Product: Salesforce Connected Apps</span><span class="pill">Class: OAuth Token Exposure</span><span class="pill">Severity: No CVE / No CVSS</span><span class="pill">Status: Suspended 11 Dec 2026</span></div>
+<img class="hero" src="/img/salesforce-activepipe-oauth-tokens-disabled.jpg" alt="Dark cloud outline with a lime revoked-token cross" loading="eager">
+<p class="cap">Unauthorized access to tokens is stated; data exfiltration is not — keep those separate.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Salesforce</b> suspended the <b>ActivePipe</b> connected app (by <b>MoxiWorks</b>) effective <b>11 December 2026, 19:00 UTC</b>, after identifying <b>unauthorized access to OAuth tokens</b> at the provider (advisory <b>20000291</b>, posted 14 December). No CVE, no CVSS, and — crucially — <b>no confirmation that customer data was accessed</b>. If your org authorised ActivePipe, review its API activity from before the suspension.</div>
+<h2>What happened</h2>
+<p>ActivePipe is an automated email-marketing tool for real-estate agents that syncs Salesforce contacts for property emails. Salesforce stresses this is a security measure, not a platform disruption and not a vulnerability in core Salesforce. Count honesty: one tracker calls this the eighth connected-app advisory in the current series; two others count it as the 17th suspension notice since 10 November 2026. The counting basis is not explained in sources, so we show both rather than pick one. Transparency note: the primary advisory page text could not be extracted in our research; wording here is corroborated by two independent reports quoting it, plus Salesforce's own suspension explainer read directly.</p>
+<h2>Why it matters</h2>
+<p>OAuth tokens are standing keys. A connected app with broad scopes and a dedicated integration user can read far more than its marketing purpose needs, and token theft at the provider bypasses your org's passwords and MFA entirely. Suspension is the blunt but correct tool: per Salesforce, it revokes existing access and refresh tokens and prevents new authorisation, so pre-suspension credentials stop working — and legitimate syncs stop too, including opt-out updates.</p>
+<h2>Timeline</h2>
+<ul><li><b>11 Dec 2026, 19:00 UTC</b> — disabling effective.</li><li><b>14 Dec 2026, 04:03 UTC</b> — advisory 20000291 posted.</li><li><b>Restoration</b> — no date; requires root-cause remediation, evidence compromised tokens are unusable, security review, and admin re-authorisation.</li></ul>
+<h2>Defender actions</h2>
+<ul><li>Setup → Connected Apps OAuth Usage: check whether your org authorised ActivePipe; review API activity before 11 Dec 19:00 UTC and treat reachable data as potentially exposed until cleared.</li><li>Contact MoxiWorks for remediation status; check automated sends relying on fresh Salesforce data.</li><li>General hygiene: admin-approved users only, challenge broad scopes like full versus api, one least-privilege integration user per app.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Third-party OAuth is part of your attack surface even when your own tenant is clean — inventory connected apps like you inventory users. Related: <a href="/writeups/entra-device-code-phishing">Entra device-code phishing</a> and <a href="/writeups/h1-basecamp-37signals-account-takeover-redirect-uri">Basecamp account takeover via redirect URI</a>.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> instead of a password, apps hold tokens — reusable keys. If someone copies the keys at the app company, they can open your Salesforce door without ever attacking you.</p>
+<p><b>The signal to look for:</b> connected apps with broad scopes, no dedicated integration user, and no one who remembers approving them.</p>
+<p><b>Where to practice legally:</b> a free Salesforce Developer Edition org — create connected apps, watch OAuth usage logs, and practise revoking tokens on your own data.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Salesforce advisory 20000291 (primary, text extraction failed) — <a href="https://status.salesforce.com/generalmessages/20000291">status.salesforce.com</a>; Salesforce suspension explainer (primary) — <a href="https://www.salesforce.com/blog/understanding-salesforce-connected-app-or-external-client-app-suspension/">salesforce.com</a>; independent — <a href="https://smtpedia.com/salesforce-disables-activepipe-connected-app-oauth-tokens/">smtpedia.com</a>, <a href="https://emailexpert.com/salesforce-blocks-activepipe-oauth-tokens/">emailexpert.com</a>, <a href="https://timhowland.com/daily/2026-12-14-cve/">timhowland.com</a>. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
