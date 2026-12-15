@@ -12,6 +12,7 @@
 <url><loc>https://adityasunny06.cv/writeups/adamnetworks-host-header-and-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-race-condition</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/airflow-cve-2026-101030-connection-extras-redaction</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/akira-ransomware-operation-dystopia-takedown</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/alinext-cve-2026-148824-unauthenticated-lfi</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/all-in-one-wp-migration-cve-2026-136104</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust</loc></url>
@@ -52,6 +53,7 @@
 <url><loc>https://adityasunny06.cv/writeups/dark-side-of-bug-hunting</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/delhi-nbfc-cyber-fraud-14-19-crore-arrests</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dell-order-without-payment</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/deloitte-employee-payroll-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/directus-ghsa-m6fh</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/django4shell-cve-2026-124827</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak</loc></url>
@@ -67,6 +69,7 @@
 <url><loc>https://adityasunny06.cv/writeups/exiftool-cve-2026-151084</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-ai-guardrails-cve-2026-144435</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-bigip-cve-2026-145717</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/fake-indianoil-gift-card-app-rathat-malware</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fake-mcp-servers-apiiro</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fbi-shinyhunters-breach-100000-people</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fnatic-data-breach-269727-emails-hashed-passwords</loc></url>
@@ -158,6 +161,7 @@
 <url><loc>https://adityasunny06.cv/writeups/kargo-cve-2026-77624</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kenya-airways-everest-ransomware-244gb-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/kotak-mahindra-bank-cloud-suspicious-activity</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-cve-2026-124275</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubio-extendthemes-feed-hijack-hidden-admins</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/latitude-sh-security-incident</loc></url>
@@ -172,6 +176,7 @@
 <url><loc>https://adityasunny06.cv/writeups/lot-polish-airlines-claims-supplier-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lunex-stealer-fake-google-translate</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/magnolia-cms-cve-2026-141170-freemarker-ssti</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/mailbird-next-4-38-2-installer-malware</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/manage-my-health-kazu-arrest-99416-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/manageengine-applications-manager-cve-2026-121827</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mcp-memory-service-cve-2026-151186</loc></url>
@@ -244,6 +249,7 @@
 <url><loc>https://adityasunny06.cv/writeups/teamviewer-cve-2026-125690</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/telegram-voice-message-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tesco-whoosh-data-breach-delivery-partner</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/tooljet-cve-2026-151641-sql-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/turntag-ics-malware-rockwell-plc</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/typo3-cve-2026-125160</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ukaea-cyber-incident-microsoft-services-offline</loc></url>
@@ -272,4 +278,5 @@
 <url><loc>https://adityasunny06.cv/writeups/woolworths-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wp-rocket-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zimbra-rapid7-part2</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/zotero-mcp-server-pypi-supply-chain-malware</loc></url>
 </urlset>
