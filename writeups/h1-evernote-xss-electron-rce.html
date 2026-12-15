@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>XSS in Evernote Desktop App: Crafted Note Import Escalated to Local Code Execution — High 8.3 — Aditya Sunny</title>
+<meta name="description" content="A crafted ENEX import abused the clipped-source title field; script executed in the Electron context and abused the app&#x27;s own bridge to launch a local program. Report #2119149 by astelynk, High 8.3, $2,000 bounty, disclosed 21 Nov 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-evernote-xss-electron-rce">
+<meta property="og:type" content="article"><meta property="og:title" content="XSS in Evernote Desktop App: Crafted Note Import Escalated to Local Code Execution — High 8.3">
+<meta property="og:description" content="A crafted ENEX import abused the clipped-source title field; script executed in the Electron context and abused the app&#x27;s own bridge to launch a local program. Report #2119149 by astelynk, High 8.3, $2,000 bounty, disclosed 21 Nov 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-evernote-xss-electron-rce.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "XSS in Evernote Desktop App: Crafted Note Import Escalated to Local Code Execution \u2014 High 8.3", "description": "A crafted ENEX import abused the clipped-source title field; script executed in the Electron context and abused the app's own bridge to launch a local program. Report #2119149 by astelynk, High 8.3, $2,000 bounty, disclosed 21 Nov 2026.", "image": "https://adityasunny06.cv/img/h1-evernote-xss-electron-rce.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-15", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-evernote-xss-electron-rce"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does XSS become RCE in a desktop app?", "acceptedAnswer": {"@type": "Answer", "text": "In Electron apps the UI is a web page with a bridge to native features. If attacker script runs in that page and the bridge exposes powerful actions \u2014 like opening local files or programs \u2014 the script can call them, turning a web bug into local code execution."}}, {"@type": "Question", "name": "Why was the import file the delivery vehicle?", "acceptedAnswer": {"@type": "Answer", "text": "Import formats carry metadata fields users never inspect, like a clipped source's title. If the app renders that metadata as HTML instead of text, a crafted file smuggles script into a trusted context."}}, {"@type": "Question", "name": "What is the correct fix?", "acceptedAnswer": {"@type": "Answer", "text": "Treat all imported and synced metadata as untrusted: render as text or sanitize rigorously, and expose the smallest possible bridge to note content with strict argument validation."}}, {"@type": "Question", "name": "How can beginners practice this class?", "acceptedAnswer": {"@type": "Answer", "text": "Build a tiny Electron app with a bridge, then attack your own build with crafted content. PortSwigger Academy's XSS labs teach the web half; Electron security checklists teach the bridge half."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Evernote · XSS to RCE / Electron</p>
+<h1>Import a note. <em>Run a program.</em></h1>
+<div class="meta"><span class="pill">Program: Evernote</span><span class="pill">Class: XSS to RCE</span><span class="pill">Severity: High 8.3</span><span class="pill">HackerOne #2119149</span></div>
+<img class="hero" src="/img/h1-evernote-xss-electron-rce.jpg" alt="A note page with a lime script spark jumping through a bridge into a desktop window" loading="eager">
+<p class="cap">Note content was treated as trusted markup, and the desktop bridge behind it could launch local programs.</p>
+<div class="tldr"><b>TL;DR —</b> <b>XSS in the Evernote Windows desktop app</b>: a crafted <b>ENEX import file</b> hid script in the <b>clipped-source title field</b>, which the app rendered as HTML. The script ran inside the app's <b>Electron context</b> and abused the exposed native bridge to <b>launch a local program</b> on the victim's machine. Researcher <b>astelynk</b> reported it as <b>HackerOne #2119149</b>, <b>High 8.3</b>, <b>$2,000 bounty</b> plus a $50 retest, disclosed <b>21 November 2026</b>.</div>
+<h2>What the bug was</h2>
+<p>Two trust mistakes chained together. First, the import path: an ENEX file is Evernote's export format, and notes clipped from the web carry source metadata, including a title. The app rendered that title field in a way that let markup inside it execute — the classic stored-XSS pattern, except the 'storage' was a file the victim imported or a note shared with them. Second, the blast radius: Evernote's desktop app is built on Electron, where the web UI talks to the operating system through a bridge object. That bridge exposed an action for opening browser windows and local resources, reachable from the same context the injected script ran in. So the script did not stop at stealing a session token — it asked the app itself to launch a local program, and the app complied. The proof of concept opened Calculator; the same primitive opens anything.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Audit the import surface:</b> craft ENEX files with hostile values in metadata fields and see which ones the app renders as markup instead of text.</li>
+<li><b>Confirm execution context:</b> get script running in the desktop UI and enumerate what bridge objects are reachable from note content.</li>
+<li><b>Chain to the OS:</b> call the bridge's open action with a local program path and verify it launches — then check the shared-note variant, where the victim only has to open someone else's note.</li>
+</ol>
+<p>Reported in August 2023, fixed and successfully retested in February 2024, with disclosure delayed until November 2026 for longer-term prevention work — a good example of coordinated disclosure taking the time it needs. (For XSS that stayed in the browser, see <a href="/writeups/h1-impresscms-reflected-xss-cookie">the ImpressCMS reflected XSS via cookie</a>.)</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Local code execution on the victim's Windows machine</b> from opening or importing attacker-controlled note content — the full desktop compromise that follows from running arbitrary programs. <b>Honest limits:</b> the victim must import the file or open the shared note, so user interaction is required; that, plus the desktop-only scope, is what keeps it at High 8.3 rather than Critical.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Render imported and synced metadata as plain text, or sanitize it with the same rigor as note bodies — metadata is attacker-controlled too.</li>
+<li>Expose the minimum possible bridge to content contexts, validate every argument, and never let note content reach actions that open local files or programs.</li>
+<li>Apply a strict Content Security Policy in the Electron renderer and keep context isolation on. (For another parser-trust failure, see <a href="/writeups/h1-revive-adserver-reflected-xss-macro-reinjection">the Revive Adserver XSS macro re-injection</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>XSS with a native bridge behind it</i>. In a browser, injected script is caged by the same-origin policy. In a desktop app, the cage door — the bridge to the operating system — may be standing open. Always ask what injected script can reach, not just whether it runs.</p>
+<p><b>The signal to look for:</b> Electron apps, import/export formats with rich metadata, and bridge objects with verbs like open, exec, launch or shell reachable from rendered content.</p>
+<p><b>Where to practice legally:</b> your own Electron toy apps, HackTheBox web challenges, and PortSwigger Academy's XSS labs. Test desktop apps only on your own machine and accounts.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #2119149 — reported by <a href="https://hackerone.com/astelynk">astelynk</a> to Evernote, disclosed 21 Nov 2026, High 8.3, bounty $2,000 plus $50 retest. Original report: <a href="https://hackerone.com/reports/2119149">hackerone.com/reports/2119149</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
