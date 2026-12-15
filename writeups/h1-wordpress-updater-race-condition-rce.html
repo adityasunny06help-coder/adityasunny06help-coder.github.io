@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Race Condition in WordPress Core Updater: Pre-Auth Setup File Window Led to RCE — Low — Aditya Sunny</title>
+<meta name="description" content="During a full core update WordPress briefly extracted setup-config.php into a web-reachable folder; racing that window let an unauthenticated attacker plant a wp-config.php pointing at their own database. Report #3913508 by umutbayram3806, Low, disclosed 29 Nov 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-wordpress-updater-race-condition-rce">
+<meta property="og:type" content="article"><meta property="og:title" content="Race Condition in WordPress Core Updater: Pre-Auth Setup File Window Led to RCE — Low">
+<meta property="og:description" content="During a full core update WordPress briefly extracted setup-config.php into a web-reachable folder; racing that window let an unauthenticated attacker plant a wp-config.php pointing at their own database. Report #3913508 by umutbayram3806, Low, disclosed 29 Nov 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-wordpress-updater-race.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Race Condition in WordPress Core Updater: Pre-Auth Setup File Window Led to RCE \u2014 Low", "description": "During a full core update WordPress briefly extracted setup-config.php into a web-reachable folder; racing that window let an unauthenticated attacker plant a wp-config.php pointing at their own database. Report #3913508 by umutbayram3806, Low, disclosed 29 Nov 2026.", "image": "https://adityasunny06.cv/img/h1-wordpress-updater-race.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-15", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-wordpress-updater-race-condition-rce"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a race condition in web security?", "acceptedAnswer": {"@type": "Answer", "text": "A flaw where security depends on timing: two operations run in sequence, and an attacker who acts inside the gap between them reaches a state the developers assumed nobody could touch."}}, {"@type": "Question", "name": "Why was this rated Low if it ends in RCE?", "acceptedAnswer": {"@type": "Answer", "text": "Because the preconditions are narrow: a full (not partial) core update must be running, the package name must be predictable, and the reachable window was measured in fractions of a second. Impact is critical, exploitability is not."}}, {"@type": "Question", "name": "What is the correct fix?", "acceptedAnswer": {"@type": "Answer", "text": "Extract updates outside the web root or block web access to the upgrade directory, never ship an installer entry point inside an extracted tree, and verify the copied config was not attacker-supplied."}}, {"@type": "Question", "name": "How can beginners practice race conditions legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy has a dedicated race-conditions lab track, and your own local WordPress install lets you watch the upgrade directory during an update with your own files."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · WordPress · Race Condition / Pre-Auth RCE</p>
+<h1>A 219-millisecond window. <em>Enough to own the site.</em></h1>
+<div class="meta"><span class="pill">Program: WordPress</span><span class="pill">Class: Race Condition</span><span class="pill">Severity: Low</span><span class="pill">HackerOne #3913508</span></div>
+<img class="hero" src="/img/h1-wordpress-updater-race.jpg" alt="A lime clock hand sweeping past an open setup panel while a config file slips through" loading="eager">
+<p class="cap">The updater extracted the full package first and copied it over second — the gap between those steps was the bug.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Race condition in the WordPress core updater</b>: during a full update, the new package is first extracted into a web-reachable upgrade folder, where the installer entry point briefly exists <b>before authentication</b>. Researcher <b>umutbayram3806</b> raced that window to create a <code>wp-config.php</code> pointing at an attacker-controlled database; when the updater copied the tree over the live install, the planted config went live, enabling first-install admin creation and then plugin-upload RCE. <b>HackerOne #3913508</b>, <b>Low</b>, disclosed <b>29 November 2026</b>. The full report is public.</div>
+<h2>What the bug was</h2>
+<p>WordPress updates itself in two steps: download and extract the full package into the upgrade directory under <code>wp-content</code>, then copy the extracted files over the live installation, skipping only a couple of paths. The extracted tree is a complete WordPress — including the setup script whose entire job is to create <code>wp-config.php</code> for a fresh install, with no login required because a fresh install has no users yet. For a brief moment that script sat inside a running, already-configured site, reachable by anyone who knew the path. The package filename was predictable from response headers, so the path was guessable. Submit the setup form inside that window with your own database server details, and the config file it writes gets copied into place by the updater itself — the site's own update mechanism delivers the attacker's configuration.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Map the update mechanics:</b> watch what a core update actually does on disk — where the package lands, what gets extracted, what gets copied, what gets skipped.</li>
+<li><b>Spot the dangerous resident:</b> notice the extracted tree contains a pre-auth installer script, and check whether it is web-reachable during the window.</li>
+<li><b>Race it:</b> fire the setup request timed against the extraction, pointing the new config at a database the hunter controls, then confirm the copied-over site now runs on that database — create the first admin, upload a plugin, and prove code execution by reading a flag file.</li>
+</ol>
+<p>Reported 3 August 2026, disclosed 29 November 2026; bounty hidden. The measured window in testing was roughly 219 milliseconds, and partial update packages do not contain the setup file at all — both facts matter for the rating. (For another WordPress timing flaw, see <a href="/writeups/h1-wordpress-camptix-refund-race-condition">the CampTix refund race condition</a>.)</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Unauthenticated site takeover ending in RCE</b> — but only while a full core update is running, which is why WordPress scored it Low despite the end state. <b>Honest limits:</b> the attacker must hit a sub-second window during an event that happens a few times a year, and automated updates shrink the predictability further. Still, the lesson generalises: any extract-then-copy updater that stages a full application inside the web root temporarily publishes its installer.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Stage updates outside the web root, or deny web access to the upgrade directory at the server level.</li>
+<li>Never include installer/setup entry points in a tree that will sit web-reachable, even briefly.</li>
+<li>Refuse to copy over an existing <code>wp-config.php</code> during updates, and verify staged files against signed checksums before activation. (For a login boundary that failed at a different seam, see <a href="/writeups/h1-wordpress-camptix-login-bypass">the WordPress CampTix login bypass</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> a <i>race condition</i> — the system is safe before the update and safe after it, but unsafe in between. Hunters love transitions: updates, migrations, imports, password resets. Ask what exists during the transition that exists at no other time.</p>
+<p><b>The signal to look for:</b> staging directories under the web root, predictable temp filenames, and multi-step operations (extract → copy, upload → scan, create → verify) where the intermediate state is reachable.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy's race-condition labs, and a local WordPress lab where you trigger updates yourself and watch the filesystem. Never race a real site's updater — that is attacking production.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3913508 — reported by <a href="https://hackerone.com/umutbayram3806">umutbayram3806</a> to WordPress, disclosed 29 Nov 2026, Low, weakness improper access control, bounty hidden. Original report: <a href="https://hackerone.com/reports/3913508">hackerone.com/reports/3913508</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
