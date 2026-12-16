@@ -32,6 +32,7 @@
 <url><loc>https://adityasunny06.cv/writeups/azure-sap-cve-2026-133300</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/barnes-and-noble-yotpo-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/better-auth-cve-2026-150674-emailotp-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/bex-github-actions-secrets-public-logs</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bolt-cms-blind-sqli-traversal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/booba-project-healthcare-ransomware-extortion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/boots-online-doctor-data-breach-health-data</loc></url>
@@ -44,6 +45,7 @@
 <url><loc>https://adityasunny06.cv/writeups/cicd-takeover-supply-chain</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/circleci-mcp-cve-2026-95858</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cisco-seg-cve-2026-131530</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/citrix-netscaler-cve-2026-141110-svm-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/citrix-netscaler-cve-2026-141111</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/claude-dwarf-planet-tess-tno-2</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cockpit-cms-cve-2026-150505</loc></url>
@@ -150,6 +152,7 @@
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hestia-control-panel-cve-2026-84976</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/hostile-harbor-microsoft-365-phishing-kit</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hpe-central-cve-2026-137285</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hyundai-card-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/idunno-anticsrf-cve-2026-131914</loc></url>
@@ -210,6 +213,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nhn-payco-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ntfy-cve-2026-150763</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/onlyoffice-workspace-cve-2026-142119-viewstate-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openam-cve-2026-62261</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openemr-exploited</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openmage-zero-day</loc></url>
@@ -230,6 +234,7 @@
 <url><loc>https://adityasunny06.cv/writeups/preface-hyflock-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/progress-sharefile-cve-2026-133833-storage-zones</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/redsys-payment-gateway-breach-500000-cards</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ryanair-apexx-data-breach-500000-passengers</loc></url>
@@ -256,6 +261,7 @@
 <url><loc>https://adityasunny06.cv/writeups/tesco-whoosh-data-breach-delivery-partner</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tooljet-cve-2026-151641-sql-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/trellix-hx-console-cve-2026-13403</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/trend-micro-nemesiis-cve-2026-142748-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/turntag-ics-malware-rockwell-plc</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/typo3-cve-2026-125160</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ukaea-cyber-incident-microsoft-services-offline</loc></url>
@@ -269,6 +275,7 @@
 <url><loc>https://adityasunny06.cv/writeups/vikappointments-cve-2026-141957</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vim-cve-2026-151185</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vite-cve-2026-140097</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/vmware-vcenter-cve-2026-123903-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wekan-listlockmovebleed-rest-swimlane-move</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-admin-vulnerability</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-cve-2026-23871</loc></url>
