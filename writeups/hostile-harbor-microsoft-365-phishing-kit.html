@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Hostile Harbor Phishing Kit: 2,890 Microsoft 365 Logins Relayed Past MFA in 18 Seconds — Aditya Sunny</title>
+<meta name="description" content="Huntress documented Hostile Harbor, an adversary-in-the-middle phishing kit: 2,890+ successful Microsoft 365 logins across 286 identities in 265 organizations, with a NO_DEVICE authenticator registered as fast as 18 seconds after sign-in.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/hostile-harbor-microsoft-365-phishing-kit">
+<meta property="og:type" content="article"><meta property="og:title" content="Hostile Harbor Phishing Kit: 2,890 Microsoft 365 Logins Relayed Past MFA in 18 Seconds">
+<meta property="og:description" content="Huntress documented Hostile Harbor, an adversary-in-the-middle phishing kit: 2,890+ successful Microsoft 365 logins across 286 identities in 265 organizations, with a NO_DEVICE authenticator registered as fast as 18 seconds after sign-in.">
+<meta property="og:image" content="https://adityasunny06.cv/img/hostile-harbor-microsoft-365-phishing-kit.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Hostile Harbor Phishing Kit: 2,890 Microsoft 365 Logins Relayed Past MFA in 18 Seconds", "description": "Huntress documented Hostile Harbor, an adversary-in-the-middle phishing kit: 2,890+ successful Microsoft 365 logins across 286 identities in 265 organizations, with a NO_DEVICE authenticator registered as fast as 18 seconds after sign-in.", "image": "https://adityasunny06.cv/img/hostile-harbor-microsoft-365-phishing-kit.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-16", "mainEntityOfPage": "https://adityasunny06.cv/writeups/hostile-harbor-microsoft-365-phishing-kit"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Hostile Harbor?", "acceptedAnswer": {"@type": "Answer", "text": "An adversary-in-the-middle phishing kit documented by Huntress on 14 December 2026. Victims complete a real Microsoft sign-in and approve real MFA; the session token is issued to the attacker server. MFA is relayed, not bypassed, and it is not a Microsoft vulnerability \u2014 there is no CVE."}}, {"@type": "Question", "name": "How many accounts were hit?", "acceptedAnswer": {"@type": "Answer", "text": "Huntress observed more than 2,890 successful logins across 286 identities in 265 of its partner organizations. Logins are not accounts, and the global total is unknown."}}, {"@type": "Question", "name": "What is the NO_DEVICE sign?", "acceptedAnswer": {"@type": "Answer", "text": "Within as little as 18 seconds of the kit sign-in, the kit registers a new authenticator named NO_DEVICE, giving attackers persistent MFA they control. Password reset alone does not remove it."}}, {"@type": "Question", "name": "How do defenders stop it?", "acceptedAnswer": {"@type": "Answer", "text": "Phishing-resistant MFA (FIDO2, passkeys, Windows Hello), Conditional Access on registering security information, restricted OAuth consent, and detection of new authenticators minutes after datacenter sign-ins."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Microsoft 365 · Phishing Kit</p>
+<h1>You approved MFA, <em>and handed over the account</em></h1>
+<div class="meta"><span class="pill">Product: Microsoft 365 / Entra ID</span><span class="pill">Class: Adversary-in-the-Middle Phishing</span><span class="pill">Severity: 286 identities, 265 orgs</span><span class="pill">Reported: 14 Dec 2026</span></div>
+<img class="hero" src="/img/hostile-harbor-microsoft-365-phishing-kit.jpg" alt="Dark envelope outline with a lime hook passing through a shield" loading="eager">
+<p class="cap">Not 2,800 accounts: 2,890+ logins, 286 identities. Headline math matters.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Hostile Harbor</b> is an adversary-in-the-middle phishing kit that relayed <b>2,890+ successful Microsoft 365 logins</b> across <b>286 identities in 265 organizations</b> (Huntress, 14 December 2026). Victims pass real MFA; the token lands on the attacker server, which registers a <b>NO_DEVICE</b> authenticator as fast as <b>18 seconds</b> later. Password reset alone does not evict them.</div>
+<h2>Technical mechanism</h2>
+<p>Lures mostly arrive from already-compromised trusted contacts — handbook updates, e-signature, invoices, shared documents — hopping through trusted first stops like SendGrid or Google Apps Script. A stealthier variant links to the real Microsoft authorize endpoint with prompt=none and an attacker-registered multitenant lure app; the silent request fails and Microsoft redirects to the app URI, which forwards to the kit with no consent screen and nothing created in the victim tenant (11 lure apps tied to incidents). The landing page is Cloudflare-fronted with anti-analysis checks and a faithful sign-in clone. The password stage runs through a residential proxy in the victim's own city, defeating impossible-travel checks; the MFA stage runs from the kit host — that IP split is a detection signature. Then scripted takeover: My Sign-Ins, Account Controls, NO_DEVICE TOTP registration, session replay from separate infrastructure (median 3.5 minutes), and punctuation-named inbox rules hiding mail. Of 256 incidents analysed in detail, 206 followed the full path. Huntress assesses with moderate-to-high confidence it is a new variant of the RedLogin kit.</p>
+<h2>Timeline</h2>
+<ul><li><b>Feb–Sep 2026</b> — infrastructure seen from February; kit first captured September.</li><li><b>15–23 Nov</b> — 800+ successful logins across 90+ organizations from one address; spike flagged 23 November.</li><li><b>14 Dec 2026</b> — Huntress publishes the Hostile Harbor report.</li></ul>
+<h2>Defender actions</h2>
+<ul><li>Move to phishing-resistant MFA; put Conditional Access on “Register security information” (compliant device, trusted location or Temporary Access Pass); restrict OAuth consent and multitenant apps.</li><li>Detect: new authenticator minutes after a datacenter My Sign-Ins sign-in, one datacenter IP completing MFA for many identities, AADSTS7000229 for unfamiliar apps shortly before takeover, punctuation inbox rules.</li><li>Respond in order: revoke sessions/tokens, remove unknown authenticators, reset password, remove inbox rules, check devices and audit logs including MailItemsAccessed, warn contacts. Related: <a href="/writeups/entra-device-code-phishing">Entra device-code phishing</a>.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Relayable MFA is a speed bump, not a wall — hunt the persistence step (authenticator registration), not just the login. Operator identity and total victims beyond Huntress partners remain unknown.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> the attacker sits between you and Microsoft like a fake receptionist, passing your password and MFA approval through in real time and keeping the visitor pass Microsoft issues.</p>
+<p><b>The signal to look for:</b> sign-in pages reached from email links, MFA prompts you did not just trigger, and new authenticators you never added.</p>
+<p><b>Where to practice legally:</b> in your own Microsoft 365 developer tenant, enable passkeys and Conditional Access and test how registration policies behave.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Huntress (primary) — <a href="https://www.huntress.com/blog/hostile-harbor-phishing-kit">huntress.com</a>; CSO Online independent coverage — <a href="https://www.csoonline.com/article/4261451/approve-one-mfa-prompt-and-attackers-could-own-your-microsoft-365-account-in-seconds.html">csoonline.com</a>. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
