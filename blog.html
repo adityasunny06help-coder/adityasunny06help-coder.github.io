@@ -62,7 +62,37 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/brillio-takahashi-ransomware-claim-unverified"><img src="/img/brillio-takahashi-ransomware-claim-unverified.jpg" alt="Dark office towers with a lime question mark over a file stack" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/signal-k-server-cve-2026-123807-path-traversal"><img src="/img/signal-k-server-cve-2026-123807-path-traversal.jpg" alt="Dark sail triangle with a lime signal escaping its boundary" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Signal K Server · Path Traversal to RCE</p>
+<h3><a href="/writeups/signal-k-server-cve-2026-123807-path-traversal">CVE-2026-123807 Signal K Server: Path Traversal Leaks JWT Secret to Admin RCE, CVSS 9.8</a></h3>
+<p>CVE-2026-123807, CVSS 9.8, in Signal K Server before 2.34.0 lets attackers traverse the resources API to read security.json, forge an admin JWT and run commands. VulnCheck KEV listed it 16 December 2026.</p>
+<a href="/writeups/signal-k-server-cve-2026-123807-path-traversal">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/flowise-cve-2026-41268-parameter-override-rce"><img src="/img/flowise-cve-2026-41268-parameter-override-rce.jpg" alt="Dark flow nodes with a lime bypass dropping below them" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Flowise · Parameter Override RCE</p>
+<h3><a href="/writeups/flowise-cve-2026-41268-parameter-override-rce">CVE-2026-41268 Flowise: FILE-STORAGE Override Bypass to Root RCE, Fixed in 3.1.0</a></h3>
+<p>CVE-2026-41268 in Flowise up to 3.0.13 lets attackers bypass parameter-override checks with a FILE-STORAGE:: comment and inject NODE_OPTIONS for root RCE. Fixed in 3.1.0; VulnCheck saw exploitation attempts 15 December 2026.</p>
+<a href="/writeups/flowise-cve-2026-41268-parameter-override-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/apache-ofbiz-cve-2026-83542-groovy-rce"><img src="/img/apache-ofbiz-cve-2026-83542-groovy-rce.jpg" alt="Dark code brackets with a lime injection path between them" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Apache OFBiz 24.09 · Groovy Code Injection</p>
+<h3><a href="/writeups/apache-ofbiz-cve-2026-83542-groovy-rce">CVE-2026-83542 Apache OFBiz: Unauthenticated Groovy RCE Exploited, Upgrade to 24.09.08</a></h3>
+<p>CVE-2026-83542, CVSS 9.8, lets unauthenticated attackers run Groovy code in Apache OFBiz 24.09 before 24.09.08 via staged widget XML. VulnCheck canaries saw exploitation attempts on 15 December 2026.</p>
+<a href="/writeups/apache-ofbiz-cve-2026-83542-groovy-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/allstate-ai-driven-cyberattacks-outage-2026"><img src="/img/allstate-ai-driven-cyberattacks-outage-2026.jpg" alt="Dark network nodes connected by a lime attack path" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Allstate · AI-Driven Cyberattacks</p>
+<h3><a href="/writeups/allstate-ai-driven-cyberattacks-outage-2026">Allstate AI-Driven Cyberattacks: Weeks-Long Outage Explained in 15 December 2026 SEC Filing</a></h3>
+<p>Allstate told the SEC on 15 December 2026 that AI-driven cyberattacks beginning 18 November forced it to take applications offline, causing its weeks-long outage. Whether customer data was taken is still unknown.</p>
+<a href="/writeups/allstate-ai-driven-cyberattacks-outage-2026">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/metlife-group-benefits-data-breach-2026"><img src="/img/metlife-group-benefits-data-breach-2026.jpg" alt="Dark portal window with a lime ring around an exposed keyhole" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · MetLife · Data Breach</p>
+<h3><a href="/writeups/metlife-group-benefits-data-breach-2026">MetLife Data Breach: US Group Benefits Portal Data Exposed, Disclosed 15 December 2026</a></h3>
+<p>MetLife confirmed in a 15 December 2026 SEC filing that a security event detected 18 November exposed data in its US Group Benefits portals. Systems were offline under a day; affected count and data types are undisclosed.</p>
+<a href="/writeups/metlife-group-benefits-data-breach-2026">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/oracle-database-cve-2026-127507-oracle24shell"><img src="/img/oracle-database-cve-2026-127507-oracle24shell.jpg" alt="Dark database cylinders with a lime arrow piercing through them" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Oracle Database XML DB · Pre-Auth RCE</p>
+<h3><a href="/writeups/oracle-database-cve-2026-127507-oracle24shell">CVE-2026-127507 Oracle24Shell: 24-Year-Old Oracle Database Flaw Gives Pre-Auth RCE, CVSS 9.8</a></h3>
+<p>CVE-2026-127507 (Oracle24Shell), CVSS 9.8, is a pre-auth RCE in Oracle Database XML DB affecting 19.3-19.32, 21.3-21.24 and 23.4.0-23.26.3. Oracle fixed it 15 December 2026; move to 19.33 or 23.26.4.</p>
+<a href="/writeups/oracle-database-cve-2026-127507-oracle24shell">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/brillio-takahashi-ransomware-claim-unverified"><img src="/img/brillio-takahashi-ransomware-claim-unverified.jpg" alt="Dark office towers with a lime question mark over a file stack" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-16 · Brillio (claimed) · Data Extortion Claim</p>
 <h3><a href="/writeups/brillio-takahashi-ransomware-claim-unverified">Brillio Ransomware Claim: Takahashi Alleges 25,685 Employee Records With Aadhaar and PAN — Unverified</a></h3>
 <p>The Takahashi extortion group listed Brillio on 15 December 2026 claiming 25,685 employee records including 13,961 Aadhaar, 13,862 PAN, 4,496 SSN/ITIN and 13,979 bank records, deadline 4 January 2027. Brillio has not confirmed anything; treat as unverified.</p>
