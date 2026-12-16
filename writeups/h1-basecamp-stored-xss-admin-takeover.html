@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Stored XSS in Basecamp: Cross-Account Link Executed Script in an Admin&#x27;s Session — High 8.7 — Aditya Sunny</title>
+<meta name="description" content="Basecamp&#x27;s rich-text editor stored a crafted link with a dangerous URL scheme; when a user in another account clicked it, script ran in the app origin with admin privileges. Report #4175245 by matty69v, High 8.7, disclosed 13 Nov 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-basecamp-stored-xss-admin-takeover">
+<meta property="og:type" content="article"><meta property="og:title" content="Stored XSS in Basecamp: Cross-Account Link Executed Script in an Admin&#x27;s Session — High 8.7">
+<meta property="og:description" content="Basecamp&#x27;s rich-text editor stored a crafted link with a dangerous URL scheme; when a user in another account clicked it, script ran in the app origin with admin privileges. Report #4175245 by matty69v, High 8.7, disclosed 13 Nov 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-basecamp-stored-xss.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Stored XSS in Basecamp: Cross-Account Link Executed Script in an Admin's Session \u2014 High 8.7", "description": "Basecamp's rich-text editor stored a crafted link with a dangerous URL scheme; when a user in another account clicked it, script ran in the app origin with admin privileges. Report #4175245 by matty69v, High 8.7, disclosed 13 Nov 2026.", "image": "https://adityasunny06.cv/img/h1-basecamp-stored-xss.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-16", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-basecamp-stored-xss-admin-takeover"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is stored XSS?", "acceptedAnswer": {"@type": "Answer", "text": "Cross-site scripting where the payload is saved by the application \u2014 in a post, comment or document \u2014 and later rendered in other users' browsers, instead of being reflected in a single response."}}, {"@type": "Question", "name": "Why did a link cause script execution?", "acceptedAnswer": {"@type": "Answer", "text": "Because the stored link used a dangerous URL scheme. Browsers treat such links as script to run in the page's origin when clicked, so a sanitizer that only strips script tags but never checks link destinations leaves the door open."}}, {"@type": "Question", "name": "Why does cross-account matter?", "acceptedAnswer": {"@type": "Answer", "text": "Content created in an attacker's own account reached users in a different account. That turns what might look like self-XSS into a real attack on other organizations' admins."}}, {"@type": "Question", "name": "How can beginners practice stored XSS legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy's XSS labs include stored variants, and a local install of any rich-text app lets you test how it sanitizes links \u2014 always on your own accounts and instances."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Basecamp · Stored XSS</p>
+<h1>One stored link. <em>Another account's admin.</em></h1>
+<div class="meta"><span class="pill">Program: Basecamp</span><span class="pill">Class: Stored XSS</span><span class="pill">Severity: High 8.7</span><span class="pill">HackerOne #4175245</span></div>
+<img class="hero" src="/img/h1-basecamp-stored-xss.jpg" alt="A lime link chain crossing from one account panel into another, ending in a script spark" loading="eager">
+<p class="cap">Sanitizing tags is not enough — stored links need their URL schemes validated too.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Stored XSS in Basecamp</b>: the rich-text editor accepted and stored a crafted link whose destination used a <b>dangerous URL scheme</b>. When a user in a <b>different account</b> clicked it, script executed in the <b>app.basecamp.com</b> origin — and if that user was an administrator, the script could act with admin privileges, enabling persistent takeover. Researcher <b>matty69v</b> reported it as <b>HackerOne #4175245</b>, <b>High 8.7</b>, disclosed <b>13 November 2026</b>. The full report is public.</div>
+<h2>What the bug was</h2>
+<p>Most XSS defenses focus on tags: strip the script element, escape the angle brackets, done. This bug lived in an attribute nobody was checking. Basecamp's rich-text editor let an attacker-controlled account store a link whose href pointed at a JavaScript-style URL instead of a web page. The content was saved, shared across the account boundary, and rendered for users in another organization. Nothing executed on view — but the moment a victim clicked the link, the browser ran the attacker's script inside Basecamp's own origin, with the victim's session and privileges. The sanitizer had cleaned the markup and missed the destination.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Probe the editor's sanitizer:</b> create rich-text content with unusual link destinations and see which schemes survive saving and rendering.</li>
+<li><b>Cross the account boundary:</b> confirm content authored in one account is rendered — link intact — for users in a separate account.</li>
+<li><b>Chain past the alert box:</b> instead of stopping at script execution, show the script performing account-level actions an administrator session is authorized for, proving persistent takeover rather than a popup.</li>
+</ol>
+<p>Reported 5 November 2026 and disclosed just eight days later, on 13 November 2026, after resolution. The sidebar bounty is hidden; the timeline discusses a reduced award of two-thirds of an original $4,500. (For another Basecamp account-boundary failure, see <a href="/writeups/h1-basecamp-37signals-account-takeover-redirect-uri">the 37signals ID account takeover via redirect_uri</a>.)</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Cross-account stored XSS ending in administrator takeover</b>: script running as an admin can change settings, invite attackers, or exfiltrate project data — persistence included. <b>Honest limits:</b> a click is required, the victim must open the content and click the link, and the damage scales with the victim's privileges. It is not unauthenticated and not zero-click — which is exactly why it sits at High 8.7 rather than Critical.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Allowlist URL schemes in stored rich text (http, https, mailto) and reject everything else, on save and again on render.</li>
+<li>Sanitize with a maintained library configured for attribute contexts, not just tag stripping — href, src and form actions are injection points too.</li>
+<li>Treat cross-account sharing as a trust boundary: content from another tenant is untrusted input, full stop. (For stored markup that stayed in one tenant, see <a href="/writeups/h1-essity-stored-html-injection-contact-form">the Essity stored HTML injection</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>stored XSS</i> — the payload is saved by the app and served to other people later. Here the payload was not a script tag but a poisoned link, a reminder that XSS hides in attributes as happily as in elements.</p>
+<p><b>The signal to look for:</b> rich-text editors, markdown renderers and link fields. Test what link schemes survive, and always test whether your content can reach another account, workspace or tenant.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy's XSS lab track, HackTheBox web challenges, and your own local wiki/CMS installs. On real programs, use only your own test accounts on both sides of the boundary.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4175245 — reported by <a href="https://hackerone.com/matty69v">matty69v</a> to Basecamp, disclosed 13 Nov 2026, High 8.7, stored XSS, bounty hidden. Original report: <a href="https://hackerone.com/reports/4175245">hackerone.com/reports/4175245</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
