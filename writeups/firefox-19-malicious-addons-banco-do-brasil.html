@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>19 Malicious Firefox Add-ons on Mozilla Store Steal Banco do Brasil Corporate Banking Logins — Aditya Sunny</title>
+<meta name="description" content="Socket found 19 malicious Firefox add-ons on addons.mozilla.org targeting Banco do Brasil corporate customers: 89 versions from February to December 2026, fake support diagnostics, stolen passwords, cookies and one-time codes. All 19 were live when reported.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/firefox-19-malicious-addons-banco-do-brasil">
+<meta property="og:type" content="article"><meta property="og:title" content="19 Malicious Firefox Add-ons on Mozilla Store Steal Banco do Brasil Corporate Banking Logins">
+<meta property="og:description" content="Socket found 19 malicious Firefox add-ons on addons.mozilla.org targeting Banco do Brasil corporate customers: 89 versions from February to December 2026, fake support diagnostics, stolen passwords, cookies and one-time codes. All 19 were live when reported.">
+<meta property="og:image" content="https://adityasunny06.cv/img/firefox-19-malicious-addons-banco-do-brasil.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "19 Malicious Firefox Add-ons on Mozilla Store Steal Banco do Brasil Corporate Banking Logins", "description": "Socket found 19 malicious Firefox add-ons on addons.mozilla.org targeting Banco do Brasil corporate customers: 89 versions from February to December 2026, fake support diagnostics, stolen passwords, cookies and one-time codes. All 19 were live when reported.", "image": "https://adityasunny06.cv/img/firefox-19-malicious-addons-banco-do-brasil.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-16", "mainEntityOfPage": "https://adityasunny06.cv/writeups/firefox-19-malicious-addons-banco-do-brasil"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did Socket find?", "acceptedAnswer": {"@type": "Answer", "text": "19 malicious Firefox add-ons on Mozilla's official add-ons site, built to steal internet-banking credentials, session cookies and one-time codes from Banco do Brasil corporate customers. All 19 were still live when Socket published on 14 December 2026."}}, {"@type": "Question", "name": "How do victims get infected?", "acceptedAnswer": {"@type": "Answer", "text": "Social engineering: criminals pose as bank support by email, SMS, WhatsApp or phone and talk an employee into installing a 'diagnostic' extension. Banco do Brasil says it never asks customers to install browser extensions."}}, {"@type": "Question", "name": "How big is the campaign?", "acceptedAnswer": {"@type": "Answer", "text": "19 throwaway developer accounts, 89 public versions between 11 February and 7 December 2026, 53 rotating command-and-control domains, and 53 average daily users \u2014 which Socket stresses is not a victim count."}}, {"@type": "Question", "name": "What should users do?", "acceptedAnswer": {"@type": "Answer", "text": "Remove any unrecognised add-on, especially BB/PJ-branded names or IDs ending in @bb.com.br, then change banking passwords from a clean device and end active sessions."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Firefox · Banking Malware</p>
+<h1>Official store, <em>criminal shelf space</em></h1>
+<div class="meta"><span class="pill">Product: Mozilla Firefox Add-ons</span><span class="pill">Class: Banking Trojan Extensions</span><span class="pill">Severity: Corporate account theft</span><span class="pill">Reported: Socket 14 Dec 2026</span></div>
+<img class="hero" src="/img/firefox-19-malicious-addons-banco-do-brasil.jpg" alt="Dark browser window with a lime puzzle piece hiding a hook" loading="eager">
+<p class="cap">53 average daily users sounds small — until each user is a company's bank account.</p>
+<div class="tldr"><b>TL;DR —</b> <b>19 malicious Firefox add-ons</b> sat on <b>Mozilla's official add-ons store</b> for nine months, posing as Banco do Brasil support diagnostics while stealing <b>corporate banking passwords, cookies and one-time codes</b>. Socket published the research on 14 December 2026 with all 19 still live. The store listing was the camouflage; the real attack was a phone call telling an employee to install it.</div>
+<h2>What happened</h2>
+<p>Socket researcher Kush Pandya traced 19 listings from 19 throwaway developer accounts, shipping 89 public versions between 11 February and 7 December 2026. Ten add-on IDs end in <code>@bb.com.br</code> — the bank's own domain — and updates renamed installed add-ons to convincing labels like Gestor BB PJ. The lures present as diagnostic tools that bank support supposedly asked the user to install, complete with a six-digit activation code ritual. That matches Banco do Brasil's own fraud warnings: criminals contact businesses posing as the bank and push an extension install. The bank states it never asks customers to install browser extensions or remote-access software.</p>
+<h2>Technical mechanism</h2>
+<p>Early builds injected a fake Banco do Brasil password dialog, hid the real password field, and exfiltrated account details and the entered password. From around August the code matured into a remote-controlled man-in-the-browser trojan: keystroke logging, cookie and session theft, and overlays that harvest one-time codes — defeating the second factor by asking the victim to type it into the attacker's prompt. Infrastructure rotated across 53 command-and-control domains, set up weeks before the first listing; later builds encrypt traffic with AES-256-GCM using a key embedded in the add-on. Honest limits: Socket analysed code, not a live victim session, did not observe theft in progress, and attributes the campaign to no known group — an inferred Portuguese-speaking, Brazil-focused actor, with no code overlap to the earlier Phantom Enigma campaign against the same bank.</p>
+<h2>Scale, honestly</h2>
+<table><tr><th>Metric</th><th>Value</th><th>Caveat</th></tr>
+<tr><td>Listings / versions</td><td>19 / 89</td><td>Feb–Dec 2026</td></tr>
+<tr><td>Average daily users</td><td>53</td><td>Update-check based; not a victim count</td></tr>
+<tr><td>C2 domains</td><td>53 rotating</td><td>—</td></tr></table>
+<p>Small numbers, corporate accounts: a handful of victims can mean very large losses.</p>
+<h2>Defender actions</h2>
+<ul><li>Check <code>about:addons</code> and <code>about:support</code>: remove anything unrecognised, BB/PJ-branded, or with an ID ending in <code>@bb.com.br</code>.</li><li>Managed Firefox: block the add-on IDs via ExtensionSettings policy instead of waiting for store takedown.</li><li>Train finance staff: no bank will ever ask you to install an extension to fix your account. Hang up, call the number on the card.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Extension stores are distribution infrastructure attackers rent for free; review is not a guarantee. Related: <a href="/writeups/roblox-malicious-extensions-youtube">malicious Roblox extensions</a> and <a href="/writeups/ultramob-spyware-app-store-mysupport">spyware in official app stores</a>.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> a browser extension can see and change every page you visit — including your bank's. A malicious one can draw a fake password box over the real page and mail whatever you type to criminals.</p>
+<p><b>The signal to look for:</b> extensions installed at someone else's request, vague 'diagnostic' names, and permission requests far beyond the stated job.</p>
+<p><b>Where to practice legally:</b> write a harmless Firefox extension in a lab that recolours a test page, then inspect what permissions made that possible.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Socket research via The Hacker News (15 Dec) — <a href="https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html">thehackernews.com</a>; independent analysis — <a href="https://frameprivacy.com/blog/firefox-add-ons-banco-do-brasil-corporate-banking-2026">frameprivacy.com</a> and <a href="https://cvenewsdaily.com/malicious-firefox-add-ons-banco-do-brasil-trojan/">cvenewsdaily.com</a>. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
