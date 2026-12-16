@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/booba-project-healthcare-ransomware-extortion"><img src="/img/booba-project-healthcare-ransomware-extortion.jpg" alt="Dark hospital building with a lime padlock beside it" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/bex-github-actions-secrets-public-logs"><img src="/img/bex-github-actions-secrets-public-logs.jpg" alt="Dark terminal window with lime lines spilling out of its frame" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · bex-co/bex (GitHub Actions) · CI Secret Exfiltration</p>
+<h3><a href="/writeups/bex-github-actions-secrets-public-logs">Bex Supply-Chain Attack: Production Secrets Dumped Into Public GitHub Actions Logs</a></h3>
+<p>On 15 December 2026 an attacker with push access to bex-co/bex hooked CI scripts to print production secrets as EXFILB64 lines in public GitHub Actions logs — about 264,000 characters across 4 runs. No malicious package was published.</p>
+<a href="/writeups/bex-github-actions-secrets-public-logs">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/hostile-harbor-microsoft-365-phishing-kit"><img src="/img/hostile-harbor-microsoft-365-phishing-kit.jpg" alt="Dark envelope outline with a lime hook passing through a shield" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Microsoft 365 / Entra ID · Adversary-in-the-Middle Phishing</p>
+<h3><a href="/writeups/hostile-harbor-microsoft-365-phishing-kit">Hostile Harbor Phishing Kit: 2,890 Microsoft 365 Logins Relayed Past MFA in 18 Seconds</a></h3>
+<p>Huntress documented Hostile Harbor, an adversary-in-the-middle phishing kit: 2,890+ successful Microsoft 365 logins across 286 identities in 265 organizations, with a NO_DEVICE authenticator registered as fast as 18 seconds after sign-in.</p>
+<a href="/writeups/hostile-harbor-microsoft-365-phishing-kit">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/redsys-payment-gateway-breach-500000-cards"><img src="/img/redsys-payment-gateway-breach-500000-cards.jpg" alt="Dark payment card outline with a lime stripe and cracked chip" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Redsys E-Commerce Gateway · Payment Card Breach</p>
+<h3><a href="/writeups/redsys-payment-gateway-breach-500000-cards">Redsys Payment Gateway Breach: 500,000 Cards With CVV Exposed in Spain</a></h3>
+<p>Redsys disclosed a 30 November 2026 breach of part of its e-commerce payment gateway: about 500,000 cards (397,000 domestic, 103,000 international) with numbers, expiry dates and CVV codes. Banking-source estimates of 2-3 million conflict.</p>
+<a href="/writeups/redsys-payment-gateway-breach-500000-cards">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/trend-micro-nemesiis-cve-2026-142748-data-breach"><img src="/img/trend-micro-nemesiis-cve-2026-142748-data-breach.jpg" alt="Dark shield outline split by a lime crack with a keyhole" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Trend Micro Partner Portal · NemesIIS Exploitation Breach</p>
+<h3><a href="/writeups/trend-micro-nemesiis-cve-2026-142748-data-breach">Trend Micro Data Breach via NemesIIS CVE-2026-142748: Partner Portal Passwords Leaked</a></h3>
+<p>Trend Micro disclosed on 15 December 2026 that attackers exploiting NemesIIS CVE-2026-142748 (CVSS 9.8) leaked partner portal names, emails, usernames and passwords from one Japan resource server. Customer count undisclosed.</p>
+<a href="/writeups/trend-micro-nemesiis-cve-2026-142748-data-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/citrix-netscaler-cve-2026-141110-svm-auth-bypass"><img src="/img/citrix-netscaler-cve-2026-141110-svm-auth-bypass.jpg" alt="Dark network appliance outline with a lime circuit path looping through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Citrix NetScaler SVM · Authentication Bypass</p>
+<h3><a href="/writeups/citrix-netscaler-cve-2026-141110-svm-auth-bypass">CVE-2026-141110: Citrix NetScaler SVM Auth Bypass, Suspected AI-Agent Exploitation — Upgrade SVM</a></h3>
+<p>CVE-2026-141110, CVSS v4.0 9.4 Critical, is an authentication bypass in Citrix NetScaler SVM fixed in 14.1-73.64 and 13.1-64.43. A suspected AI-agent exploitation claim is single-source and not in CISA KEV.</p>
+<a href="/writeups/citrix-netscaler-cve-2026-141110-svm-auth-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/onlyoffice-workspace-cve-2026-142119-viewstate-rce"><img src="/img/onlyoffice-workspace-cve-2026-142119-viewstate-rce.jpg" alt="Dark document window with a lime crack running through its login form" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · ONLYOFFICE Workspace · ViewState Deserialization RCE</p>
+<h3><a href="/writeups/onlyoffice-workspace-cve-2026-142119-viewstate-rce">CVE-2026-142119: ONLYOFFICE Workspace ViewState RCE Exploited Before Fix — Upgrade to 12.9.0</a></h3>
+<p>CVE-2026-142119, CVSS 3.1 9.8 Critical, affects ONLYOFFICE Workspace up to 12.8.0 on Linux/Mono: unsigned ViewState on the login page gives unauthenticated RCE. Fixed in 12.9.0; CISA KEV 15 December 2026.</p>
+<a href="/writeups/onlyoffice-workspace-cve-2026-142119-viewstate-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/vmware-vcenter-cve-2026-123903-auth-bypass"><img src="/img/vmware-vcenter-cve-2026-123903-auth-bypass.jpg" alt="Dark server stack with a lime key turning in an open directory door" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · VMware vCenter Server · Authentication Bypass</p>
+<h3><a href="/writeups/vmware-vcenter-cve-2026-123903-auth-bypass">CVE-2026-123903: VMware vCenter Auth Bypass Actively Exploited — Patch to 9.1.2 / 8.0 U3m</a></h3>
+<p>CVE-2026-123903, CVSSv3 9.8 Critical, is an authentication bypass in VMware vCenter Directory Service (vmdir). CISA added it to KEV on 15 December 2026. Fixed in 9.1.2, 9.0.2.0300 and 8.0 U3m; no workaround.</p>
+<a href="/writeups/vmware-vcenter-cve-2026-123903-auth-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/booba-project-healthcare-ransomware-extortion"><img src="/img/booba-project-healthcare-ransomware-extortion.jpg" alt="Dark hospital building with a lime padlock beside it" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-15 · Booba Project · Double-Extortion Ransomware</p>
 <h3><a href="/writeups/booba-project-healthcare-ransomware-extortion">Booba Project Ransomware: Healthcare Extortion Group Claims 95-114 Victims — Segment Clinical Networks</a></h3>
 <p>Booba Project ransomware profiled by Unit 42 on 14 December 2026: double-extortion group with 95 victims actively listed and 114 cumulative claimed by 9 December, about 30% healthcare. Initial access via stolen credentials, exposed RDP and VPN; no decryptor.</p>
