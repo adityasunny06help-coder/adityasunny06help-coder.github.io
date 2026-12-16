@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Mass Assignment in Rocket.Chat: Forged Message Fields Broke Rooms and Injected HTML — Medium, CVE-2026-106075 — Aditya Sunny</title>
+<meta name="description" content="Rocket.Chat&#x27;s chat.sendMessage persisted the client-supplied message object without an allowlist, letting unprivileged users forge server-controlled message state. Report #4059370 by morisson, Medium, CVE-2026-106075, disclosed 20 Nov 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-rocketchat-mass-assignment-message-forgery">
+<meta property="og:type" content="article"><meta property="og:title" content="Mass Assignment in Rocket.Chat: Forged Message Fields Broke Rooms and Injected HTML — Medium, CVE-2026-106075">
+<meta property="og:description" content="Rocket.Chat&#x27;s chat.sendMessage persisted the client-supplied message object without an allowlist, letting unprivileged users forge server-controlled message state. Report #4059370 by morisson, Medium, CVE-2026-106075, disclosed 20 Nov 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-rocketchat-mass-assignment.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Mass Assignment in Rocket.Chat: Forged Message Fields Broke Rooms and Injected HTML \u2014 Medium, CVE-2026-106075", "description": "Rocket.Chat's chat.sendMessage persisted the client-supplied message object without an allowlist, letting unprivileged users forge server-controlled message state. Report #4059370 by morisson, Medium, CVE-2026-106075, disclosed 20 Nov 2026.", "image": "https://adityasunny06.cv/img/h1-rocketchat-mass-assignment.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-16", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-rocketchat-mass-assignment-message-forgery"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is mass assignment?", "acceptedAnswer": {"@type": "Answer", "text": "A flaw where the server binds an entire client-supplied object to its data model, so attackers can set fields that were only ever meant to be server-controlled \u2014 roles, owners, timestamps, rendered HTML."}}, {"@type": "Question", "name": "What could be forged here?", "acceptedAnswer": {"@type": "Answer", "text": "Internal message state in Rocket.Chat: malformed state that persistently broke a room's view, stored HTML that later rendered for others, and messages with forged attribution or state affecting other users."}}, {"@type": "Question", "name": "What is the correct fix?", "acceptedAnswer": {"@type": "Answer", "text": "Strict server-side allowlisting: accept only the fields a sender legitimately controls, and always overwrite server-owned fields such as author, ID, timestamps and rendered output."}}, {"@type": "Question", "name": "How can beginners practice mass assignment legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy has dedicated mass-assignment labs, and any local app you build with an ORM lets you test what happens when you add unexpected fields to a request."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Rocket.Chat · Mass Assignment</p>
+<h1>The client sent the whole object. <em>The server saved it.</em></h1>
+<div class="meta"><span class="pill">Program: Rocket.Chat</span><span class="pill">Class: Mass Assignment</span><span class="pill">Severity: Medium</span><span class="pill">HackerOne #4059370</span></div>
+<img class="hero" src="/img/h1-rocketchat-mass-assignment.jpg" alt="A chat bubble with extra forged field cards spilling out of its side in lime" loading="eager">
+<p class="cap">Never persist the JSON object the client sent — pick the fields you meant to accept.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Mass assignment in Rocket.Chat</b>: the <b>chat.sendMessage</b> method accepted a client-supplied message object and persisted fields that should be <b>server-controlled</b>. An unprivileged user could forge internal message state — persistently breaking a room's view, injecting stored HTML, and writing messages with forged state affecting other users. Researcher <b>morisson</b> reported it as <b>HackerOne #4059370</b>, <b>Medium</b>, <b>CVE-2026-106075</b>, disclosed <b>20 November 2026</b>.</div>
+<h2>What the bug was</h2>
+<p>Sending a chat message should mean the client supplies text and the server decides everything else: who sent it, when, with what ID, and how it renders. Rocket.Chat's send-message method instead trusted the whole message object the client provided and saved it largely as-is. That is the textbook mass-assignment pattern: no allowlist between the wire and the database. Extra fields in the request — the kind the real UI never sends — were persisted as if the server had set them. From that one missing filter, the hunter derived three distinct effects: forged message state that left a room persistently broken for its members, stored HTML injection through fields later rendered as markup, and cross-user write integrity loss through messages carrying forged attribution or state.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Capture a legitimate send:</b> record exactly what the client transmits and which fields come back in the stored message.</li>
+<li><b>Add fields the UI never sends:</b> resend with extra server-owned-looking properties and check which ones survive into the persisted message.</li>
+<li><b>Weaponize each survivor:</b> turn accepted fields into a room-breaking state, a stored HTML payload, and a forged-attribution message — three impacts from one root cause.</li>
+</ol>
+<p>Reported 25 September 2026, disclosed 20 November 2026 with CVE-2026-106075; no bounty indicated. (For mass assignment's close cousin, see <a href="/writeups/h1-buddypress-broken-access-control-member-types">the BuddyPress alias-parameter access control bug</a>.)</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Persistent room denial of service, stored HTML injection in chat, and message forgery</b> — all from a low-privileged account with room access. In a team chat, forged attribution is corrosive: if messages can lie about who sent them or what state they are in, trust in the record collapses. <b>Honest limits:</b> authentication and room access are required, some effects depend on client rendering and room configuration, and there is no server compromise — hence Medium, not Critical.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Allowlist input fields explicitly; construct the stored object server-side from those fields only.</li>
+<li>Always overwrite server-owned properties — author, timestamps, IDs, rendered HTML — regardless of what the client sent.</li>
+<li>Audit every method that accepts a whole object (create/update/send) for the same pattern, not just the reported one. (For another chat-adjacent trust failure, see <a href="/writeups/h1-evernote-xss-electron-rce">the Evernote XSS-to-RCE chain</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>mass assignment</i> — the server saves the form exactly as submitted, including fields that were never on the form. If a field exists in the database, assume an attacker will try to set it.</p>
+<p><b>The signal to look for:</b> JSON APIs that accept nested objects, profile/settings updates, and any endpoint where the response contains more fields than the request legitimately needs. Add the interesting ones back and see what sticks.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy's mass-assignment labs and your own local Rocket.Chat or similar self-hosted app. Test only accounts and rooms you own.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4059370 — reported by <a href="https://hackerone.com/morisson">morisson</a> to Rocket.Chat, disclosed 20 Nov 2026, Medium, CVE-2026-106075. Original report: <a href="https://hackerone.com/reports/4059370">hackerone.com/reports/4059370</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
