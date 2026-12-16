@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/bex-github-actions-secrets-public-logs"><img src="/img/bex-github-actions-secrets-public-logs.jpg" alt="Dark terminal window with lime lines spilling out of its frame" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-discourse-idor-reactions-received-notifications"><img src="/img/h1-discourse-idor-reactions.jpg" alt="Two profile cards with a lime arrow swapping the identity from one to the other" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Discourse · IDOR</p>
+<h3><a href="/writeups/h1-discourse-idor-reactions-received-notifications">IDOR in Discourse: Reactions-Received Notifications of Any User Were Readable by URL — High 7.5</a></h3>
+<p>Every Discourse notification category returned 403 for other users — except reactions-received, which returned 200 with another user&#x27;s data when the username in the URL was swapped. Report #2256569, High 7.5, disclosed 19 Nov 2026.</p>
+<a href="/writeups/h1-discourse-idor-reactions-received-notifications">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-essity-pdf-renderer-local-file-read"><img src="/img/h1-essity-pdf-file-read.jpg" alt="A lime document pulling a file out of a server filing cabinet with an arrow" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Essity · Local File Read</p>
+<h3><a href="/writeups/h1-essity-pdf-renderer-local-file-read">Local File Read in Essity: Unauthenticated PDF Renderer Returned Server Files — High</a></h3>
+<p>An unauthenticated HTML-to-PDF endpoint rendered attacker HTML with an old ABCpdf engine that happily loaded local-file URLs, embedding server files in the returned PDF. Report #4191812 by matty69v, High, disclosed 18 Nov 2026.</p>
+<a href="/writeups/h1-essity-pdf-renderer-local-file-read">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-rocketchat-mass-assignment-message-forgery"><img src="/img/h1-rocketchat-mass-assignment.jpg" alt="A chat bubble with extra forged field cards spilling out of its side in lime" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Rocket.Chat · Mass Assignment</p>
+<h3><a href="/writeups/h1-rocketchat-mass-assignment-message-forgery">Mass Assignment in Rocket.Chat: Forged Message Fields Broke Rooms and Injected HTML — Medium, CVE-2026-106075</a></h3>
+<p>Rocket.Chat&#x27;s chat.sendMessage persisted the client-supplied message object without an allowlist, letting unprivileged users forge server-controlled message state. Report #4059370 by morisson, Medium, CVE-2026-106075, disclosed 20 Nov 2026.</p>
+<a href="/writeups/h1-rocketchat-mass-assignment-message-forgery">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-buddypress-broken-access-control-member-types"><img src="/img/h1-buddypress-access-control.jpg" alt="Two doors side by side, one padlocked and one standing open with a lime arrow pointing to it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · WordPress · Broken Access Control</p>
+<h3><a href="/writeups/h1-buddypress-broken-access-control-member-types">Broken Access Control in BuddyPress (WordPress): Alias REST Parameter Let Any Member Self-Assign Member Types — Medium 6.4</a></h3>
+<p>BuddyPress gated member-type assignment behind the bp_moderate capability — but an alias parameter reached the same logic with no capability check. Report #3892948 by jakubk, Medium 6.4, disclosed 22 Nov 2026.</p>
+<a href="/writeups/h1-buddypress-broken-access-control-member-types">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-basecamp-stored-xss-admin-takeover"><img src="/img/h1-basecamp-stored-xss.jpg" alt="A lime link chain crossing from one account panel into another, ending in a script spark" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-16 · Basecamp · Stored XSS</p>
+<h3><a href="/writeups/h1-basecamp-stored-xss-admin-takeover">Stored XSS in Basecamp: Cross-Account Link Executed Script in an Admin&#x27;s Session — High 8.7</a></h3>
+<p>Basecamp&#x27;s rich-text editor stored a crafted link with a dangerous URL scheme; when a user in another account clicked it, script ran in the app origin with admin privileges. Report #4175245 by matty69v, High 8.7, disclosed 13 Nov 2026.</p>
+<a href="/writeups/h1-basecamp-stored-xss-admin-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/bex-github-actions-secrets-public-logs"><img src="/img/bex-github-actions-secrets-public-logs.jpg" alt="Dark terminal window with lime lines spilling out of its frame" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-16 · bex-co/bex (GitHub Actions) · CI Secret Exfiltration</p>
 <h3><a href="/writeups/bex-github-actions-secrets-public-logs">Bex Supply-Chain Attack: Production Secrets Dumped Into Public GitHub Actions Logs</a></h3>
 <p>On 15 December 2026 an attacker with push access to bex-co/bex hooked CI scripts to print production secrets as EXFILB64 lines in public GitHub Actions logs — about 264,000 characters across 4 runs. No malicious package was published.</p>
