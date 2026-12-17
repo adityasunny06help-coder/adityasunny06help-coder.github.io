@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Keenadu Android Backdoor: Germany Warns Owners Through the Malware Itself — Aditya Sunny</title>
+<meta name="description" content="Keenadu is a factory-installed Android tablet backdoor found by Kaspersky, with over 220,000 devices infected in January-October 2026 telemetry. On 16 December 2026 Germany&#x27;s BSI began warning owners via pop-ups sent through the sinkholed malware itself. Factory reset does not remove it.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/keenadu-android-backdoor-bsi-warning-2026">
+<meta property="og:type" content="article"><meta property="og:title" content="Keenadu Android Backdoor: Germany Warns Owners Through the Malware Itself">
+<meta property="og:description" content="Keenadu is a factory-installed Android tablet backdoor found by Kaspersky, with over 220,000 devices infected in January-October 2026 telemetry. On 16 December 2026 Germany&#x27;s BSI began warning owners via pop-ups sent through the sinkholed malware itself. Factory reset does not remove it.">
+<meta property="og:image" content="https://adityasunny06.cv/img/keenadu-android-backdoor-bsi-warning-2026.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Keenadu Android Backdoor: Germany Warns Owners Through the Malware Itself", "description": "Keenadu is a factory-installed Android tablet backdoor found by Kaspersky, with over 220,000 devices infected in January-October 2026 telemetry. On 16 December 2026 Germany's BSI began warning owners via pop-ups sent through the sinkholed malware itself. Factory reset does not remove it.", "image": "https://adityasunny06.cv/img/keenadu-android-backdoor-bsi-warning-2026.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-17", "mainEntityOfPage": "https://adityasunny06.cv/writeups/keenadu-android-backdoor-bsi-warning-2026"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Keenadu?", "acceptedAnswer": {"@type": "Answer", "text": "A backdoor preinstalled in the factory firmware of inexpensive Android tablets, uncovered by Kaspersky with a full analysis in February 2026 and infected firmware going back to 2023. It injects into Zygote, so a copy runs inside every app process."}}, {"@type": "Question", "name": "How is Germany warning owners?", "acceptedAnswer": {"@type": "Answer", "text": "The BSI sinkholed Keenadu command traffic through German ISPs in May 2026, then from 16 December 2026 sent commands over that channel making the resident malware display a warning pop-up on infected devices \u2014 a first for the agency."}}, {"@type": "Question", "name": "Does a factory reset remove Keenadu?", "acceptedAnswer": {"@type": "Answer", "text": "No. BSI is explicit: only a clean firmware update from the manufacturer or replacing the device removes it. Factory resets and antivirus scans do not."}}, {"@type": "Question", "name": "What should an owner do?", "acceptedAnswer": {"@type": "Answer", "text": "Disconnect the tablet, stop entering passwords or banking details, contact the manufacturer for clean firmware, and change important passwords from a separate trusted device. If no clean firmware exists, retire the device."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Android · Supply Chain</p>
+<h1>The warning came <em>from</em> the backdoor</h1>
+<div class="meta"><span class="pill">Product: Android tablets (factory firmware)</span><span class="pill">Class: Preinstalled backdoor</span><span class="pill">Scale: 220,000+ devices in 2026 telemetry</span><span class="pill">Fix: Clean firmware or replace</span></div>
+<img class="hero" src="/img/keenadu-android-backdoor-bsi-warning-2026.jpg" alt="Dark tablet outline with a lime warning banner across its screen" loading="eager">
+<p class="cap">BSI sinkholed the command servers, then used the malware's own channel to warn the people holding infected tablets.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Keenadu</b> is a <b>factory-installed Android backdoor</b> in cheap tablets, with <b>over 220,000 devices</b> infected in Kaspersky's January–October 2026 telemetry. On <b>16 December 2026</b> Germany's BSI started warning owners with <b>pop-ups delivered through the malware itself</b>, over command servers it had sinkholed. <b>Factory reset does not remove it</b> — clean firmware or a new device does.</div>
+<h2>What happened</h2>
+<p>Kaspersky published its full Keenadu analysis on 17 February 2026, tracing infected firmware back to 2023 — an Alldocube iPlay 50 mini Pro firmware from August 2023 already contained it, and some compromised builds arrived through signed over-the-air updates. In May 2026 the BSI obligated German ISPs to sinkhole Keenadu command-and-control traffic to BSI servers, cutting attackers off through that channel. On 16 December the agency went further: sending commands to the resident malware over the sinkholed connection so infected tablets display a warning banner, with the banner code published on GitHub. BSI has not disclosed how many devices received the warning, and no warning does not prove a device is clean — the banner only reaches malware that contacts the sinkholed servers.</p>
+<h2>Technical mechanism</h2>
+<p>Keenadu enters during the firmware build: a malicious static library linked into libandroid_runtime.so, sometimes also embedded in preinstalled system apps. It injects into Zygote, the process every Android app forks from, so a copy runs inside every app and app sandboxing is defeated. Capability versus observed use must stay separate: the backdoor can grant or revoke any app permission, report geolocation, and download arbitrary modules, but observed activity is primarily ad fraud and search-query hijacking; Kaspersky has not observed credential theft, while BSI notes variants can access personal data, messages, and credentials. Counts also need care: 13,715 users in the February report and over 220,000 devices in the November telemetry are different metrics over different periods, not a contradiction — and neither is the number BSI warned.</p>
+<h2>Affected and fixed versions</h2>
+<table><tr><th>Item</th><th>Status</th><th>Fix</th></tr>
+<tr><td>Inexpensive Android tablets, lesser-known brands</td><td>Preinstalled from factory; Alldocube iPlay models and Acer named by BSI</td><td>Clean firmware from manufacturer (some models have it) or replace device</td></tr>
+<tr><td>Factory reset / antivirus</td><td>Does not remove Keenadu</td><td>Do not rely on either</td></tr></table>
+<h2>Exploitation timeline</h2>
+<p>2023: earliest infected firmware. Feb 2026: Kaspersky disclosure. May 2026: BSI ISP sinkhole. Nov 2026: 220,000-device telemetry. 16 Dec 2026: on-device warnings begin, repeating at earliest every 8 hours while infected. Preinstalled-malware supply chains are a family we track — see <a href="/writeups/ultramob-spyware-app-store-mysupport">the Ultramob spyware case</a> and <a href="/writeups/gskill-website-backdoor">the G.Skill website backdoor</a> for other trust-the-vendor failures.</p>
+<h2>Defender actions</h2>
+<p>If the pop-up appears: disconnect Wi-Fi and mobile data, stop entering sensitive data, contact the manufacturer for clean firmware, and change email, Google, and banking passwords from a separate trusted device. The genuine BSI notice asks for no link click, password, or banking details — verify at the BSI Keenadu page, because criminals will imitate the banner. For organisations: treat no-name tablets as untrusted endpoints and keep them off sensitive networks.</p>
+<h2>Hunter's takeaway</h2>
+<p>The lesson is trust boundaries in hardware: a device can be compromised before the box is opened, and every app-level control inherits that compromise. For mobile hunters, firmware diffing — comparing a clean build against a shipped one — is where this class of bug is found.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, simply:</b> supply-chain implant — the attacker poisons the factory image instead of attacking your phone later. <b>How the signal was caught:</b> Kaspersky analysed firmware and found the malicious library inside a core Android component. <b>Practice legally:</b> on your own device or emulator, list preinstalled system apps and their permissions, and learn what Zygote does — understanding the normal boot chain is step one.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: BSI press release 16 Dec (primary) — <a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/260316_BSI_informiert_Betroffene_Keenadu.html">bsi.bund.de</a>; Kaspersky Securelist analysis — <a href="https://securelist.com/keenadu-android-backdoor/118913/">securelist.com</a>; independent coverage — <a href="https://securityaffairs.com/205732/malware/germany-warns-android-users-of-keenadu-malware-infections-through-device-pop-ups.html">securityaffairs.com</a>. This post is an original beginner-oriented summary; verify against the primary sources before acting.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
