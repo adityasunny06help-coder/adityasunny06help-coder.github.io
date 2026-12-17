@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>OMEGA Data Breach: 2017–2021 Online Orders Exposed via Payment Module — Aditya Sunny</title>
+<meta name="description" content="OMEGA (Swatch Group) disclosed a November 2026 breach: a flaw in a third-party module linking its store to payment providers may have exposed names, emails, phones and purchase amounts for 2017–2021 orders. No card, bank or password data; count undisclosed.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/omega-data-breach-2017-2021-orders">
+<meta property="og:type" content="article"><meta property="og:title" content="OMEGA Data Breach: 2017–2021 Online Orders Exposed via Payment Module">
+<meta property="og:description" content="OMEGA (Swatch Group) disclosed a November 2026 breach: a flaw in a third-party module linking its store to payment providers may have exposed names, emails, phones and purchase amounts for 2017–2021 orders. No card, bank or password data; count undisclosed.">
+<meta property="og:image" content="https://adityasunny06.cv/img/omega-data-breach-2017-2021-orders.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OMEGA Data Breach: 2017\u20132021 Online Orders Exposed via Payment Module", "description": "OMEGA (Swatch Group) disclosed a November 2026 breach: a flaw in a third-party module linking its store to payment providers may have exposed names, emails, phones and purchase amounts for 2017\u20132021 orders. No card, bank or password data; count undisclosed.", "image": "https://adityasunny06.cv/img/omega-data-breach-2017-2021-orders.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-17", "mainEntityOfPage": "https://adityasunny06.cv/writeups/omega-data-breach-2017-2021-orders"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened in the OMEGA data breach?", "acceptedAnswer": {"@type": "Answer", "text": "Between 27 and 29 November 2026 attackers exploited a vulnerability in a third-party software module connecting OMEGA's online store to payment providers. Swatch Group dated its customer notice 14 December and filed it with the California Attorney General on 15 December."}}, {"@type": "Question", "name": "What data may have been exposed?", "acceptedAnswer": {"@type": "Answer", "text": "First and last names, email addresses, telephone numbers and purchase amounts for online orders placed from 2017 through 2021. OMEGA says payment card details, bank account information and passwords were not compromised."}}, {"@type": "Question", "name": "How many customers are affected?", "acceptedAnswer": {"@type": "Answer", "text": "Undisclosed. Neither the notice nor the California filing gives a count or confirms whether customers outside the United States received notices."}}, {"@type": "Question", "name": "What should OMEGA customers do?", "acceptedAnswer": {"@type": "Answer", "text": "Treat unexpected OMEGA, courier or warranty messages as suspicious even if they quote a real purchase amount, go to the official site yourself, watch your MyOmega account, and change any reused password."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · OMEGA · Breach</p>
+<h1>Nine-year-old orders, <em>fresh phishing bait</em></h1>
+<div class="meta"><span class="pill">Product: OMEGA online store</span><span class="pill">Class: Third-party module flaw</span><span class="pill">Severity: Phishing risk</span><span class="pill">Action: Distrust purchase-quoting mail</span></div>
+<img class="hero" src="/img/omega-data-breach-2017-2021-orders.jpg" alt="Dark watch face beside a broken lime chain link" loading="eager">
+<p class="cap">The bridge to the payment provider was the weak point — and it reached back to 2017 orders.</p>
+<div class="tldr"><b>TL;DR —</b> <b>OMEGA</b> says attackers exploited a flaw in a <b>third-party module linking its online store to payment providers</b> between <b>27–29 November 2026</b>, potentially exposing <b>names, emails, phone numbers and purchase amounts for orders from 2017–2021</b>. No card, bank or password data. Customer count undisclosed; the named risk is <b>targeted phishing</b>.</div>
+<h2>Why it matters</h2>
+<p>Luxury purchase history is prime phishing material: a message quoting the exact amount you paid for a watch years ago feels verified. OMEGA itself names phishing as the main risk. The long reach-back is the second lesson — orders from 2017 were still reachable through a store integration in 2026, which raises the data-retention question every e-commerce team should ask: why does a payment bridge need nine-year-old order details at all?</p>
+<h2>Technical mechanism</h2>
+<p>The notice says the vulnerability sat in a third-party software component connecting the store to payment providers, not in OMEGA's own code — but it does not name the module or explain how that flaw exposed historical orders. On discovery OMEGA shut down the online store, fixed the vulnerability and added measures against further access. One reporting discrepancy to keep straight: some coverage said OMEGA had not disclosed when the breach occurred, while the customer letter itself gives 27–29 November and the California listing shows 27 November as the breach date. We follow the letter. No group has claimed the attack.</p>
+<h2>Affected and fixed versions</h2>
+<table><tr><th>Item</th><th>Status</th><th>Action</th></tr>
+<tr><td>2017–2021 online order details</td><td>Names/emails/phones/amounts may have been accessed</td><td>Distrust purchase-quoting messages</td></tr>
+<tr><td>Card / bank / passwords</td><td>OMEGA says not compromised</td><td>Change reused MyOmega password anyway</td></tr>
+<tr><td>Store + payment module</td><td>Store shut on discovery, flaw patched</td><td>Watch for count/scope updates</td></tr></table>
+<h2>Timeline</h2>
+<p>27–29 Nov 2026: intrusion window. 14 Dec: customer notice dated. 15 Dec: California AG filing. 16 Dec: public reporting. Third-party store components are a repeat offender — see <a href="/writeups/woocommerce-multilingual-cve-2026-141060">the WooCommerce Multilingual CVE</a> and <a href="/writeups/barnes-and-noble-yotpo-data-breach">the Barnes &amp; Noble Yotpo vendor breach</a> for the same trust-boundary failure in different clothes.</p>
+<h2>Defender actions</h2>
+<p>Customers: never click links in unexpected OMEGA/courier/warranty messages, even accurate ones; navigate to the official site yourself. Store operators: inventory every module that bridges to payment providers, scope its data access to current orders only, and set retention limits so a 2026 flaw cannot reach 2017 records.</p>
+<h2>Hunter's takeaway</h2>
+<p>Payment-adjacent modules are high-value audit targets: they often run with broad database access and weak review because they are 'just the connector'. On programs that include e-commerce in scope, historical-order endpoints and export functions are where excessive data exposure hides.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, simply:</b> third-party component flaw plus excessive data retention — someone else's code, your customers' data. <b>How the signal was caught:</b> the company detected the intrusion, shut the store and filed a regulator notice. <b>Practice legally:</b> build a demo shop locally, add a fake payment module, and practise scoping its database user to only the tables it truly needs.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Swatch Group notice via California AG reporting — <a href="https://securityreview.com/news/swatch-group-says-omega-store-breach-may-have-exposed-order-details-from-2017-to">securityreview.com</a>; independent coverage — <a href="https://www.neowin.net/news/swiss-watchmaker-omega-data-breach-exposes-customer-information-dating-back-to-2017/">neowin.net</a> and <a href="https://cybersixt.com/originals/omega-data-breach">cybersixt.com</a>. This post is an original beginner-oriented summary; verify against the primary sources before acting.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
