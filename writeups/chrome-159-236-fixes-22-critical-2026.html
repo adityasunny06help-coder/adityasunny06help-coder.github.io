@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Chrome 159 Update Fixes 236 Flaws, 22 Rated Critical by Google — Aditya Sunny</title>
+<meta name="description" content="Chrome 159.0.8154.107/.108, released 15 December 2026, fixes 236 security flaws including 22 Google-rated Criticals, 18 of them use-after-free. NVD scores the same batch far higher: 58 Critical. Update and relaunch to apply.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/chrome-159-236-fixes-22-critical-2026">
+<meta property="og:type" content="article"><meta property="og:title" content="Chrome 159 Update Fixes 236 Flaws, 22 Rated Critical by Google">
+<meta property="og:description" content="Chrome 159.0.8154.107/.108, released 15 December 2026, fixes 236 security flaws including 22 Google-rated Criticals, 18 of them use-after-free. NVD scores the same batch far higher: 58 Critical. Update and relaunch to apply.">
+<meta property="og:image" content="https://adityasunny06.cv/img/chrome-159-236-fixes-22-critical-2026.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Chrome 159 Update Fixes 236 Flaws, 22 Rated Critical by Google", "description": "Chrome 159.0.8154.107/.108, released 15 December 2026, fixes 236 security flaws including 22 Google-rated Criticals, 18 of them use-after-free. NVD scores the same batch far higher: 58 Critical. Update and relaunch to apply.", "image": "https://adityasunny06.cv/img/chrome-159-236-fixes-22-critical-2026.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-17", "mainEntityOfPage": "https://adityasunny06.cv/writeups/chrome-159-236-fixes-22-critical-2026"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the Chrome 159 December update fix?", "acceptedAnswer": {"@type": "Answer", "text": "The 15 December 2026 stable update to 159.0.8154.107/.108 fixes 236 security flaws: 22 Critical, 196 High, 11 Medium, and 7 Low by Google's rating. Eighteen of the Criticals are use-after-free bugs."}}, {"@type": "Question", "name": "Why do Google and NVD disagree on severity?", "acceptedAnswer": {"@type": "Answer", "text": "Google rates severity by its own exploitability judgement; NVD applies CVSS scoring that rates 58 of the flaws Critical and 85 High. Both counts describe the same 236 fixes \u2014 attribute each number to its scorer."}}, {"@type": "Question", "name": "Is any Chrome 159 flaw being exploited?", "acceptedAnswer": {"@type": "Answer", "text": "No in-the-wild exploitation was reported in Google's 15 December notes, and none of the CVEs was in CISA KEV as of 16 December. Bug details stay restricted until most users update."}}, {"@type": "Question", "name": "How do I apply the update?", "acceptedAnswer": {"@type": "Answer", "text": "Open Help, then About Google Chrome, let it update to 159.0.8154.107 or later, and relaunch \u2014 the fix is inactive until relaunch. Android updates through Google Play to the same version."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Chrome · Patch Update</p>
+<h1>236 fixes, <em>two</em> severity stories</h1>
+<div class="meta"><span class="pill">Product: Google Chrome 159</span><span class="pill">Class: Use-after-free / sandbox escape</span><span class="pill">Severity: 22 Critical (Google) vs 58 (NVD)</span><span class="pill">Fixed: 159.0.8154.107/.108</span></div>
+<img class="hero" src="/img/chrome-159-236-fixes-22-critical-2026.jpg" alt="Dark browser window with a lime shield and layered patch rings" loading="eager">
+<p class="cap">Google counts 22 Criticals; NVD's scoring counts 58 in the same batch. Update either way — then relaunch.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Chrome 159.0.8154.107/.108</b>, released <b>15 December 2026</b>, fixes <b>236 security flaws</b> including <b>22 Google-rated Criticals</b>, 18 of them use-after-free. Honest scoring: <b>NVD rates 58 of the same batch Critical</b>. No exploitation is reported. <b>Update and relaunch</b> — an unrelaunched Chrome is still vulnerable.</div>
+<h2>What happened</h2>
+<p>Do not conflate two releases. On 8 December Chrome 159 reached Stable at 159.0.8154.58/.59 with 273 security fixes and 6 Criticals. One week later, on 15 December, the follow-up to 159.0.8154.107/.108 fixed another 236 — 509 fixes in a week across both. The 22 Critical count is accurate as Google-rated, independently counted from Google's official list by two analyses; coverage claiming 8 Criticals used only a subset of the list. Extended Stable separately moved to 156.0.8078.157 with 9 fixes and is not part of the 236.</p>
+<h2>Technical mechanism</h2>
+<p>Eighteen of the 22 Criticals are use-after-free: the browser frees memory but keeps using a pointer to it, and a crafted web page can shape what lands in that memory until the stale pointer becomes code execution. Per the CVE descriptions, all 22 are triggerable by a crafted HTML page with no other precondition; 18 cite code execution outside the sandbox, 3 inside-sandbox only, and 1 a memory read outside the sandbox. Clusters sit in Tint, Navigation, and BFCache, among others. One caveat: some Tint and Dawn descriptions mention Android yet ship in the desktop advisory, and public information does not establish desktop exposure for those. The severity disagreement is the honest-scoring lesson: Google's Critical means its team judges exploitation realistic; NVD's CVSS arithmetic rates 58 Critical (mostly 9.6) plus 85 High — including flaws Google calls Low. Neither is lying; they answer different questions.</p>
+<h2>Affected and fixed versions</h2>
+<table><tr><th>Channel</th><th>Vulnerable</th><th>Fixed</th></tr>
+<tr><td>Chrome Stable Windows/Mac</td><td>159.0.8154.58/.59 and earlier</td><td>159.0.8154.107/.108</td></tr>
+<tr><td>Chrome Stable Linux / Android</td><td>159.0.8154.58 and earlier</td><td>159.0.8154.107</td></tr>
+<tr><td>Extended Stable</td><td>Earlier 156 builds</td><td>156.0.8078.157 (separate 9 fixes)</td></tr></table>
+<h2>Exploitation timeline</h2>
+<p>8 Dec 2026: Chrome 159 Stable, 273 fixes. 15 Dec 2026: 236 more fixes, staged rollout over days to weeks. 16 Dec: still no KEV listing or exploitation report. Browser patch urgency is a theme here — see <a href="/writeups/chrome-cve-2026-147933">the earlier Chrome 159 critical</a> and <a href="/writeups/firefox-19-malicious-addons-banco-do-brasil">malicious Firefox add-ons</a> for the extension side of browser risk.</p>
+<h2>Defender actions</h2>
+<p>Check chrome://version on every machine; anything on .58/.59 is missing all 236 fixes. Force the update through enterprise policy where you can, and remember the relaunch: Chrome downloads quietly but the vulnerable code keeps running until restart. Android users update via Google Play. Because details are restricted until most users patch, the window between disclosure and exploit development is exactly when updating matters most.</p>
+<h2>Hunter's takeaway</h2>
+<p>Browser criticals are overwhelmingly memory-safety bugs in C++ components reachable from a web page. For beginners the takeaway is process, not exploit code: severity labels differ by scorer, staged rollouts mean version numbers are the ground truth, and 'updated but not relaunched' is a real-world finding in enterprise audits.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, simply:</b> use-after-free — using memory after giving it back, like reading a hotel room after checkout while a new guest moves in. <b>How the signal was caught:</b> Google's own fuzzing and researcher reports, credited in the release notes. <b>Practice legally:</b> write a small C program with a deliberate use-after-free in your own VM, compile with AddressSanitizer, and watch it catch the bug safely.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Chrome Releases stable update 15 Dec (primary) — <a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html">chromereleases.googleblog.com</a>; independent count and analysis — <a href="https://www.zenslab.kr/en/blog/chrome-159-security-update-20261215/">zenslab.kr</a> and <a href="https://cybersecuritynews.com/google-chrome-159-security-update/">cybersecuritynews.com</a>; NVD-score analysis — <a href="https://orbitaley.com/news/chrome-159-fixes-five-critical-flaws-that-allow-code-execution-outside-the-335tq">orbitaley.com</a>. This post is an original beginner-oriented summary; verify against the primary sources before acting.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
