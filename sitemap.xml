@@ -11,6 +11,7 @@
 <url><loc>https://adityasunny06.cv/writeups/acronis-cve-2026-87887</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adamnetworks-host-header-and-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-race-condition</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/adodb-cve-2025-46337-sql-injection-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/airflow-cve-2026-101030-connection-extras-redaction</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/akira-ransomware-operation-dystopia-takedown</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/alinext-cve-2026-148824-unauthenticated-lfi</loc></url>
@@ -45,6 +46,7 @@
 <url><loc>https://adityasunny06.cv/writeups/canada-nexcol-breach-ai-assisted-125000-files</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/changi-airport-data-breach-1-7-million-passports</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/chaos-ransomware-operation-checkmate-takedown</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/chrome-159-236-fixes-22-critical-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/chrome-cve-2026-147933</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cicd-takeover-supply-chain</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/circleci-mcp-cve-2026-95858</loc></url>
@@ -53,6 +55,7 @@
 <url><loc>https://adityasunny06.cv/writeups/cisco-seg-cve-2026-131530</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/citrix-netscaler-cve-2026-141110-svm-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/citrix-netscaler-cve-2026-141111</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/claris-filemaker-cve-2026-86934-auth-bypass-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/claude-dwarf-planet-tess-tno-2</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cockpit-cms-cve-2026-150505</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/codesys-cve-2026-127148</loc></url>
@@ -186,7 +189,9 @@
 <url><loc>https://adityasunny06.cv/writeups/jira-cve-2026-21606</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/julia-ci-breach-aws-pypi-tokens-stolen</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kargo-cve-2026-77624</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/keenadu-android-backdoor-bsi-warning-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kenya-airways-everest-ransomware-244gb-claim</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/kiro-cve-2026-149931-cve-2026-152905-ai-agent</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kotak-mahindra-bank-cloud-suspicious-activity</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-cve-2026-124275</loc></url>
@@ -252,6 +257,7 @@
 <url><loc>https://adityasunny06.cv/writeups/pakistani-tv-channels-hijack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pangolin-cve-2026-149967-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/panos-cve-2026-0342</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/pendlock-rust-backdoor-operator-approved-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pingidm-cve-2026-80325</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pnpm-cve-2026-145650</loc></url>
@@ -262,6 +268,7 @@
 <url><loc>https://adityasunny06.cv/writeups/preface-hyflock-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/progress-sharefile-cve-2026-133833-storage-zones</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/redis-ci-hijack-signing-key-replaced-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redsys-payment-gateway-breach-500000-cards</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
