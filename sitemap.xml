@@ -48,6 +48,7 @@
 <url><loc>https://adityasunny06.cv/writeups/chrome-cve-2026-147933</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cicd-takeover-supply-chain</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/circleci-mcp-cve-2026-95858</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/cisco-asa-ftd-cve-2026-131524-vpn-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cisco-fmc-cve-2026-20079-cyclops-blink</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cisco-seg-cve-2026-131530</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/citrix-netscaler-cve-2026-141110-svm-auth-bypass</loc></url>
@@ -79,6 +80,7 @@
 <url><loc>https://adityasunny06.cv/writeups/exiftool-cve-2026-151084</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-ai-guardrails-cve-2026-144435</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-bigip-cve-2026-145717</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/f5-bigip-cve-2026-41225-privileged-api</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fake-indianoil-gift-card-app-rathat-malware</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fake-mcp-servers-apiiro</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fastcore-cve-2026-65320-path-traversal-unpatched</loc></url>
@@ -177,6 +179,7 @@
 <url><loc>https://adityasunny06.cv/writeups/java4shell-siemens-cve-2026-114938</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/jetty-ghsa-453j</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/jira-cve-2026-21606</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/julia-ci-breach-aws-pypi-tokens-stolen</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kargo-cve-2026-77624</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kenya-airways-everest-ransomware-244gb-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor</loc></url>
@@ -189,6 +192,7 @@
 <url><loc>https://adityasunny06.cv/writeups/lg-energy-solution-cyberattack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/liberty-mutual-redwire-extortion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linktree-cicd-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/linux-dirty-wrap-cve-2026-145930-ktls-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-kernel-cve-2026-52910</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-netfilter-cve-2026-139281</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/litellm-cve-2026-145672</loc></url>
@@ -225,6 +229,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nemesiis-cve-2026-142748-artex-ransomware-update</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nestle-data-breach-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nestle-emperador-ransom</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nextjs-cve-2025-29927-middleware-bypass-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nhn-payco-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ntfy-cve-2026-150763</loc></url>
@@ -236,6 +241,7 @@
 <url><loc>https://adityasunny06.cv/writeups/openssh-windows-cve-2026-125570</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/oracle-database-cve-2026-127507-oracle24shell</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/oracle-unified-assurance-cve-2026-78662-cvss-10</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/orjson-five-vulnerabilities-unpatched-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/osticket-cve-2026-144337</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/p7zip-cve-2026-138296</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pakistani-tv-channels-hijack</loc></url>
@@ -257,6 +263,7 @@
 <url><loc>https://adityasunny06.cv/writeups/ryanair-apexx-data-breach-500000-passengers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/salesforce-activepipe-oauth-tokens-disabled</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sap-december-patch-day</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/sap-netweaver-cve-2026-120017-signature-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sbi-data-breach-arrest-375-lakh-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sglang-cve-2026-5760</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shadowcloud-github-c2</loc></url>
