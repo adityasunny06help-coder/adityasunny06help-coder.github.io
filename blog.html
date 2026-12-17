@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/nextjs-cve-2025-29927-middleware-bypass-kev"><img src="/img/nextjs-cve-2025-29927-middleware-bypass-kev.jpg" alt="Dark gate with a lime path arcing around it instead of through it" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-discourse-decoder-confusion-file-read"><img src="/img/h1-discourse-decoder-confusion.jpg" alt="A lime document emerging from an image frame, showing the file was not what its name claimed" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · Discourse · Information Disclosure</p>
+<h3><a href="/writeups/h1-discourse-decoder-confusion-file-read">Information Disclosure in Discourse: Decoder Confusion in HEIF Conversion Read Other Users&#x27; Temp Files — Medium</a></h3>
+<p>Discourse&#x27;s HEIF conversion path skipped the decoder-forcing protection used elsewhere, so a disguised PostScript file was executed by Ghostscript and painted /tmp file contents into a public image. Report #3738834 by fizzi, Medium, disclosed 26 Oct 2026.</p>
+<a href="/writeups/h1-discourse-decoder-confusion-file-read">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-basecamp-oauth-redirect-credential"><img src="/img/h1-basecamp-oauth-redirect.jpg" alt="A lime arrow carrying a credential away from a user profile toward an unknown panel" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · Basecamp · OAuth</p>
+<h3><a href="/writeups/h1-basecamp-oauth-redirect-credential">OAuth in Basecamp: Unverified Redirect URI Received a Victim-Bound Access Token — High 8.0</a></h3>
+<p>37signals&#x27; OAuth authorization server let any user register a client with an unvalidated redirect URI and still honored the legacy implicit grant, delivering a victim&#x27;s access token to an attacker redirect. Report #3955956 by rootaccessxvv, High 8.0, disclosed 30 Oct 2026.</p>
+<a href="/writeups/h1-basecamp-oauth-redirect-credential">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-camptix-improper-authentication-token"><img src="/img/h1-camptix-token.jpg" alt="A lime key assembled beside a conference ticket stub" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · WordPress · Improper Authentication</p>
+<h3><a href="/writeups/h1-wordpress-camptix-improper-authentication-token">Improper Authentication in WordPress CampTix: View Token Derived From Your Own IP Unlocked Attendee-Only Content — Medium 6.3</a></h3>
+<p>CampTix&#x27;s private-content shortcode issued and verified a view token built from an attendee&#x27;s email plus the requester&#x27;s own IP, so naming any attendee&#x27;s email unlocked gated content. Report #4043537 by jakubk, Medium 6.3, disclosed 30 Oct 2026.</p>
+<a href="/writeups/h1-wordpress-camptix-improper-authentication-token">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-calendar-business-logic-booking"><img src="/img/h1-nextcloud-calendar-booking.jpg" alt="A lime highlighted calendar cell beside a clock with hands outside working hours" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · Nextcloud · Business Logic</p>
+<h3><a href="/writeups/h1-nextcloud-calendar-business-logic-booking">Business Logic in Nextcloud Calendar: Unauthenticated Booking at Arbitrary Times, Even in the Past — Low 3.7</a></h3>
+<p>Nextcloud Calendar&#x27;s public appointment booking validated that some slot existed in a wide window, then saved the attacker&#x27;s raw start and end times instead. Report #3943436 by 0xh3llo, Low 3.7, disclosed 11 Nov 2026, fixed in Calendar 6.5.5 and 6.6.1.</p>
+<a href="/writeups/h1-nextcloud-calendar-business-logic-booking">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-roundcube-csrf-mailbox-purge"><img src="/img/h1-roundcube-csrf-mailbox.jpg" alt="A lime crossed-out token ring beside an envelope with an arrow into a trash bin" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · Nextcloud · CSRF</p>
+<h3><a href="/writeups/h1-roundcube-csrf-mailbox-purge">CSRF in Roundcube (Nextcloud): Tokenless Request Purged a Victim&#x27;s Mailbox Folder — Medium 5.4</a></h3>
+<p>Roundcube Webmail 1.7.5&#x27;s folder-purge action could run without a valid CSRF token when the POST body was empty, letting an attacker page trash a logged-in victim&#x27;s mail in bulk. Report #4166876 by threalwinky, Medium 5.4, disclosed 16 Dec 2026.</p>
+<a href="/writeups/h1-roundcube-csrf-mailbox-purge">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/nextjs-cve-2025-29927-middleware-bypass-kev"><img src="/img/nextjs-cve-2025-29927-middleware-bypass-kev.jpg" alt="Dark gate with a lime path arcing around it instead of through it" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-17 · Next.js Middleware · Authorization Bypass</p>
 <h3><a href="/writeups/nextjs-cve-2025-29927-middleware-bypass-kev">CVE-2025-29927: Next.js Middleware Auth Bypass Joins CISA KEV 21 Months After Disclosure</a></h3>
 <p>CVE-2025-29927, CVSS 9.1 Critical, lets attackers skip Next.js middleware authorization with a spoofed x-middleware-subrequest header on self-hosted apps. Disclosed March 2025, added to CISA KEV 16 December 2026.</p>
