@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/signal-k-server-cve-2026-123807-path-traversal"><img src="/img/signal-k-server-cve-2026-123807-path-traversal.jpg" alt="Dark sail triangle with a lime signal escaping its boundary" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/nextjs-cve-2025-29927-middleware-bypass-kev"><img src="/img/nextjs-cve-2025-29927-middleware-bypass-kev.jpg" alt="Dark gate with a lime path arcing around it instead of through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · Next.js Middleware · Authorization Bypass</p>
+<h3><a href="/writeups/nextjs-cve-2025-29927-middleware-bypass-kev">CVE-2025-29927: Next.js Middleware Auth Bypass Joins CISA KEV 21 Months After Disclosure</a></h3>
+<p>CVE-2025-29927, CVSS 9.1 Critical, lets attackers skip Next.js middleware authorization with a spoofed x-middleware-subrequest header on self-hosted apps. Disclosed March 2025, added to CISA KEV 16 December 2026.</p>
+<a href="/writeups/nextjs-cve-2025-29927-middleware-bypass-kev">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/f5-bigip-cve-2026-41225-privileged-api"><img src="/img/f5-bigip-cve-2026-41225-privileged-api.jpg" alt="Dark load balancer fan-out with one lime privileged door open" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · F5 BIG-IP · Privileged API Misuse</p>
+<h3><a href="/writeups/f5-bigip-cve-2026-41225-privileged-api">CVE-2026-41225: F5 BIG-IP iControl REST Flaw Lets Manager Accounts Run Commands — Now in CISA KEV</a></h3>
+<p>CVE-2026-41225, CVSS 9.1 in Appliance mode and 7.2 standard, lets an authenticated BIG-IP Manager create iControl REST objects that run arbitrary commands. Patched May 2026, added to CISA KEV 16 December 2026.</p>
+<a href="/writeups/f5-bigip-cve-2026-41225-privileged-api">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/orjson-five-vulnerabilities-unpatched-2026"><img src="/img/orjson-five-vulnerabilities-unpatched-2026.jpg" alt="Dark JSON braces with five lime lightning cracks between them" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · orjson (Python) · 5 flaws, unpatched</p>
+<h3><a href="/writeups/orjson-five-vulnerabilities-unpatched-2026">orjson Five Unpatched Vulnerabilities: Key-Cache Collision Can Flip admin:false to True — Migrate or Fork</a></h3>
+<p>Trail of Bits and OpenAI disclosed five unpatched orjson vulnerabilities on 10 December 2026, including a key-cache hash collision (CVE-2026-111182) that can turn admin:false into True. Latest 3.13.0 affected, no fix, maintainer silent.</p>
+<a href="/writeups/orjson-five-vulnerabilities-unpatched-2026">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/julia-ci-breach-aws-pypi-tokens-stolen"><img src="/img/julia-ci-breach-aws-pypi-tokens-stolen.jpg" alt="Dark CI pipeline nodes with lime keys spilling out of the last node" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · Julia Language CI · CI Secret Compromise</p>
+<h3><a href="/writeups/julia-ci-breach-aws-pypi-tokens-stolen">Julia CI Breach: AWS Keys and PyPI Tokens Stolen via Reused Sealing Key — No User Action Required</a></h3>
+<p>The Julia project disclosed on 16 December 2026 that attackers obtained 4 live AWS keys, 2 PyPI tokens, an SSH deploy key and more from its CI, via a sealing key compromised in May 2026 and reused. No tampered releases found.</p>
+<a href="/writeups/julia-ci-breach-aws-pypi-tokens-stolen">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/linux-dirty-wrap-cve-2026-145930-ktls-root"><img src="/img/linux-dirty-wrap-cve-2026-145930-ktls-root.jpg" alt="Dark nested layers peeling back to a lime root key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · Linux Kernel kTLS · Page-Cache Overwrite LPE</p>
+<h3><a href="/writeups/linux-dirty-wrap-cve-2026-145930-ktls-root">CVE-2026-145930: Linux Dirty Wrap kTLS Flaw Gives Any Local User Root — Patch or Disable tls Module</a></h3>
+<p>CVE-2026-145930, CVSS 3.1 7.8, is the Linux kernel Dirty Wrap flaw in kTLS: an unprivileged local user overwrites page cache and gets root in under a second. Code dates to v4.20; stable fixes shipped 14 December 2026.</p>
+<a href="/writeups/linux-dirty-wrap-cve-2026-145930-ktls-root">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/sap-netweaver-cve-2026-120017-signature-bypass"><img src="/img/sap-netweaver-cve-2026-120017-signature-bypass.jpg" alt="Dark document with a lime signature seal split by a crack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · SAP NetWeaver AS ABAP · SAML Signature Bypass</p>
+<h3><a href="/writeups/sap-netweaver-cve-2026-120017-signature-bypass">CVE-2026-120017: SAP NetWeaver SAML Signature Bypass CVSS 10.0 Exploited — Apply Note 3849308</a></h3>
+<p>CVE-2026-120017, CVSS 10.0 Critical, lets unauthenticated attackers forge unsigned SAML responses and log on to SAP NetWeaver AS ABAP as DDIC or SAP*. Patched 10 November 2026, exploited in December, CISA KEV 16 December.</p>
+<a href="/writeups/sap-netweaver-cve-2026-120017-signature-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/cisco-asa-ftd-cve-2026-131524-vpn-rce"><img src="/img/cisco-asa-ftd-cve-2026-131524-vpn-rce.jpg" alt="Dark brick firewall wall with a lime tunnel bursting through it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-17 · Cisco ASA / FTD · Heap Overflow RCE</p>
+<h3><a href="/writeups/cisco-asa-ftd-cve-2026-131524-vpn-rce">CVE-2026-131524: Cisco ASA/FTD VPN RCE CVSS 10.0 Exploited Since November — Upgrade Now</a></h3>
+<p>CVE-2026-131524, CVSS v3.1 10.0 Critical, is a heap overflow in the Cisco Secure Firewall ASA/FTD VPN web server giving unauthenticated root RCE. Exploited since November 2026, CISA KEV 16 December, no workaround.</p>
+<a href="/writeups/cisco-asa-ftd-cve-2026-131524-vpn-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/signal-k-server-cve-2026-123807-path-traversal"><img src="/img/signal-k-server-cve-2026-123807-path-traversal.jpg" alt="Dark sail triangle with a lime signal escaping its boundary" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-16 · Signal K Server · Path Traversal to RCE</p>
 <h3><a href="/writeups/signal-k-server-cve-2026-123807-path-traversal">CVE-2026-123807 Signal K Server: Path Traversal Leaks JWT Secret to Admin RCE, CVSS 9.8</a></h3>
 <p>CVE-2026-123807, CVSS 9.8, in Signal K Server before 2.34.0 lets attackers traverse the resources API to read security.json, forge an admin JWT and run commands. VulnCheck KEV listed it 16 December 2026.</p>
