@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Redis CI Hijack: GitHub Tokens Dumped Secrets, Linux Signing Key Replaced — Aditya Sunny</title>
+<meta name="description" content="Redis confirmed a December 2026 CI hijack: compromised GitHub tokens pushed secret-dumping workflows to 9 public repos, 8.4 MB of backup data from 26 entry-level databases was accessed, and the packages.redis.io signing key was replaced. Remove the old key before your next update.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/redis-ci-hijack-signing-key-replaced-2026">
+<meta property="og:type" content="article"><meta property="og:title" content="Redis CI Hijack: GitHub Tokens Dumped Secrets, Linux Signing Key Replaced">
+<meta property="og:description" content="Redis confirmed a December 2026 CI hijack: compromised GitHub tokens pushed secret-dumping workflows to 9 public repos, 8.4 MB of backup data from 26 entry-level databases was accessed, and the packages.redis.io signing key was replaced. Remove the old key before your next update.">
+<meta property="og:image" content="https://adityasunny06.cv/img/redis-ci-hijack-signing-key-replaced-2026.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Redis CI Hijack: GitHub Tokens Dumped Secrets, Linux Signing Key Replaced", "description": "Redis confirmed a December 2026 CI hijack: compromised GitHub tokens pushed secret-dumping workflows to 9 public repos, 8.4 MB of backup data from 26 entry-level databases was accessed, and the packages.redis.io signing key was replaced. Remove the old key before your next update.", "image": "https://adityasunny06.cv/img/redis-ci-hijack-signing-key-replaced-2026.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-17", "mainEntityOfPage": "https://adityasunny06.cv/writeups/redis-ci-hijack-signing-key-replaced-2026"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened to Redis in December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "An attacker accessed a Redis test-results service on 13 December, read stored credentials, and on 14 December used compromised GitHub tokens to add secret-dumping workflows to 9 public and some internal repositories. Redis disclosed on 16 December and replaced its Linux package-signing key the same day."}}, {"@type": "Question", "name": "Were Redis packages tampered with?", "acceptedAnswer": {"@type": "Answer", "text": "Redis says no tampering of packages or container images was confirmed in the distribution and Docker Hub logs reviewed, but its release review was still in progress at disclosure. That is 'no confirmed tampering to date', not a clean bill of health."}}, {"@type": "Question", "name": "What must Redis users do?", "acceptedAnswer": {"@type": "Answer", "text": "Remove the old packages.redis.io signing key and configure the replacement APT or RPM key before your next install or update, keeping signature verification enabled. Also inventory anything installed or updated since 14 December."}}, {"@type": "Question", "name": "Was customer data accessed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a limited set: Redis confirmed 8.4 MB of backup data from 26 entry-level databases bought through third-party services was accessed, and all 26 owners were contacted directly."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Redis · Supply Chain</p>
+<h1>The build system <em>was</em> the breach</h1>
+<div class="meta"><span class="pill">Product: Redis CI / packages.redis.io</span><span class="pill">Class: Supply-chain / CI compromise</span><span class="pill">Severity: Signing key replaced</span><span class="pill">Action: Rotate package key now</span></div>
+<img class="hero" src="/img/redis-ci-hijack-signing-key-replaced-2026.jpg" alt="Dark pipeline nodes with a lime key being swapped out" loading="eager">
+<p class="cap">Redis replaced its Linux package-signing key after attackers reached the CI that could use it. Reachability was proven; key theft was not.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Redis</b> confirmed on 16 December 2026 that an attacker used <b>compromised GitHub tokens</b> to push <b>secret-dumping workflows</b> into <b>9 public repositories</b> (and internal ones, where they ran), accessed <b>8.4 MB of backup data from 26 entry-level databases</b>, and got close enough to the <b>packages.redis.io Linux signing key</b> that Redis replaced it. If you install Redis from packages.redis.io, <b>remove the old signing key before your next update</b>.</div>
+<h2>What happened</h2>
+<p>On 13 December an attacker gained access to a Redis service used to manage software test results and later that day used a compromised access key to read stored credentials; how the first foothold was gained has not been disclosed. On 14 December, between about 18:45 and 19:00 UTC by Aikido and StepSecurity's reconstruction from GitHub records, malicious workflow files were pushed to public repositories. Redis revoked the compromised tokens the same day, had GitHub Actions disabled across 208 repositories in its incident inventory by 15 December, and published its official post on 16 December after Aikido identified the activity and notified the company. Note the wording split: security firms describe two engineers' GitHub accounts; Redis itself says compromised GitHub tokens.</p>
+<h2>Technical mechanism</h2>
+<p>The workflow was a classic CI secret-dump: it printed the full secrets context hex-encoded into the job log, which bypasses GitHub's log masking, and a later variant wrote base64-encoded secrets back into a file committed to the repository. StepSecurity counted 27 commits across 9 repos in about 15 minutes. The dangerous part was reachability: in the memtier_benchmark repo the payload added a job to an unprotected Build environment whose release job imported the private key that signs packages.redis.io APT indexes. Redis confirms workflows ran in internal repositories and exposed a limited number of credentials in job output and files; it does not explicitly confirm secrets were exfiltrated from the public repos, and no dump commit ever landed on a public branch. Honest scoring of the key question: StepSecurity proved the signing key was <em>reachable</em>, not that it was stolen — Redis's incident post says the key was "replaced", while its install docs reportedly call the old key compromised. We show both wordings rather than pick one.</p>
+<h2>Affected and fixed versions</h2>
+<table><tr><th>Item</th><th>Status</th><th>Action</th></tr>
+<tr><td>packages.redis.io signing key</td><td>Old key replaced 16 Dec; separate APT/RPM keys now in AWS KMS</td><td>Remove old key, install replacement before next update</td></tr>
+<tr><td>GitHub App release keys (RedisJSON, RedisTimeSeries, RedisBloom)</td><td>3 replaced, old revoked</td><td>None for users</td></tr>
+<tr><td>Redis packages / container images</td><td>No confirmed tampering in logs reviewed; review ongoing</td><td>Inventory installs/updates since 14 Dec</td></tr>
+<tr><td>Terraform provider v2.21.0 (14 Dec)</td><td>Malicious workflow not pushed there; verification pending</td><td>Watch for Redis update</td></tr></table>
+<h2>Exploitation timeline</h2>
+<p>13 Dec: test-results service accessed, stored credentials read. 14 Dec: workflow pushes, tokens revoked. 15 Dec: Actions disabled across 208 repos. 16 Dec: Aikido disclosure, Redis official post, signing key replaced. This is the same CI-secret pattern we covered in <a href="/writeups/julia-ci-breach-aws-pypi-tokens-stolen">the Julia CI breach</a> and <a href="/writeups/bex-github-actions-secrets-public-logs">GitHub Actions secrets in public logs</a> — and the signing-key angle echoes <a href="/writeups/hashicorp-github-signing-keys-breach">the HashiCorp signing-key breach</a>.</p>
+<h2>Defender actions</h2>
+<p>Rotate the package key now and keep APT/RPM signature verification enabled — never work around a NO_PUBKEY error by disabling verification. Pin or pause auto-upgrades from packages.redis.io until your keyring is updated, and check what was installed between 14 and 16 December. For your own CI: put release jobs behind protected environments with required reviewers, scope tokens per-repo, and alert on new workflow files — a workflow push is a code-execution event.</p>
+<h2>Hunter's takeaway</h2>
+<p>The signal was a brand-new workflow file on an oddly named branch dumping the secrets context. In bug bounty terms, CI configuration is attack surface: unprotected environments, broad allowedCommands-style trust, and release keys reachable from ordinary jobs are exactly the misconfigurations worth reporting — on programs that put CI in scope.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, simply:</b> supply-chain compromise — instead of attacking every user, the attacker attacks the system that builds and signs the software everyone installs. <b>How the signal was caught:</b> Aikido spotted anomalous workflow commits and secret-dump patterns in public repos. <b>Practice legally:</b> create your own GitHub repo, add a workflow that prints a dummy secret you created, and watch how masking behaves — then learn protected environments by locking your own release job behind a reviewer.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Redis official incident post (primary) — <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/">redis.io</a>; Aikido disclosure — <a href="https://www.aikido.dev/blog/redis-github-accounts-compromised">aikido.dev</a>; StepSecurity timeline — <a href="https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline">stepsecurity.io</a>; independent coverage — <a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html">thehackernews.com</a>. This post is an original beginner-oriented summary; verify against the primary sources before acting.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
