@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Information Disclosure in Discourse: Decoder Confusion in HEIF Conversion Read Other Users&#x27; Temp Files — Medium — Aditya Sunny</title>
+<meta name="description" content="Discourse&#x27;s HEIF conversion path skipped the decoder-forcing protection used elsewhere, so a disguised PostScript file was executed by Ghostscript and painted /tmp file contents into a public image. Report #3738834 by fizzi, Medium, disclosed 26 Oct 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-discourse-decoder-confusion-file-read">
+<meta property="og:type" content="article"><meta property="og:title" content="Information Disclosure in Discourse: Decoder Confusion in HEIF Conversion Read Other Users&#x27; Temp Files — Medium">
+<meta property="og:description" content="Discourse&#x27;s HEIF conversion path skipped the decoder-forcing protection used elsewhere, so a disguised PostScript file was executed by Ghostscript and painted /tmp file contents into a public image. Report #3738834 by fizzi, Medium, disclosed 26 Oct 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-discourse-decoder-confusion.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Information Disclosure in Discourse: Decoder Confusion in HEIF Conversion Read Other Users' Temp Files \u2014 Medium", "description": "Discourse's HEIF conversion path skipped the decoder-forcing protection used elsewhere, so a disguised PostScript file was executed by Ghostscript and painted /tmp file contents into a public image. Report #3738834 by fizzi, Medium, disclosed 26 Oct 2026.", "image": "https://adityasunny06.cv/img/h1-discourse-decoder-confusion.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-17", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-discourse-decoder-confusion-file-read"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is decoder confusion?", "acceptedAnswer": {"@type": "Answer", "text": "The application validates a file by its name or extension, but the processing tool decides how to interpret it by its contents \u2014 so a file that passes as one type is executed or parsed as another."}}, {"@type": "Question", "name": "Why was PostScript dangerous here?", "acceptedAnswer": {"@type": "Answer", "text": "PostScript is a programming language, not just an image format. Routed to Ghostscript, attacker-supplied PostScript could read files and draw their contents into the output image."}}, {"@type": "Question", "name": "What could actually be read?", "acceptedAnswer": {"@type": "Answer", "text": "Files under the temp directory \u2014 other users' upload and email-attachment temp files, for example. The sandbox still blocked paths like system config and home directories."}}, {"@type": "Question", "name": "How can beginners practice file-upload testing legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy's file-upload labs, plus a local Discourse or image-processing stack where every file and account is yours."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Discourse · Information Disclosure</p>
+<h1>It was named like a photo. <em>It ran like a program.</em></h1>
+<div class="meta"><span class="pill">Program: Discourse</span><span class="pill">Class: Information Disclosure</span><span class="pill">Severity: Medium</span><span class="pill">HackerOne #3738834</span></div>
+<img class="hero" src="/img/h1-discourse-decoder-confusion.jpg" alt="A lime document emerging from an image frame, showing the file was not what its name claimed" loading="eager">
+<p class="cap">When a converter trusts magic bytes over the extension you checked, the file picks its own interpreter.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Information disclosure in Discourse</b>: the HEIF image-conversion path shelled out to ImageMagick <b>without the decoder-forcing protection</b> used elsewhere, so ImageMagick chose the decoder by <b>magic bytes, not the checked extension</b>. A file named like a photo but containing PostScript was executed by Ghostscript, read <b>other users' temp files</b>, and painted the contents into an image served at a <b>public URL</b>. Researcher <b>fizzi</b> reported it as <b>HackerOne #3738834</b>, <b>Medium</b>, disclosed <b>26 October 2026</b>. No bounty was paid.</div>
+<h2>What the bug was</h2>
+<p>Discourse had learned this lesson before: a 2018 security fix forced ImageMagick to use the decoder matching the validated file extension, from an allowlist of image types. But the newer HEIF conversion path omitted that protection — a regression. So an authenticated user could upload a file with a photo extension whose contents began with PostScript magic. ImageMagick believed the contents, handed the file to Ghostscript, and Ghostscript ran it as a program. Even inside its safer sandbox mode, the script could read files under the temp directory — where other users' upload and email-attachment temp files live — and render the recovered text into the output image. Discourse then stored that image as a normal upload at a public address, turning a server-side file read into a simple anonymous download.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Compare sibling code paths:</b> notice the main image pipeline forces a decoder by extension, and ask whether every conversion path does.</li>
+<li><b>Find the omission:</b> the HEIF path calls the converter without that protection — the regression is visible in the code before any payload exists.</li>
+<li><b>Test content-versus-name:</b> upload a photo-named file with different magic bytes and confirm the tool dispatches by content.</li>
+<li><b>Prove exfiltration end-to-end:</b> read a temp file's contents and retrieve them from the resulting public image URL.</li>
+</ol>
+<p>Reported 15 May 2026, disclosed 26 October 2026. (For another Discourse disclosure, see <a href="/writeups/h1-discourse-idor-reactions-received-notifications">the Discourse reactions-received IDOR</a>.)</p>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Cross-user temp-file disclosure</b>: an authenticated attacker could enumerate and read temporary files belonging to other users' uploads and email processing, then fetch the contents publicly. <b>Honest limits:</b> the sandbox held for system paths — configuration, home directories, and logs were out of reach — and an account was required to upload. Medium is the honest score: real privacy impact, bounded blast radius.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Force the decoder by validated extension on <b>every</b> conversion path, ideally through one shared helper so a new format cannot forget it — the original 2018 fix, applied completely.</li>
+<li>Disable dangerous coders (PostScript, and friends) in the converter's policy entirely; a forum image pipeline never needs them.</li>
+<li>Isolate temp files per user with restrictive permissions, so even a converter escape finds nothing belonging to anyone else. (For a similar renderer file-read, see <a href="/writeups/h1-essity-pdf-renderer-local-file-read">the Essity PDF-renderer local file read</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>decoder confusion</i> — you checked the label, the tool read the contents. Whenever a file passes through a powerful converter, the question is who decides what the file <i>is</i>: your validation, or the file itself?</p>
+<p><b>The signal to look for:</b> new format support added beside an old, hardened pipeline — HEIF beside JPEG, a new importer beside the old one. Regressions live where a fix was applied to one path and a sibling path was written later.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy file-upload labs, a local Discourse install, and your own ImageMagick experiments. Only ever read files you planted yourself.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3738834 — reported by <a href="https://hackerone.com/fizzi">fizzi</a> to Discourse, disclosed 26 Oct 2026, Medium, no bounty. Original report: <a href="https://hackerone.com/reports/3738834">hackerone.com/reports/3738834</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
