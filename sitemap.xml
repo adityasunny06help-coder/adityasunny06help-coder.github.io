@@ -35,11 +35,13 @@
 <url><loc>https://adityasunny06.cv/writeups/azure-apim-cve-2026-139934</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-sap-cve-2026-133300</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/barnes-and-noble-yotpo-data-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/barracuda-esg-cve-2026-151754-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/better-auth-cve-2026-150674-emailotp-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bex-github-actions-secrets-public-logs</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bitcoin-taproot-678-private-keys-weak-nonces</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bolt-cms-blind-sqli-traversal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/booba-project-healthcare-ransomware-extortion</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/booking-com-passport-identity-verification-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/boots-online-doctor-data-breach-health-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/brillio-takahashi-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bseb-certin-disclosure</loc></url>
@@ -62,6 +64,7 @@
 <url><loc>https://adityasunny06.cv/writeups/codesys-cve-2026-127148</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/convex-auth-ghsa-hmvv-g278-4x95-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/cpanel-cve-2026-41940-shellpanel-december-wave</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/czech-interior-ministry-cyberattack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dark-side-of-bug-hunting</loc></url>
@@ -73,6 +76,7 @@
 <url><loc>https://adityasunny06.cv/writeups/django4shell-cve-2026-124827</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/doordash-data-breach-ai-attack</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/drupal-cve-2026-154269-jsonapi-information-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/drupal-fail2install</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dynamatic-technologies-orova-ransomware-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/entra-device-code-phishing</loc></url>
@@ -207,6 +211,7 @@
 <url><loc>https://adityasunny06.cv/writeups/linux-dirty-wrap-cve-2026-145930-ktls-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-kernel-cve-2026-52910</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-netfilter-cve-2026-139281</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/linxo-credit-agricole-data-breach-400000-users</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/litellm-cve-2026-145672</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lot-polish-airlines-claims-supplier-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lunex-stealer-fake-google-translate</loc></url>
@@ -244,6 +249,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nextjs-cve-2025-29927-middleware-bypass-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nhn-payco-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nodejs-cve-2026-143945-json-parse-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ntfy-cve-2026-150763</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/omega-data-breach-2017-2021-orders</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/onlyoffice-workspace-cve-2026-142119-viewstate-rce</loc></url>
@@ -262,6 +268,7 @@
 <url><loc>https://adityasunny06.cv/writeups/panos-cve-2026-0342</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pendlock-rust-backdoor-operator-approved-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/pingam-cve-2026-133146-self-registration-privilege-escalation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pingidm-cve-2026-80325</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pnpm-cve-2026-145650</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pnpm-cve-2026-151531-lockfile-bypass</loc></url>
