@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Pizza Hut Japan Data Breach: 4,074,382 Records Leaked via Payment API — Card Details Were Included After All — Aditya Sunny</title>
+<meta name="description" content="Pizza Hut Japan&#x27;s second report on 16 December 2026 confirms 4,074,382 leaked records from a 19 October payment-API intrusion, including card last-four digits and expiry dates in 14,570 records — correcting its first notice that said no card data was involved.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/pizza-hut-japan-data-breach-4074382-records-payment-api">
+<meta property="og:type" content="article"><meta property="og:title" content="Pizza Hut Japan Data Breach: 4,074,382 Records Leaked via Payment API — Card Details Were Included After All">
+<meta property="og:description" content="Pizza Hut Japan&#x27;s second report on 16 December 2026 confirms 4,074,382 leaked records from a 19 October payment-API intrusion, including card last-four digits and expiry dates in 14,570 records — correcting its first notice that said no card data was involved.">
+<meta property="og:image" content="https://adityasunny06.cv/img/pizza-hut-japan-data-breach-4074382-records-payment-api.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Pizza Hut Japan Data Breach: 4,074,382 Records Leaked via Payment API \u2014 Card Details Were Included After All", "description": "Pizza Hut Japan's second report on 16 December 2026 confirms 4,074,382 leaked records from a 19 October payment-API intrusion, including card last-four digits and expiry dates in 14,570 records \u2014 correcting its first notice that said no card data was involved.", "image": "https://adityasunny06.cv/img/pizza-hut-japan-data-breach-4074382-records-payment-api.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-18", "mainEntityOfPage": "https://adityasunny06.cv/writeups/pizza-hut-japan-data-breach-4074382-records-payment-api"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many people were affected by the Pizza Hut Japan breach?", "acceptedAnswer": {"@type": "Answer", "text": "Pizza Hut Japan confirmed 4,074,382 leaked records in its second report of 16 December 2026, and explicitly cautions that the record count may differ from the number of individual customers. It has not published a per-person count, so '4.07 million customers' would be an overstatement."}}, {"@type": "Question", "name": "Was card data leaked?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, partially \u2014 and this corrected the first notice. The 23 October notice said credit card information was not included; further investigation found 14,570 transaction records contained card last-four digits and expiry dates. Full card numbers and security codes were not included, per the company. Two hashed passwords and one record with a name and gender were also found."}}, {"@type": "Question", "name": "How did attackers get in?", "acceptedAnswer": {"@type": "Answer", "text": "On 19 October 2026 a third party exploited a weakness in the payment API of Pizza Hut Japan's online ordering service \u2014 the mechanism its systems use to exchange payment-related information \u2014 and obtained data from a customer database. The exact vulnerability type has not been disclosed; there is no CVE or CVSS for this breach."}}, {"@type": "Question", "name": "What should customers do?", "acceptedAnswer": {"@type": "Answer", "text": "Watch for phishing by email, SMS or phone quoting real order or card-ending details. Genuine notification was reported to come from pizzahut.online@mail.pizzahut.jp, and the company says it never asks for passwords or card numbers by email. Questions: 0120-679-023 (10:00\u201319:00) or the inquiry form at pizzahut.jp/faq. No secondary damage had been confirmed as of 16 December."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Pizza Hut Japan · Data Breach</p>
+<h1>4.07 million records, and the first notice <em>was wrong</em></h1>
+<div class="meta"><span class="pill">Target: Pizza Hut Japan</span><span class="pill">Class: Payment API Breach</span><span class="pill">Records: 4,074,382</span><span class="pill">Status: Second report 16 Dec</span></div>
+<img class="hero" src="/img/pizza-hut-japan-data-breach-4074382-records-payment-api.jpg" alt="Dark payment card with a lime pipe leaking record dots out of it" loading="eager">
+<p class="cap">Records, not people — and partial card data the first notice said was not there.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Pizza Hut Japan</b> published a second report on <b>16 December 2026</b>: <b>4,074,382 records</b> leaked when a third party exploited a weakness in the <b>payment API</b> of its online ordering service on <b>19 October 2026</b>. The update reverses the first notice — <b>14,570 transaction records did contain card last-four digits and expiry dates</b> (no full numbers, no security codes), plus 2 hashed passwords and 1 name-and-gender record. Session tokens were invalidated by 21 October; no secondary damage confirmed.</div>
+<h2>What happened</h2>
+<p>Pizza Hut Japan first disclosed unauthorised access on 23 October 2026, four days after the intrusion, listing the data categories involved, stating card information was not included, and giving no total. Seven weeks later, the second report of 16 December put a number on it and corrected the reassurance. The confirmed leaked categories are customer IDs, email addresses, phone numbers, records relating to deleted customer information, session login tokens and transaction records — with the card last-four/expiry detail hiding inside some transaction records. One precision matters: 4,074,382 is a count of records, which the company says may differ from the number of individual customers, and it does not say every record contained every field.</p>
+<h2>Technical mechanism</h2>
+<p>The company says a third party accessed the payment API — the pipe its ordering system uses to exchange payment-related information — by exploiting a system weakness, then obtained information from a customer database. That is all the mechanism detail published: no CVE, no vulnerability class, no attacker identity. For hunters the shape is still instructive, as inference rather than fact: a payment-adjacent API that can reach customer IDs, contact details, session tokens and transaction history together is holding far more than a payment flow needs, and bulk reads through it apparently went unnoticed until after the fact. Deleted-customer records leaking is its own lesson — deletion that leaves records in reachable tables is not deletion.</p>
+<h2>Affected data</h2>
+<table><tr><th>Data</th><th>Count</th><th>Notes</th></tr>
+<tr><td>Customer IDs, emails, phones, deleted-customer records, session tokens, transaction records</td><td>Within 4,074,382 records</td><td>Per-category counts not published</td></tr>
+<tr><td>Card last-four digits + expiry date</td><td>14,570 records</td><td>No full card numbers, no security codes</td></tr>
+<tr><td>Hashed passwords</td><td>2 records</td><td>Hash algorithm not disclosed</td></tr>
+<tr><td>Name and gender</td><td>1 record</td><td>Found in further investigation</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>19 Oct 2026</b> — Third party exploits payment-API weakness, obtains customer-database information.</li><li><b>By 21 Oct 2026</b> — Attacker IPs blocked, potentially leaked session tokens invalidated, access-control settings changed, vulnerability addressed.</li><li><b>23 Oct 2026</b> — First public notice; reported to Japan's Personal Information Protection Commission the same day. First notice said no card data, gave no total.</li><li><b>16 Dec 2026</b> — Second report: 4,074,382 records, card correction, individual email notification ongoing, no secondary damage confirmed.</li></ul>
+<h2>Honest scoring</h2>
+<p>There is no CVE or CVSS here — this is a breach disclosure, not a scored vulnerability, and assigning one would be invention. Direct payment risk from last-four plus expiry is limited; the real risk is social engineering. Email, phone, order history and a card ending make fake refund or support messages extremely convincing, and live session tokens were a genuine account-takeover risk until invalidated on 21 October. The disclosure itself deserves mixed marks: fast first notice and regulator report, but the 'no card data' claim did not survive forensics — exactly why first statements should be read as interim.</p>
+<h2>What defenders should do now</h2>
+<ul><li>Customers: treat any Pizza Hut Japan message quoting order or card-ending details as untrusted; go to the official app/site directly, never via message links. Watch card statements; change reused passwords as a precaution.</li><li>Builders: payment APIs should return minimum fields only, with per-object authorisation on every call — not just in the UI.</li><li>Add bulk-read anomaly detection on customer-data APIs; 4 million records should trip an alarm long before exfiltration completes.</li><li>Keep card last-four/expiry out of general transaction records where possible; tokenise. Purge or anonymise deleted-user records everywhere, including archives.</li><li>Before saying 'no card data' in a first notice, check transaction-record free fields — that is where it was hiding here.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>APIs are front doors without the website's manners. Related reading: <a href="/writeups/drupal-cve-2026-154269-jsonapi-information-disclosure">Drupal's JSON:API information disclosure</a> from earlier today, and <a href="/writeups/f5-bigip-cve-2026-41225-privileged-api">the F5 BIG-IP privileged API flaw</a> — different stacks, same question: what can this endpoint reach that it should not?</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> the website screen is just one client of an API. If the API itself does not check who is asking and what they may see, an attacker skips the screen and talks to the API directly — often at machine speed, millions of records at a time.</p>
+<p><b>The signal to look for:</b> an endpoint that returns more fields than the screen shows — emails, tokens, history bundled together — or IDs you can change to see someone else's record.</p>
+<p><b>Where to practice legally:</b> PortSwigger's API testing labs or OWASP Juice Shop on your own machine. Change an ID in your own account's request and see whether the server checks ownership. Never against production ordering systems.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 18 Dec 2026): Pizza Hut Japan official second report, 16 Dec 2026 (primary) — <a href="https://corp.pizzahut.jp/info/5652">corp.pizzahut.jp</a>; ITmedia NEWS, 17 Dec 2026 — <a href="https://www.itmedia.co.jp/news/article/2612/17/2000004131/">itmedia.co.jp</a>; K-tai Watch, 17 Dec 2026 — <a href="https://k-tai.watch.impress.co.jp/docs/news/2165706.html">k-tai.watch.impress.co.jp</a>; independent analysis — <a href="https://security.splash-eng.com/pizza-hut-japan-payment-api-4m-breach/">security.splash-eng.com</a>. Notification sender/subject detail is secondary reporting, flagged as such. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
