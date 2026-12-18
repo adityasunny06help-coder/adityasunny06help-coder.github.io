@@ -122,6 +122,8 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-oauth-redirect-credential</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-stored-xss-admin-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-buddypress-broken-access-control-member-types</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-buddypress-nopriv-ajax-notification-disclosure</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-camptix-instamojo-payment-binding-business-logic</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-hsts-use-after-free</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-set-cookie-domain-parser</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-xoauth2-crlf-disputed</loc></url>
@@ -143,6 +145,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-ssrf-service-configuration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-impresscms-reflected-xss-cookie</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-lemlist-removed-member-jwt</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-libfilezilla-http-https-connection-reuse-credential-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-mariadb-grant-option-enumeration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-caldav-calendar-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-calendar-business-logic-booking</loc></url>
@@ -154,6 +157,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-json-parse-wrong-keys</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-proxy-credentials-error-message</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-tls-renegotiation-client-certificate-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-openverse-svg-thumbnail-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-phpbb-csrf-held-messages</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-reflected-xss-macro-reinjection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-sql-injection-array-keys</loc></url>
@@ -168,6 +172,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-typo3-femanager-auth-bypass-cve-2023-45023</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-typo3-femanager-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-vercel-webhook-ssrf-dns-rebinding</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-weblate-backup-import-privilege-escalation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-glossary-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-linked-component-access</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-removed-owner-regains-ownership</loc></url>
