@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Privilege Escalation in Weblate: Project Backup Import Restored Global Roles Without Validation — Critical 9.9 — Aditya Sunny</title>
+<meta name="description" content="Weblate&#x27;s project backup import restored access-control teams without validating referenced roles, letting a low-privilege user pull a site-wide role into a project team and gain global permissions. Report #4081135 by zukosdead, Critical 9.9, disclosed 15 Nov 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-weblate-backup-import-privilege-escalation">
+<meta property="og:type" content="article"><meta property="og:title" content="Privilege Escalation in Weblate: Project Backup Import Restored Global Roles Without Validation — Critical 9.9">
+<meta property="og:description" content="Weblate&#x27;s project backup import restored access-control teams without validating referenced roles, letting a low-privilege user pull a site-wide role into a project team and gain global permissions. Report #4081135 by zukosdead, Critical 9.9, disclosed 15 Nov 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-weblate-backup-privesc.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Privilege Escalation in Weblate: Project Backup Import Restored Global Roles Without Validation \u2014 Critical 9.9", "description": "Weblate's project backup import restored access-control teams without validating referenced roles, letting a low-privilege user pull a site-wide role into a project team and gain global permissions. Report #4081135 by zukosdead, Critical 9.9, disclosed 15 Nov 2026.", "image": "https://adityasunny06.cv/img/h1-weblate-backup-privesc.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-18", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-weblate-backup-import-privilege-escalation"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is privilege escalation?", "acceptedAnswer": {"@type": "Answer", "text": "Gaining permissions beyond what your account was granted \u2014 here, a low-privilege user who could merely import a project backup ended up with site-wide permissions."}}, {"@type": "Question", "name": "Why was the import path weaker than the UI?", "acceptedAnswer": {"@type": "Answer", "text": "The web UI and API deliberately forbid attaching a role with global permissions to a project-scoped team. The backup importer restored teams from the file without applying that same validation."}}, {"@type": "Question", "name": "Could the attacker invent any permission?", "acceptedAnswer": {"@type": "Answer", "text": "No. Roles are referenced by name against the target instance's existing role table, so the attacker can only pull in a privileged role that already exists \u2014 but common configurations include very powerful ones."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy's access-control and mass-assignment material, plus a local Weblate install where you import edited backups into your own instance."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Weblate · Privilege Escalation</p>
+<h1>Import a backup. <em>Inherit the site.</em></h1>
+<div class="meta"><span class="pill">Program: Weblate</span><span class="pill">Class: Privilege Escalation</span><span class="pill">Severity: Critical 9.9</span><span class="pill">HackerOne #4081135</span></div>
+<img class="hero" src="/img/h1-weblate-backup-privesc.jpg" alt="A lime upward arrow rising from a backup box past stacked tiers on a dark background" loading="eager">
+<p class="cap">Restore paths must re-validate permissions — a backup file is untrusted input.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Privilege escalation in Weblate</b>: project backup import restored access-control teams from the backup file <b>without validating the referenced roles</b>, while the UI and API explicitly forbid attaching a <b>global-permission role</b> to a project-scoped team. A second flaw compounded it — the global-permissions calculation collected site-wide permissions from team memberships <b>without excluding project-scoped teams</b>. A low-privilege user who could import a backup could edit its JSON, reference an existing privileged role, and gain <b>site-wide permissions</b> — up to full administrator where a user-editing role exists. Researcher <b>zukosdead</b> reported it as <b>HackerOne #4081135</b>, <b>Critical 9.9</b>, disclosed <b>15 November 2026</b>, fixed via PR #21961 with advisory GHSA-pgmx-p3h7-7q8x. No bounty is shown.</div>
+<h2>What the bug was</h2>
+<p>Two halves of one invariant were enforced in different places. Weblate's permission model says some roles are global — they apply across the whole site — and must never be attached to a team that exists only inside one project. The interactive paths enforced that rule. The backup importer, restoring a project from a zip file, simply recreated teams and role references as the file described, skipping the check. And the permission calculator, when computing a user's global permissions, gathered them from all team memberships without asking whether the team was project-scoped. So a role that should only ever have applied inside one project took effect everywhere. The backup file — attacker-editable JSON — became a privilege-granting document.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Compare the paths:</b> notice the UI/API refuse global roles on project teams, then ask whether every other way teams get created enforces the same rule — especially import/restore.</li>
+<li><b>Edit a valid backup:</b> take a legitimate project backup, add a team containing the attacker and referencing an existing global-permission role by name.</li>
+<li><b>Import through the normal UI</b> as a low-privilege account that provably lacked the target permissions beforehand.</li>
+<li><b>Verify the gain:</b> the account now holds site-wide project and workspace creation; reproduction tests asserted absence before and presence after, including an end-to-end web import. (For another Weblate authorization gap, see <a href="/writeups/h1-weblate-glossary-authorization-bypass">the Weblate glossary authorization bypass</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Site-wide permission gain on any instance</b> from a mere project-creator-level account; where a custom role carries user-edit or management permissions — a common configuration — that escalates to <b>full administrator</b> by self-elevation. <b>Honest limit:</b> the attacker cannot invent permissions, only reference a privileged role that already exists on the target instance.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Re-validate on restore exactly what the UI validates: importing must raise an error for global-permission roles on project teams (which is what the fix does).</li>
+<li>Exclude project-scoped teams when computing global permissions, so scope is enforced at evaluation time too — defense in depth.</li>
+<li>Treat every import file as untrusted input, even when the feature is framed as "restore my own backup". (For a related ownership-restoration flaw, see <a href="/writeups/h1-weblate-removed-owner-regains-ownership">the removed-owner regains ownership report</a>.)</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>privilege escalation via a side door</i> — the front door (UI) checks your badge carefully, but the loading dock (backup import) rebuilds the org chart from a piece of paper you hand it. Whenever a rule is enforced in one path, hunt for the second path that creates the same objects.</p>
+<p><b>The signal to look for:</b> import, restore, sync, migration, and clone features that recreate users, roles, or teams. These paths routinely skip validations the interactive UI enforces.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy access-control labs, and a local Weblate install with your own edited backups.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4081135 — reported by <a href="https://hackerone.com/zukosdead">zukosdead</a> to Weblate, disclosed 15 Nov 2026, Critical 9.9, no bounty shown, advisory GHSA-pgmx-p3h7-7q8x. Original report: <a href="https://hackerone.com/reports/4081135">hackerone.com/reports/4081135</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
