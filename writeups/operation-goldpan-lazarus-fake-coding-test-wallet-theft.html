@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Operation GOLDPAN: Fake Coding Tests Steal Developer Crypto Wallets — Lazarus-Linked Campaign Hits 2,300+ Victims — Aditya Sunny</title>
+<meta name="description" content="Operation GOLDPAN is a Lazarus-linked (assessment) fake-recruiter campaign: coding-test repos hide obfuscated JavaScript in postcss/vite config, use EtherHiding blockchain C2, and steal MetaMask, Phantom and TronLink wallets. 2,300+ victims reported; total losses unconfirmed.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/operation-goldpan-lazarus-fake-coding-test-wallet-theft">
+<meta property="og:type" content="article"><meta property="og:title" content="Operation GOLDPAN: Fake Coding Tests Steal Developer Crypto Wallets — Lazarus-Linked Campaign Hits 2,300+ Victims">
+<meta property="og:description" content="Operation GOLDPAN is a Lazarus-linked (assessment) fake-recruiter campaign: coding-test repos hide obfuscated JavaScript in postcss/vite config, use EtherHiding blockchain C2, and steal MetaMask, Phantom and TronLink wallets. 2,300+ victims reported; total losses unconfirmed.">
+<meta property="og:image" content="https://adityasunny06.cv/img/operation-goldpan-lazarus-fake-coding-test-wallet-theft.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Operation GOLDPAN: Fake Coding Tests Steal Developer Crypto Wallets \u2014 Lazarus-Linked Campaign Hits 2,300+ Victims", "description": "Operation GOLDPAN is a Lazarus-linked (assessment) fake-recruiter campaign: coding-test repos hide obfuscated JavaScript in postcss/vite config, use EtherHiding blockchain C2, and steal MetaMask, Phantom and TronLink wallets. 2,300+ victims reported; total losses unconfirmed.", "image": "https://adityasunny06.cv/img/operation-goldpan-lazarus-fake-coding-test-wallet-theft.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-18", "mainEntityOfPage": "https://adityasunny06.cv/writeups/operation-goldpan-lazarus-fake-coding-test-wallet-theft"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Operation GOLDPAN?", "acceptedAnswer": {"@type": "Answer", "text": "Operation GOLDPAN is the name QiAnXin RedDrip gave, in reporting dated 16 December 2026, to a fake-recruiter campaign assessed as Lazarus / Contagious Interview activity. Fake recruiters on LinkedIn, Upwork and Fiverr send developers coding-test repositories (reported under names such as AICryptoTrader) whose obfuscated JavaScript, hidden in postcss/vite config files, steals crypto wallets and credentials. Attribution is an assessment by the reporting researchers, not a proven fact."}}, {"@type": "Question", "name": "How does the malware get in?", "acceptedAnswer": {"@type": "Answer", "text": "The victim clones and runs the test project like any normal coding task. Obfuscated JavaScript buried in build config files (postcss/vite) executes during that routine run, then uses EtherHiding \u2014 hiding command-and-control instructions via blockchain \u2014 to fetch further payloads. It targets MetaMask, Phantom and TronLink wallets plus Google Authenticator, Bitwarden and iCloud data, and an npm CLI component provides persistence."}}, {"@type": "Question", "name": "How many victims are there?", "acceptedAnswer": {"@type": "Answer", "text": "Secondary reporting puts victims at more than 2,300, with IP addresses spanning 94 countries. A separate figure of more than 10,000 endpoint serials is NOT a victim count \u2014 serials and victims are different things, and both numbers are reported here separately for that reason. Total financial losses are unconfirmed; no verified loss figure has been published."}}, {"@type": "Question", "name": "How do I run coding tests safely?", "acceptedAnswer": {"@type": "Answer", "text": "Never run an unknown test repo on the machine that holds your wallets or password manager. Use a disposable VM or container with no wallet extensions, no saved credentials and no personal accounts, read config files (postcss, vite, package.json scripts) before installing anything, and treat any recruiter who insists you run code locally, urgently, as a red flag."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Operation GOLDPAN · Fake Coding Tests</p>
+<h1>The interview test that <em>empties your wallet</em></h1>
+<div class="meta"><span class="pill">Campaign: Operation GOLDPAN</span><span class="pill">Class: Social Engineering + Wallet Theft</span><span class="pill">Victims: 2,300+ reported</span><span class="pill">Attribution: Lazarus (assessment)</span></div>
+<img class="hero" src="/img/operation-goldpan-lazarus-fake-coding-test-wallet-theft.jpg" alt="Dark laptop with a lime code window and a wallet draining through a crack" loading="eager">
+<p class="cap">Running a stranger's coding-test repo on your real machine is running a stranger's code with your keys attached.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Operation GOLDPAN</b> is a fake-recruiter campaign, assessed as <b>Lazarus / Contagious Interview</b> activity, in which developers are sent coding-test repositories that hide obfuscated JavaScript in <b>postcss/vite config files</b>. Running the test steals <b>MetaMask, Phantom and TronLink</b> wallets plus Google Authenticator, Bitwarden and iCloud data, using <b>EtherHiding</b> blockchain command-and-control. Reporting dated <b>16 December 2026</b> puts victims at <b>2,300+</b>; total losses are <b>unconfirmed</b>.</div>
+<h2>What happened</h2>
+<p>QiAnXin RedDrip published the GOLDPAN research on 16 December 2026. Honest sourcing note: the QiAnXin primary page returned HTTP 403 when we tried to open it, so this post is built from secondary reporting of that research (Cyber Security News, SecurityOnline and 4tify, linked below) — treat fine detail accordingly. The pattern matches the long-running Contagious Interview playbook: fake recruiters approach developers on LinkedIn, Upwork and Fiverr with attractive roles, then send a coding test — reported under project names such as AICryptoTrader — that the victim is expected to clone and run. The campaign infrastructure is reported to have existed for at least four years, and victims are reportedly ranked by wallet value, which tells you the operators triage who is worth robbing first.</p>
+<h2>Technical mechanism</h2>
+<p>The trick is placement. Developers reviewing a test repo skim the application code; almost nobody reads build configuration. GOLDPAN hides obfuscated JavaScript inside postcss and vite config files, so the malicious code runs as part of the normal build/dev-server flow the victim triggers themselves — no exploit, no vulnerability, just trusted execution. Command-and-control uses EtherHiding: instructions are retrieved via blockchain infrastructure, which is hard to take down and blends with legitimate crypto traffic. The payload steals from MetaMask, Phantom and TronLink wallet extensions, and also targets Google Authenticator, Bitwarden and iCloud data — so it is not only coins at risk, but the keys to everything else. An npm CLI component provides persistence; one reported indicator is the npm package react-svg-helper-fast@1.0.0. Victims are reportedly ranked by wallet contents before theft, a reminder that this is an organised, patient operation, not spray-and-pray malware.</p>
+<h2>Impact at a glance</h2>
+<table><tr><th>Item</th><th>Reported detail</th><th>Status</th></tr>
+<tr><td>Victims</td><td>2,300+</td><td>Secondary reporting of QiAnXin research</td></tr>
+<tr><td>Reach</td><td>IP addresses in 94 countries</td><td>Reported</td></tr>
+<tr><td>Endpoint serials</td><td>10,000+</td><td>NOT a victim count — do not conflate</td></tr>
+<tr><td>Stolen</td><td>MetaMask, Phantom, TronLink, Google Authenticator, Bitwarden, iCloud</td><td>Reported targets</td></tr>
+<tr><td>Total losses</td><td>Unknown</td><td>Unconfirmed — no verified figure</td></tr>
+<tr><td>Infrastructure age</td><td>At least 4 years</td><td>Reported</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>At least 4 years</b> — campaign infrastructure reportedly active (exact start not published).</li><li><b>16 Dec 2026</b> — QiAnXin RedDrip publishes the Operation GOLDPAN research; primary page returned 403 to us, secondary reporting followed.</li><li><b>18 Dec 2026</b> — this post; losses still unconfirmed, attribution remains an assessment.</li></ul>
+<h2>Honest scoring</h2>
+<p>There is no CVE and no CVSS here — nothing was exploited except trust. That does not make it minor: 2,300+ reported victims, wallet-ranked targeting, credential theft beyond crypto, and four-plus years of infrastructure make this a high-impact campaign by any honest measure. The weak points in the record: attribution to Lazarus is an assessment, the primary research could not be opened directly (403), victim counts come from secondary reporting, and nobody has published a verified loss total. Anyone quoting a dollar figure for GOLDPAN right now is guessing.</p>
+<h2>What defenders should do now</h2>
+<ul><li>Run every coding test in a disposable VM or container: no wallet extensions, no password manager, no personal browser profile, no SSH keys.</li>
+<li>Read the boring files first — postcss/vite/webpack config, package.json scripts, install hooks — before running npm install or a dev server.</li>
+<li>Verify the recruiter and company through channels they did not provide; urgency plus 'just run it locally' is the tell.</li>
+<li>If you ran a suspicious test on your real machine: move wallet funds to fresh wallets from a clean device, rotate passwords and 2FA seeds, and treat Bitwarden/iCloud contents as exposed.</li>
+<li>Hunt for the reported indicator react-svg-helper-fast@1.0.0 and unexpected npm CLI persistence in your environment.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Config files are code. The same blind spot powers supply-chain attacks: reviewers read the app, attackers hide in the build. Related reading: <a href="/writeups/fake-mcp-servers-apiiro">fake MCP servers</a> and <a href="/writeups/redis-ci-hijack-signing-key-replaced-2026">the Redis CI hijack where a signing key was replaced</a> — different lures, same lesson: whatever runs in your build runs with your keys.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> this is social engineering plus malware. No software bug is needed — the victim is persuaded to run the attacker's code themselves, disguised as a job test, and the code hides in configuration files people rarely read.</p>
+<p><b>The signal to look for:</b> obfuscated code in config files, install scripts doing network calls, and any 'test' that must run on your personal machine instead of a sandbox or shared editor.</p>
+<p><b>Where to practice legally:</b> build your own toy project with a postcss/vite config that logs a message when the dev server starts, run it in a VM, and see how invisible that execution is. Then practise the defence: clone untrusted repos only inside disposable environments.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: QiAnXin RedDrip primary research returned HTTP 403 when accessed, so this post relies on secondary reporting — <a href="https://cybersecuritynews.com/fake-job-interviews/">cybersecuritynews.com</a>; <a href="https://securityonline.info/lazarus-operation-goldpan-developers/">securityonline.info</a>; <a href="https://4tify.io/news/fake-coding-tests-from-north-korean-hackers-steal-developers-crypto-wallets">4tify.io</a>. Attribution and counts are as reported there and labelled as such above. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
