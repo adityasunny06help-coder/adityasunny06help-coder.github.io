@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Linxo Data Breach: IBANs, Balances and Transactions of ~400,000 Crédit Agricole App Users Potentially Stolen — Aditya Sunny</title>
+<meta name="description" content="Linxo, Crédit Agricole&#x27;s account-aggregation app, disclosed on 16 December 2026 that a 14 December intrusion potentially affected about 400,000 direct users, exposing names, emails, IBANs, balances and transaction history. Bank passwords were not compromised.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/linxo-credit-agricole-data-breach-400000-users">
+<meta property="og:type" content="article"><meta property="og:title" content="Linxo Data Breach: IBANs, Balances and Transactions of ~400,000 Crédit Agricole App Users Potentially Stolen">
+<meta property="og:description" content="Linxo, Crédit Agricole&#x27;s account-aggregation app, disclosed on 16 December 2026 that a 14 December intrusion potentially affected about 400,000 direct users, exposing names, emails, IBANs, balances and transaction history. Bank passwords were not compromised.">
+<meta property="og:image" content="https://adityasunny06.cv/img/linxo-credit-agricole-data-breach-400000-users.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Linxo Data Breach: IBANs, Balances and Transactions of ~400,000 Cr\u00e9dit Agricole App Users Potentially Stolen", "description": "Linxo, Cr\u00e9dit Agricole's account-aggregation app, disclosed on 16 December 2026 that a 14 December intrusion potentially affected about 400,000 direct users, exposing names, emails, IBANs, balances and transaction history. Bank passwords were not compromised.", "image": "https://adityasunny06.cv/img/linxo-credit-agricole-data-breach-400000-users.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-18", "mainEntityOfPage": "https://adityasunny06.cv/writeups/linxo-credit-agricole-data-breach-400000-users"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at Linxo?", "acceptedAnswer": {"@type": "Answer", "text": "Linxo, the French budget and account-aggregation app controlled by Cr\u00e9dit Agricole since 2020, emailed users on 16 December 2026 about a malicious intrusion on 14 December in which a third party illegally viewed and collected user data. Cr\u00e9dit Agricole confirmed to AFP that about 400,000 people are potentially affected \u2014 a potentially-affected figure, not a confirmed stolen-record count. Entry vector and attacker are undisclosed, with no claim of responsibility reported."}}, {"@type": "Question", "name": "What data was exposed?", "acceptedAnswer": {"@type": "Answer", "text": "First and last names, email addresses, IBANs, account balances and transaction history of direct Linxo app users, across whichever banks they had linked \u2014 not only Cr\u00e9dit Agricole accounts. Linxo said bank login IDs and passwords were not compromised and no transaction could be carried out without user consent as part of this incident. Linxo Connect white-label technology used by other institutions was stated not to be concerned."}}, {"@type": "Question", "name": "When was it contained?", "acceptedAnswer": {"@type": "Answer", "text": "Sources disagree and we report both: Linxo's user email says contained since 15 December 2026, while Cr\u00e9dit Agricole told AFP contained since Wednesday 16 December. Services were suspended on detection and are being gradually restored; a criminal complaint was filed. Whether the CNIL regulator was notified was not confirmed in sources read."}}, {"@type": "Question", "name": "What should users do?", "acceptedAnswer": {"@type": "Answer", "text": "Treat any call, SMS or email claiming to be your bank or Linxo as suspect even if they quote your exact balance or a recent purchase. Hang up and call back on the number on your card. Never share passwords or validation codes, monitor linked accounts for unfamiliar direct debits including small test amounts, and contest unauthorised debits promptly."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Data Breach · Banking</p>
+<h1>One app for all your banks, <em>one copy for the attacker</em></h1>
+<div class="meta"><span class="pill">Target: Linxo / Crédit Agricole</span><span class="pill">Class: Data Theft Breach</span><span class="pill">Potentially affected: ~400,000</span><span class="pill">Disclosed: 16 Dec 2026</span></div>
+<img class="hero" src="/img/linxo-credit-agricole-data-breach-400000-users.jpg" alt="Dark phone with a lime bank chart line escaping out of the screen" loading="eager">
+<p class="cap">Knowing your exact balance proves nothing now — fake bank advisers will quote it back to you.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Linxo</b>, Crédit Agricole's account-aggregation app, disclosed on <b>16 December 2026</b> that a <b>14 December</b> intrusion potentially affected about <b>400,000 direct users</b>, exposing <b>names, emails, IBANs, balances and transaction history</b> across linked banks. Bank passwords were not compromised. The real danger now is <b>fake bank-adviser fraud</b> quoting your real balance back to you.</div>
+<h2>What happened</h2>
+<p>Linxo, founded in 2010 in Aix-en-Provence and majority-owned by Crédit Agricole since 2020, lets users see accounts from many banks in one app — which is exactly why one breach exposes several institutions at once. Users reported access difficulties on 15 December as services were suspended; Linxo emailed users on 16 December at 17:34, FrenchBreaches raised the alert, and Crédit Agricole confirmed the roughly 400,000 potentially-affected figure to AFP the same day, adding that a criminal complaint was filed and no claim of responsibility had been made. Scope is direct app users only: Linxo Connect white-label technology for other banks, insurers and fintechs was stated not to be concerned, and there is no indication Crédit Agricole's own banking systems were compromised. Honest gaps: entry vector, dwell time, data volume, banks represented, transaction-history period, and CNIL notification status are all undisclosed, and no primary company web advisory was found — figures here are attributed as Crédit Agricole told AFP and Linxo told users. Other French banking incidents in December (Socram, BRED, FLOA) have no established link to this one; do not merge them into a campaign.</p>
+<h2>Why this data is dangerous</h2>
+<p>An IBAN alone does not let someone log in or order a transfer. Combined with your name, balance and recent transactions, it powers two frauds. First, the fake adviser: a caller who quotes a real balance and a real recent purchase sounds like your bank, then asks you to share a code or validate a transfer. Second, fraudulent SEPA direct debits set up with a stolen IBAN and name, sometimes starting with small test amounts. Containment timing itself is disputed — Linxo's email says contained since 15 December, Crédit Agricole told AFP since 16 December — a small discrepancy that shows why exact attribution matters in breach reporting.</p>
+<table><tr><th>Item</th><th>Status</th></tr>
+<tr><td>Names, emails, IBANs, balances, transactions</td><td>Viewed/collected, per Linxo and Crédit Agricole</td></tr>
+<tr><td>Bank login IDs and passwords</td><td>Stated not compromised</td></tr>
+<tr><td>Linxo Connect / white-label partners</td><td>Stated not concerned</td></tr>
+<tr><td>Attacker, vector, confirmed stolen count</td><td>Undisclosed; ~400,000 is potentially affected</td></tr></table>
+<h2>Defender actions</h2>
+<ul><li>Users: hang up on adviser calls and call back yourself on the number on your card or via the official app. A real adviser never needs your password or validation code.</li><li>Do not click incident links in unsolicited messages; open the app directly. In France, report fraudulent SMS to 33700.</li><li>Monitor every linked account for unfamiliar direct debits, review authorised creditors, and ask your bank to block unknown ones. Unauthorised debits can be contested up to 13 months, authorised ones within 8 weeks, per Banque de France guidance cited in coverage. Keep Linxo's email as evidence.</li><li>If you no longer use Linxo, delete the account and revoke its access to your bank accounts. Aggregators: alert on bulk reads of balances and transactions, minimise retained history, and segment aggregation data.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Aggregators concentrate other people's data by design, so bulk-read detection and broken-access-control testing on your own systems matter more than perimeter slogans. Related: <a href="/writeups/hostelworld-data-breach-whatsapp-scam-2026">Hostelworld breach and WhatsApp scam</a> and <a href="/writeups/omega-data-breach-2017-2021-orders">OMEGA data breach</a>.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> a data-theft breach at a 'one app for all your bank accounts' service — the attacker did not need your bank password because the aggregator already held a copy of your balances and spending history, and that copy is gold for impersonation scams.</p>
+<p><b>The signal to look for:</b> unusual bulk reading or export of many users' balances and transactions, or one session touching far more records than normal.</p>
+<p><b>Where to practice legally:</b> PortSwigger access-control and IDOR labs, or OWASP Juice Shop on your own instance; build a toy aggregator with fake data and add bulk-read alerts. Never test real banking apps.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: FrenchBreaches original alert reviewing Linxo's user email — <a href="https://frenchbreaches.com/en/blog/linxo-credit-agricole-cyberattack-bank-data-leak">frenchbreaches.com</a>; Crédit Agricole statement to AFP as reported — <a href="https://breachnews.com/breaches/linxo-data-breach-ibans-balances-transactions-credit-agricole/">breachnews.com</a>; independent analysis — <a href="https://www.selectronic.fr/web/linxo-fuite-donnees-iban-soldes/">selectronic.fr</a> and <a href="https://www.fiscly.fr/en/blog/linxo-credit-agricole-fuite-iban-decembre-2026">fiscly.fr</a>. No company web advisory was found and a franceinfo page could not be opened. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
