@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/booking-com-passport-identity-verification-breach"><img src="/img/booking-com-passport-identity-verification-breach.jpg" alt="Dark passport booklet with a lime selfie circle split by cracks" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-camptix-instamojo-payment-binding-business-logic"><img src="/img/h1-camptix-instamojo-payment.jpg" alt="A ticket and a coin with a broken link between them on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-18 · WordPress · Business Logic</p>
+<h3><a href="/writeups/h1-camptix-instamojo-payment-binding-business-logic">Business Logic in CampTix Instamojo (WordPress): Fail-Open Webhook Completed Orders Without Binding Payment to Order — High 8.7</a></h3>
+<p>The CampTix Instamojo gateway never bound a payment to a ticket order: a bad-MAC webhook failed open, and a genuine Credit webhook for a cheap payment could complete a different expensive order. Report #3941626 by 0xbs0d27, High 8.7, disclosed 5 Nov 2026.</p>
+<a href="/writeups/h1-camptix-instamojo-payment-binding-business-logic">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-weblate-backup-import-privilege-escalation"><img src="/img/h1-weblate-backup-privesc.jpg" alt="A lime upward arrow rising from a backup box past stacked tiers on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-18 · Weblate · Privilege Escalation</p>
+<h3><a href="/writeups/h1-weblate-backup-import-privilege-escalation">Privilege Escalation in Weblate: Project Backup Import Restored Global Roles Without Validation — Critical 9.9</a></h3>
+<p>Weblate&#x27;s project backup import restored access-control teams without validating referenced roles, letting a low-privilege user pull a site-wide role into a project team and gain global permissions. Report #4081135 by zukosdead, Critical 9.9, disclosed 15 Nov 2026.</p>
+<a href="/writeups/h1-weblate-backup-import-privilege-escalation">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-libfilezilla-http-https-connection-reuse-credential-leak"><img src="/img/h1-libfilezilla-connection-reuse.jpg" alt="A lime key beside two pipes, one open and one locked, on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-18 · FileZilla · Credential Disclosure</p>
+<h3><a href="/writeups/h1-libfilezilla-http-https-connection-reuse-credential-leak">Credential Leak in libfilezilla (FileZilla): Plaintext HTTP Connection Reused for HTTPS, Exposing Authorization — Low, $250</a></h3>
+<p>libfilezilla 0.58.0 keyed connection reuse on hostname alone, so a kept-alive HTTP socket could be reused for an HTTPS request, sending its Authorization header in cleartext. Report #4188849 by yuvrajt, Low, $250, disclosed 17 Dec 2026.</p>
+<a href="/writeups/h1-libfilezilla-http-https-connection-reuse-credential-leak">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-openverse-svg-thumbnail-stored-xss"><img src="/img/h1-openverse-svg-xss.jpg" alt="A lime script bracket symbol beside an image frame on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-18 · WordPress · Stored XSS</p>
+<h3><a href="/writeups/h1-openverse-svg-thumbnail-stored-xss">Stored XSS in Openverse (WordPress): SVG Thumbnail Proxy Served Attacker Script on the API Origin — High</a></h3>
+<p>Openverse&#x27;s anonymous thumbnail endpoint proxied provider SVGs verbatim with the upstream content type, so a scripted SVG from an open provider executed on api.openverse.org. Report #4203838 by dark_river, High, disclosed 17 Dec 2026.</p>
+<a href="/writeups/h1-openverse-svg-thumbnail-stored-xss">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-buddypress-nopriv-ajax-notification-disclosure"><img src="/img/h1-buddypress-nopriv-notifications.jpg" alt="A lime eye beside a notification bell on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-18 · WordPress · Broken Access Control</p>
+<h3><a href="/writeups/h1-buddypress-nopriv-ajax-notification-disclosure">Broken Access Control in BuddyPress (WordPress): Logged-Out AJAX Leaked Any Member&#x27;s Notifications — Low</a></h3>
+<p>BuddyPress Nouveau&#x27;s nopriv AJAX template loader let unauthenticated visitors render any member&#x27;s private notifications loop, gated only by a nonce printed publicly. Report #3934220 by jakubk, Low, disclosed 18 Dec 2026, fixed in 14.5.6.</p>
+<a href="/writeups/h1-buddypress-nopriv-ajax-notification-disclosure">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/booking-com-passport-identity-verification-breach"><img src="/img/booking-com-passport-identity-verification-breach.jpg" alt="Dark passport booklet with a lime selfie circle split by cracks" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-18 · Booking.com ID Verification · Third-Party Breach</p>
 <h3><a href="/writeups/booking-com-passport-identity-verification-breach">Booking.com Identity Verification Breach: Passport and Selfie Data May Have Been Accessed at Third-Party Provider</a></h3>
 <p>Booking.com warned users from around 16 December 2026 that an unnamed identity-verification provider may have exposed identity-document data, verification images and check results. Affected count undisclosed; Booking.com says its own systems were not affected.</p>
