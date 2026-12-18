@@ -259,6 +259,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nhn-payco-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nodejs-cve-2026-143945-json-parse-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nova-scotia-cyberattack-17007-files-fake-it-support</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ntfy-cve-2026-150763</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/omega-data-breach-2017-2021-orders</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/onlyoffice-workspace-cve-2026-142119-viewstate-rce</loc></url>
@@ -278,9 +279,11 @@
 <url><loc>https://adityasunny06.cv/writeups/pangolin-cve-2026-149967-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/panos-cve-2026-0342</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pendlock-rust-backdoor-operator-approved-2026</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/php-cve-2026-151070-december-2026-security-release</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pingam-cve-2026-133146-self-registration-privilege-escalation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pingidm-cve-2026-80325</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/pizza-hut-japan-data-breach-4074382-records-payment-api</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pnpm-cve-2026-145650</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pnpm-cve-2026-151531-lockfile-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/popup-maker-supply-chain-notice-feed-compromise</loc></url>
@@ -294,6 +297,7 @@
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/resy-suspicious-activity-offline-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/rsvpmaker-cve-2026-110683-wordpress-option-update</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ryanair-apexx-data-breach-500000-passengers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/salesforce-activepipe-oauth-tokens-disabled</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sap-december-patch-day</loc></url>
@@ -352,6 +356,8 @@
 <url><loc>https://adityasunny06.cv/writeups/woori-bank-data-breach-14175-records-ai-2fa</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wp-rocket-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xwiki-cve-2026-154961-attachment-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/zed-cve-2026-44464-agent-prompt-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zimbra-rapid7-part2</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zotero-mcp-server-pypi-supply-chain-malware</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/zyxel-cve-2022-0342-firewall-auth-bypass-kev</loc></url>
 </urlset>
