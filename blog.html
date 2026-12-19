@@ -62,7 +62,37 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/agenta-cve-2026-155908-replace-me-default-key"><img src="/img/agenta-cve-2026-155908-replace-me-default-key.jpg" alt="Dark lime open padlock outline with keyhole" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/university-of-basel-54000-records-universe-portal-breach"><img src="/img/university-of-basel-54000-records-universe-portal-breach.jpg" alt="Dark portal arch with scattered lime record dots" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · University of Basel UNIverse · ~54,000 (not people)</p>
+<h3><a href="/writeups/university-of-basel-54000-records-universe-portal-breach">University of Basel Breach: 54,000 Records Stolen From UNIverse Research Portal — 17 December 2026</a></h3>
+<p>The University of Basel detected a cyberattack at 23:42 on 17 December 2026 and confirmed about 54,000 personal data records, including private phone numbers and email addresses, were stolen from its UNIverse research portal. The portal is blocked, SWITCH is doing forensics, and Swiss cyber and data-protection authorities were notified. Attacker and entry vector unknown.</p>
+<a href="/writeups/university-of-basel-54000-records-universe-portal-breach">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/orlen-cyberattack-ransomware-refinery-poland"><img src="/img/orlen-cyberattack-ransomware-refinery-poland.jpg" alt="Dark refinery towers inside a lime isolation arc" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · Orlen (Poland) · Ransomware (minister-confirmed)</p>
+<h3><a href="/writeups/orlen-cyberattack-ransomware-refinery-poland">Orlen Cyberattack: Ransomware Hit Poland&#x27;s Energy Giant, Plock Refinery Islanded — 17 December 2026</a></h3>
+<p>Orlen, Poland&#x27;s state-controlled energy group, suffered a serious cyberattack before noon on 17 December 2026: the Plock refinery was disconnected from IT but kept running, gas trading on the Polish Power Exchange halted, card payments failed, all 30 Lithuanian stations and the Slovak network closed. Poland&#x27;s digital minister confirmed ransomware on 18 December; attribution is not formally established.</p>
+<a href="/writeups/orlen-cyberattack-ransomware-refinery-poland">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/macos-securityd-cve-2026-114016-system-keychain-master-key"><img src="/img/macos-securityd-cve-2026-114016-system-keychain-master-key.jpg" alt="Dark key ring with a lime master key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · macOS securityd · Improper Access Control (CWE-284)</p>
+<h3><a href="/writeups/macos-securityd-cve-2026-114016-system-keychain-master-key">CVE-2026-114016: macOS securityd System Keychain Master Key Extraction — Update to macOS 27.3</a></h3>
+<p>CVE-2026-114016 is the ID attached by Apple credit lines and press coverage to Nicolas Seriot&#x27;s macOS securityd flaw: any local process, even sandboxed and non-admin, could extract the System keychain master key in cleartext and decrypt Wi-Fi, VPN and private keys offline. CVSS 5.5 (CISA-ADP; NVD score N/A). Fixed in macOS 27.3 / 26.7.4 / 15.8.4 per the CVE record.</p>
+<a href="/writeups/macos-securityd-cve-2026-114016-system-keychain-master-key">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/suomirat-clickfix-rust-backdoor-worm-module"><img src="/img/suomirat-clickfix-rust-backdoor-worm-module.jpg" alt="Dark rat silhouette with lime segmented worm tail" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · SUOMIRAT (Rust) · ClickFix / KongTuke</p>
+<h3><a href="/writeups/suomirat-clickfix-rust-backdoor-worm-module">SUOMIRAT: Rust Backdoor With Worm Module Spread via ClickFix — Elastic REF1732, What to Hunt</a></h3>
+<p>SUOMIRAT is a Rust backdoor delivered by ClickFix paste-and-run lures through the KongTuke traffic distribution system, detailed by Elastic Security Labs (REF1732) on 18-19 December 2026. Its SMB worm module is operator-triggered and has not been observed spreading. No CVE — this is malware. Hunt vclreg.exe in the Themes folder.</p>
+<a href="/writeups/suomirat-clickfix-rust-backdoor-worm-module">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/aws-deep-java-library-cve-2026-155221-model-rce"><img src="/img/aws-deep-java-library-cve-2026-155221-model-rce.jpg" alt="Dark model box with lime code brackets inside" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · AWS Deep Java Library · Untrusted Code Inclusion (CWE-829)</p>
+<h3><a href="/writeups/aws-deep-java-library-cve-2026-155221-model-rce">CVE-2026-155221: AWS Deep Java Library Model Package RCE — CVSS 9.8, Upgrade DJL to 0.37.0</a></h3>
+<p>CVE-2026-155221 (CVSS 3.1 9.8, CVSS 4.0 9.3, Amazon CNA) lets a malicious Deep Java Library model package bundle Java sources that get compiled and executed when the model loads. DJL before 0.37.0 affected; 0.37.0 disables bundled-source compilation by default. No exploitation reported.</p>
+<a href="/writeups/aws-deep-java-library-cve-2026-155221-model-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/apache-traffic-server-cve-2026-150577-cve-2026-150543-39-flaws"><img src="/img/apache-traffic-server-cve-2026-150577-cve-2026-150543-39-flaws.jpg" alt="Dark diagram of two request lanes merging out of sync in lime" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · Apache Traffic Server · Request Smuggling (CWE-444)</p>
+<h3><a href="/writeups/apache-traffic-server-cve-2026-150577-cve-2026-150543-39-flaws">CVE-2026-150577 + CVE-2026-150543: Apache Traffic Server 39 Flaws, Two CVSS 10.0 — Upgrade to 9.2.17 / 10.2.2</a></h3>
+<p>CVE-2026-150577 and CVE-2026-150543 both score CVSS 3.1 10.0 among 39 Apache Traffic Server flaws fixed in 9.2.17 and 10.2.2 (10.1.x and 10.0.x must jump to 10.2.2). Request smuggling and a fail-open remap ACL lead the list; no exploitation or KEV listing reported as of 19 December 2026.</p>
+<a href="/writeups/apache-traffic-server-cve-2026-150577-cve-2026-150543-39-flaws">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/agenta-cve-2026-155908-replace-me-default-key"><img src="/img/agenta-cve-2026-155908-replace-me-default-key.jpg" alt="Dark lime open padlock outline with keyhole" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-19 · Agenta (Self-Hosted) · Default Credentials (CWE-1392)</p>
 <h3><a href="/writeups/agenta-cve-2026-155908-replace-me-default-key">CVE-2026-155908: Agenta &#x27;replace-me&#x27; Default Auth Key Gives Unauthenticated Admin — CVSS 9.8 / 9.3</a></h3>
 <p>CVE-2026-155908 (GHSA-8vcf-qp96-h3cw), CVSS 3.1 9.8 and CVSS 4.0 9.3, is a default-credentials flaw (CWE-1392) in self-hosted Agenta up to 0.133.1: if AGENTA_AUTH_KEY is unset or left as the example &#x27;replace-me&#x27;, anyone can authenticate as platform admin and forge Secret tokens. Fixed in 0.133.2.</p>
