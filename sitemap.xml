@@ -8,11 +8,13 @@
 <url><loc>https://adityasunny06.cv/writeups/9gag-data-breach-names-emails-dates-of-birth</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/abb-nextjs-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/acronis-backup-cve-2026-87887</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/acronis-cpanel-cve-2026-152070-cve-2026-152079-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/acronis-cve-2026-87887</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adamnetworks-host-header-and-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-experience-manager-cve-2025-54249-ssrf-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-race-condition</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adodb-cve-2025-46337-sql-injection-kev</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/aidkit-rhysida-ransomware-claim-38704-applicants</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/airflow-cve-2026-101030-connection-extras-redaction</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/akira-ransomware-operation-dystopia-takedown</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/alberta-government-data-breach-sin-health-numbers</loc></url>
@@ -205,6 +207,7 @@
 <url><loc>https://adityasunny06.cv/writeups/kargo-cve-2026-77624</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/keenadu-android-backdoor-bsi-warning-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kenya-airways-everest-ransomware-244gb-claim</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/keycloak-cve-2026-127227-identity-brokering-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kiro-cve-2026-149931-cve-2026-152905-ai-agent</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kotak-mahindra-bank-cloud-suspicious-activity</loc></url>
@@ -280,6 +283,7 @@
 <url><loc>https://adityasunny06.cv/writeups/panos-cve-2026-0342</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pendlock-rust-backdoor-operator-approved-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/php-cve-2026-151070-december-2026-security-release</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/php-mod-php-cve-2026-151113-cve-2026-150630</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pingam-cve-2026-133146-self-registration-privilege-escalation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pingidm-cve-2026-80325</loc></url>
@@ -304,6 +308,7 @@
 <url><loc>https://adityasunny06.cv/writeups/sap-netweaver-cve-2026-120017-signature-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sbi-data-breach-arrest-375-lakh-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sbi-neo-banking-ehime-miyazaki-breach-2026</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/servicenow-cve-2026-138442-sandbox-escape</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sglang-cve-2026-5760</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shadowcloud-github-c2</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shadowwraith-secret-blizzard-turla-backdoor</loc></url>
@@ -315,6 +320,7 @@
 <url><loc>https://adityasunny06.cv/writeups/signal-k-server-cve-2026-123807-path-traversal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/socket-proxy-cve-2026-150514</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/sonicwall-sma1000-cve-2026-152654-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/syncjacking-cve-2026-20961</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/synology-mailplus-cve-2026-13136</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tandoor-advisories</loc></url>
@@ -340,6 +346,7 @@
 <url><loc>https://adityasunny06.cv/writeups/vim-cve-2026-151185</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vite-cve-2026-140097</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vmware-vcenter-cve-2026-123903-auth-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/vmware-vmsa-2026-0012-cve-2026-149556-vm-escape</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wekan-listlockmovebleed-rest-swimlane-move</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-admin-vulnerability</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-cve-2026-23871</loc></url>
