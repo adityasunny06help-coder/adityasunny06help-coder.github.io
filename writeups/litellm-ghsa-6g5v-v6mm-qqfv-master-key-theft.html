@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>GHSA-6g5v-v6mm-qqfv: LiteLLM Proxy Master Key Theft via Mixed-Case Content-Type — CVSS 9.9, Any Virtual Key — Aditya Sunny</title>
+<meta name="description" content="GHSA-6g5v-v6mm-qqfv (no CVE assigned yet), CVSS 3.1 9.9 Critical, is a parser differential in the LiteLLM proxy: a mixed-case form Content-Type bypasses banned-field checks, letting any virtual-key holder steal provider API keys and the LITELLM_MASTER_KEY. Fixed in 1.108.33 / 1.112.9 / 1.113.7 / 1.114.1.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft">
+<meta property="og:type" content="article"><meta property="og:title" content="GHSA-6g5v-v6mm-qqfv: LiteLLM Proxy Master Key Theft via Mixed-Case Content-Type — CVSS 9.9, Any Virtual Key">
+<meta property="og:description" content="GHSA-6g5v-v6mm-qqfv (no CVE assigned yet), CVSS 3.1 9.9 Critical, is a parser differential in the LiteLLM proxy: a mixed-case form Content-Type bypasses banned-field checks, letting any virtual-key holder steal provider API keys and the LITELLM_MASTER_KEY. Fixed in 1.108.33 / 1.112.9 / 1.113.7 / 1.114.1.">
+<meta property="og:image" content="https://adityasunny06.cv/img/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GHSA-6g5v-v6mm-qqfv: LiteLLM Proxy Master Key Theft via Mixed-Case Content-Type \u2014 CVSS 9.9, Any Virtual Key", "description": "GHSA-6g5v-v6mm-qqfv (no CVE assigned yet), CVSS 3.1 9.9 Critical, is a parser differential in the LiteLLM proxy: a mixed-case form Content-Type bypasses banned-field checks, letting any virtual-key holder steal provider API keys and the LITELLM_MASTER_KEY. Fixed in 1.108.33 / 1.112.9 / 1.113.7 / 1.114.1.", "image": "https://adityasunny06.cv/img/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-19", "mainEntityOfPage": "https://adityasunny06.cv/writeups/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GHSA-6g5v-v6mm-qqfv?", "acceptedAnswer": {"@type": "Answer", "text": "A parser-differential flaw (CWE-436, interpretation conflict) in the LiteLLM proxy, scored CVSS 3.1 9.9 Critical in BerriAI's advisory, published 18 December 2026. No CVE ID had been assigned as of 19 December, so it is not in CISA KEV. LiteLLM reads each request body twice \u2014 once at authentication to enforce virtual-key restrictions, once in the route handler \u2014 and the two reads disagree on mixed-case form Content-Type headers, letting banned fields like api_base and user_config slip through."}}, {"@type": "Question", "name": "Who is affected?", "acceptedAnswer": {"@type": "Answer", "text": "LiteLLM proxy versions below 1.108.33, 1.109.0\u20131.112.8, 1.113.0\u20131.113.6, and 1.114.0 \u2014 note 1.114.0 was a fixed version for an earlier advisory the same week and is still vulnerable here. No special configuration is needed. Enterprise private-registry images v1.108.23-lts-enterprise.1 and v1.112.1-enterprise.1 already contained the fix during the embargo."}}, {"@type": "Question", "name": "What is the fix?", "acceptedAnswer": {"@type": "Answer", "text": "Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1 or later on your release line, and make sure general_settings.parse_request_body_like_route is not set to false \u2014 that setting restores the old behaviour and reintroduces the bug. If you cannot patch today, reject non-lowercase form Content-Type media types at your reverse proxy, load balancer or WAF."}}, {"@type": "Question", "name": "Is it being exploited?", "acceptedAnswer": {"@type": "Answer", "text": "No confirmed in-the-wild exploitation was reported by BerriAI, the researcher, or independent analyses as of 19 December. Context for urgency: a LiteLLM flaw in April 2026 was exploited about 36 hours after disclosure. The research was reported on 7 October 2026 by Vero Security (Dor Benjamin's write-up); the GHSA credits reporter jakored1 \u2014 whether that is the same person is unverified, so both credits are printed here."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · LiteLLM · AI Gateway</p>
+<h1>One capital letter, <em>every API key</em></h1>
+<div class="meta"><span class="pill">Product: LiteLLM Proxy</span><span class="pill">Class: Parser Differential (CWE-436)</span><span class="pill">Severity: CVSS 3.1 9.9</span><span class="pill">Fixed: 1.108.33 / 1.112.9 / 1.113.7 / 1.114.1</span></div>
+<img class="hero" src="/img/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft.jpg" alt="Dark lime key outline with a dashed vertical line through its bow" loading="eager">
+<p class="cap">No CVE yet, so it cannot be in KEV. That does not make it any less urgent.</p>
+<div class="tldr"><b>TL;DR —</b> <b>GHSA-6g5v-v6mm-qqfv</b> in the <b>LiteLLM proxy</b> (CVSS 3.1 <b>9.9</b>, no CVE assigned yet) lets <b>any virtual-key holder</b> bypass request-body checks with a <b>mixed-case form Content-Type</b> header, then steal <b>provider API keys</b> and the <b>LITELLM_MASTER_KEY</b> itself. Fixed in <b>1.108.33 / 1.112.9 / 1.113.7 / 1.114.1</b>. Patch today; rotate keys if you see targeting.</div>
+<h2>What happened</h2>
+<p>On 18 December 2026 BerriAI published five LiteLLM proxy advisories at once, none with a CVE, four after a two-week embargo during which fixes existed only in private-registry enterprise images. This 9.9 is the worst. It is not LiteLLM's first master-key scare — our earlier post covered CVE-2026-145672, an unauthenticated file read in the enterprise proxy — but this one needs only the lowest-privilege credential the proxy hands out: a virtual key. The researcher, Vero Security, reported it on 7 October and demonstrated a chain from master key to full gateway control, including logging callbacks copying all traffic and guardrails rewriting model responses into tool calls on downstream coding agents. That chain uses legitimate admin features after the theft; it is Vero's demonstration, not part of the advisory impact statement, and we label it as such.</p>
+<h2>Technical mechanism</h2>
+<p>LiteLLM reads the request body twice: at authentication, to reject banned fields (<code>api_base</code>, <code>base_url</code>, <code>user_config</code>, AWS identity selectors), and again in the route handler. At auth time it lowercases the Content-Type, so <code>Multipart/Form-data</code> looks like a form and is handed to Starlette to parse. Starlette matches <code>multipart/form-data</code> case-sensitively, does not recognise the mixed-case value, and returns an empty body without consuming the raw stream. Checks pass against nothing; the handler then parses the attacker's intact JSON and honours the banned fields. Set <code>api_base</code> to your listener and the proxy sends the provider request — with the real provider API key — to you. Smuggle <code>user_config</code> with <code>os.environ/LITELLM_MASTER_KEY</code> substitution and the proxy resolves and transmits any environment variable: master key, DATABASE_URL, cloud credentials. Same body with lowercase headers is blocked; one capital letter sails through. CWE-436, interpretation conflict, in its purest form.</p>
+<h2>Affected and fixed versions</h2>
+<table><tr><th>Release line</th><th>Affected</th><th>Fixed</th></tr>
+<tr><td>1.108.x</td><td>Below 1.108.33</td><td>1.108.33</td></tr>
+<tr><td>1.109–1.112</td><td>1.109.0–1.112.8</td><td>1.112.9</td></tr>
+<tr><td>1.113.x</td><td>1.113.0–1.113.6</td><td>1.113.7</td></tr>
+<tr><td>1.114.x</td><td>1.114.0</td><td>1.114.1</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>7 Oct 2026</b> — Vero Security reports the parser differential and full chain to BerriAI.</li><li><b>2 Nov 2026</b> — BerriAI responds.</li><li><b>~4–18 Dec 2026</b> — Two-week embargo; fix only in enterprise private-registry images.</li><li><b>18 Dec 2026</b> — Fixed releases on PyPI; five GHSAs published; Vero write-up same day.</li><li><b>19 Dec 2026</b> — Still no CVE, no confirmed exploitation.</li></ul>
+<h2>Honest scoring</h2>
+<p>CVSS 3.1 9.9 with PR:L and S:C says: lowest-privilege key in, whole gateway out. That is fair — the master key is full admin, and provider keys are direct money. The counterweights: you need a valid virtual key and network reach to the proxy, and no exploitation is confirmed. The April precedent (exploited ~36 hours post-disclosure) is why 'no exploitation yet' should not slow anyone down. Also note the trap in the fix: <code>parse_request_body_like_route: false</code> silently reintroduces the bug.</p>
+<h2>What defenders should do now</h2>
+<ul><li>Upgrade on your line (table above) and verify the running version; check the parse_request_body_like_route setting.</li><li>Interim WAF/LB rule: reject form Content-Types that are not exactly lowercase multipart/form-data or application/x-www-form-urlencoded.</li><li>Hunt edge logs for non-lowercase form Content-Types to LiteLLM (LiteLLM does not log headers by default), spend logs for unrecognised api_base values, audit logs for new callbacks, guardrails or proxy_admin users nobody created.</li><li>Any sign of compromise: rotate master key, salt key, all provider API keys, database credentials and cloud keys in the proxy environment.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Whenever a system parses the same input twice — auth layer and handler, WAF and app, two libraries — test case, encoding and whitespace differentials between the parsers. Related: <a href="/writeups/litellm-cve-2026-145672">the earlier LiteLLM master-key leak</a> and <a href="/writeups/agenta-cve-2026-155908-replace-me-default-key">Agenta's replace-me admin key</a> — AI gateways are concentrating every credential you own in one process.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> two guards read the same letter. One reads 'Multipart' and sees a form; the other only recognises lowercase 'multipart' and sees nothing. The banned words hide in the gap between them.</p>
+<p><b>The signal to look for:</b> security checks that parse input separately from the code that acts on it — different libraries, different normalisation.</p>
+<p><b>Where to practice legally:</b> your own LiteLLM or Starlette/FastAPI lab — send the same request with varied Content-Type casing and watch which parser sees what. Never test gateways you do not own.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 19 Dec 2026): BerriAI advisory GHSA-6g5v-v6mm-qqfv (primary) — <a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv">github.com/BerriAI</a>; researcher write-up — <a href="https://www.vero.security/blog/litellm-api-key-to-rce-on-every-coding-agent">vero.security</a>; independent analysis — <a href="https://phoenix.security/litellm-proxy-takeover-ghsa-6g5v-v6mm-qqfv-master-key-theft/">phoenix.security</a>. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
