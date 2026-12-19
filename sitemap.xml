@@ -31,12 +31,14 @@
 <url><loc>https://adityasunny06.cv/writeups/apache-ofbiz-december-2026-cves</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-pinot-cve-2026-138352-24-vulnerabilities</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-submarine-cve-2026-129817</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/apache-traffic-server-cve-2026-150577-cve-2026-150543-39-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apereo-cas-ai-intrusion-mfa-seeds</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apple-cve-2026-132473-december-2026-updates</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ardian-whitearmor-cyberattack-581gb-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/automatorwp-cve-2026-141082-object-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/avant-data-breach-10-986-148-vendor-credentials</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/aws-deep-java-library-cve-2026-155221-model-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/aws-systems-manager-chef-cve-2026-150272</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/axios-cve-2026-151510-151522</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azuracast-mount-config-injection-ssrf-redirect</loc></url>
@@ -237,6 +239,7 @@
 <url><loc>https://adityasunny06.cv/writeups/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lot-polish-airlines-claims-supplier-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lunex-stealer-fake-google-translate</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/macos-securityd-cve-2026-114016-system-keychain-master-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/magnolia-cms-cve-2026-141170-freemarker-ssti</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mailbird-next-4-38-2-installer-malware</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/manage-my-health-kazu-arrest-99416-records</loc></url>
@@ -288,6 +291,7 @@
 <url><loc>https://adityasunny06.cv/writeups/oracle-internet-directory-cve-2026-127448-ldap-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/oracle-unified-assurance-cve-2026-78662-cvss-10</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/orjson-five-vulnerabilities-unpatched-2026</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/orlen-cyberattack-ransomware-refinery-poland</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/osticket-cve-2026-144337</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/p7zip-cve-2026-138296</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pakistani-tv-channels-hijack</loc></url>
@@ -333,6 +337,7 @@
 <url><loc>https://adityasunny06.cv/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/socket-proxy-cve-2026-150514</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sonicwall-sma1000-cve-2026-152654-auth-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/suomirat-clickfix-rust-backdoor-worm-module</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/syncjacking-cve-2026-20961</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/synology-mailplus-cve-2026-13136</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tandoor-advisories</loc></url>
@@ -349,6 +354,7 @@
 <url><loc>https://adityasunny06.cv/writeups/ukaea-cyber-incident-microsoft-services-offline</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ultramob-spyware-app-store-mysupport</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/unhcr-refugee-health-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/university-of-basel-54000-records-universe-portal-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/us-state-dept-shifts-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/us-unemployment-systems-ai-attacks-maryland-emergency</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vbulletin-cve-2026-137330</loc></url>
