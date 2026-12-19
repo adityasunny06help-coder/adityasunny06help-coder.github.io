@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/h1-wordpress-rosetta-unvalidated-invite-role-privesc"><img src="/img/h1-wordpress-rosetta-role-privesc.jpg" alt="Lime steps rising to a star on a dark background" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/agenta-cve-2026-155908-replace-me-default-key"><img src="/img/agenta-cve-2026-155908-replace-me-default-key.jpg" alt="Dark lime open padlock outline with keyhole" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · Agenta (Self-Hosted) · Default Credentials (CWE-1392)</p>
+<h3><a href="/writeups/agenta-cve-2026-155908-replace-me-default-key">CVE-2026-155908: Agenta &#x27;replace-me&#x27; Default Auth Key Gives Unauthenticated Admin — CVSS 9.8 / 9.3</a></h3>
+<p>CVE-2026-155908 (GHSA-8vcf-qp96-h3cw), CVSS 3.1 9.8 and CVSS 4.0 9.3, is a default-credentials flaw (CWE-1392) in self-hosted Agenta up to 0.133.1: if AGENTA_AUTH_KEY is unset or left as the example &#x27;replace-me&#x27;, anyone can authenticate as platform admin and forge Secret tokens. Fixed in 0.133.2.</p>
+<a href="/writeups/agenta-cve-2026-155908-replace-me-default-key">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/connectwise-r1soft-cve-2026-155756-predictable-prng"><img src="/img/connectwise-r1soft-cve-2026-155756-predictable-prng.jpg" alt="Dark lime dice outline showing five dots with an arc around it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · ConnectWise R1Soft / Continuity Backup · Predictable PRNG (CWE-337)</p>
+<h3><a href="/writeups/connectwise-r1soft-cve-2026-155756-predictable-prng">CVE-2026-155756: ConnectWise R1Soft Backup Agent Predictable PRNG Auth Bypass — CVSS 9.8, Port 1167</a></h3>
+<p>CVE-2026-155756, CVSS 3.1 9.8 Critical (ConnectWise CNA), is a predictable PRNG seed flaw (CWE-337) in ConnectWise R1Soft Server Backup Manager and Continuity Backup agents before 6.18.8: an unauthenticated remote attacker can authenticate as a trusted Backup Manager via TCP 1167 and execute commands as the agent. Fixed in 6.18.8.275 / 6.18.8.274.</p>
+<a href="/writeups/connectwise-r1soft-cve-2026-155756-predictable-prng">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/hmrc-8-5-million-records-cve-2017-10271-weblogic"><img src="/img/hmrc-8-5-million-records-cve-2017-10271-weblogic.jpg" alt="Dark stack of three lime server rectangles with a diagonal crack line" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · HMRC (UK) · CVE-2017-10271 WebLogic</p>
+<h3><a href="/writeups/hmrc-8-5-million-records-cve-2017-10271-weblogic">HMRC 8.5 Million Records: CVE-2017-10271 WebLogic Flaw Patched in 2017, Exploited in 2023, Revealed in 2026</a></h3>
+<p>HMRC confirmed 18 December 2026 that 8.5 million customer contact records were accessed in late 2023 via a legacy data centre, reportedly through CVE-2017-10271, an Oracle WebLogic flaw patched in October 2017 (CVSS 3.0 7.5). No tax accounts accessed; affected people were not individually notified; ICO issued a reprimand, no fine.</p>
+<a href="/writeups/hmrc-8-5-million-records-cve-2017-10271-weblogic">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/1password-fake-recruiter-coding-test-breach-root-cause"><img src="/img/1password-fake-recruiter-coding-test-breach-root-cause.jpg" alt="Dark lime chat bubble with three dots and a hook arc above it" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · 1Password · Fake Recruiter Coding Test</p>
+<h3><a href="/writeups/1password-fake-recruiter-coding-test-breach-root-cause">1Password Breach Root Cause: Fake Recruiter Coding Test to Production Deploy in 5 Days — Vault Data Not Taken</a></h3>
+<p>1Password&#x27;s 17 December 2026 root-cause report: a fake recruiter&#x27;s coding test on a developer&#x27;s personal PC led via SSH pivot and a stolen GitHub CLI token to a malicious production deployment on 19 November, rolled back in 24 minutes. Private repos and a subset of US user metadata taken; no vault data, passwords or Secret Keys.</p>
+<a href="/writeups/1password-fake-recruiter-coding-test-breach-root-cause">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/amazon-n0n-102-million-records-claim"><img src="/img/amazon-n0n-102-million-records-claim.jpg" alt="Dark nested lime rectangles with a diagonal line across them" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · Amazon · 102,377,393 audience records</p>
+<h3><a href="/writeups/amazon-n0n-102-million-records-claim">Amazon 102 Million Records Claim by n0n Extortion Group — Unverified, No Sample, Amazon Says No Evidence</a></h3>
+<p>The n0n extortion group claims 102,377,393 Amazon audience records (shopping/streaming, marketplace seller, Amazon Music) with a 22 December 2026 leak deadline. No sample data shown; Amazon says there is currently no evidence of a security event. Claim vs confirmed, explained.</p>
+<a href="/writeups/amazon-n0n-102-million-records-claim">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft"><img src="/img/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft.jpg" alt="Dark lime key outline with a dashed vertical line through its bow" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · LiteLLM Proxy · Parser Differential (CWE-436)</p>
+<h3><a href="/writeups/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft">GHSA-6g5v-v6mm-qqfv: LiteLLM Proxy Master Key Theft via Mixed-Case Content-Type — CVSS 9.9, Any Virtual Key</a></h3>
+<p>GHSA-6g5v-v6mm-qqfv (no CVE assigned yet), CVSS 3.1 9.9 Critical, is a parser differential in the LiteLLM proxy: a mixed-case form Content-Type bypasses banned-field checks, letting any virtual-key holder steal provider API keys and the LITELLM_MASTER_KEY. Fixed in 1.108.33 / 1.112.9 / 1.113.7 / 1.114.1.</p>
+<a href="/writeups/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/mitel-micollab-cve-2026-146868-kev-eight-flaws"><img src="/img/mitel-micollab-cve-2026-146868-kev-eight-flaws.jpg" alt="Dark ring of eight lime nodes around a central circle, one node filled" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-19 · Mitel MiCollab / MiVB SVI · File Upload + Command Injection</p>
+<h3><a href="/writeups/mitel-micollab-cve-2026-146868-kev-eight-flaws">CVE-2026-146868 + 7 More: Mitel MiCollab Flaws Exploited in the Wild — CISA KEV, Patch by 21 December</a></h3>
+<p>CVE-2026-146868 (CVSS 3.1 9.9) leads eight Mitel MiCollab flaws confirmed exploited and added to CISA KEV on 18 December 2026, federal due date 21 December. MiCollab 10.3 and earlier affected; fixed in 10.3 HF1 (10.3.0.105), MiVB SVI in R2.1.0.9-6.</p>
+<a href="/writeups/mitel-micollab-cve-2026-146868-kev-eight-flaws">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-rosetta-unvalidated-invite-role-privesc"><img src="/img/h1-wordpress-rosetta-role-privesc.jpg" alt="Lime steps rising to a star on a dark background" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-19 · WordPress · Privilege Escalation</p>
 <h3><a href="/writeups/h1-wordpress-rosetta-unvalidated-invite-role-privesc">Privilege Escalation in WordPress.org Rosetta: Unvalidated Invite Role Let Editors Assign Administrator — High 8.7</a></h3>
 <p>The Rosetta invite flow stored the requested role without checking editable_roles, so an Editor could invite an account as Administrator and accept it. Report #3942522 by 0xbs0d27, High 8.7, disclosed 5 Nov 2026.</p>
