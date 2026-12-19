@@ -125,9 +125,11 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-aws-mcp-sandbox-escape-python</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-37signals-account-takeover-redirect-uri</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-oauth-redirect-credential</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-basecamp-public-board-cache-information-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-stored-xss-admin-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-buddypress-broken-access-control-member-types</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-buddypress-nopriv-ajax-notification-disclosure</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-burp-openapi-id-rebasing-local-file-read</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-camptix-instamojo-payment-binding-business-logic</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-hsts-use-after-free</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-set-cookie-domain-parser</loc></url>
@@ -145,6 +147,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-stored-html-injection-contact-form</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-evernote-xss-electron-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hackerone-apollo-upload-dos-cve-2021-39880</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-hackerone-mermaid-jquery-ujs-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-cloud-pak-entitlement</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-dns-rebinding-database-tools</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-ssrf-service-configuration</loc></url>
@@ -181,11 +184,13 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-glossary-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-linked-component-access</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-removed-owner-regains-ownership</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-weblate-transifex-config-algorithmic-dos</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-improper-authentication-token</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-login-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-refund-race-condition</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gatherpress-meeting-url</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-o2-draft-disclosure</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-rosetta-unvalidated-invite-role-privesc</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-updater-race-condition-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach</loc></url>
