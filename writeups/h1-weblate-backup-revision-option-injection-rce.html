@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Option Injection RCE in Weblate: Project Backup Revision Field Became a Git Command-Line Option — Critical 9.9 — Aditya Sunny</title>
+<meta name="description" content="Weblate trusted backup revision strings and passed one to git log with no option terminator, so a crafted value became a Git output-file option, wrote a file as the service user, and chained to RCE. Report #4145567 by mask0ff, Critical 9.9, disclosed 19 Dec 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-weblate-backup-revision-option-injection-rce">
+<meta property="og:type" content="article"><meta property="og:title" content="Option Injection RCE in Weblate: Project Backup Revision Field Became a Git Command-Line Option — Critical 9.9">
+<meta property="og:description" content="Weblate trusted backup revision strings and passed one to git log with no option terminator, so a crafted value became a Git output-file option, wrote a file as the service user, and chained to RCE. Report #4145567 by mask0ff, Critical 9.9, disclosed 19 Dec 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-weblate-backup-revision-option-injection-rce.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Option Injection RCE in Weblate: Project Backup Revision Field Became a Git Command-Line Option \u2014 Critical 9.9", "description": "Weblate trusted backup revision strings and passed one to git log with no option terminator, so a crafted value became a Git output-file option, wrote a file as the service user, and chained to RCE. Report #4145567 by mask0ff, Critical 9.9, disclosed 19 Dec 2026.", "image": "https://adityasunny06.cv/img/h1-weblate-backup-revision-option-injection-rce.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-20", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-weblate-backup-revision-option-injection-rce"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is option injection?", "acceptedAnswer": {"@type": "Answer", "text": "When user-controlled data is passed as a command-line argument and can begin with a dash, the target program may parse it as one of its own options instead of as data. No shell metacharacters are needed; the argument parser itself is the injection point."}}, {"@type": "Question", "name": "Why did a revision field reach Git?", "acceptedAnswer": {"@type": "Answer", "text": "Weblate project backups stored local_revision and remote_revision as arbitrary strings. Restore copied them into the component model, and later rendering passed local_revision as the final argument to a git log invocation with no option terminator and no object-ID validation."}}, {"@type": "Question", "name": "What were the preconditions?", "acceptedAnswer": {"@type": "Answer", "text": "A low-privileged authenticated project-creator account able to import a project backup \u2014 not a superuser. The clean RCE chain assumed stock Docker paths for the generated SSH wrapper; other installs still exposed a service-account file-write primitive."}}, {"@type": "Question", "name": "How can beginners practice option injection legally?", "acceptedAnswer": {"@type": "Answer", "text": "In your own lab, wrap CLI tools like git or curl in a small script, pass dash-prefixed values, and see which options change behaviour; then fix it with an option terminator and strict validation. PortSwigger Academy OS command injection labs cover the basics."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Weblate · Option Injection / RCE</p>
+<h1>Data that started with a dash <em>became a command.</em></h1>
+<div class="meta"><span class="pill">Program: Weblate</span><span class="pill">Class: Option Injection / RCE</span><span class="pill">Severity: Critical 9.9</span><span class="pill">HackerOne #4145567</span></div>
+<img class="hero" src="/img/h1-weblate-backup-revision-option-injection-rce.jpg" alt="Terminal window with a lime prompt and command line on a dark background" loading="eager">
+<p class="cap">Escaping the shell is not enough — a value starting with '-' is syntax to the next program.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Option injection RCE in Weblate</b>: a low-privileged project creator could import a crafted <b>project backup</b> whose revision fields were arbitrary strings. Restore trusted them, and component rendering later passed one revision value to a <b>git log</b> invocation with <b>no option terminator and no object-ID validation</b> — so a value shaped like a Git output-file option stopped being data and became command-line syntax, redirecting output to an attacker-chosen path writable by the Weblate service account. Chained through the generated SSH wrapper on stock Docker layouts, that file write became <b>remote code execution as the Weblate service user</b>, no victim interaction needed. Researcher <b>mask0ff</b> reported it as <b>HackerOne #4145567</b>, <b>Critical 9.9</b>, disclosed <b>19 December 2026</b>; bounty not shown. Original title: Project backup revision option injection enables remote code execution as the Weblate service user.</div>
+<h2>What the bug was</h2>
+<p>Serialized state is untrusted input. The backup schema treated revision fields as free-form strings, restore copied them into the live component model, and a later code path handed one of them to Git as the final argument. Because nothing marked "options end here" and nothing checked that a revision actually looks like a commit object ID, Git happily interpreted a dash-prefixed value as its own instruction. The redirected, attacker-formatted commit output landed in a file the service account could write — and on the standard Docker layout, one such file is an executable SSH wrapper at a predictable path. Overwrite the wrapper, trigger an authorized repository pull through the component API, and the wrapper runs attacker shell as the shared service user.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Follow the backup:</b> import/restore flows copy attacker strings into trusted models — audit every field that later reaches a subprocess, a path, or a template.</li>
+<li><b>Ask how Git parses it:</b> a revision argument with no terminator is an option waiting to happen; test dash-prefixed values conceptually against the exact invocation.</li>
+<li><b>Turn write into execution:</b> find a deterministic, service-writable file that something executes — here, the generated SSH wrapper — and shape the written content so it parses as a script.</li>
+<li><b>Prove it end to end:</b> a full local reproduction plus a stock-Docker path test, ending in a canary file created as the Weblate user. (For another Weblate import boundary bug, see <a href="/writeups/h1-weblate-backup-import-privilege-escalation">the backup-import privilege escalation</a> and <a href="/writeups/h1-weblate-transifex-config-algorithmic-dos">the Transifex config DoS</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Arbitrary shell as the shared Weblate service account</b> from a low-privileged project-creator account — crossing project scope into application data, repository and SSH credentials, and writable storage. <b>Honest limits:</b> backup-import permission was required, and the clean RCE path leaned on known stock data/cache/SSH-wrapper paths; non-stock installs still had the underlying service-account file-write primitive, which is dangerous on its own.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Add Git's option terminator (<b>--end-of-options</b>) before any externally derived revision, and audit other VCS invocations the same way.</li>
+<li>Validate revisions strictly: empty or a full hex object ID, nothing else — or regenerate them from the restored repository instead of trusting the archive.</li>
+<li>Treat every backup/archive field as untrusted at restore time, not just at upload. Staff addressed this in PR 22388; the fix shipped in <b>Weblate 2026.11</b>.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>argument/option injection</i> — you do not break out of the command, you speak the command's own language. If a value can start with a dash, the program may obey it as an instruction.</p>
+<p><b>The signal to look for:</b> user data reaching CLI tools (git, curl, tar, ffmpeg) as an argument, especially from imports, backups, filenames, URLs, or branch/revision names.</p>
+<p><b>Where to practice legally:</b> your own lab scripts wrapping git/curl, plus PortSwigger Academy command-injection labs.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4145567 — reported by <a href="https://hackerone.com/mask0ff">mask0ff</a> to Weblate, disclosed 19 Dec 2026, Critical 9.9, bounty not shown. Original report: <a href="https://hackerone.com/reports/4145567">hackerone.com/reports/4145567</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
