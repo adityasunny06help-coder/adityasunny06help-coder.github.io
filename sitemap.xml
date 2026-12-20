@@ -51,6 +51,7 @@
 <url><loc>https://adityasunny06.cv/writeups/bex-github-actions-secrets-public-logs</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bitcoin-taproot-678-private-keys-weak-nonces</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bolt-cms-blind-sqli-traversal</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/bolttech-syntax-ransomware-claim-450000-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/booba-project-healthcare-ransomware-extortion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/booking-com-passport-identity-verification-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/boots-online-doctor-data-breach-health-data</loc></url>
@@ -127,6 +128,7 @@
 <url><loc>https://adityasunny06.cv/writeups/gitlab-cve-2026-109113</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/givewp-cve-2026-136028-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/glibc-cve-2026-136270</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/gojitsu-emperador-ransomware-claim-shipment-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/google-docs-drive-hijack-chain</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/google-drive-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/google-drive-keyword-side-channel</loc></url>
@@ -246,6 +248,7 @@
 <url><loc>https://adityasunny06.cv/writeups/linktree-cicd-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-dirty-wrap-cve-2026-145930-ktls-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-kernel-cve-2026-52910</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/linux-kernel-cve-2026-98432-tcp-use-after-free</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-netfilter-cve-2026-139281</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linxo-credit-agricole-data-breach-400000-users</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/litellm-cve-2026-145672</loc></url>
@@ -362,6 +365,7 @@
 <url><loc>https://adityasunny06.cv/writeups/teamcity-cve-2026-136858</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/teamviewer-cve-2026-125690</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/telegram-voice-message-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/tenable-identity-exposure-cve-2026-119314-ad-pdce-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tesco-whoosh-data-breach-delivery-partner</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tooljet-cve-2026-151641-sql-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/totolink-x6000r-cve-2026-155295-vpn-auth-bypass</loc></url>
@@ -394,6 +398,8 @@
 <url><loc>https://adityasunny06.cv/writeups/windows-ole-cve-2026-135353</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wizarr-cve-2026-150504</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wizz-air-data-breach-password-hashes</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/wockhardt-ransomware-stock-exchange-disclosure</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/wolfssl-cve-2026-155377-december-2026-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/woocommerce-multilingual-cve-2026-141060</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/woolworths-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/woori-bank-data-breach-14175-records-ai-2fa</loc></url>
