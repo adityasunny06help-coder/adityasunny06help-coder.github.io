@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>DOM XSS in WordPress Playground: Service Worker Turned a Blank File into Origin Script Execution — Low — Aditya Sunny</title>
+<meta name="description" content="WordPress Playground&#x27;s service worker synthesized an empty.html page under an unvalidated scope prefix and wrote the URL fragment into the document unsanitized, giving DOM XSS on playground.wordpress.net. Report #3863343 by ariverapoblet, Low, disclosed 11 Nov 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-wordpress-playground-dom-xss">
+<meta property="og:type" content="article"><meta property="og:title" content="DOM XSS in WordPress Playground: Service Worker Turned a Blank File into Origin Script Execution — Low">
+<meta property="og:description" content="WordPress Playground&#x27;s service worker synthesized an empty.html page under an unvalidated scope prefix and wrote the URL fragment into the document unsanitized, giving DOM XSS on playground.wordpress.net. Report #3863343 by ariverapoblet, Low, disclosed 11 Nov 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-wordpress-playground-dom-xss.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DOM XSS in WordPress Playground: Service Worker Turned a Blank File into Origin Script Execution \u2014 Low", "description": "WordPress Playground's service worker synthesized an empty.html page under an unvalidated scope prefix and wrote the URL fragment into the document unsanitized, giving DOM XSS on playground.wordpress.net. Report #3863343 by ariverapoblet, Low, disclosed 11 Nov 2026.", "image": "https://adityasunny06.cv/img/h1-wordpress-playground-dom-xss.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-20", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-wordpress-playground-dom-xss"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is this DOM-based XSS?", "acceptedAnswer": {"@type": "Answer", "text": "The payload lived in the URL fragment, which never reaches the server. Client-side code \u2014 here a page synthesized by the service worker \u2014 decoded the fragment and wrote it into the document with a dangerous sink and no sanitization or CSP."}}, {"@type": "Question", "name": "Why did the service worker matter?", "acceptedAnswer": {"@type": "Answer", "text": "Upstream wp-includes/empty.html is genuinely blank. Playground's service worker intercepted that path under an arbitrary scope prefix and generated the executable page itself, so the vulnerable code existed only in the worker's synthesized response."}}, {"@type": "Question", "name": "What was the precondition?", "acceptedAnswer": {"@type": "Answer", "text": "The victim had to have visited Playground before, so its service worker was registered, and then click a crafted link. No authentication was required, but a first-time visitor with no worker was not exposed the same way."}}, {"@type": "Question", "name": "How can beginners practice DOM XSS legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy DOM XSS labs, plus auditing service workers in apps you run locally: list every route the worker synthesizes and every sink it feeds."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · WordPress · DOM XSS</p>
+<h1>The blank file <em>wasn't blank.</em></h1>
+<div class="meta"><span class="pill">Program: WordPress</span><span class="pill">Class: DOM XSS</span><span class="pill">Severity: Low</span><span class="pill">HackerOne #3863343</span></div>
+<img class="hero" src="/img/h1-wordpress-playground-dom-xss.jpg" alt="Browser window beside a lime hash symbol on a dark background" loading="eager">
+<p class="cap">Service workers invent routes — a 'blank' upstream file can still execute on your origin.</p>
+<div class="tldr"><b>TL;DR —</b> <b>DOM XSS in WordPress Playground</b> (playground.wordpress.net): its <b>service worker</b> synthesized a special page for paths ending in <b>/wp-includes/empty.html</b> under an arbitrary, unvalidated <b>/scope:&lt;id&gt;/</b> prefix. That generated page took the <b>URL fragment</b>, decoded it, and wrote it into the document with a dangerous DOM sink — <b>no sanitization, no Content-Security-Policy</b>. One crafted link therefore ran attacker JavaScript on the real Playground origin for anyone whose browser had the worker registered. Researcher <b>ariverapoblet</b> (collaborator <b>matty69v</b>) reported it as <b>HackerOne #3863343</b>, <b>Low</b>, disclosed <b>11 November 2026</b>; bounty amount not shown, though both researchers were rewarded.</div>
+<h2>What the bug was</h2>
+<p>The insight is where the vulnerable page came from. The upstream empty.html really is empty — auditing the WordPress codebase alone would clear it. Playground's service worker, however, intercepts requests and can fabricate responses, and its fabricated page treated the fragment as trusted markup. Because fragments are never sent to the server, server logs and WAFs see nothing; the entire attack is client-side, on a trusted wordpress.net origin, in the top frame rather than a sandbox iframe.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Audit the worker, not just the app:</b> enumerate routes the service worker synthesizes and ask what input each generated page consumes.</li>
+<li><b>Follow the fragment:</b> fragment data is still attacker input when a link is crafted — trace it to the sink.</li>
+<li><b>Prove origin, not iframe:</b> demonstrate execution in the top frame on the real origin, then show conceptually that origin storage could be read and sent cross-origin.</li>
+<li><b>State the precondition:</b> the victim needs the worker registered from a prior visit, plus a click. (Compare <a href="/writeups/h1-hackerone-mermaid-jquery-ujs-stored-xss">the HackerOne stored XSS chain</a> and <a href="/writeups/h1-openverse-svg-thumbnail-stored-xss">the Openverse SVG stored XSS</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Script execution on the Playground origin</b>: reading or tampering with origin-scoped storage and persisted Playground sites, acting as the victim within that origin, and phishing from a trusted domain. <b>Honest limits:</b> prior visit plus click required, and the program rated it Low — a useful discussion point on how origin sensitivity and preconditions pull a rating in opposite directions.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Never write fragment or query data into the document unsanitized; use text-only sinks for reflected values.</li>
+<li>Validate scope prefixes and ship a CSP on synthesized pages too — generated responses need the same headers as real ones.</li>
+<li>Staff fixed it in wordpress-playground PR 4308, resolved September 2026.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>DOM XSS</i> — the page's own JavaScript takes attacker-controlled data (here, the part after # in the URL) and inserts it as markup. The server never sees the payload.</p>
+<p><b>The signal to look for:</b> service workers, synthesized routes, fragment/query handling, and document-write-style sinks without CSP.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy DOM XSS labs and local apps where you control the service worker.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3863343 — reported by <a href="https://hackerone.com/ariverapoblet">ariverapoblet</a> with matty69v to WordPress, disclosed 11 Nov 2026, Low, bounty amount not shown. Original report: <a href="https://hackerone.com/reports/3863343">hackerone.com/reports/3863343</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
