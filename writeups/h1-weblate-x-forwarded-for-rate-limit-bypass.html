@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Rate Limit Bypass in Weblate: X-Forwarded-For Rotation Gave Anonymous API Clients Fresh Buckets — Medium — Aditya Sunny</title>
+<meta name="description" content="Weblate&#x27;s anonymous throttle inherited a framework default that trusted the client-supplied X-Forwarded-For header for identity, so rotating it defeated the per-client API limit. Report #4059744 by hexa34, Medium, disclosed 15 Nov 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-weblate-x-forwarded-for-rate-limit-bypass">
+<meta property="og:type" content="article"><meta property="og:title" content="Rate Limit Bypass in Weblate: X-Forwarded-For Rotation Gave Anonymous API Clients Fresh Buckets — Medium">
+<meta property="og:description" content="Weblate&#x27;s anonymous throttle inherited a framework default that trusted the client-supplied X-Forwarded-For header for identity, so rotating it defeated the per-client API limit. Report #4059744 by hexa34, Medium, disclosed 15 Nov 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-weblate-x-forwarded-for-rate-limit.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Rate Limit Bypass in Weblate: X-Forwarded-For Rotation Gave Anonymous API Clients Fresh Buckets \u2014 Medium", "description": "Weblate's anonymous throttle inherited a framework default that trusted the client-supplied X-Forwarded-For header for identity, so rotating it defeated the per-client API limit. Report #4059744 by hexa34, Medium, disclosed 15 Nov 2026.", "image": "https://adityasunny06.cv/img/h1-weblate-x-forwarded-for-rate-limit.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-20", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-weblate-x-forwarded-for-rate-limit-bypass"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why did X-Forwarded-For control the rate limit?", "acceptedAnswer": {"@type": "Answer", "text": "Weblate's throttle class inherited Django REST Framework's SimpleRateThrottle without overriding its identity method, so anonymous identity could be influenced by the client-supplied X-Forwarded-For header instead of Weblate's own normalized client address."}}, {"@type": "Question", "name": "How was it proved properly?", "acceptedAnswer": {"@type": "Answer", "text": "At the cache-key/identity level, not just by sending many requests: rotating the header produced fresh throttle buckets, verified by a 17-check local PoC across header formats and authenticated throttling, run three times."}}, {"@type": "Question", "name": "What was the impact and limit?", "acceptedAnswer": {"@type": "Answer", "text": "Unauthenticated clients could exceed the configured anonymous API limit, easing enumeration and scraping. Staff noted the Docker container should not be affected due to different IP handling \u2014 deployment topology decides exposure."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "Run your own API behind a local proxy, log the identity your throttle actually keys on, and test which headers a client can spoof in your topology."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Weblate · Rate Limit Bypass</p>
+<h1>New header. <em>New identity.</em></h1>
+<div class="meta"><span class="pill">Program: Weblate</span><span class="pill">Class: Rate Limit Bypass</span><span class="pill">Severity: Medium</span><span class="pill">HackerOne #4059744</span></div>
+<img class="hero" src="/img/h1-weblate-x-forwarded-for-rate-limit.jpg" alt="Three buckets with a rotating arrow above them on a dark background" loading="eager">
+<p class="cap">Never let an untrusted header define identity — buckets keyed on it are free to rotate.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Rate limit bypass in Weblate</b>: the anonymous API throttle inherited a framework default identity method, so the bucket a request landed in could be influenced by the client-supplied <b>X-Forwarded-For</b> header instead of Weblate's own normalized client address from its proxy middleware. An <b>unauthenticated</b> client rotating that header between otherwise identical requests got a <b>fresh rate-limit bucket every time</b>, defeating the per-client anonymous limit across API areas such as search, projects, components, and translations. Researcher <b>hexa34</b> reported it as <b>HackerOne #4059744</b>, <b>Medium</b>, disclosed <b>15 November 2026</b>; no bounty shown. Original title: Anonymous API Rate Limit Bypass via X-Forwarded-For.</div>
+<h2>What the bug was</h2>
+<p>Two layers disagreed about who the client is. Weblate's own middleware normalized the real client address, but the throttle class never told the framework to use it, so a framework default that consults forwarding headers won. X-Forwarded-For is only trustworthy when a known proxy strips or overwrites it; accepted raw from the client, it is a self-declared identity — and any limit, quota, or ban keyed on it can be rotated away.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Read the inheritance:</b> a throttle subclass that overrides rates but not identity inherits the framework's idea of a client — check what that idea trusts.</li>
+<li><b>Compare with the app's own middleware:</b> if the app normalizes client IP one way and the throttle identifies another way, the gap is the bug.</li>
+<li><b>Prove buckets, not vibes:</b> show fresh cache keys per rotated header, with controls for authenticated throttling and header formats — timing alone proves little.</li>
+<li><b>Scope the deployment:</b> note where topology (such as the Docker image's IP handling) already neutralizes it. (For more Weblate boundary bugs, see <a href="/writeups/h1-weblate-glossary-authorization-bypass">the glossary authorization bypass</a> and <a href="/writeups/h1-weblate-linked-component-access">the linked-component access bug</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Anonymous limits that do not limit:</b> faster automated enumeration and scraping of public API surface, and more load than operators configured for. <b>Honest limits:</b> no authentication bypass or data access beyond what each endpoint already allowed anonymously, and some deployments were already protected by their proxy/IP handling — hence Medium, not higher.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Override the throttle identity to return the normalized client address the app itself trusts.</li>
+<li>Only honour forwarding headers from known proxies that strip/overwrite them; document the required topology.</li>
+<li>Staff said PR 21878 should address it; regression-test bucket keys, not just response codes.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>rate-limit bypass via spoofed identity</i> — the limit counted requests per "client", but the client got to say who they were, so every request looked like a first request.</p>
+<p><b>The signal to look for:</b> X-Forwarded-For, X-Real-IP, and similar headers influencing throttling, logging, allowlists, or bans — especially framework defaults nobody overrode.</p>
+<p><b>Where to practice legally:</b> your own local API and proxy setup, logging the exact identity key your limiter uses.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4059744 — reported by <a href="https://hackerone.com/hexa34">hexa34</a> to Weblate, disclosed 15 Nov 2026, Medium, bounty not shown. Original report: <a href="https://hackerone.com/reports/4059744">hackerone.com/reports/4059744</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
