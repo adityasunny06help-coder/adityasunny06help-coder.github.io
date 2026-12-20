@@ -46,6 +46,7 @@
 <url><loc>https://adityasunny06.cv/writeups/azure-sap-cve-2026-133300</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/barnes-and-noble-yotpo-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/barracuda-esg-cve-2026-151754-command-injection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/bazaarvoice-officeworks-breach-review-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/better-auth-cve-2026-150674-emailotp-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bex-github-actions-secrets-public-logs</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bitcoin-taproot-678-private-keys-weak-nonces</loc></url>
@@ -72,6 +73,7 @@
 <url><loc>https://adityasunny06.cv/writeups/claude-dwarf-planet-tess-tno-2</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cockpit-cms-cve-2026-150505</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/codesys-cve-2026-127148</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/coinbase-au10tix-breach-id-verification-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/connectwise-r1soft-cve-2026-155756-predictable-prng</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/convex-auth-ghsa-hmvv-g278-4x95-account-takeover</loc></url>
@@ -95,6 +97,7 @@
 <url><loc>https://adityasunny06.cv/writeups/espocrm-stream-attachment-acl-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/etherscan-nemesiis-cve-2026-142748-iis2bleed</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/eve-online-data-breach-character-real-names</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/exalate-cloud-breach-salesforce-jira-tokens-revoked</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/exchange-owa-cve-2026-145693</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/exiftool-cve-2026-151084</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-ai-guardrails-cve-2026-144435</loc></url>
@@ -211,6 +214,7 @@
 <url><loc>https://adityasunny06.cv/writeups/iis2bleed-cve-2026-145705</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/incus-cve-2026-150339-restricted-project-host-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/isentia-cyber-breach-platform-offline</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ivanti-itsm-cve-2026-126124</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/java4shell-siemens-cve-2026-114938</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/jetty-ghsa-453j</loc></url>
@@ -257,6 +261,7 @@
 <url><loc>https://adityasunny06.cv/writeups/microsoft-purview-cve-2026-125148-dataverse-cve-2026-122186</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/microsoft-quic-cve-2026-135352</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/midea-whitearmor-ransomware-claim-unverified</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/mit-krb5-cve-2026-155441-kadmind</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mitel-micollab-cve-2026-146868-kev-eight-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mitel-micollab-misa-2026-0015</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mixpanel-second-breach</loc></url>
@@ -278,6 +283,7 @@
 <url><loc>https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nodejs-cve-2026-143945-json-parse-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nova-scotia-cyberattack-17007-files-fake-it-support</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nsw-just-connect-breach-550000-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ntfy-cve-2026-150763</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/omega-data-breach-2017-2021-orders</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/onlyoffice-workspace-cve-2026-142119-viewstate-rce</loc></url>
@@ -341,6 +347,7 @@
 <url><loc>https://adityasunny06.cv/writeups/syncjacking-cve-2026-20961</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/synology-mailplus-cve-2026-13136</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tandoor-advisories</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/tauron-customer-data-breach-poland-energy</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tceq-shard-ransomware-claim-692gb</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/teamcity-cve-2026-136858</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/teamviewer-cve-2026-125690</loc></url>
