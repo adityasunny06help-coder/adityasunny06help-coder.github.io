@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Exalate Cloud Breach: Salesforce, Jira, ServiceNow and Zendesk Disable Apps and Revoke Tokens — Aditya Sunny</title>
+<meta name="description" content="Exalate Cloud breach: unauthorised access 16 December 2026, database access 19:27 CET to 05:47 CET, integration credentials and synced names/emails at risk. Atlassian, Salesforce, ServiceNow and Zendesk disabled apps and revoked tokens; fix in Exalate Classic 5.39.1, no restoration timeline.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/exalate-cloud-breach-salesforce-jira-tokens-revoked">
+<meta property="og:type" content="article"><meta property="og:title" content="Exalate Cloud Breach: Salesforce, Jira, ServiceNow and Zendesk Disable Apps and Revoke Tokens">
+<meta property="og:description" content="Exalate Cloud breach: unauthorised access 16 December 2026, database access 19:27 CET to 05:47 CET, integration credentials and synced names/emails at risk. Atlassian, Salesforce, ServiceNow and Zendesk disabled apps and revoked tokens; fix in Exalate Classic 5.39.1, no restoration timeline.">
+<meta property="og:image" content="https://adityasunny06.cv/img/exalate-cloud-breach-salesforce-jira-tokens-revoked.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Exalate Cloud Breach: Salesforce, Jira, ServiceNow and Zendesk Disable Apps and Revoke Tokens", "description": "Exalate Cloud breach: unauthorised access 16 December 2026, database access 19:27 CET to 05:47 CET, integration credentials and synced names/emails at risk. Atlassian, Salesforce, ServiceNow and Zendesk disabled apps and revoked tokens; fix in Exalate Classic 5.39.1, no restoration timeline.", "image": "https://adityasunny06.cv/img/exalate-cloud-breach-salesforce-jira-tokens-revoked.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-20", "mainEntityOfPage": "https://adityasunny06.cv/writeups/exalate-cloud-breach-salesforce-jira-tokens-revoked"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened in the Exalate Cloud breach?", "acceptedAnswer": {"@type": "Answer", "text": "On 16 December 2026 an unauthorised party gained access to part of the Exalate Cloud hosting environment. Exalate identified it as a security incident on 17 December at 07:29 CET, closed identified access routes and notified affected customers. Database access ran 16 December 19:27 CET to 17 December 05:47 CET, and a full node backup was created at the intruder's instruction between 22:59 and 03:03 CET."}}, {"@type": "Question", "name": "Who is affected?", "acceptedAnswer": {"@type": "Answer", "text": "Every organisation with an Exalate Cloud node \u2014 the node was part of the accessed environment. Data concerned: credentials Exalate uses to connect to your system, names and emails of people in synchronised items, personal data inside synced content, plus connection settings and sync scripts. Self-hosted Exalate was not in the accessed environment. Number of affected people is still being determined."}}, {"@type": "Question", "name": "What is the fix?", "acceptedAnswer": {"@type": "Answer", "text": "Atlassian, Salesforce, ServiceNow and Zendesk temporarily disabled the Exalate apps and revoked related tokens. Exalate released Classic 5.39.1 and is rolling it to Cloud nodes; customers should not uninstall apps, rotate other-platform credentials per status-page guidance, and review audit logs from 16 December onward. No confirmed restoration timeline; Light RCA due 21 December, Deep RCA 30 December."}}, {"@type": "Question", "name": "Was data copied out?", "acceptedAnswer": {"@type": "Answer", "text": "Exalate says it has found no evidence the backup was copied out and no evidence node data was modified or deleted, but treats data as at risk. Encryption at rest did not help because the intruder had valid database credentials; stored credentials are treated as exposed."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Exalate · Supply Chain</p>
+<h1>The sync bridge <em>became the breach</em></h1>
+<div class="meta"><span class="pill">Product: Exalate Cloud</span><span class="pill">Class: Vendor Hosting Breach</span><span class="pill">Access: 16 Dec 2026</span><span class="pill">Fix: Classic 5.39.1</span></div>
+<img class="hero" src="/img/exalate-cloud-breach-salesforce-jira-tokens-revoked.jpg" alt="Two dark nodes with a broken lime sync arrow between them" loading="eager">
+<p class="cap">Do not uninstall the apps — they cannot be reinstalled while disabled.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>Exalate Cloud breach</b> gave an intruder database access on <b>16–17 December 2026</b> and a full node backup was created at their instruction. <b>Atlassian, Salesforce, ServiceNow and Zendesk disabled the Exalate apps and revoked tokens</b>; sync is down with <b>no restoration timeline</b>. Treat integration credentials as exposed, do <b>not</b> uninstall, and audit logs from 16 December.</div>
+<h2>What happened</h2>
+<p>Exalate synchronises issues and cases between Jira, Salesforce, ServiceNow, Zendesk, Azure DevOps, GitHub and others — a trusted bridge holding credentials into every connected system. An alert on the evening of 16 December was first assessed as an outage; at 07:29 CET on 17 December Exalate identified a security incident, closed access routes, disabled exposed keys, began replacing hosting credentials and preserved evidence. By 19 December all four major platforms had disabled the apps as a precaution, and 19–20 December maintenance took every Cloud node offline.</p>
+<h2>Technical mechanism</h2>
+<p>Root cause is withheld while remediation runs. What is confirmed is powerful enough: the intruder held valid database credentials, so encryption at rest offered no protection, and could instruct a full backup of a customer node. Nodes keep the last sent and received version of every synchronised issue — not just incident-period items — including attachment details. Anyone holding the integration credentials has the integration's permissions to read and modify reachable data until revocation, which is why token revocation, not just patching, is the containment.</p>
+<h2>Affected and fixed</h2>
+<table><tr><th>Scope</th><th>Status</th></tr>
+<tr><td>Exalate Cloud nodes (incl. New Exalate)</td><td>Accessed environment; sync unavailable</td></tr>
+<tr><td>Jira Cloud / Salesforce / ServiceNow / Zendesk apps</td><td>Disabled, tokens revoked; do not uninstall</td></tr>
+<tr><td>Self-hosted Exalate</td><td>Not in accessed environment</td></tr>
+<tr><td>Exalate Classic 5.39.1</td><td>Security update rolling to Cloud nodes</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>16 Dec 19:27 CET</b> — Database access begins; backup created 22:59–03:03.</li><li><b>17 Dec 07:29 CET</b> — Identified as security incident; routes closed, customers notified.</li><li><b>18 Dec</b> — Salesforce and Atlassian disable apps, revoke tokens.</li><li><b>19 Dec</b> — ServiceNow/Zendesk added; maintenance 19–20 Dec.</li><li><b>21 / 30 Dec</b> — Light RCA / Deep RCA promised.</li></ul>
+<h2>Honest scoring</h2>
+<p>No CVSS applies. 'No evidence backup copied out' is genuinely better than confirmed exfiltration, but a backup created on intruder instruction inside a compromised environment must be treated as at-risk — Exalate itself says so. Jira audit logs record changes, not reads, so clean logs do not prove data was not read. The real blast radius depends on each integration's permissions, which only customers can assess.</p>
+<h2>What defenders should do now</h2>
+<ul><li>Do not uninstall Jira/Zendesk/ServiceNow apps or the Salesforce package.</li><li>Rotate Azure DevOps, GitHub, Freshdesk/Freshservice credentials per status-page guidance.</li><li>Review audit logs from 16 December for unexplained integration-user activity; report it to Exalate support.</li><li>Assess your own regulator/data-subject notification duty as controller — Exalate has not notified authorities for you.</li><li>Warn staff about phishing quoting real ticket content; Exalate never asks for credentials.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Integration vendors concentrate credentials across tenants — one hosting breach becomes many organisations' incident. Map every third-party app's token scope in your tenant. Related: <a href="/writeups/redis-ci-hijack-signing-key-replaced-2026">Redis CI hijack</a> and <a href="/writeups/1password-fake-recruiter-coding-test-breach-root-cause">1Password fake-recruiter breach</a> — trust boundaries are the attack surface.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>The core idea, in simple words:</b> Exalate is a courier with keys to many offices. Someone broke into the courier's warehouse and could copy the keys and the parcels.</p>
+<p><b>The signal to look for:</b> third-party apps holding broad, long-lived tokens into production systems.</p>
+<p><b>Where to practice legally:</b> in your own Jira/Salesforce developer tenant, install a sync app, scope its token down, and check what its audit log does and does not record.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources (researched 20 Dec 2026): Exalate status incident (primary) — <a href="https://status.exalate.com/incidents/l5vdzxzzg0pr">status.exalate.com</a>; Exalate FAQ (primary) — <a href="https://community.exalate.com/t/exalate-cloud-security-incident-frequently-asked-questions/8659">community.exalate.com</a>; independent analysis — <a href="https://timhowland.com/daily/2026-12-19-cve/">timhowland.com</a>. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
