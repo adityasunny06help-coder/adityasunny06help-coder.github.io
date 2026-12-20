@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/mit-krb5-cve-2026-155441-kadmind"><img src="/img/mit-krb5-cve-2026-155441-kadmind.jpg" alt="Dark key outline with a lime crack across its shaft" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-wordpress-gutenberg-form-email-relay"><img src="/img/h1-wordpress-gutenberg-email-relay.jpg" alt="Envelope fanning out to three smaller envelopes on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-20 · WordPress · Open Email Relay</p>
+<h3><a href="/writeups/h1-wordpress-gutenberg-form-email-relay">Open Email Relay in WordPress Gutenberg: Form Block Trusted a Client-Supplied Recipient — Phishing and Spam</a></h3>
+<p>Gutenberg&#x27;s experimental Form block exposed an unauthenticated email handler that trusted a client-supplied recipient parameter, turning sites with a public form into open mail relays. Report #3460138 by zadwon, disclosed 8 Nov 2026.</p>
+<a href="/writeups/h1-wordpress-gutenberg-form-email-relay">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-weblate-x-forwarded-for-rate-limit-bypass"><img src="/img/h1-weblate-x-forwarded-for-rate-limit.jpg" alt="Three buckets with a rotating arrow above them on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-20 · Weblate · Rate Limit Bypass</p>
+<h3><a href="/writeups/h1-weblate-x-forwarded-for-rate-limit-bypass">Rate Limit Bypass in Weblate: X-Forwarded-For Rotation Gave Anonymous API Clients Fresh Buckets — Medium</a></h3>
+<p>Weblate&#x27;s anonymous throttle inherited a framework default that trusted the client-supplied X-Forwarded-For header for identity, so rotating it defeated the per-client API limit. Report #4059744 by hexa34, Medium, disclosed 15 Nov 2026.</p>
+<a href="/writeups/h1-weblate-x-forwarded-for-rate-limit-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-playground-dom-xss"><img src="/img/h1-wordpress-playground-dom-xss.jpg" alt="Browser window beside a lime hash symbol on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-20 · WordPress · DOM XSS</p>
+<h3><a href="/writeups/h1-wordpress-playground-dom-xss">DOM XSS in WordPress Playground: Service Worker Turned a Blank File into Origin Script Execution — Low</a></h3>
+<p>WordPress Playground&#x27;s service worker synthesized an empty.html page under an unvalidated scope prefix and wrote the URL fragment into the document unsanitized, giving DOM XSS on playground.wordpress.net. Report #3863343 by ariverapoblet, Low, disclosed 11 Nov 2026.</p>
+<a href="/writeups/h1-wordpress-playground-dom-xss">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-phpbb-mcp-topic-view-idor"><img src="/img/h1-phpbb-mcp-topic-view-idor.jpg" alt="Two doors on a dark background with an arrow from the grey door to the lime door" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-20 · phpBB · IDOR / Broken Access Control</p>
+<h3><a href="/writeups/h1-phpbb-mcp-topic-view-idor">IDOR in phpBB: Moderator Panel Checked One Forum but Rendered Another — High 8.3</a></h3>
+<p>phpBB&#x27;s MCP topic_view derived the forum for its permission checks from a post ID, then rendered whatever topic ID was supplied without rechecking — so a local moderator could read restricted forums. Report #3909099 by a7mmr, High 8.3, disclosed 19 Dec 2026.</p>
+<a href="/writeups/h1-phpbb-mcp-topic-view-idor">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-weblate-backup-revision-option-injection-rce"><img src="/img/h1-weblate-backup-revision-option-injection-rce.jpg" alt="Terminal window with a lime prompt and command line on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-20 · Weblate · Option Injection / RCE</p>
+<h3><a href="/writeups/h1-weblate-backup-revision-option-injection-rce">Option Injection RCE in Weblate: Project Backup Revision Field Became a Git Command-Line Option — Critical 9.9</a></h3>
+<p>Weblate trusted backup revision strings and passed one to git log with no option terminator, so a crafted value became a Git output-file option, wrote a file as the service user, and chained to RCE. Report #4145567 by mask0ff, Critical 9.9, disclosed 19 Dec 2026.</p>
+<a href="/writeups/h1-weblate-backup-revision-option-injection-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/mit-krb5-cve-2026-155441-kadmind"><img src="/img/mit-krb5-cve-2026-155441-kadmind.jpg" alt="Dark key outline with a lime crack across its shaft" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-20 · MIT krb5 kadmind · Invalid Free (CWE-590)</p>
 <h3><a href="/writeups/mit-krb5-cve-2026-155441-kadmind">CVE-2026-155441: MIT Kerberos krb5 1.22.4 kadmind Invalid Pointer Free CVSS 9.9 — Upgrade to 1.22.5</a></h3>
 <p>CVE-2026-155441, CVSS 3.1 9.9 Critical (CWE-590), is an invalid pointer free in MIT krb5 1.22.4 kadmind during password-change requests — a regression from a denial-of-service fix. Only 1.22.4 affected; MIT released 1.22.5 on 18 December 2026 and urges operators to upgrade post-haste.</p>
