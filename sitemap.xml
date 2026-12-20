@@ -56,6 +56,7 @@
 <url><loc>https://adityasunny06.cv/writeups/boots-online-doctor-data-breach-health-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/brillio-takahashi-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bseb-certin-disclosure</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/budibase-cve-2026-152009-plugin-loader-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/calico-cve-2026-129109</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/canada-nexcol-breach-ai-assisted-125000-files</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/changi-airport-data-breach-1-7-million-passports</loc></url>
@@ -89,6 +90,7 @@
 <url><loc>https://adityasunny06.cv/writeups/django4shell-cve-2026-124827</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/doordash-data-breach-ai-attack</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/draytek-vigor2960-cve-2026-155966-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/drupal-cve-2026-154269-jsonapi-information-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/drupal-fail2install</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dynamatic-technologies-orova-ransomware-claim</loc></url>
@@ -117,6 +119,7 @@
 <url><loc>https://adityasunny06.cv/writeups/fortiweb-cve-2026-142383</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fortra-cobalt-strike-license-revocation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/foxconn-whitearmor-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/freertos-plus-tcp-cve-2026-144287-v4-4-3</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fusionpbx-cve-2026-151154</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/gemini-cli-cve-2026-85259</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/geovision-cryptomining</loc></url>
@@ -213,6 +216,7 @@
 <url><loc>https://adityasunny06.cv/writeups/hostelworld-data-breach-whatsapp-scam-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hostile-harbor-microsoft-365-phishing-kit</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hpe-central-cve-2026-137285</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/hpe-ilo-cve-2026-155706-cve-2026-155716-13-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hyundai-card-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/idunno-anticsrf-cve-2026-131914</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/iis-cve-2026-105519</loc></url>
@@ -333,6 +337,7 @@
 <url><loc>https://adityasunny06.cv/writeups/salesforce-activepipe-oauth-tokens-disabled</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sap-december-patch-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sap-netweaver-cve-2026-120017-signature-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/savills-metaencryptor-231gb-claim-solidcam</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sbi-data-breach-arrest-375-lakh-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sbi-neo-banking-ehime-miyazaki-breach-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/servicenow-cve-2026-138442-sandbox-escape</loc></url>
@@ -359,6 +364,7 @@
 <url><loc>https://adityasunny06.cv/writeups/telegram-voice-message-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tesco-whoosh-data-breach-delivery-partner</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tooljet-cve-2026-151641-sql-injection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/totolink-x6000r-cve-2026-155295-vpn-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/trellix-hx-console-cve-2026-13403</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/trend-micro-nemesiis-cve-2026-142748-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/turntag-ics-malware-rockwell-plc</loc></url>
@@ -395,6 +401,7 @@
 <url><loc>https://adityasunny06.cv/writeups/xwiki-cve-2026-154961-attachment-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zed-cve-2026-44464-agent-prompt-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zimbra-rapid7-part2</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/zitadel-cve-2026-155594-cve-2026-155597-instance-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zotero-mcp-server-pypi-supply-chain-malware</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zyxel-cve-2022-0342-firewall-auth-bypass-kev</loc></url>
 </urlset>
