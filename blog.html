@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/neptune-marine-rhysida-ransomware-claim-867gb"><img src="/img/neptune-marine-rhysida-ransomware-claim-867gb.jpg" alt="Dark ship hull and waves with a lime padlock and question mark shape" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-trellix-healthwatch-approval-bypass-access-control"><img src="/img/h1-trellix-healthwatch-approval-bypass.jpg" alt="Gate with a lime key turning in a side lock on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-21 · Trellix · Approval Bypass + Access Control</p>
+<h3><a href="/writeups/h1-trellix-healthwatch-approval-bypass-access-control">Approval Bypass in Trellix HealthWatch: Password Reset Activated Pending Accounts, Then Customer Data Leaked — Medium 5.3</a></h3>
+<p>Trellix HealthWatch validated registration email domains client-side, let password reset activate unapproved accounts, and then exposed all business customers and employee emails via an unscoped API. Report #3417759 by t4f3, Medium 5.3, disclosed 8 Nov 2026.</p>
+<a href="/writeups/h1-trellix-healthwatch-approval-bypass-access-control">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-essity-author-enumeration-email-disclosure"><img src="/img/h1-essity-author-enumeration.jpg" alt="Rows of numbered cards with lime envelope outlines on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-21 · Essity · Enumeration / Info Disclosure</p>
+<h3><a href="/writeups/h1-essity-author-enumeration-email-disclosure">Author Enumeration in Essity WordPress Site: Sequential IDs Exposed Consumer Email Addresses — Critical 9.1</a></h3>
+<p>Unauthenticated WordPress author-archive enumeration on an Essity consumer site redirected sequential author IDs to email-derived usernames, exposing an estimated 120,000 consumer emails. Report #3840113 by thecybersamurai, Critical 9.1, $500 bounty, disclosed 9 Nov 2026.</p>
+<a href="/writeups/h1-essity-author-enumeration-email-disclosure">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-classic-block-stored-xss"><img src="/img/h1-wordpress-classic-block-stored-xss.jpg" alt="Editor block outline with a lime script bracket symbol on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-21 · WordPress · Stored XSS</p>
+<h3><a href="/writeups/h1-wordpress-classic-block-stored-xss">Stored XSS in WordPress: Classic Block Element Path Skipped Content Filtering in Development Builds</a></h3>
+<p>A development-only WordPress regression missed kses filtering in the Classic block element path for core/image, letting an author store markup that executed when an admin opened it in the editor. Report #4100259 by pinkdraconian, disclosed 11 Nov 2026, never shipped.</p>
+<a href="/writeups/h1-wordpress-classic-block-stored-xss">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-weblate-language-aliases-broken-access-control"><img src="/img/h1-weblate-language-aliases-access-control.jpg" alt="Small folder expanding into a large globe outline on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-21 · Weblate · Broken Access Control</p>
+<h3><a href="/writeups/h1-weblate-language-aliases-broken-access-control">Broken Access Control in Weblate: Project Language Aliases Created Site-Wide Languages — Medium 6.4</a></h3>
+<p>A Weblate project user without the site-wide language.add permission could put arbitrary values in a component&#x27;s language_aliases and have them auto-created as global Language rows. Report #4119675 by audion, Medium 6.4, disclosed 21 Nov 2026.</p>
+<a href="/writeups/h1-weblate-language-aliases-broken-access-control">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-discourse-mcp-dns-rebinding-api-privileges"><img src="/img/h1-discourse-mcp-dns-rebinding.jpg" alt="Globe with a lime circular arrow changing direction on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-21 · Discourse · DNS Rebinding</p>
+<h3><a href="/writeups/h1-discourse-mcp-dns-rebinding-api-privileges">DNS Rebinding in Discourse MCP: Attacker Website Borrowed Server-Held API Privileges — Critical 9.6</a></h3>
+<p>Discourse&#x27;s MCP endpoint held API credentials server-side while hostname validation could be defeated by DNS rebinding, letting an attacker page use privileged API actions through a victim browser. Report #3803830 by avishaigonen, Critical 9.6, disclosed 20 Dec 2026.</p>
+<a href="/writeups/h1-discourse-mcp-dns-rebinding-api-privileges">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/neptune-marine-rhysida-ransomware-claim-867gb"><img src="/img/neptune-marine-rhysida-ransomware-claim-867gb.jpg" alt="Dark ship hull and waves with a lime padlock and question mark shape" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-21 · Rhysida · 867 GB / 315,097 files</p>
 <h3><a href="/writeups/neptune-marine-rhysida-ransomware-claim-867gb">Neptune Marine Rhysida Ransomware Claim: 867 GB and 315,097 Files Alleged, Unverified</a></h3>
 <p>Neptune Marine Rhysida ransomware claim discovered 20 December 2026: 315,097 files, 867 GB, 393 personnel folders and about 900 identity documents alleged, 30 BTC asking price reported. Company has not confirmed; claim is unverified.</p>
