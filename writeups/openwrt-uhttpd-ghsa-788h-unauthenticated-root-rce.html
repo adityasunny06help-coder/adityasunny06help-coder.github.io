@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>OpenWrt uhttpd GHSA-788h-w5m4-j5xv: Unauthenticated Root RCE CVSS 9.8, Fixed in 25.12.7 — Aditya Sunny</title>
+<meta name="description" content="OpenWrt uhttpd GHSA-788h-w5m4-j5xv CVSS 9.8, no CVE yet: unauthenticated /ubus list heap corruption gives root RCE on all releases shipping uhttpd-mod-ubus, code dating to 2013. Fixed in OpenWrt 25.12.7 (21 December 2026); WAN blocked by default firewall.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/openwrt-uhttpd-ghsa-788h-unauthenticated-root-rce">
+<meta property="og:type" content="article"><meta property="og:title" content="OpenWrt uhttpd GHSA-788h-w5m4-j5xv: Unauthenticated Root RCE CVSS 9.8, Fixed in 25.12.7">
+<meta property="og:description" content="OpenWrt uhttpd GHSA-788h-w5m4-j5xv CVSS 9.8, no CVE yet: unauthenticated /ubus list heap corruption gives root RCE on all releases shipping uhttpd-mod-ubus, code dating to 2013. Fixed in OpenWrt 25.12.7 (21 December 2026); WAN blocked by default firewall.">
+<meta property="og:image" content="https://adityasunny06.cv/img/openwrt-uhttpd-ghsa-788h-unauthenticated-root-rce.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenWrt uhttpd GHSA-788h-w5m4-j5xv: Unauthenticated Root RCE CVSS 9.8, Fixed in 25.12.7", "description": "OpenWrt uhttpd GHSA-788h-w5m4-j5xv CVSS 9.8, no CVE yet: unauthenticated /ubus list heap corruption gives root RCE on all releases shipping uhttpd-mod-ubus, code dating to 2013. Fixed in OpenWrt 25.12.7 (21 December 2026); WAN blocked by default firewall.", "image": "https://adityasunny06.cv/img/openwrt-uhttpd-ghsa-788h-unauthenticated-root-rce.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-21", "mainEntityOfPage": "https://adityasunny06.cv/writeups/openwrt-uhttpd-ghsa-788h-unauthenticated-root-rce"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the OpenWrt uhttpd flaw?", "acceptedAnswer": {"@type": "Answer", "text": "GHSA-788h-w5m4-j5xv (CVSS 9.8, CVE requested but not yet assigned) is heap corruption in uhttpd's unauthenticated /ubus list method. Naming the same object path many times grows the response to libubox's 16 MiB blob limit; uhttpd never checked a failed nested-table add, so closing it writes outside the buffer. The reporter demonstrated root command execution on OpenWrt 25.12.6."}}, {"@type": "Question", "name": "Which versions are affected?", "acceptedAnswer": {"@type": "Answer", "text": "All OpenWrt releases shipping uhttpd-mod-ubus; the affected code dates to 2013. The fix (uhttpd commit 93b05e0, package 2026.11.05~93b05e0b) is in 25.12.7 and snapshot builds since 6 November 2026. OpenWrt 24.10 is end-of-life since September 2026."}}, {"@type": "Question", "name": "Can it be exploited from the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Not on a stock setup: OpenWrt's default firewall blocks uhttpd from the WAN. Risk comes from LAN access \u2014 compromised IoT, bridged guest Wi-Fi, shared networks \u2014 or LuCI deliberately opened to the WAN."}}, {"@type": "Question", "name": "What if I cannot update yet?", "acceptedAnswer": {"@type": "Answer", "text": "Restrict the web interface to trusted hosts, stop and disable uhttpd and manage over SSH, or remove ubus_prefix from /etc/config/uhttpd (LuCI then breaks). Updating to 25.12.7 is strongly recommended."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · OpenWrt · Root RCE</p>
+<h1>Since 2013, <em>root from the LAN</em></h1>
+<div class="meta"><span class="pill">Advisory: GHSA-788h-w5m4-j5xv</span><span class="pill">CVSS: 9.8 Critical</span><span class="pill">Affected: All uhttpd-mod-ubus</span><span class="pill">Fix: OpenWrt 25.12.7</span></div>
+<img class="hero" src="/img/openwrt-uhttpd-ghsa-788h-unauthenticated-root-rce.jpg" alt="Dark router with lime Wi-Fi arcs and antennas" loading="eager">
+<p class="cap">Default firewall keeps uhttpd off the WAN — LAN reach is the risk.</p>
+<div class="tldr"><b>TL;DR —</b> <b>OpenWrt uhttpd GHSA-788h-w5m4-j5xv (CVSS 9.8, no CVE yet)</b> is an <b>unauthenticated heap corruption</b> in the <code>/ubus</code> <code>list</code> method that the reporter turned into <b>root command execution</b> on 25.12.6. The code dates to <b>2013</b> and <b>all releases shipping uhttpd-mod-ubus</b> are affected. <b>Update to OpenWrt 25.12.7</b> (released 21 December 2026); default firewall blocks WAN access, so LAN reach is the exposure.</div>
+<h2>Why it matters</h2>
+<p>Routers are the LAN's front door and its DNS, DHCP and firewall in one. Root there means traffic interception for every device. It belongs with the router flaws in our <a href="/writeups/linksys-mr6350-cve-2026-155989-command-injection">Linksys MR6350 command injection</a> and <a href="/writeups/trendnet-tew-921dap-cve-2026-155981-command-injection">TRENDnet TEW-921DAP command injection</a> posts — but this one needs no login at all, only reachability.</p>
+<h2>Technical mechanism</h2>
+<p>Independent analysis of the official release and advisory, read directly: the <code>/ubus</code> <code>list</code> method answers without authentication. Repeating the same object path inflates the response until it hits libubox's 16 MiB blob-buffer limit; uhttpd never checked whether adding a nested table had failed, and closing the failed table writes outside the buffer, corrupting the heap. Minimum impact is a crash; the reporter achieved arbitrary commands as root on armsr/armv8, and the advisory says other builds should be considered exploitable. The patch adds error checks, caps list response size, ignores duplicate paths, and limits paths per request and batch response data. The release also fixes a uhttpd DoS (CVSS 7.5, GHSA-p2hf-3hpj-hfpc), a heap over-read (3.7), and dnsmasq, odhcpd, busybox, hostapd and nat46 issues.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Advisory / CVSS</td><td>GHSA-788h-w5m4-j5xv / 9.8, CVE pending</td></tr>
+<tr><td>Affected</td><td>All releases with uhttpd-mod-ubus, code since 2013</td></tr>
+<tr><td>Fixed</td><td>25.12.7; snapshots since 6 Nov 2026</td></tr>
+<tr><td>Exposure</td><td>LAN by default; WAN blocked by stock firewall</td></tr>
+<tr><td>EOL warning</td><td>24.10 end-of-life Sep 2026, no fix coming</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>2013:</b> affected code introduced.</li>
+<li><b>6 Nov 2026:</b> fixed uhttpd in snapshot builds.</li>
+<li><b>Sep 2026:</b> OpenWrt 24.10 reaches end of life.</li>
+<li><b>21 Dec 2026 02:14 UTC:</b> 25.12.7 released.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>CVSS 9.8 assumes reachability; stock WAN blocking lowers real-world exposure, shared LANs raise it. No CVE yet means scanners may say clean — that is a paperwork gap, not safety.</p>
+<h2>Defender actions</h2>
+<ul><li>Update to 25.12.7; 24.10 users must move to 25.12.</li>
+<li>Never expose LuCI to the WAN; segment IoT and guest Wi-Fi away from management.</li>
+<li>Stopgap: disable uhttpd and manage over SSH.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Unauthenticated JSON-RPC list/introspection methods are prime targets: duplicate keys, oversized responses and unchecked allocation failures are a repeatable pattern in embedded web servers.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Vuln class in simple words:</b> heap buffer corruption — the server keeps stuffing a reply into a box that is already full and writes over neighbouring memory. <b>How the signal is caught:</b> fuzz the list method with repeated paths on your own router and watch uhttpd crash. <b>Practice legally:</b> flash OpenWrt on a spare router or VM and test only that.</p>
+<p><b>Sources:</b> OpenWrt official v25.12.7 release and GHSA-788h-w5m4-j5xv via PinoutFeed independent analysis read directly, 21 Dec 2026.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
