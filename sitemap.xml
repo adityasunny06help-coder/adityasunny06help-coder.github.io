@@ -45,6 +45,7 @@
 <url><loc>https://adityasunny06.cv/writeups/azuracast-mount-config-injection-ssrf-redirect</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-apim-cve-2026-139934</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-sap-cve-2026-133300</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/bank-of-maharashtra-cyber-fraud-92-crore-mahapay</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/barnes-and-noble-yotpo-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/barracuda-esg-cve-2026-151754-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bazaarvoice-officeworks-breach-review-data</loc></url>
@@ -140,6 +141,7 @@
 <url><loc>https://adityasunny06.cv/writeups/greece-pharmacies-ransomware-lurk</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/gskill-website-backdoor</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/guitar-center-data-breach-44-million-payment-cards</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-aws-mcp-sandbox-escape-python</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-37signals-account-takeover-redirect-uri</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-oauth-redirect-credential</loc></url>
@@ -267,6 +269,7 @@
 <url><loc>https://adityasunny06.cv/writeups/linxo-credit-agricole-data-breach-400000-users</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/litellm-cve-2026-145672</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/lobechat-cve-2026-156250-missing-authentication</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lot-polish-airlines-claims-supplier-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lunex-stealer-fake-google-translate</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/macos-securityd-cve-2026-114016-system-keychain-master-key</loc></url>
@@ -321,6 +324,7 @@
 <url><loc>https://adityasunny06.cv/writeups/openmage-zero-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/opensaml-cve-2026-145755</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openssh-windows-cve-2026-125570</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/openwrt-uhttpd-ghsa-788h-unauthenticated-root-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/operation-goldpan-lazarus-fake-coding-test-wallet-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/oracle-database-cve-2026-127507-oracle24shell</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/oracle-internet-directory-cve-2026-127448-ldap-takeover</loc></url>
@@ -353,6 +357,7 @@
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/resy-suspicious-activity-offline-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/royal-boskalis-spacebears-ransomware-claim-sdj</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rsvpmaker-cve-2026-110683-wordpress-option-update</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ryanair-apexx-data-breach-500000-passengers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/salesforce-activepipe-oauth-tokens-disabled</loc></url>
@@ -423,6 +428,7 @@
 <url><loc>https://adityasunny06.cv/writeups/woolworths-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/woori-bank-data-breach-14175-records-ai-2fa</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wp-rocket-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/xen-orchestra-cve-2026-91974-unauthenticated-root-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xwiki-cve-2026-154961-attachment-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zed-cve-2026-44464-agent-prompt-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zimbra-rapid7-part2</loc></url>
