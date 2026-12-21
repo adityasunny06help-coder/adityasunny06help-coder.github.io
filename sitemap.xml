@@ -151,8 +151,10 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-xoauth2-crlf-disputed</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-discourse-decoder-confusion-file-read</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-discourse-idor-reactions-received-notifications</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-discourse-mcp-dns-rebinding-api-privileges</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-django-dot-segment-cache-poisoning</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-duckduckgo-dependabot-poisoned-pipeline</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-essity-author-enumeration-email-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-error-based-sql-injection-order-lookup</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-idor-private-post-comments</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-pdf-renderer-local-file-read</loc></url>
@@ -193,12 +195,14 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-solidus-address-password-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-solidus-variant-price-swap</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ssrf-ipv6-private-address-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-trellix-healthwatch-approval-bypass-access-control</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-typo3-femanager-auth-bypass-cve-2023-45023</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-typo3-femanager-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-vercel-webhook-ssrf-dns-rebinding</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-backup-import-privilege-escalation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-backup-revision-option-injection-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-glossary-authorization-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-weblate-language-aliases-broken-access-control</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-linked-component-access</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-removed-owner-regains-ownership</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-transifex-config-algorithmic-dos</loc></url>
@@ -206,6 +210,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-improper-authentication-token</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-login-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-refund-race-condition</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-classic-block-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gatherpress-meeting-url</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gutenberg-form-email-relay</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-o2-draft-disclosure</loc></url>
