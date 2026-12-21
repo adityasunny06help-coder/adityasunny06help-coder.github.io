@@ -36,6 +36,7 @@
 <url><loc>https://adityasunny06.cv/writeups/apple-cve-2026-132473-december-2026-updates</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ardian-whitearmor-cyberattack-581gb-claim</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/australia-home-affairs-cyber-incident-non-core-services</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/automatorwp-cve-2026-141082-object-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/avant-data-breach-10-986-148-vendor-credentials</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/aws-deep-java-library-cve-2026-155221-model-rce</loc></url>
@@ -237,7 +238,9 @@
 <url><loc>https://adityasunny06.cv/writeups/keycloak-cve-2026-127227-identity-brokering-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kiro-cve-2026-149931-cve-2026-152905-ai-agent</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/kmart-yotpo-aldi-australia-cyberattacks-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kotak-mahindra-bank-cloud-suspicious-activity</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/kubernetes-capz-cve-2026-153060-azure-credential-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-cve-2026-124275</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubio-extendthemes-feed-hijack-hidden-admins</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/latitude-sh-security-incident</loc></url>
@@ -245,6 +248,7 @@
 <url><loc>https://adityasunny06.cv/writeups/letta-cve-2026-150649</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lg-energy-solution-cyberattack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/liberty-mutual-redwire-extortion</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/linksys-mr6350-cve-2026-155989-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linktree-cicd-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-dirty-wrap-cve-2026-145930-ktls-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-kernel-cve-2026-52910</loc></url>
@@ -288,6 +292,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nemesiis-autohunt-worm-cve-2026-142748</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nemesiis-cve-2026-142748</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nemesiis-cve-2026-142748-artex-ransomware-update</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/neptune-marine-rhysida-ransomware-claim-867gb</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nestle-data-breach-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nestle-emperador-ransom</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nextjs-cve-2025-29927-middleware-bypass-kev</loc></url>
@@ -330,6 +335,7 @@
 <url><loc>https://adityasunny06.cv/writeups/preface-hyflock-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/progress-sharefile-cve-2026-133833-storage-zones</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/quantum-catdv-cve-2026-156441-admin-account-creation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redis-ci-hijack-signing-key-replaced-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redsys-payment-gateway-breach-500000-cards</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
@@ -371,6 +377,7 @@
 <url><loc>https://adityasunny06.cv/writeups/totolink-x6000r-cve-2026-155295-vpn-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/trellix-hx-console-cve-2026-13403</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/trend-micro-nemesiis-cve-2026-142748-data-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/trendnet-tew-921dap-cve-2026-155981-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/turntag-ics-malware-rockwell-plc</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/typo3-cve-2026-125160</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ukaea-cyber-incident-microsoft-services-offline</loc></url>
