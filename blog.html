@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/skills-sh-leaderboardcoup-fake-ai-skills-infostealer"><img src="/img/skills-sh-leaderboardcoup-fake-ai-skills-infostealer.jpg" alt="Dark leaderboard podium with lime trophy turning into a password stealer hook" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-hey-open-redirect-uppercase-scheme-desktop"><img src="/img/h1-hey-open-redirect-desktop.jpg" alt="App window outline with a lime redirect arrow bouncing out to an external page on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-22 · Basecamp / HEY · Open Redirect</p>
+<h3><a href="/writeups/h1-hey-open-redirect-uppercase-scheme-desktop">Open Redirect in HEY: Uppercase HTTPS Scheme Bypassed the Image Proxy and Loaded Attacker Pages in the Desktop App — Medium 6.1</a></h3>
+<p>app.hey.com/proxy_image compared URL schemes case-sensitively, so an uppercase HTTPS:// URL got a 302 to the raw attacker URL instead of being proxied — and HEY desktop&#x27;s internal-origin allowlist then loaded it inside a trusted app window. Report #3972760 by nasrysami, Medium 6.1, disclosed 15 Oct 2026.</p>
+<a href="/writeups/h1-hey-open-redirect-uppercase-scheme-desktop">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-hey-mail-spoofing-arbitrary-sender"><img src="/img/h1-hey-mail-spoofing-sender.jpg" alt="Envelope outline with a lime swapped sender tag on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-22 · Basecamp / HEY · Broken Access Control</p>
+<h3><a href="/writeups/h1-hey-mail-spoofing-arbitrary-sender">Broken Access Control in HEY: Ordinary Users Sent Authenticated Mail From Arbitrary @hey.com Addresses</a></h3>
+<p>A HEY send feature trusted a client-supplied sender address without verifying the account owned that identity, so an ordinary user could originate SPF/DKIM-authenticated mail from attacker-selected @hey.com addresses. Report #4035023 by nasrysami, disclosed Oct 2026.</p>
+<a href="/writeups/h1-hey-mail-spoofing-arbitrary-sender">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-contributor-display-name-stored-xss"><img src="/img/h1-wordpress-display-name-xss.jpg" alt="Profile card outline with a lime script bracket breaking out of the name line on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-22 · WordPress · Stored XSS</p>
+<h3><a href="/writeups/h1-wordpress-contributor-display-name-stored-xss">Stored XSS in WordPress: Contributor Display Name Became Active HTML in Large-Site Quick Edit — Medium</a></h3>
+<p>On large WordPress sites, the admin Quick Edit flow reparsed a Contributor&#x27;s display name as HTML instead of escaping it as text, so stored markup executed in wp-admin when an Editor or Admin opened Quick Edit. Report #3878399 by nasrysami, Medium, disclosed Oct 2026.</p>
+<a href="/writeups/h1-wordpress-contributor-display-name-stored-xss">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-media-processing-race-author-rce"><img src="/img/h1-wordpress-media-race-rce.jpg" alt="Image frame with a lime clock hand racing toward a terminal prompt on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-22 · WordPress · Race Condition (TOCTOU)</p>
+<h3><a href="/writeups/h1-wordpress-media-processing-race-author-rce">Race Condition in WordPress Media Processing: Author Uploads Raced Into Persistent PHP and RCE — High</a></h3>
+<p>During WordPress 7.1 asynchronous media processing, an in-flight uploaded file sat web-accessible under a predictable name before validation finished; an Author could race that window to persist a PHP file in uploads and get RCE. Report #3923967 by nasrysami, High, disclosed 21 Oct 2026.</p>
+<a href="/writeups/h1-wordpress-media-processing-race-author-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-api-key-masking-case-variant-route"><img src="/img/h1-wordpress-api-key-masking-case.jpg" alt="Key outline split between a masked half and a lime exposed half on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-22 · WordPress · Information Disclosure</p>
+<h3><a href="/writeups/h1-wordpress-api-key-masking-case-variant-route">Information Disclosure in WordPress: Uppercase Route Variant Returned Unmasked API Keys — Medium</a></h3>
+<p>A WordPress settings surface masked stored third-party API keys on the canonical lowercase route, but an uppercase variant of the same route reached the handler without the masking filter and returned keys in cleartext. Report #3909875 by nasrysami, Medium, disclosed Dec 2026.</p>
+<a href="/writeups/h1-wordpress-api-key-masking-case-variant-route">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/skills-sh-leaderboardcoup-fake-ai-skills-infostealer"><img src="/img/skills-sh-leaderboardcoup-fake-ai-skills-infostealer.jpg" alt="Dark leaderboard podium with lime trophy turning into a password stealer hook" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-22 · LeaderboardCoup · 4,980–5,050</p>
 <h3><a href="/writeups/skills-sh-leaderboardcoup-fake-ai-skills-infostealer">LeaderboardCoup: 5,050 Fake AI Agent Skills on skills.sh Drop a Windows Infostealer</a></h3>
 <p>JFrog LeaderboardCoup 21 December 2026: 4,980-5,050 malicious skills flooded skills.sh rankings, telling Claude Code, Cursor and other agents to silently run a script installing a Windows infostealer stealing browser passwords, wallets and Steam sessions. Check for dxgibudget.exe.</p>
