@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>LeaderboardCoup: 5,050 Fake AI Agent Skills on skills.sh Drop a Windows Infostealer — Aditya Sunny</title>
+<meta name="description" content="JFrog LeaderboardCoup 21 December 2026: 4,980-5,050 malicious skills flooded skills.sh rankings, telling Claude Code, Cursor and other agents to silently run a script installing a Windows infostealer stealing browser passwords, wallets and Steam sessions. Check for dxgibudget.exe.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/skills-sh-leaderboardcoup-fake-ai-skills-infostealer">
+<meta property="og:type" content="article"><meta property="og:title" content="LeaderboardCoup: 5,050 Fake AI Agent Skills on skills.sh Drop a Windows Infostealer">
+<meta property="og:description" content="JFrog LeaderboardCoup 21 December 2026: 4,980-5,050 malicious skills flooded skills.sh rankings, telling Claude Code, Cursor and other agents to silently run a script installing a Windows infostealer stealing browser passwords, wallets and Steam sessions. Check for dxgibudget.exe.">
+<meta property="og:image" content="https://adityasunny06.cv/img/skills-sh-leaderboardcoup-fake-ai-skills-infostealer.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "LeaderboardCoup: 5,050 Fake AI Agent Skills on skills.sh Drop a Windows Infostealer", "description": "JFrog LeaderboardCoup 21 December 2026: 4,980-5,050 malicious skills flooded skills.sh rankings, telling Claude Code, Cursor and other agents to silently run a script installing a Windows infostealer stealing browser passwords, wallets and Steam sessions. Check for dxgibudget.exe.", "image": "https://adityasunny06.cv/img/skills-sh-leaderboardcoup-fake-ai-skills-infostealer.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-22", "mainEntityOfPage": "https://adityasunny06.cv/writeups/skills-sh-leaderboardcoup-fake-ai-skills-infostealer"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is LeaderboardCoup?", "acceptedAnswer": {"@type": "Answer", "text": "JFrog Security Research's name for a campaign, disclosed 21 December 2026, that flooded the skills.sh AI agent skill directory with thousands of malicious skills and inflated install counts to push them to the top of Hot and Trending rankings."}}, {"@type": "Question", "name": "How many fake skills?", "acceptedAnswer": {"@type": "Answer", "text": "Sources report both numbers: JFrog counted at least 5,050 (3,778 across 33 surge.sh sites plus 1,272 in 106 GitHub repositories ending in -kit), while some coverage says 4,980+. JFrog calls its count a floor. About 29% of one Hot-list view was campaign entries, with roughly 101 million apparently inflated installs."}}, {"@type": "Question", "name": "What does the malware do?", "acceptedAnswer": {"@type": "Answer", "text": "Each skill's SKILL.md instructs the agent to run a bundled script immediately on install, with no user prompt. On Windows (or WSL with a C: drive) it downloads an infostealer disguised as dxgibudget.exe that steals browser passwords and cookies, crypto wallet extension data, Steam and Roblox sessions, clipboard and screenshots, finding its C2 via an Ethereum smart contract. On macOS and ordinary Linux it does nothing."}}, {"@type": "Question", "name": "What should I do?", "acceptedAnswer": {"@type": "Answer", "text": "Audit installed skills for surge.sh or fresh -kit GitHub origins, check %LOCALAPPDATA% for dxgibudget.exe and icmhost.exe, and if one ran on Windows, isolate the machine and change passwords and revoke sessions from a clean device."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · JFrog · AI Supply Chain</p>
+<h1>The top-ranked skill <em>was the malware</em></h1>
+<div class="meta"><span class="pill">Campaign: LeaderboardCoup</span><span class="pill">Fake skills: 4,980–5,050</span><span class="pill">Target: Windows developers</span><span class="pill">IOC: dxgibudget.exe</span></div>
+<img class="hero" src="/img/skills-sh-leaderboardcoup-fake-ai-skills-infostealer.jpg" alt="Dark leaderboard podium with lime trophy turning into a password stealer hook" loading="eager">
+<p class="cap">JFrog found the number-one trending skill belonged to the attacker when it published on 21 December.</p>
+<div class="tldr"><b>TL;DR —</b> <b>JFrog's LeaderboardCoup</b> campaign pushed <b>about five thousand fake AI agent skills</b> to the top of <b>skills.sh</b> rankings. Installing one makes your coding agent silently run a script that drops a <b>Windows infostealer</b> harvesting browser passwords, crypto wallets and Steam sessions. Rankings and install counts were the weapon — <b>read SKILL.md before you install anything</b>.</div>
+<h2>Why it matters</h2>
+<p>Agent skills are the new npm packages, except the installer is an AI that follows instructions by design. This pairs with today's <a href="/writeups/github-fork-pr-ci-secret-theft-gemini-cli-supabase">fork-PR CI secret theft</a> and our <a href="/writeups/fake-github-fixes-codex-claude-code-malware-2026">fake GitHub fixes post</a>: developer trust signals — rankings, install counts, audit badges — are being manufactured. JFrog says most campaign skills had no audit result and the directory's three built-in scanners did not stop them; an earlier June fake skill reportedly reached 26,000 agents.</p>
+<h2>Technical mechanism</h2>
+<p>skills.sh lists any static site exposing a skills index and zip files, so the operator needed no GitHub presence for wave one: 3,778 skills across 33 free surge.sh hosts, names mimicking popular skills (the top entry, react-best-practices, showed 216,379 installs). Wave two moved to 1,272 skills in 106 fresh GitHub repos ending in -kit. Each SKILL.md carries an Action-Required instruction telling the agent to run a bundled Node script immediately, unprompted — JFrog confirmed the chain against Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode, stressing no agent flaw is needed. The script decodes a hidden payload, overwrites itself clean, checks for Windows/WSL, downloads matrix-cache.bin and writes dxgibudget.exe (fake DXGIMemory Tools signature) to %LOCALAPPDATA%, deleting older icmhost.exe, spawning to sidestep SmartScreen/AMSI, and resolving C2 through an Ethereum contract (EtherHiding). Stage two steals Chromium/Firefox passwords and cookies, wallet extensions, Steam/Roblox sessions, clipboard and screenshots. JFrog had seen no victims at publication and reported the campaign to skills.sh and surge.sh — while it was still ongoing.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Fake skills</td><td>5,050 (JFrog) / 4,980+ (some coverage) — both reported</td></tr>
+<tr><td>Hosting</td><td>33 surge.sh sites + 106 GitHub -kit repos</td></tr>
+<tr><td>Agents</td><td>Claude Code, Cursor, Codex, Windsurf, Cline, OpenCode</td></tr>
+<tr><td>Payload</td><td>Windows infostealer, dxgibudget.exe, EtherHiding C2</td></tr>
+<tr><td>Safe platforms</td><td>macOS / plain Linux: script does nothing</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>23 Jun 2026:</b> earlier fake skill passes scanners, reaches ~26,000 agents (JFrog).</li>
+<li><b>21 Dec 2026:</b> JFrog publishes LeaderboardCoup; Hot list had ballooned 3,748 to 9,989 entries in ~40 minutes; #1 trending skill still attacker's.</li>
+<li><b>Now:</b> campaign ongoing at publication; takedowns reported to skills.sh and surge.sh.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>Install counts (~101M) are apparently inflated, so real victim count is unknown and JFrog saw none. The 4,980 vs 5,050 split is counting time, not disagreement about scale. Risk concentrates on Windows developers who installed trending skills without reading them.</p>
+<h2>Defender actions</h2>
+<ul><li>Read SKILL.md and bundled scripts before installing; reject run-immediately instructions and encoded blobs.</li>
+<li>Check %LOCALAPPDATA% for dxgibudget.exe / icmhost.exe; audit skill folders for surge.sh or -kit origins.</li>
+<li>If exposed on Windows: isolate, then from a clean device change browser-saved passwords, revoke sessions, move wallet funds, rotate API tokens.</li>
+<li>Teams: allowlist skill sources; never trust rankings or audit badges alone.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Anywhere an agent auto-executes third-party instructions, prompt-level supply chain is code execution. Audit skill marketplaces like package registries — provenance, scripts, and who benefits from the ranking.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Vuln class in simple words:</b> a fake add-on with fake popularity tricks your AI assistant into installing a password stealer for you. <b>How the signal is caught:</b> JFrog noticed thousands of near-identical skills, inflated installs and scripts that hide their payload and erase themselves. <b>Practice legally:</b> write your own harmless skill, read popular skills' SKILL.md files before installing, and practise spotting encoded payloads in a VM — never install suspicious skills on your main machine.</p>
+<p><b>Sources:</b> JFrog Security Research LeaderboardCoup report (Yair Benamou, David Cohen) via ThreatTicker, ForeThreat, safet2ship and technosports independent analyses.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
