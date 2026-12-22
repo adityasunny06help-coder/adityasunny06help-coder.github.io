@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Race Condition in WordPress Media Processing: Author Uploads Raced Into Persistent PHP and RCE — High — Aditya Sunny</title>
+<meta name="description" content="During WordPress 7.1 asynchronous media processing, an in-flight uploaded file sat web-accessible under a predictable name before validation finished; an Author could race that window to persist a PHP file in uploads and get RCE. Report #3923967 by nasrysami, High, disclosed 21 Oct 2026.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-wordpress-media-processing-race-author-rce">
+<meta property="og:type" content="article"><meta property="og:title" content="Race Condition in WordPress Media Processing: Author Uploads Raced Into Persistent PHP and RCE — High">
+<meta property="og:description" content="During WordPress 7.1 asynchronous media processing, an in-flight uploaded file sat web-accessible under a predictable name before validation finished; an Author could race that window to persist a PHP file in uploads and get RCE. Report #3923967 by nasrysami, High, disclosed 21 Oct 2026.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-wordpress-media-race-rce.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Race Condition in WordPress Media Processing: Author Uploads Raced Into Persistent PHP and RCE \u2014 High", "description": "During WordPress 7.1 asynchronous media processing, an in-flight uploaded file sat web-accessible under a predictable name before validation finished; an Author could race that window to persist a PHP file in uploads and get RCE. Report #3923967 by nasrysami, High, disclosed 21 Oct 2026.", "image": "https://adityasunny06.cv/img/h1-wordpress-media-race-rce.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-22", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-wordpress-media-processing-race-author-rce"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the race here, in simple words?", "acceptedAnswer": {"@type": "Answer", "text": "A time-of-check-to-time-of-use gap: while WordPress asynchronously generated thumbnails/sub-sizes, the uploaded file existed on disk under a predictable, attacker-influenced name before final validation and renaming completed. Winning that window left a PHP file persisted in the uploads directory instead of a cleaned image."}}, {"@type": "Question", "name": "Why does the Author role matter?", "acceptedAnswer": {"@type": "Answer", "text": "Authors can upload media but cannot install plugins/themes or edit PHP. Turning a media upload into a persistent PHP file crosses from a low-privileged content role to remote code execution as the web server user \u2014 full site takeover."}}, {"@type": "Question", "name": "What makes upload pipelines race-prone?", "acceptedAnswer": {"@type": "Answer", "text": "Asynchronous processing, predictable intermediate filenames, and intermediate files stored in web-accessible directories. If the in-flight file can be requested or referenced before validation finishes, the check and the use are no longer the same moment."}}, {"@type": "Question", "name": "How can beginners practice race conditions legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy race-condition labs, plus a local WordPress where you upload media as an Author and watch exactly when files appear in uploads and under what names."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · WordPress · Race Condition / RCE</p>
+<h1>The file was still being checked. <em>It was already reachable.</em></h1>
+<div class="meta"><span class="pill">Program: WordPress</span><span class="pill">Class: Race Condition (TOCTOU)</span><span class="pill">Severity: High</span><span class="pill">HackerOne #3923967</span></div>
+<img class="hero" src="/img/h1-wordpress-media-race-rce.jpg" alt="Image frame with a lime clock hand racing toward a terminal prompt on a dark background" loading="eager">
+<p class="cap">Validate-then-move must be atomic — and temp files must never be web-reachable.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Race condition in WordPress 7.1 media processing</b>: during <b>asynchronous thumbnail/sub-size generation</b>, an uploaded file existed on disk under a <b>predictable, attacker-influenced name</b> before final validation and renaming completed — and that intermediate file was <b>web-accessible</b>. An <b>Author-level user</b> (media uploads allowed; plugins/themes/PHP editing not) could race the processing window so a <b>PHP payload persisted in the uploads directory</b>, then request it for <b>remote code execution</b> as the web server user. Researcher <b>nasrysami</b> reported it as <b>HackerOne #3923967</b>, <b>High</b>, disclosed <b>21 October 2026</b>; bounty not disclosed, no CVE listed.</div>
+<h2>What the bug was</h2>
+<p>Upload validation is usually described as a sequence — check the extension and MIME type, process the image, move it to its final name. Races live in the gaps of that sequence. Here the check-then-act gap was the async processing window: the file was already on disk, predictably named and reachable over the web, while validation and renaming were still in flight. An attacker who repeatedly requested or referenced the in-flight file during that window could get PHP content to survive processing instead of being cleaned or renamed to a safe image extension. The validation logic itself was not necessarily wrong — it just was not atomic with placement.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Map the pipeline's timeline:</b> upload media as an Author and observe when the file appears in uploads, under what name, and when the final validated name replaces it.</li>
+<li><b>Probe the window:</b> request the predictable intermediate URL during processing — if it answers before validation finishes, the temp state is public.</li>
+<li><b>Race it:</b> parallel uploads/requests against the in-flight file so the PHP-named or PHP-content file remains after processing completes.</li>
+<li><b>Prove execution, then stop:</b> request the persisted file to demonstrate code execution as the web server user. (Compare <a href="/writeups/h1-wordpress-updater-race-condition-rce">the WordPress updater race to RCE</a> and <a href="/writeups/h1-wordpress-camptix-refund-race-condition">the CampTix refund race condition</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Persistent PHP file in uploads → RCE → full site takeover</b>, starting from a low-privileged Author account that is explicitly not trusted with code. <b>Honest limits:</b> an authenticated Author account and winning a timing window were required — this is not an unauthenticated upload bug, and race reliability depends on server load and processing time.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Process uploads in a <b>non-web-accessible temp location</b> with unguessable names; publish only the final validated file.</li>
+<li>Make placement <b>atomic</b> (rename into place) and <b>re-validate the extension at final placement</b>, not only at upload time.</li>
+<li>Serve the uploads directory with script execution disabled as defence in depth, so even a persisted PHP file cannot run.</li>
+<li>WordPress resolved the report before disclosure; no CVE is listed on the report page.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>race condition (TOCTOU)</i> — the server checks something, then acts later; if you can change or grab the thing between check and act, the check protects nothing.</p>
+<p><b>The signal to look for:</b> async processing of uploads, predictable intermediate filenames, and temp files reachable by URL before validation finishes.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy race-condition labs and a local WordPress with an Author account.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3923967 — reported by <a href="https://hackerone.com/nasrysami">nasrysami</a> to WordPress, disclosed 21 Oct 2026, High, bounty not disclosed. Original report: <a href="https://hackerone.com/reports/3923967">hackerone.com/reports/3923967</a>. This post is an original beginner-oriented summary — read the original report for the full record.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
