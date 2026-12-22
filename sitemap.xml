@@ -34,6 +34,7 @@
 <url><loc>https://adityasunny06.cv/writeups/apache-traffic-server-cve-2026-150577-cve-2026-150543-39-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apereo-cas-ai-intrusion-mfa-seeds</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apple-cve-2026-132473-december-2026-updates</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/apple-ios-cve-2026-145459-mobilebackup-zero-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ardian-whitearmor-cyberattack-581gb-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/australia-home-affairs-cyber-incident-non-core-services</loc></url>
@@ -102,6 +103,7 @@
 <url><loc>https://adityasunny06.cv/writeups/erlang-otp-cve-2026-124286</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/espocrm-stream-attachment-acl-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/etherscan-nemesiis-cve-2026-142748-iis2bleed</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/eurostar-supplier-app-breach-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/eve-online-data-breach-character-real-names</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/exalate-cloud-breach-salesforce-jira-tokens-revoked</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/exchange-owa-cve-2026-145693</loc></url>
@@ -130,6 +132,7 @@
 <url><loc>https://adityasunny06.cv/writeups/gemini-cli-cve-2026-85259</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/geovision-cryptomining</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/github-4300-internal-repositories-nx-console-cve-2026-48027</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/github-fork-pr-ci-secret-theft-gemini-cli-supabase</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/gitlab-cve-2026-109113</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/givewp-cve-2026-136028-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/glibc-cve-2026-136270</loc></url>
@@ -237,6 +240,7 @@
 <url><loc>https://adityasunny06.cv/writeups/incus-cve-2026-150339-restricted-project-host-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/isentia-cyber-breach-platform-offline</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/ivanti-itsm-cloud-credential-theft-storm-3429</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ivanti-itsm-cve-2026-126124</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/java4shell-siemens-cve-2026-114938</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/jetty-ghsa-453j</loc></url>
@@ -352,6 +356,7 @@
 <url><loc>https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/progress-sharefile-cve-2026-133833-storage-zones</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/quantum-catdv-cve-2026-156441-admin-account-creation</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/quest-diagnostics-quanum-breach-245-million</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redis-ci-hijack-signing-key-replaced-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redsys-payment-gateway-breach-500000-cards</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
@@ -375,8 +380,10 @@
 <url><loc>https://adityasunny06.cv/writeups/sharepoint-cve-2026-56164-plume-castle-netscaler-flashhill</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shivam-medisoft-alleged-breach-13-6m-patients</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shop-apotheke-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/shree-renuka-sugars-ransomware-welspun-wtsl-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/signal-k-server-cve-2026-123807-path-traversal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/skills-sh-leaderboardcoup-fake-ai-skills-infostealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/socket-proxy-cve-2026-150514</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sonicwall-sma1000-cve-2026-152654-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/suomirat-clickfix-rust-backdoor-worm-module</loc></url>
