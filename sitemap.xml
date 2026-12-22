@@ -84,6 +84,7 @@
 <url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/convex-auth-ghsa-hmvv-g278-4x95-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cpanel-cve-2026-41940-shellpanel-december-wave</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/cve-2026-70094-cursor-antigravity-zero-click-rce-folder-open</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/czech-interior-ministry-cyberattack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dark-side-of-bug-hunting</loc></url>
@@ -116,6 +117,7 @@
 <url><loc>https://adityasunny06.cv/writeups/fake-mcp-servers-apiiro</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fastcore-cve-2026-65320-path-traversal-unpatched</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fbi-shinyhunters-breach-100000-people</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/fbi-tradertraitor-cita-lab-fake-blockchain-binance-63-billion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/firefox-19-malicious-addons-banco-do-brasil</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/first-community-credit-union-rhysida-claim-1176gb</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/flowise-cve-2026-41268-parameter-override-rce</loc></url>
@@ -141,6 +143,7 @@
 <url><loc>https://adityasunny06.cv/writeups/google-drive-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/google-drive-keyword-side-channel</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/google-idx-xss-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/google-messages-rcs-zero-click-rce-path-traversal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/greece-pharmacies-ransomware-lurk</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/gskill-website-backdoor</loc></url>
@@ -242,6 +245,7 @@
 <url><loc>https://adityasunny06.cv/writeups/idunno-anticsrf-cve-2026-131914</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/iis-cve-2026-105519</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/iis2bleed-cve-2026-145705</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/imd-website-cyberattack-weather-india-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/incus-cve-2026-150339-restricted-project-host-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/isentia-cyber-breach-platform-offline</loc></url>
@@ -367,9 +371,11 @@
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/resy-suspicious-activity-offline-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/rolex-data-breach-first-disclosure-customer-emails</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/royal-boskalis-spacebears-ransomware-claim-sdj</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rsvpmaker-cve-2026-110683-wordpress-option-update</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ryanair-apexx-data-breach-500000-passengers</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/safepay-apple-ransomware-claim-unverified-radar-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/salesforce-activepipe-oauth-tokens-disabled</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sap-december-patch-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sap-netweaver-cve-2026-120017-signature-bypass</loc></url>
@@ -442,6 +448,7 @@
 <url><loc>https://adityasunny06.cv/writeups/wp-rocket-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xen-orchestra-cve-2026-91974-unauthenticated-root-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xwiki-cve-2026-154961-attachment-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/yazio-data-breach-265-million-users-analytics-credentials</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zed-cve-2026-44464-agent-prompt-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zimbra-rapid7-part2</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zitadel-cve-2026-155594-cve-2026-155597-instance-takeover</loc></url>
