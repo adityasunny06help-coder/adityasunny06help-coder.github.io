@@ -37,6 +37,7 @@
 <url><loc>https://adityasunny06.cv/writeups/apple-ios-cve-2026-145459-mobilebackup-zero-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ardian-whitearmor-cyberattack-581gb-claim</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/auroraex-ghostbroker-darkswordbroker-crypto-malware</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/australia-home-affairs-cyber-incident-non-core-services</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/automatorwp-cve-2026-141082-object-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/avant-data-breach-10-986-148-vendor-credentials</loc></url>
@@ -77,6 +78,7 @@
 <url><loc>https://adityasunny06.cv/writeups/citrix-netscaler-cve-2026-141111</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/claris-filemaker-cve-2026-86934-auth-bypass-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/claude-dwarf-planet-tess-tno-2</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/clickdimensions-click-entra-app-secret-abuse-18-tenants</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cockpit-cms-cve-2026-150505</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/codesys-cve-2026-127148</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/coinbase-au10tix-breach-id-verification-data</loc></url>
@@ -323,6 +325,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nerves-ssh-cve-2026-154286-password-timing</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nestle-data-breach-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nestle-emperador-ransom</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nextcloud-cve-2026-155682-2fa-bypass-nul-byte</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nextjs-cve-2025-29927-middleware-bypass-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nhn-payco-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw</loc></url>
@@ -389,10 +392,12 @@
 <url><loc>https://adityasunny06.cv/writeups/shard-ransomware-10-victims-unverified-claims</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sharepoint-cve-2026-130196</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sharepoint-cve-2026-56164-plume-castle-netscaler-flashhill</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/shinyhunters-breachforums-indictment-el-mainy-lenoir</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shivam-medisoft-alleged-breach-13-6m-patients</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shop-apotheke-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shree-renuka-sugars-ransomware-welspun-wtsl-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/signal-k-server-cve-2026-123807-path-traversal</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/silver-fox-valleyrat-telegram-belarus</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/skills-sh-leaderboardcoup-fake-ai-skills-infostealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/socket-proxy-cve-2026-150514</loc></url>
@@ -421,6 +426,7 @@
 <url><loc>https://adityasunny06.cv/writeups/university-of-basel-54000-records-universe-portal-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/us-state-dept-shifts-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/us-unemployment-systems-ai-attacks-maryland-emergency</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/userway-widget-card-skimmer-webrtc-supply-chain</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vbulletin-cve-2026-137330</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/veeam-spc-cve-2026-58072</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/viator-session-token-exfiltration</loc></url>
