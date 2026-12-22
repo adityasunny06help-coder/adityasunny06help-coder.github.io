@@ -173,6 +173,8 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-evernote-xss-electron-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hackerone-apollo-upload-dos-cve-2021-39880</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hackerone-mermaid-jquery-ujs-stored-xss</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-hey-mail-spoofing-arbitrary-sender</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-hey-open-redirect-uppercase-scheme-desktop</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-cloud-pak-entitlement</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-dns-rebinding-database-tools</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-ssrf-service-configuration</loc></url>
@@ -215,12 +217,15 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-removed-owner-regains-ownership</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-transifex-config-algorithmic-dos</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-x-forwarded-for-rate-limit-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-api-key-masking-case-variant-route</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-improper-authentication-token</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-login-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-camptix-refund-race-condition</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-classic-block-stored-xss</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-contributor-display-name-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gatherpress-meeting-url</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gutenberg-form-email-relay</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-media-processing-race-author-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-o2-draft-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-playground-dom-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-rosetta-unvalidated-invite-role-privesc</loc></url>
