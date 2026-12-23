@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>GHSA-h42g-x9f9-rgvr: W3C Nu HTML Checker RCE CVSS 9.8 Breached W3C for 32 Hours — Aditya Sunny</title>
+<meta name="description" content="GHSA-h42g-x9f9-rgvr Nu HTML Checker CVSS 9.8, no CVE: unauthenticated schema URL leads to command execution via Saxon before 26.12.22. W3C breached 19-20 Dec 2026, password hashes copied. Fix: upgrade to 26.12.22 now.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/w3c-nu-html-checker-ghsa-h42g-x9f9-rgvr-breach">
+<meta property="og:type" content="article"><meta property="og:title" content="GHSA-h42g-x9f9-rgvr: W3C Nu HTML Checker RCE CVSS 9.8 Breached W3C for 32 Hours">
+<meta property="og:description" content="GHSA-h42g-x9f9-rgvr Nu HTML Checker CVSS 9.8, no CVE: unauthenticated schema URL leads to command execution via Saxon before 26.12.22. W3C breached 19-20 Dec 2026, password hashes copied. Fix: upgrade to 26.12.22 now.">
+<meta property="og:image" content="https://adityasunny06.cv/img/w3c-nu-html-checker-ghsa-h42g-x9f9-rgvr-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GHSA-h42g-x9f9-rgvr: W3C Nu HTML Checker RCE CVSS 9.8 Breached W3C for 32 Hours", "description": "GHSA-h42g-x9f9-rgvr Nu HTML Checker CVSS 9.8, no CVE: unauthenticated schema URL leads to command execution via Saxon before 26.12.22. W3C breached 19-20 Dec 2026, password hashes copied. Fix: upgrade to 26.12.22 now.", "image": "https://adityasunny06.cv/img/w3c-nu-html-checker-ghsa-h42g-x9f9-rgvr-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-23", "mainEntityOfPage": "https://adityasunny06.cv/writeups/w3c-nu-html-checker-ghsa-h42g-x9f9-rgvr-breach"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GHSA-h42g-x9f9-rgvr?", "acceptedAnswer": {"@type": "Answer", "text": "A critical flaw (CVSS 9.8, CWE-73/CWE-94, no CVE) in the Nu HTML Checker web service before 26.12.22. A request could name an arbitrary schema URL, including a data: URL; a Schematron schema compiled through bundled Saxon 9.1 could call Java methods, running OS commands and reading files with no login."}}, {"@type": "Question", "name": "Who is affected?", "acceptedAnswer": {"@type": "Answer", "text": "Anyone running the checker as a web service (vnu.jar, vnu.war, npm vnu-jar, Docker image) before 26.12.22 with a Saxon build allowing Java extension calls. The Maven artifact's Saxon-HE refuses command execution but still allows file reads. W3C itself was breached 19-20 December 2026."}}, {"@type": "Question", "name": "What is the fix?", "acceptedAnswer": {"@type": "Answer", "text": "Upgrade to Nu HTML Checker 26.12.22: only schemas preloaded at startup are accepted, Schematron support is removed, and Saxon is no longer bundled. W3C users must use their reset passwords; its validator and five other checking services remain offline."}}, {"@type": "Question", "name": "What was taken from W3C?", "acceptedAnswer": {"@type": "Answer", "text": "W3C says the attacker copied its hashed account-password store and read or copied staff and board mailboxes, with member records, internal documents and source code within reach. Account and mailbox counts and the attacker identity are undisclosed; W3C found no evidence specs were changed or mail was sent."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · W3C · RCE Breach</p>
+<h1>The web's validator <em>ran attacker commands</em></h1>
+<div class="meta"><span class="pill">Advisory: GHSA-h42g-x9f9-rgvr</span><span class="pill">CVSS: 9.8 Critical</span><span class="pill">Affected: Nu Checker before 26.12.22</span><span class="pill">Fix: 26.12.22</span></div>
+<img class="hero" src="/img/w3c-nu-html-checker-ghsa-h42g-x9f9-rgvr-breach.jpg" alt="Dark globe with lime check mark" loading="eager">
+<p class="cap">W3C reset every account password after its own HTML validator became the way in.</p>
+<div class="tldr"><b>TL;DR —</b> <b>GHSA-h42g-x9f9-rgvr in the W3C Nu HTML Checker (CVSS 9.8, no CVE)</b> let an unauthenticated request supply a schema that <b>ran OS commands</b> on checker servers before <b>26.12.22</b>. An attacker used it against W3C itself on <b>19–20 December 2026</b>, spent about <b>32 hours</b> inside, and copied <b>hashed account passwords</b>. Upgrade self-hosted checkers to <b>26.12.22</b> today.</div>
+<h2>Why it matters</h2>
+<p>The organisation that writes the web's standards was breached through a public utility everyone trusted — the same trust-boundary lesson as the <a href="/writeups/userway-widget-card-skimmer-webrtc-supply-chain">UserWay widget skimmer</a> and the <a href="/writeups/github-fork-pr-ci-secret-theft-gemini-cli-supabase">fork-PR CI secret theft</a>. A validator is supposed to inspect untrusted input safely; here the inspection rules themselves were attacker-controlled code.</p>
+<h2>Technical mechanism</h2>
+<p>The checker service accepted <i>schema</i> and <i>preset</i> parameters naming a schema URL — even a <i>data:</i> URL embedding the schema — then fetched and compiled whatever it received. A Schematron schema becomes an XSLT stylesheet run by bundled Saxon 9.1, whose reflexive Java extension functions let XPath call Java methods such as Runtime.exec(). One unauthenticated request therefore meant command execution and local file reads as the service user. Builds matter: bundled Saxon 9.1 and Saxon-PE/EE allow the calls; the Maven artifact's Saxon-HE refuses execution but still permits file reads. At W3C, commands on validator hosts on 19 December led to SSH keys and system passwords — including configuration and backup credentials — and roughly 32 hours moving through internal systems. Detection came from an alert about an access token W3C had not created; access was cut on 20 December, with no activity seen after 16:40 UTC that day.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Advisory</td><td>GHSA-h42g-x9f9-rgvr, CVSS 9.8, CWE-73/CWE-94, no CVE</td></tr>
+<tr><td>Affected</td><td>Nu HTML Checker web service before 26.12.22</td></tr>
+<tr><td>Fixed in</td><td>26.12.22 (22 Dec 2026): preloaded schemas only, no Schematron/Saxon</td></tr>
+<tr><td>W3C impact</td><td>Password hashes copied; mailboxes, records, docs, source reached</td></tr>
+<tr><td>Status</td><td>All W3C passwords reset; validator + 5 services offline</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>19 Dec 2026:</b> attacker runs commands on W3C validator servers.</li>
+<li><b>20 Dec:</b> token alert, access cut; no activity after 16:40 UTC.</li>
+<li><b>21 Dec:</b> W3C publishes incident report, resets all passwords.</li>
+<li><b>22 Dec:</b> GHSA published and 26.12.22 fix released to npm/Maven.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>CVSS 9.8 fits: unauthenticated, network-reachable, total impact. Unknowns are large — how many accounts, mailboxes and records, who the attacker is, and whether hashes will be cracked. W3C says it found no evidence so far of misuse, sent mail, or changed specifications, and promises a fuller report.</p>
+<h2>Defender actions</h2>
+<ul><li>Upgrade every self-hosted checker service to 26.12.22; hunt its host for command execution and file reads.</li>
+<li>Isolate any service that fetches user-named URLs so it cannot reach internal systems.</li>
+<li>W3C account holders: set the new password, and change it anywhere reused.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Any feature that fetches and compiles a user-supplied rule file — schema, template, stylesheet, workflow — is code execution wearing a config costume. Trace what engine runs it and what functions that engine exposes.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Vuln class in simple words:</b> the validator let visitors bring their own rulebook, and the rulebook could secretly contain computer commands. <b>How the signal was caught:</b> W3C alerted on an access token nobody there had created. <b>Practice legally:</b> run the checker locally in a lab VM and study XXE/XSLT labs on PortSwigger — never send crafted schemas to public validators.</p>
+<p><b>Sources:</b> W3C incident report (21 Dec) and GHSA-h42g-x9f9-rgvr advisory (22 Dec) via The Hacker News; Corgea, ForeThreat and Helix independent analyses.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
