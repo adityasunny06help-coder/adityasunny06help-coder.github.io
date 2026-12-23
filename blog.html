@@ -62,7 +62,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/bricksforge-cve-2026-147724-wordpress-rce"><img src="/img/bricksforge-cve-2026-147724-wordpress-rce.jpg" alt="Dark bricks with lime zipper line" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/portainer-ghsa-jx29-container-recreate-missing-authorization"><img src="/img/portainer-ghsa-jx29.jpg" alt="Dark container boxes on a grid with a lime circular recreate arrow bypassing a grey padlock" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-23 · Portainer · GHSA-jx29-p68r-pvh9</p>
+<h3><a href="/writeups/portainer-ghsa-jx29-container-recreate-missing-authorization">Portainer GHSA-jx29-p68r-pvh9: Container Recreate Endpoint Skipped Resource Controls (High)</a></h3>
+<p>Published Portainer advisory GHSA-jx29-p68r-pvh9 (High, CWE-862, no CVE): the container recreate endpoint checked environment access but never the container&#x27;s resource control, so a Standard user could recreate denied containers, read their env vars and hijack their name. Fixed in 2.45.5 and 3.2.0. I am credited as an independent reporter.</p>
+<a href="/writeups/portainer-ghsa-jx29-container-recreate-missing-authorization">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/bricksforge-cve-2026-147724-wordpress-rce"><img src="/img/bricksforge-cve-2026-147724-wordpress-rce.jpg" alt="Dark bricks with lime zipper line" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-23 · CVE-2026-147724 · 9.8 Critical</p>
 <h3><a href="/writeups/bricksforge-cve-2026-147724-wordpress-rce">CVE-2026-147724: Bricksforge WordPress Plugin CVSS 9.8 Unauthenticated RCE Actively Exploited</a></h3>
 <p>CVE-2026-147724 Bricksforge CVSS 9.8: unauthenticated arbitrary file upload to RCE in Bricksforge up to 4.1.0 via Pro Forms ZIP upload and unsafe 3D-model extraction. Fixed in 4.1.1. Wordfence blocked attacks after 21 Dec 2026 disclosure; update now.</p>
