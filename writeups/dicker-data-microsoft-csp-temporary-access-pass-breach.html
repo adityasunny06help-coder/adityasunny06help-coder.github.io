@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Dicker Data Breach: Temporary Access Passes Bypass MFA in 57 Microsoft Tenancies — Aditya Sunny</title>
+<meta name="description" content="Dicker Data breach 19–20 Dec 2026: stolen credentials plus Temporary Access Passes bypassed MFA across Microsoft CSP tenancies. 62 targeted / 57 accessed (both official figures), GDAP admin abused, no data-theft evidence yet.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/dicker-data-microsoft-csp-temporary-access-pass-breach">
+<meta property="og:type" content="article"><meta property="og:title" content="Dicker Data Breach: Temporary Access Passes Bypass MFA in 57 Microsoft Tenancies">
+<meta property="og:description" content="Dicker Data breach 19–20 Dec 2026: stolen credentials plus Temporary Access Passes bypassed MFA across Microsoft CSP tenancies. 62 targeted / 57 accessed (both official figures), GDAP admin abused, no data-theft evidence yet.">
+<meta property="og:image" content="https://adityasunny06.cv/img/dicker-data-microsoft-csp-temporary-access-pass-breach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Dicker Data Breach: Temporary Access Passes Bypass MFA in 57 Microsoft Tenancies", "description": "Dicker Data breach 19\u201320 Dec 2026: stolen credentials plus Temporary Access Passes bypassed MFA across Microsoft CSP tenancies. 62 targeted / 57 accessed (both official figures), GDAP admin abused, no data-theft evidence yet.", "image": "https://adityasunny06.cv/img/dicker-data-microsoft-csp-temporary-access-pass-breach.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-23", "mainEntityOfPage": "https://adityasunny06.cv/writeups/dicker-data-microsoft-csp-temporary-access-pass-breach"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at Dicker Data?", "acceptedAnswer": {"@type": "Answer", "text": "On 19\u201320 December 2026 an unauthorised party entered Dicker Data's Microsoft Cloud Solution Provider (CSP) management environments with stolen credentials, used Temporary Access Passes to bypass enforced MFA, and abused delegated admin (GDAP) rights to create accounts, grant admin privileges and reset passwords in partner tenancies."}}, {"@type": "Question", "name": "How many tenancies were affected?", "acceptedAnswer": {"@type": "Answer", "text": "Two official figures: the 21 December partner statement says 62 tenancies managed by 53 partners were targeted and several accessed; the 22 December ASX filing says 57 tenancies of 48 partners were accessed \u2014 under 0.1% of 77,000+ managed. Both are reported here because they measure different things."}}, {"@type": "Question", "name": "Was data stolen?", "acceptedAnswer": {"@type": "Answer", "text": "Dicker Data says it found no evidence of data theft or loss as of 21\u201322 December, and its internal systems, billing platform and website were not accessed. The investigation continues, so that is provisional."}}, {"@type": "Question", "name": "What should partners check?", "acceptedAnswer": {"@type": "Answer", "text": "Export Entra ID sign-in/audit logs immediately (free tier keeps 7 days), hunt usernames starting zz, zed or gdapops, Azure CLI sign-ins, and unexpected admin grants or password resets from 18 December onward."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Dicker Data · MFA Bypass</p>
+<h1>MFA was on. <em>They walked in anyway.</em></h1>
+<div class="meta"><span class="pill">Accessed: 57 tenancies / 48 partners</span><span class="pill">Targeted: 62 / 53 partners</span><span class="pill">Vector: Temporary Access Pass</span><span class="pill">Status: Investigation ongoing</span></div>
+<img class="hero" src="/img/dicker-data-microsoft-csp-temporary-access-pass-breach.jpg" alt="Dark tenancy grid with lime key" loading="eager">
+<p class="cap">Delegated admin rights turned one distributor compromise into dozens of customer tenancies.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Dicker Data</b>, Australia's large tech distributor, confirmed an intruder used <b>stolen credentials + Temporary Access Passes to bypass MFA</b> on <b>19–20 December 2026</b>, reaching <b>57 Microsoft tenancies</b> (62 targeted). No data-theft evidence yet — but persistence accounts may remain.</div>
+<h2>Why it matters</h2>
+<p>Same identity-abuse wave as the <a href="/writeups/clickdimensions-click-entra-app-secret-abuse-18-tenants">ClickDimensions app-secret abuse</a> and <a href="/writeups/ivanti-itsm-cloud-credential-theft-storm-3429">Ivanti Storm-3429 campaign</a>: attackers no longer break MFA, they use legitimate recovery and delegation features. CSP/GDAP access is a master key to every customer.</p>
+<h2>Technical mechanism</h2>
+<p>Stolen (application) credentials signed into CSP management environments; Temporary Access Passes — a legitimate Microsoft onboarding/recovery feature — satisfied MFA. Delegated admin rights then allowed creating users (flagged patterns: zz, zed, gdapops plus digits), assigning administrator roles and resetting passwords inside customer tenancies. Dicker revoked sessions, removed attacker accounts/integrations, and began removing default GDAP access it admits exceeded its needs.</p>
+<table><tr><th>Figure</th><th>Value</th><th>Source</th></tr>
+<tr><td>Targeted</td><td>62 tenancies, 53 partners</td><td>Partner statement, 21 Dec</td></tr>
+<tr><td>Accessed</td><td>57 tenancies, 48 partners</td><td>ASX filing, 22 Dec</td></tr>
+<tr><td>Share of estate</td><td>&lt;0.1% of 77,000+</td><td>ASX filing</td></tr>
+<tr><td>Data theft</td><td>No evidence yet</td><td>Both, provisional</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>19–20 Dec:</b> unauthorised CSP access; detected evening of 20 Dec, containment that night.</li>
+<li><b>21 Dec:</b> public disclosure + partner guidance. <b>22 Dec:</b> ASX filing with 57-tenancy figure; log-export deadline 24 Dec.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>No CVE — this is credential and feature abuse, not a product flaw. Unknown: how credentials were stolen, whether TAPs were minted by the attacker or pre-existing, and whether every persistence account is found. Absence of theft evidence is not proof of absence.</p>
+<h2>Defender actions</h2>
+<ul><li>Export Entra logs now; hunt zz/zed/gdapops users, Azure CLI app sign-ins, scripted user agents.</li>
+<li>Restrict who can create Temporary Access Passes; alert on every TAP issuance.</li>
+<li>Apply least-privilege GDAP; remove standing delegated admin you do not need.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>In authorised Entra assessments, recovery features are attack surface: TAP policies, GDAP scope and app credentials deserve the same scrutiny as passwords.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Attack class in simple words:</b> the attacker stole a master key, then used the building's own temporary-pass machine to pass the second lock. <b>How the signal was caught:</b> Dicker detected the activity on 20 December evening and contained it. <b>Practice legally:</b> in a Microsoft 365 developer tenant, review TAP and delegated-admin settings on your own tenant.</p>
+<p><b>Sources:</b> Dicker Data cyber security incident update (21 Dec) and ASX filing (22 Dec) via SecurityReview, ForeThreat and Protect analyses.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
