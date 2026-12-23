@@ -157,6 +157,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-oauth-redirect-credential</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-public-board-cache-information-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-stored-xss-admin-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-basecamp-webhook-idor-cross-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-buddypress-broken-access-control-member-types</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-buddypress-nopriv-ajax-notification-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-burp-openapi-id-rebasing-local-file-read</loc></url>
@@ -208,6 +209,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-rocketchat-mass-assignment-message-forgery</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-rockstar-games-invite-name-spoofing-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-roundcube-csrf-mailbox-purge</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-shopify-checkout-blocks-missing-authentication-employee-endpoints</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-shopify-theme-access-scope</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-solidus-address-password-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-solidus-variant-price-swap</loc></url>
@@ -218,6 +220,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-vercel-webhook-ssrf-dns-rebinding</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-backup-import-privilege-escalation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-backup-revision-option-injection-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-weblate-blocked-user-create-component-access-control</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-glossary-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-language-aliases-broken-access-control</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-linked-component-access</loc></url>
@@ -234,9 +237,11 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gutenberg-form-email-relay</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-media-processing-race-author-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-o2-draft-disclosure</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-openverse-open-redirect-str-replace</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-playground-dom-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-rosetta-unvalidated-invite-role-privesc</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-updater-race-condition-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-wordcamp-csv-export-broken-authorization-pii</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hestia-control-panel-cve-2026-84976</loc></url>
