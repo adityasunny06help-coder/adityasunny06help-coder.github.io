@@ -15,6 +15,7 @@
 <url><loc>https://adityasunny06.cv/writeups/adobe-experience-manager-cve-2025-54249-ssrf-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-race-condition</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adodb-cve-2025-46337-sql-injection-kev</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/advancedmd-cyberattack-offline-65000-providers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/agenta-cve-2026-155908-replace-me-default-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/aidkit-rhysida-ransomware-claim-38704-applicants</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/airflow-cve-2026-101030-connection-extras-redaction</loc></url>
@@ -60,6 +61,7 @@
 <url><loc>https://adityasunny06.cv/writeups/booking-com-passport-identity-verification-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/boots-online-doctor-data-breach-health-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bp-international-hong-kong-ransomware-guest-data</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/bricksforge-cve-2026-147724-wordpress-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/brillio-takahashi-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bseb-certin-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/budibase-cve-2026-152009-plugin-loader-rce</loc></url>
@@ -306,6 +308,7 @@
 <url><loc>https://adityasunny06.cv/writeups/microsoft-quic-cve-2026-135352</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/midea-whitearmor-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/miniorange-otp-cve-2026-100742-auth-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/mirth-connect-cve-2026-128050-default-credentials-exploited</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mit-krb5-cve-2026-155441-kadmind</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mitel-micollab-cve-2026-146868-kev-eight-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mitel-micollab-misa-2026-0015</loc></url>
@@ -368,6 +371,7 @@
 <url><loc>https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/progress-sharefile-cve-2026-133833-storage-zones</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/quantum-catdv-cve-2026-156441-admin-account-creation</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/queensland-health-maple-breach-28965</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/quest-diagnostics-quanum-breach-245-million</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redis-ci-hijack-signing-key-replaced-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redsys-payment-gateway-breach-500000-cards</loc></url>
@@ -427,6 +431,7 @@
 <url><loc>https://adityasunny06.cv/writeups/us-state-dept-shifts-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/us-unemployment-systems-ai-attacks-maryland-emergency</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/userway-widget-card-skimmer-webrtc-supply-chain</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/usps-cabal-extortion-cyberattack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vbulletin-cve-2026-137330</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/veeam-spc-cve-2026-58072</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/viator-session-token-exfiltration</loc></url>
@@ -435,6 +440,7 @@
 <url><loc>https://adityasunny06.cv/writeups/vite-cve-2026-140097</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vmware-vcenter-cve-2026-123903-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vmware-vmsa-2026-0012-cve-2026-149556-vm-escape</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/w3c-nu-html-checker-ghsa-h42g-x9f9-rgvr-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wekan-listlockmovebleed-rest-swimlane-move</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-admin-vulnerability</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-cve-2026-23871</loc></url>
@@ -456,6 +462,7 @@
 <url><loc>https://adityasunny06.cv/writeups/xwiki-cve-2026-154961-attachment-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xyron-flagfall-2027-ctf-competition-india</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/yazio-data-breach-265-million-users-analytics-credentials</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/yodeck-malicious-widget-cryptomining-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zed-cve-2026-44464-agent-prompt-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zimbra-rapid7-part2</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zitadel-cve-2026-155594-cve-2026-155597-instance-takeover</loc></url>
