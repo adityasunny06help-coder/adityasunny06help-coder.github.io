@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/portainer-ghsa-jx29-container-recreate-missing-authorization"><img src="/img/portainer-ghsa-jx29.jpg" alt="Dark container boxes on a grid with a lime circular recreate arrow bypassing a grey padlock" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-wordpress-openverse-open-redirect-str-replace"><img src="/img/h1-wordpress-openverse-redirect.jpg" alt="Signpost with a lime arrow pointing off in an unexpected direction on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-23 · WordPress · Open Redirect</p>
+<h3><a href="/writeups/h1-wordpress-openverse-open-redirect-str-replace">Open Redirect in WordPress Openverse: str_replace Argument Mix-Up Bypassed the SSO Allow-List — Medium 6.1</a></h3>
+<p>wordpress.org/openverse redirect handling used PHP str_replace with a fourth argument treated as a replacement limit; in PHP that argument is an output count, so sanitization did not do what was intended and crafted destinations bypassed the SSO allow-list. Report #3933198 by jakubk, Medium 6.1, disclosed 10 Dec 2026.</p>
+<a href="/writeups/h1-wordpress-openverse-open-redirect-str-replace">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-basecamp-webhook-idor-cross-account-takeover"><img src="/img/h1-basecamp-webhook-idor.jpg" alt="Two account boxes with a lime hook arrow crossing from one to the other on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-23 · Basecamp · IDOR</p>
+<h3><a href="/writeups/h1-basecamp-webhook-idor-cross-account-takeover">IDOR in Basecamp Webhooks: PUT and DELETE Reached Another Account&#x27;s Webhook — Medium 5.4</a></h3>
+<p>Basecamp webhook reads were scoped to the owning account, but update and delete looked the webhook up by global ID without checking the account in the URL, so any authenticated user could modify or delete another account&#x27;s webhook. Report #3979217 by deivizzzz and sergioatenor, Medium 5.4, disclosed 10 Dec 2026.</p>
+<a href="/writeups/h1-basecamp-webhook-idor-cross-account-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-wordcamp-csv-export-broken-authorization-pii"><img src="/img/h1-wordpress-wordcamp-csv-pii.jpg" alt="Spreadsheet grid with an open lime padlock beside it on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-23 · WordPress · Broken Authorization</p>
+<h3><a href="/writeups/h1-wordpress-wordcamp-csv-export-broken-authorization-pii">Broken Authorization in WordPress WordCamp Reports: Unauthenticated CSV Export of Organizer PII — High 8.7</a></h3>
+<p>A WordCamp/Meetup reports CSV export of organizer personal data was guarded by an authorization condition written with the wrong boolean logic, so an unauthenticated visitor could download the private export. Report #3871816 by 0xbs0d27, High 8.7, disclosed 9 Dec 2026.</p>
+<a href="/writeups/h1-wordpress-wordcamp-csv-export-broken-authorization-pii">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-shopify-checkout-blocks-missing-authentication-employee-endpoints"><img src="/img/h1-shopify-checkout-blocks-auth.jpg" alt="Door outline with a lime path curving around it to the same room on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-23 · Shopify · Missing Authentication</p>
+<h3><a href="/writeups/h1-shopify-checkout-blocks-missing-authentication-employee-endpoints">Missing Authentication in Shopify Checkout Blocks: Alternate Route Reached Employee-Only Endpoints — Medium, $3,100</a></h3>
+<p>Shopify Checkout Blocks employee-only pages were guarded only by a URL-prefix redirect rule; the framework&#x27;s alternate data-route URL skipped that prefix while routing to the same staff code, exposing merchant metadata with no credentials. Report #3954327 by cafecito, Medium, $3,100, disclosed 3 Nov 2026.</p>
+<a href="/writeups/h1-shopify-checkout-blocks-missing-authentication-employee-endpoints">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-weblate-blocked-user-create-component-access-control"><img src="/img/h1-weblate-blocked-user-component.jpg" alt="Shield outline with a lime plus sign slipping past it on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-23 · Weblate · Broken Access Control</p>
+<h3><a href="/writeups/h1-weblate-blocked-user-create-component-access-control">Broken Access Control in Weblate: Blocked Users Could Still Create Project Components — Low 2.7</a></h3>
+<p>Blocking a user from a Weblate project removed their normal access, but the component-creation endpoint never re-checked the block, so a blocked user could add a translation component by sending the request directly. Report #4157556 by notmydaytoday, Low 2.7, disclosed 22 Dec 2026.</p>
+<a href="/writeups/h1-weblate-blocked-user-create-component-access-control">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/portainer-ghsa-jx29-container-recreate-missing-authorization"><img src="/img/portainer-ghsa-jx29.jpg" alt="Dark container boxes on a grid with a lime circular recreate arrow bypassing a grey padlock" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-23 · Portainer · GHSA-jx29-p68r-pvh9</p>
 <h3><a href="/writeups/portainer-ghsa-jx29-container-recreate-missing-authorization">Portainer GHSA-jx29-p68r-pvh9: Container Recreate Endpoint Skipped Resource Controls (High)</a></h3>
 <p>Published Portainer advisory GHSA-jx29-p68r-pvh9 (High, CWE-862, no CVE): the container recreate endpoint checked environment access but never the container&#x27;s resource control, so a Standard user could recreate denied containers, read their env vars and hijack their name. Fixed in 2.45.5 and 3.2.0. I am credited as an independent reporter.</p>
