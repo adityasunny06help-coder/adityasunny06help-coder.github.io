@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Sompo Japan Breach: Scala i-entry Vendor Leak Exposes Up to 27.57 Million Records — Aditya Sunny</title>
+<meta name="description" content="Sompo Japan breach via Scala Communications i-entry survey vendor: up to 27.57 million combined records (pre-deduplication) after 4 Dec 2026 intrusion. Names, DOB, policy numbers; no card, bank or My Number data reported.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/sompo-japan-scala-ientry-breach-2757-million">
+<meta property="og:type" content="article"><meta property="og:title" content="Sompo Japan Breach: Scala i-entry Vendor Leak Exposes Up to 27.57 Million Records">
+<meta property="og:description" content="Sompo Japan breach via Scala Communications i-entry survey vendor: up to 27.57 million combined records (pre-deduplication) after 4 Dec 2026 intrusion. Names, DOB, policy numbers; no card, bank or My Number data reported.">
+<meta property="og:image" content="https://adityasunny06.cv/img/sompo-japan-scala-ientry-breach-2757-million.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Sompo Japan Breach: Scala i-entry Vendor Leak Exposes Up to 27.57 Million Records", "description": "Sompo Japan breach via Scala Communications i-entry survey vendor: up to 27.57 million combined records (pre-deduplication) after 4 Dec 2026 intrusion. Names, DOB, policy numbers; no card, bank or My Number data reported.", "image": "https://adityasunny06.cv/img/sompo-japan-scala-ientry-breach-2757-million.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-23", "mainEntityOfPage": "https://adityasunny06.cv/writeups/sompo-japan-scala-ientry-breach-2757-million"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened in the Sompo Japan breach?", "acceptedAnswer": {"@type": "Answer", "text": "On 4 December 2026 an attacker planted malware on Scala Communications i-entry web servers (03:28\u201318:11 JST) and stole data from a shared database used by eight companies. Sompo Japan disclosed on 7 December and updated on 21 December: up to 27.57 million combined records may have leaked."}}, {"@type": "Question", "name": "Is 27.57 million the number of people?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is the sum of per-category maxima before deduplication \u2014 one customer who filled several surveys can appear several times. Sompo is still matching records to identify unique individuals to notify."}}, {"@type": "Question", "name": "What data was exposed?", "acceptedAnswer": {"@type": "Answer", "text": "Policyholder and insured names, contact details, dates of birth, policy numbers, free-text survey answers (which may contain health information) and employee records. Sompo reports no credit card, bank account or My Number data, and no sign of publication or misuse as of 21 December."}}, {"@type": "Question", "name": "Had Scala been breached before?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In October 2026 a separate breach of Scala's i-ask inquiry system exposed 552,179 confirmed records across four enterprises. Scala says i-ask and i-entry share neither authentication nor databases and were hit by different vectors."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Sompo Japan · Vendor Breach</p>
+<h1>27.57 million records, <em>one survey vendor</em></h1>
+<div class="meta"><span class="pill">Records: up to 27.57M combined</span><span class="pill">Intrusion: 4 Dec 2026, 14h 43m</span><span class="pill">Vendor: Scala i-entry</span><span class="pill">Status: Deduplication ongoing</span></div>
+<img class="hero" src="/img/sompo-japan-scala-ientry-breach-2757-million.jpg" alt="Dark umbrella shield with lime handle" loading="eager">
+<p class="cap">Sompo says its own systems were not accessed — the shared vendor database was.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Sompo Japan</b> says a breach at survey vendor <b>Scala Communications (i-entry)</b> may have exposed <b>up to 27.57 million combined records</b> — a pre-deduplication ceiling, not 27.57 million people. The <b>4 December</b> intrusion lasted <b>14 hours 43 minutes</b> and hit a database shared by <b>eight companies</b>.</div>
+<h2>Why it matters</h2>
+<p>This is the vendor-risk pattern behind the <a href="/writeups/clickdimensions-click-entra-app-secret-abuse-18-tenants">ClickDimensions tenant abuse</a> and the <a href="/writeups/ivanti-itsm-cloud-credential-theft-storm-3429">Ivanti ITSM credential theft</a>: your security is only as strong as the SaaS holding your customers' data. Worse, it is Scala's second breach in about two months.</p>
+<h2>Technical mechanism</h2>
+<p>An outsider accessed i-entry web servers on 4 December, installed a malicious program, and exfiltrated from a shared database server before Scala blocked access the same day. The exact entry vulnerability is undisclosed. Because eight client companies shared that database, one vendor compromise became eight organisations' breach.</p>
+<table><tr><th>Category (maximum)</th><th>Records</th></tr>
+<tr><td>Name, contact, DOB, policy number</td><td>11.62M</td></tr>
+<tr><td>Records not identifiable without Sompo DB</td><td>9.70M</td></tr>
+<tr><td>Name, contact, policy number</td><td>2.39M</td></tr>
+<tr><td>Insured name, contact, policy number</td><td>2.28M</td></tr>
+<tr><td>Free-text survey fields</td><td>0.96M</td></tr>
+<tr><td>Other / employee</td><td>0.62M</td></tr>
+<tr><td><b>Combined ceiling</b></td><td><b>27.57M</b></td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>7 Oct 2026:</b> earlier Scala i-ask breach disclosed (552,179 records).</li>
+<li><b>4 Dec 03:28–18:11 JST:</b> i-entry intrusion; blocked same day.</li>
+<li><b>7 Dec:</b> Sompo first disclosure. <b>21 Dec:</b> detailed 27.57M update.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>No CVE or CVSS applies. The real unique-person count, the entry flaw, attacker identity and the other seven companies are undisclosed. Treat 27.57M as a ceiling, and free-text fields as the wild card — people write health details in survey boxes.</p>
+<h2>Defender actions</h2>
+<ul><li>Inventory every vendor holding customer PII; demand breach history and shared-DB isolation proof.</li>
+<li>Customers: expect phishing quoting real policy numbers; use Sompo's dedicated desk, not agent links.</li>
+<li>After a vendor's first breach, re-audit before the second — not after.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Multi-tenant shared databases are a goldmine target class. In authorised SaaS testing, tenant isolation — can tenant A read tenant B's rows — is the first boundary to probe.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Attack class in simple words:</b> the insurer was not hacked directly; the company running its surveys was, and one shared cupboard held eight companies' files. <b>How the signal was caught:</b> Scala detected unauthorised access and told Sompo the same day. <b>Practice legally:</b> build a two-tenant toy app and test that users cannot see each other's data.</p>
+<p><b>Sources:</b> Sompo Japan disclosures (7 and 21 Dec 2026) via eSecurityPlanet, Skylance, ImmunitySec and Innovative Production analyses.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
