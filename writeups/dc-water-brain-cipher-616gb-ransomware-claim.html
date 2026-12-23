@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>DC Water Ransomware Claim: Brain Cipher Alleges 616GB and SCADA Data Stolen — Aditya Sunny</title>
+<meta name="description" content="Brain Cipher listed DC Water on 22 December 2026 claiming 616GB and 1,157,000+ files including SCADA telemetry, GIS and credentials, deadline 12 January 2027. DC Water has not confirmed; no samples published. Claim is unverified.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/dc-water-brain-cipher-616gb-ransomware-claim">
+<meta property="og:type" content="article"><meta property="og:title" content="DC Water Ransomware Claim: Brain Cipher Alleges 616GB and SCADA Data Stolen">
+<meta property="og:description" content="Brain Cipher listed DC Water on 22 December 2026 claiming 616GB and 1,157,000+ files including SCADA telemetry, GIS and credentials, deadline 12 January 2027. DC Water has not confirmed; no samples published. Claim is unverified.">
+<meta property="og:image" content="https://adityasunny06.cv/img/dc-water-brain-cipher-616gb-ransomware-claim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DC Water Ransomware Claim: Brain Cipher Alleges 616GB and SCADA Data Stolen", "description": "Brain Cipher listed DC Water on 22 December 2026 claiming 616GB and 1,157,000+ files including SCADA telemetry, GIS and credentials, deadline 12 January 2027. DC Water has not confirmed; no samples published. Claim is unverified.", "image": "https://adityasunny06.cv/img/dc-water-brain-cipher-616gb-ransomware-claim.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-23", "mainEntityOfPage": "https://adityasunny06.cv/writeups/dc-water-brain-cipher-616gb-ransomware-claim"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Brain Cipher claim about DC Water?", "acceptedAnswer": {"@type": "Answer", "text": "The group listed the District of Columbia Water and Sewer Authority on 22 December 2026 claiming 616GB across more than 1,157,000 files: SCADA process telemetry, GIS files, source code, database backups and internal credentials, with a 12 January 2027 publication deadline."}}, {"@type": "Question", "name": "Has DC Water confirmed a breach?", "acceptedAnswer": {"@type": "Answer", "text": "No. DC Water had issued no statement on the claim at publication, no downloadable samples were posted, and trackers mark it unverified. Separately, on 18 December DC Water disclosed a billing disruption from a cybersecurity incident at third-party provider CSG, stating no indication customer/payment data was compromised and water operations unaffected."}}, {"@type": "Question", "name": "Why does SCADA data matter?", "acceptedAnswer": {"@type": "Answer", "text": "SCADA telemetry describes how pumps and treatment processes run. In criminal hands it could aid sabotage planning \u2014 which is exactly why the claim must be verified, not repeated as fact."}}, {"@type": "Question", "name": "What should customers do?", "acceptedAnswer": {"@type": "Answer", "text": "Watch for phishing impersonating DC Water billing, verify through official channels, and wait for the utility's own statement before treating any figure as real."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · DC Water · Ransomware Claim</p>
+<h1>616GB claimed, <em>nothing confirmed</em></h1>
+<div class="meta"><span class="pill">Claim: Brain Cipher</span><span class="pill">Alleged: 616GB / 1.157M files</span><span class="pill">Deadline: 12 Jan 2027</span><span class="pill">Status: Unverified</span></div>
+<img class="hero" src="/img/dc-water-brain-cipher-616gb-ransomware-claim.jpg" alt="Dark water drop over lime pipe line" loading="eager">
+<p class="cap">A water utility, SCADA claims and a leak-site deadline — with zero confirmation so far.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Brain Cipher</b> listed <b>DC Water</b> on <b>22 December 2026</b> claiming <b>616GB and over 1,157,000 files</b>, including alleged <b>SCADA telemetry</b>, with a <b>12 January 2027</b> deadline. <b>DC Water has not confirmed anything</b> and no samples were published — this is an unverified criminal claim.</div>
+<h2>Why it matters</h2>
+<p>Water utilities are critical infrastructure, so a SCADA claim triggers real alarm — the same claim-versus-confirmation discipline we applied to the <a href="/writeups/usps-cabal-extortion-cyberattack-december-2026">USPS Cabal claim</a> and today's <a href="/writeups/aster-dm-healthcare-redwire-74-million-records-claim">Aster DM Healthcare claim</a>. Leak-site listings are marketing until the victim or samples corroborate them.</p>
+<h2>Technical mechanism</h2>
+<p>No mechanism is known. The listing, first observed 22 December at 21:21 UTC, alleges enterprise IT plus operational data: SCADA process data from Mueller and Syrinix pump stations dated 7–8 December, GIS files, HR system source code, database backups, financial configurations and internal credentials. Brain Cipher published no downloadable samples with the listing, only a contact email and deadline. Trackers add exposure signals (infostealer infections, 1,199 leaked passwords) — background noise found for many organisations, not proof of this intrusion. Context that must not be merged: DC Water's 18 December advisory about a nationwide billing disruption at provider CSG, which it said showed no indication of customer-data compromise or operational impact. Brain Cipher also listed three other organisations the same day, a volume pattern worth noting.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Claimed</td><td>616GB, 1,157,000+ files, SCADA/GIS/credentials</td></tr>
+<tr><td>Confirmed</td><td>Nothing by DC Water; no samples</td></tr>
+<tr><td>Deadline</td><td>12 Jan 2027, 18:00</td></tr>
+<tr><td>Separate event</td><td>CSG billing-provider incident, 18 Dec advisory</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>7–8 Dec 2026:</b> dates on alleged SCADA telemetry (group's claim).</li>
+<li><b>18 Dec:</b> DC Water CSG billing advisory.</li>
+<li><b>22 Dec 21:21 UTC:</b> Brain Cipher listing observed.</li>
+<li><b>12 Jan 2027:</b> group's publication deadline.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>No CVE, no CVSS — score the evidence: one leak-site post, zero corroboration. Groups exaggerate and sometimes fabricate. Equally, silence from a utility is not denial. Both statements stay true until DC Water speaks or samples surface.</p>
+<h2>Defender actions</h2>
+<ul><li>Utilities: segment SCADA from IT, rotate vendor/remote-access credentials, hunt bulk exfiltration.</li>
+<li>Customers: expect billing phishing; verify via dcwater.com directly, not message links.</li>
+<li>Everyone: do not download or share any leaked archive if one appears.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Threat-intel hygiene: record claim, claimant, deadline and corroboration separately. A listing is a lead for defenders, never a headline fact.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Attack class in simple words:</b> data-theft extortion — claim to hold a huge archive, set a deadline, demand payment. <b>How the signal was caught:</b> leak-site trackers spotted the listing within hours. <b>Practice legally:</b> follow CISA water-sector guidance and practise incident-communication drafting on fictional scenarios.</p>
+<p><b>Sources:</b> BreachNews (23 Dec 2026) viewing the listing; ransomware.live/SOCRadar, QPulse and Offset7 tracker records (22 Dec).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
