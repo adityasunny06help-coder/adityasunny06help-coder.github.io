@@ -38,6 +38,7 @@
 <url><loc>https://adityasunny06.cv/writeups/apple-ios-cve-2026-145459-mobilebackup-zero-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ardian-whitearmor-cyberattack-581gb-claim</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/aster-dm-healthcare-redwire-74-million-records-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/auroraex-ghostbroker-darkswordbroker-crypto-malware</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/australia-home-affairs-cyber-incident-non-core-services</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/automatorwp-cve-2026-141082-object-injection</loc></url>
@@ -92,6 +93,7 @@
 <url><loc>https://adityasunny06.cv/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/czech-interior-ministry-cyberattack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dark-side-of-bug-hunting</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/dc-water-brain-cipher-616gb-ransomware-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/delhi-nbfc-cyber-fraud-14-19-crore-arrests</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dell-order-without-payment</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/deloitte-employee-payroll-data-breach</loc></url>
@@ -320,6 +322,7 @@
 <url><loc>https://adityasunny06.cv/writeups/mixpanel-second-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/modi-visa-nigeria-immigration-breach-eaton-zveare</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/movable-type-cve-2026-125615</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/movable-type-cve-2026-139968-rce-cve-2026-144980-exploited</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/msquic-cve-2026-139922-use-after-free</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/n8n-cve-2026-65014</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nable-ncentral-cve-2026-90436</loc></url>
@@ -354,6 +357,7 @@
 <url><loc>https://adityasunny06.cv/writeups/oracle-internet-directory-cve-2026-127448-ldap-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/oracle-unified-assurance-cve-2026-78662-cvss-10</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/orjson-five-vulnerabilities-unpatched-2026</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/orlando-health-cyber-event-paper-records-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/orlen-cyberattack-ransomware-refinery-poland</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/osticket-cve-2026-144337</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/p7zip-cve-2026-138296</loc></url>
@@ -376,6 +380,8 @@
 <url><loc>https://adityasunny06.cv/writeups/preface-hyflock-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/progress-sharefile-cve-2026-133833-storage-zones</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/proxmox-cve-2026-157312-console-root-escape</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/pymilvus-306-pypi-supply-chain-credential-stealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/quantum-catdv-cve-2026-156441-admin-account-creation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/queensland-health-maple-breach-28965</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/quest-diagnostics-quanum-breach-245-million</loc></url>
@@ -430,6 +436,7 @@
 <url><loc>https://adityasunny06.cv/writeups/trendnet-tew-921dap-cve-2026-155981-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/turntag-ics-malware-rockwell-plc</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/typo3-cve-2026-125160</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/uk-labour-party-data-breach-members-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ukaea-cyber-incident-microsoft-services-offline</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ultramob-spyware-app-store-mysupport</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/unhcr-refugee-health-breach</loc></url>
