@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Mailcow GHSA-wgf9-r8mw-jxp6: A Dot in a Username Leaked Other Tenants&#x27; Aliases in SOGo (Low) — Aditya Sunny</title>
+<meta name="description" content="Published Mailcow advisory GHSA-wgf9-r8mw-jxp6 (Low, CVSS 2.7, no CVE): update_sogo_static_view() built a regex from the unescaped mailbox username, so dots and other regex characters matched other mailboxes&#x27; aliases across domains and SOGo listed them as sender identities. Fixed in 2026-12. I am credited as an analyst.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/mailcow-ghsa-wgf9-cross-tenant-alias-disclosure-sogo">
+<meta property="og:type" content="article"><meta property="og:title" content="Mailcow GHSA-wgf9-r8mw-jxp6: A Dot in a Username Leaked Other Tenants&#x27; Aliases in SOGo (Low)">
+<meta property="og:description" content="Published Mailcow advisory GHSA-wgf9-r8mw-jxp6 (Low, CVSS 2.7, no CVE): update_sogo_static_view() built a regex from the unescaped mailbox username, so dots and other regex characters matched other mailboxes&#x27; aliases across domains and SOGo listed them as sender identities. Fixed in 2026-12. I am credited as an analyst.">
+<meta property="og:image" content="https://adityasunny06.cv/img/mailcow-ghsa-wgf9.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Mailcow GHSA-wgf9-r8mw-jxp6: A Dot in a Username Leaked Other Tenants' Aliases in SOGo (Low)", "description": "Published Mailcow advisory GHSA-wgf9-r8mw-jxp6 (Low, CVSS 2.7, no CVE): update_sogo_static_view() built a regex from the unescaped mailbox username, so dots and other regex characters matched other mailboxes' aliases across domains and SOGo listed them as sender identities. Fixed in 2026-12. I am credited as an analyst.", "image": "https://adityasunny06.cv/img/mailcow-ghsa-wgf9.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-24", "mainEntityOfPage": "https://adityasunny06.cv/writeups/mailcow-ghsa-wgf9-cross-tenant-alias-disclosure-sogo"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GHSA-wgf9-r8mw-jxp6?", "acceptedAnswer": {"@type": "Answer", "text": "A published GitHub Security Advisory for mailcow: dockerized (Low, CVSS 2.7, no CVE). The function update_sogo_static_view() matched alias destinations with a regular expression built from the unescaped mailbox username, so dots and other regex characters in a username matched addresses of other mailboxes, including in other domains. SOGo then listed those mailboxes' SOGo-visible aliases as sender identities of the crafted mailbox, disclosing alias addresses across tenants."}}, {"@type": "Question", "name": "Who is affected and what is the fix?", "acceptedAnswer": {"@type": "Answer", "text": "Versions before 2026-12 are affected; 2026-12 and later are patched, per the advisory. Exploitation needs a domain admin who can create a mailbox whose name pattern-matches mailboxes in other domains (CVSS PR:H). Upgrade to 2026-12 or later."}}, {"@type": "Question", "name": "What could an attacker actually get?", "acceptedAnswer": {"@type": "Answer", "text": "Alias addresses only. The advisory is explicit about the limits: sending as the disclosed addresses stays blocked by Postfix, and no mail content is exposed. That is why the score is Low (2.7, confidentiality impact Low, no integrity or availability impact) despite crossing a tenant boundary."}}, {"@type": "Question", "name": "Who is credited?", "acceptedAnswer": {"@type": "Answer", "text": "I (adityasunny06help-coder) am credited in the advisory as an analyst, with the credit accepted. The advisory was published on 17 December 2026. No CVE was assigned."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">GitHub Advisory · Mailcow · GHSA-wgf9-r8mw-jxp6</p>
+<h1>The dot that <em>matched everyone else's mail</em></h1>
+<div class="meta"><span class="pill">Project: Mailcow (dockerized)</span><span class="pill">Advisory: GHSA-wgf9-r8mw-jxp6</span><span class="pill">Severity: Low, CVSS 2.7</span><span class="pill">Status: Published 17 Dec 2026, fixed 2026-12</span></div>
+<img class="hero" src="/img/mailcow-ghsa-wgf9.jpg" alt="Dark envelope outlines on a grid with a lime dot in one address matching envelopes in other tenant boxes" loading="eager">
+<p class="cap">One unescaped username turned an alias lookup into a pattern — and patterns match neighbours.</p>
+<div class="tldr"><b>TL;DR —</b> Mailcow builds the SOGo user view by matching alias destinations against a <b>regular expression constructed from the mailbox username — without escaping it</b>. A dot in a username is not a dot in regex; it means "any character". So a domain admin could create a mailbox whose name <b>pattern-matched mailboxes in other domains</b>, and SOGo would list their aliases as that mailbox's sender identities — <b>cross-tenant alias disclosure</b>. <b>GHSA-wgf9-r8mw-jxp6</b> (Low, CVSS 2.7, no CVE) was published <b>17 December 2026</b>; fixed in <b>2026-12</b>. Sending as the leaked aliases stayed blocked by Postfix and no mail content was exposed. I am credited as an analyst.</div>
+<h2>The boundary that was supposed to hold</h2>
+<p>Mailcow is a self-hosted mail suite, and multi-domain hosting is a core use case: one server, several domains, each domain's admin managing only their own mailboxes. Aliases — extra addresses that deliver to a mailbox — are part of a tenant's private configuration. Another tenant's admin has no business learning which alias addresses exist in your domain, any more than they should learn your mailbox list. SOGo, the webmail/groupware front end, shows each user the sender identities they may use, which Mailcow computes in <code>update_sogo_static_view()</code> by matching alias destinations for that mailbox.</p>
+<h2>The gap: a username used as a pattern</h2>
+<p>Per the advisory, that matching used a <b>regular expression built from the unescaped mailbox username</b>. This is the classic regex-injection shape, in its quiet data-disclosure form. In a regex, <code>.</code> matches any single character, <code>+</code> and <code>*</code> quantify the previous character, character classes and anchors change meaning entirely — so a username containing such characters stops being a literal name and becomes a <i>pattern</i> that can match other addresses. As an illustration of the mechanism (not a quoted proof of concept): a pattern built from a name like <code>a.b</code> does not only match the literal <code>a.b</code>; the dot also matches <code>axb</code>, <code>a-b</code>, and so on.</p>
+<p>The advisory's stated impact follows directly: <b>a domain admin could create a mailbox whose name matches mailboxes in other domains</b>, and SOGo then listed those mailboxes' SOGo-visible aliases as sender identities of the crafted mailbox — disclosing alias addresses <b>across tenants</b>, to an admin who should never see another domain's configuration.</p>
+<h2>Severity, honestly</h2>
+<p>Mailcow rated this <b>Low, CVSS 2.7</b> (<code>CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N</code>), and the vector tells the story fairly. The attacker already needs high privileges — domain admin — and what leaks is alias addresses: useful reconnaissance for phishing or targeted guessing, and a real tenant-isolation break, but not mail, not credentials, not impersonation. The advisory states both limits plainly: <b>sending as these addresses stays blocked by Postfix</b>, because the mail-routing layer checks identity separately from the SOGo view, and <b>no mail content is exposed</b>. Defence in depth did its job here — the display layer leaked, the enforcement layer held. No CVE was assigned.</p>
+<h2>Affected versions and fix</h2>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Product</td><td>mailcow: dockerized</td></tr>
+<tr><td>Affected</td><td>Versions before 2026-12</td></tr>
+<tr><td>Fixed in</td><td><b>2026-12</b> and later</td></tr>
+<tr><td>Attacker needs</td><td>Domain admin able to create mailboxes (PR:H)</td></tr>
+<tr><td>Impact</td><td>Cross-tenant disclosure of SOGo-visible alias addresses; no sending, no mail content</td></tr></table>
+<p>Upgrade to <b>2026-12</b> or later. If you host multiple domains with separate domain admins, it is also worth reviewing mailbox names containing regex-significant characters (dots are normal in mailboxes, which is exactly why escaping matters) and checking whether any recently created mailbox name looks crafted to pattern-match another domain's users. The general fix for this class is to escape user-controlled values before embedding them in a pattern — <code>preg_quote()</code> in PHP, <code>re.escape()</code> in Python, and equivalents elsewhere — or better, avoid regex for literal matching altogether and compare strings directly.</p>
+<h2>Credit</h2>
+<p>The advisory credits me (<code>adityasunny06help-coder</code>) as an <b>analyst</b>, credit accepted — stated exactly as published, without inflating it into a sole-discovery claim. It was published on <b>17 December 2026</b> by the Mailcow project. Small, well-scoped advisories like this are worth writing up precisely because the rating is honest: a tenant boundary was crossed, the blast radius was contained by a second layer, and both facts belong in the record.</p>
+<h2>Lessons</h2>
+<ul>
+<li><b>Usernames are data, not patterns.</b> Any time a user-controlled string is interpolated into a regex, a query, a glob or a template, it must be escaped for that language — or the match stops being literal. Dots in email local-parts make this bug reachable with perfectly ordinary-looking names.</li>
+<li><b>Display layers leak; enforcement layers decide.</b> SOGo showed identities Postfix would never let the user send as. That separation capped a cross-tenant bug at Low — design so a view bug cannot become an impersonation bug.</li>
+<li><b>Tenant boundaries deserve sibling tests.</b> If one view computes "what belongs to this user" by pattern-matching, check every other view, export and API that answers the same question. (Same family as <a href="/writeups/kitchenowl-household-recipe-search-idor">KitchenOwl's household search</a> and <a href="/writeups/espocrm-stream-attachment-acl-bypass">EspoCRM's attachment ACL bypass</a>.)</li>
+<li><b>Rate what actually leaked.</b> Alias addresses across tenants is a real isolation failure and a Low — both at once. Honest severity keeps advisories credible.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>regex injection through unescaped input</i> — the server took a name you control and used it as a search pattern instead of plain text, so special characters in the name matched other people's records.</p>
+<p><b>The signal to look for:</b> code that builds a regular expression, LIKE pattern or glob from a username, email, filename or search term without an escape function (<code>preg_quote</code>, <code>re.escape</code>) around the variable part. Then ask what the match result is used for — a list, a view, an identity — and whose records a crafted pattern could pull in.</p>
+<p><b>Where to practice legally:</b> run Mailcow (2026-12 or later, the fixed version) in your own VM with two test domains and compare what each domain admin can see; PortSwigger Academy's access-control labs cover the same cross-tenant disclosure pattern safely.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: <a href="https://github.com/mailcow/mailcow-dockerized/security/advisories/GHSA-wgf9-r8mw-jxp6">GHSA-wgf9-r8mw-jxp6</a> (published 17 Dec 2026, Low, CVSS 2.7, no CVE, affected before 2026-12, patched in 2026-12, credit adityasunny06help-coder as analyst, accepted) — re-verified via the GitHub repository advisory API on 24 Dec 2026. This post is an original writeup of that published advisory.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
