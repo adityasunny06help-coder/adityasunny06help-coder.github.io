@@ -171,6 +171,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-buddypress-broken-access-control-member-types</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-buddypress-nopriv-ajax-notification-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-burp-openapi-id-rebasing-local-file-read</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-burp-suite-openapi-event-log-html-injection-smb</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-camptix-instamojo-payment-binding-business-logic</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-hsts-use-after-free</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-set-cookie-domain-parser</loc></url>
@@ -188,6 +189,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-sequential-order-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-soap-services-missing-auth</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-stored-html-injection-contact-form</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-essity-supplier-portal-self-registration-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-evernote-xss-electron-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hackerone-apollo-upload-dos-cve-2021-39880</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hackerone-mermaid-jquery-ujs-stored-xss</loc></url>
@@ -227,6 +229,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-trellix-healthwatch-approval-bypass-access-control</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-typo3-femanager-auth-bypass-cve-2023-45023</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-typo3-femanager-stored-xss</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-vercel-revoked-collaborator-private-comments-access-control</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-vercel-webhook-ssrf-dns-rebinding</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-backup-import-privilege-escalation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-weblate-backup-revision-option-injection-rce</loc></url>
@@ -250,6 +253,8 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-openverse-open-redirect-str-replace</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-playground-dom-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-rosetta-unvalidated-invite-role-privesc</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-scf-reference-fields-private-post-disclosure</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-secrets-api-predictable-wrapping-key-localized</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-updater-race-condition-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-wordcamp-csv-export-broken-authorization-pii</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc></url>
