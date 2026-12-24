@@ -26,6 +26,7 @@
 <url><loc>https://adityasunny06.cv/writeups/allstate-ai-driven-cyberattacks-outage-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/amazon-n0n-102-million-records-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/anthropic-oss-scanner-21337-flaws-patched-85077-reports</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/antifox-ai-iis-aws-intrusions</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-httpd-cve-2026-137827</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-ofbiz-cve-2026-83542-groovy-rce</loc></url>
@@ -68,6 +69,7 @@
 <url><loc>https://adityasunny06.cv/writeups/budibase-cve-2026-152009-plugin-loader-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/calico-cve-2026-129109</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/canada-nexcol-breach-ai-assisted-125000-files</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/carnegie-mellon-duke-ai-assisted-attack-default-deny</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/casio-yotpo-breach-1350867-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/changi-airport-data-breach-1-7-million-passports</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/chaos-ransomware-operation-checkmate-takedown</loc></url>
@@ -359,6 +361,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nova-scotia-cyberattack-17007-files-fake-it-support</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nsw-just-connect-breach-550000-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ntfy-cve-2026-150763</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/omaha-douglas-county-ransomware-nemesiis-cve-2026-142748</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/omega-data-breach-2017-2021-orders</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/onlyoffice-workspace-cve-2026-142119-viewstate-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openam-cve-2026-62261</loc></url>
@@ -381,6 +384,7 @@
 <url><loc>https://adityasunny06.cv/writeups/pangolin-cve-2026-149967-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/panos-cve-2026-0342</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pendlock-rust-backdoor-operator-approved-2026</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/pentestcode-ai-agent-hijack-five-gaming-download-sites</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/php-cve-2026-151070-december-2026-security-release</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/php-mod-php-cve-2026-151113-cve-2026-150630</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc></url>
@@ -438,6 +442,7 @@
 <url><loc>https://adityasunny06.cv/writeups/sonicwall-sma1000-cve-2026-152654-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/suomirat-clickfix-rust-backdoor-worm-module</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/syncjacking-cve-2026-20961</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/syncpress-wordpress-hidden-plugins-clickfix-1000-sites</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/synology-mailplus-cve-2026-13136</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tandoor-advisories</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tauron-customer-data-breach-poland-energy</loc></url>
@@ -471,8 +476,10 @@
 <url><loc>https://adityasunny06.cv/writeups/vite-cve-2026-140097</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vmware-vcenter-cve-2026-123903-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vmware-vmsa-2026-0012-cve-2026-149556-vm-escape</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/voya-financial-breach-8400-advisors-ssn-portals</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/w3c-nu-html-checker-ghsa-h42g-x9f9-rgvr-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wa-sync-wa-extractor-whatsapp-session-theft-manageengine</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/webmin-cve-2026-156569-pam-whitespace-auth-bypass-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wekan-listlockmovebleed-rest-swimlane-move</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-admin-vulnerability</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/whatsapp-cve-2026-23871</loc></url>
