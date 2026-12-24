@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>SyncPress WordPress Campaign: Hidden Plugins on 1,000 Sites Serve ClickFix and Card Skimmers — Aditya Sunny</title>
+<meta name="description" content="SyncPress (Netskope, 22 Dec 2026): fake plugins wordpress-api-sync and wp-sync-api hid on ~1,000 WordPress sites, serving ClickFix fake CAPTCHAs, phishing admins with a fake CVE-2025-54552, and linked card skimmers.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/syncpress-wordpress-hidden-plugins-clickfix-1000-sites">
+<meta property="og:type" content="article"><meta property="og:title" content="SyncPress WordPress Campaign: Hidden Plugins on 1,000 Sites Serve ClickFix and Card Skimmers">
+<meta property="og:description" content="SyncPress (Netskope, 22 Dec 2026): fake plugins wordpress-api-sync and wp-sync-api hid on ~1,000 WordPress sites, serving ClickFix fake CAPTCHAs, phishing admins with a fake CVE-2025-54552, and linked card skimmers.">
+<meta property="og:image" content="https://adityasunny06.cv/img/syncpress-wordpress-hidden-plugins-clickfix-1000-sites.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SyncPress WordPress Campaign: Hidden Plugins on 1,000 Sites Serve ClickFix and Card Skimmers", "description": "SyncPress (Netskope, 22 Dec 2026): fake plugins wordpress-api-sync and wp-sync-api hid on ~1,000 WordPress sites, serving ClickFix fake CAPTCHAs, phishing admins with a fake CVE-2025-54552, and linked card skimmers.", "image": "https://adityasunny06.cv/img/syncpress-wordpress-hidden-plugins-clickfix-1000-sites.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-24", "mainEntityOfPage": "https://adityasunny06.cv/writeups/syncpress-wordpress-hidden-plugins-clickfix-1000-sites"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SyncPress?", "acceptedAnswer": {"@type": "Answer", "text": "Netskope Threat Labs' name (22 December 2026) for an operation planting two fake plugins \u2014 wordpress-api-sync and wp-sync-api \u2014 on about 1,000 WordPress sites since September 2026. The plugins hide from the admin plugin list. About 80 sites carried both; the current phase counted 433 sites by 21 December, adding roughly 13 a day."}}, {"@type": "Question", "name": "How did attackers get in?", "acceptedAnswer": {"@type": "Answer", "text": "Not through a known vulnerability: sampled sites shared no vulnerable component. Netskope says evidence points to automated use of valid admin credentials, uploading the plugin the normal way and returning in scripted batches (14 and 21 December) to update it. Delete the plugin but keep the password and they can simply re-upload."}}, {"@type": "Question", "name": "Who gets robbed?", "acceptedAnswer": {"@type": "Answer", "text": "Three groups: visitors shown a fake Cloudflare 'verify you are human' ClickFix page that talks them into running a command installing a Node.js implant; admins emailed a fake WordPress advisory about CVE-2025-54552 \u2014 an ID with no NVD record \u2014 whose attachment installs a credential stealer; and shoppers on separate linked stores where skimmers mimic PayPlug, Redsys (including fake 3-D Secure OTP pop-ups) and Telr."}}, {"@type": "Question", "name": "How do I check my site?", "acceptedAnswer": {"@type": "Answer", "text": "Look at the disk, not the dashboard: inspect wp-content/plugins over SSH/SFTP for wordpress-api-sync, wp-sync-api or any folder the dashboard does not list, then rotate admin passwords, revoke sessions and enable MFA."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · WordPress · ClickFix</p>
+<h1>The plugin list <em>lied to the admin</em></h1>
+<div class="meta"><span class="pill">Campaign: SyncPress (Netskope)</span><span class="pill">Sites: ~1,000 WordPress since Sep 2026</span><span class="pill">Plugins: wordpress-api-sync / wp-sync-api</span><span class="pill">Lure: Fake Cloudflare ClickFix</span></div>
+<img class="hero" src="/img/syncpress-wordpress-hidden-plugins-clickfix-1000-sites.jpg" alt="Dark browser window with lime hidden plugin blocks" loading="eager">
+<p class="cap">Installed like a normal plugin, invisible in the dashboard — only the filesystem told the truth.</p>
+<div class="tldr"><b>TL;DR —</b> <b>SyncPress</b> hid fake plugins (<b>wordpress-api-sync</b>, <b>wp-sync-api</b>) on <b>~1,000 WordPress sites</b>. Selected visitors get a <b>fake Cloudflare ClickFix</b> page, admins get a <b>fake CVE-2025-54552 advisory</b> with a stealer, and linked shops run <b>card skimmers</b>. Entry was <b>valid admin credentials</b>, not a plugin bug — check <b>wp-content/plugins</b> on disk today.</div>
+<h2>Why it matters</h2>
+<p>SyncPress bundles three money-making schemes behind one foothold, and its best trick is administrative: the dashboard — where owners look — shows nothing. That pairs with the <a href="/writeups/digicert-quickfetch-card-skimmer-onelink-barnes-noble-clarip">DigiCert QuickFetch skimmer</a> lesson (trusted scripts, poisoned checkout) and the <a href="/writeups/userway-widget-card-skimmer-webrtc-supply-chain">UserWay widget skimmer</a>: what you cannot see in your own admin panel can still rob your visitors.</p>
+<h2>Technical mechanism</h2>
+<p>The plugin reports to attacker infrastructure — first ssn-api[.]com, then, after its suspension, cap-stat[.]pro, with <b>48 Cloudflare Workers</b> across two accounts deciding who sees the lure. Logged-in users and login/admin pages are skipped; other visitors are fingerprinted (screen, language, timezone, user agent) and selected ones get a full-screen fake verification frame. Clicking fetches a Base64 command, copies it to the clipboard, and instructs the victim to paste it into Windows Run — classic <b>ClickFix</b>. That silently installs <b>sys_cache.msi</b>: a genuine signed Node.js beside an obfuscated implant, launched hidden by VBScript, persisted by a scheduled task at logon and every 15 minutes. Separately, admins receive the fake-advisory email; its attachment shows a harmless PDF while a stealer runs. The skimmers live on <b>separate e-commerce sites</b> tied by shared infrastructure — Netskope does not name affected shops.</p>
+<table><tr><th>Target</th><th>SyncPress trick</th></tr>
+<tr><td>Visitors</td><td>Fake Cloudflare CAPTCHA → ClickFix command → Node.js implant</td></tr>
+<tr><td>Site admins</td><td>Fake CVE-2025-54552 advisory (no such NVD record) → credential stealer</td></tr>
+<tr><td>Shoppers</td><td>Skimmers mimicking PayPlug (FR), Redsys (ES, + fake 3DS OTP), Telr (UAE)</td></tr>
+<tr><td>Scale</td><td>~1,000 sites since Sep; 433 in current phase by 21 Dec, ~13/day</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>Sep 2026:</b> wordpress-api-sync appears, reporting to ssn-api[.]com.</li>
+<li><b>20 Nov:</b> current cap-stat[.]pro phase begins; December adds wp-sync-api.</li>
+<li><b>14 &amp; 21 Dec:</b> scripted plugin update batches across sites.</li>
+<li><b>22 Dec:</b> Netskope publishes; Dark Reading covers 23 Dec.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>No CVE, no CVSS — the fake CVE in the lure is the point. Attribution is unattributed, victim counts beyond site numbers are unpublished, and the three-scheme link is Netskope's analysis: independent researcher Ohey documented the same plugin code as 'FrameFinger' but stopped at the clipboard command and does not use the SyncPress name or confirm the skimmer/admin-lure connection. ClickFix context: Netskope counted 569 organisations hit by ClickFix campaigns in November, ten times a year earlier.</p>
+<h2>Defender actions</h2>
+<ul><li>Inspect wp-content/plugins on disk; remove wordpress-api-sync / wp-sync-api and anything unlisted.</li>
+<li>Rotate all admin passwords, revoke sessions, enforce MFA, and audit plugin uploads around 14/18/21 December — credential entry means cleanup without rotation fails.</li>
+<li>Never paste a 'verification' command into Run/terminal; train staff that real CAPTCHAs never ask for that.</li>
+<li>Shop owners: inventory checkout scripts and watch for processor-lookalike pop-ups asking for OTPs.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Dashboard-versus-disk mismatch is a detection goldmine: in authorised WordPress audits, always diff the filesystem plugin/theme list against what wp-admin admits to, and check who can upload plugins at all.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Attack class in simple words:</b> attackers logged in as admin, installed a fake plugin that hides itself, then used the trusted site to trick visitors and the owner. <b>How the signal was caught:</b> Netskope tracked the plugin folders and their reporting domains across sites; Ohey independently saw the fake-CAPTCHA script. <b>Practice legally:</b> run WordPress in a local Docker lab, hide a harmless test plugin from the list yourself, and learn file-integrity checks — never on sites you do not own.</p>
+<p><b>Sources:</b> Netskope Threat Labs SyncPress analysis (22 Dec 2026, Vini Egerland); Dark Reading (23 Dec); Ohey FrameFinger write-up; NVD lookup for CVE-2025-54552 (no record).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
