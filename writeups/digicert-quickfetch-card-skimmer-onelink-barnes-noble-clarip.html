@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>DigiCert QuickFetch Card Skimmer: OneLink Translation Script Stole Checkout Cards via WebRTC — Aditya Sunny</title>
+<meta name="description" content="QuickFetch supply-chain skimmer hit DigiCert&#x27;s cart via TransPerfect OneLink and altered Clarip scripts on Barnes &amp; Noble and other retailers, per Sansec. DigiCert removed the service; certificates unaffected. Check card statements.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/digicert-quickfetch-card-skimmer-onelink-barnes-noble-clarip">
+<meta property="og:type" content="article"><meta property="og:title" content="DigiCert QuickFetch Card Skimmer: OneLink Translation Script Stole Checkout Cards via WebRTC">
+<meta property="og:description" content="QuickFetch supply-chain skimmer hit DigiCert&#x27;s cart via TransPerfect OneLink and altered Clarip scripts on Barnes &amp; Noble and other retailers, per Sansec. DigiCert removed the service; certificates unaffected. Check card statements.">
+<meta property="og:image" content="https://adityasunny06.cv/img/digicert-quickfetch-card-skimmer-onelink-barnes-noble-clarip.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DigiCert QuickFetch Card Skimmer: OneLink Translation Script Stole Checkout Cards via WebRTC", "description": "QuickFetch supply-chain skimmer hit DigiCert's cart via TransPerfect OneLink and altered Clarip scripts on Barnes & Noble and other retailers, per Sansec. DigiCert removed the service; certificates unaffected. Check card statements.", "image": "https://adityasunny06.cv/img/digicert-quickfetch-card-skimmer-onelink-barnes-noble-clarip.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-24", "mainEntityOfPage": "https://adityasunny06.cv/writeups/digicert-quickfetch-card-skimmer-onelink-barnes-noble-clarip"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at DigiCert?", "acceptedAnswer": {"@type": "Answer", "text": "Sansec found a working card skimmer on DigiCert's shopping cart on 22 December 2026, loaded through the TransPerfect OneLink translation service: code added to DigiCert's per-customer settings file in every language loaded a loader that fetched the skimmer over WebRTC. 77 other OneLink customers' files were clean, so it was targeted. DigiCert says it removed the service, the cart is English-only for now, and certificate issuance and customer accounts were unaffected."}}, {"@type": "Question", "name": "Was Barnes & Noble hit too?", "acceptedAnswer": {"@type": "Answer", "text": "Two Clarip-hosted privacy scripts were changed on 21 December. Sansec lists 7 affected sites including Barnes & Noble, SparkNotes and Paper Source; BleepingComputer lists 5, omitting Tattered Cover and Joseph-Beth. Scripts were cleaned the same day. Card theft at Barnes & Noble is not confirmed \u2014 a changed script is what is proven."}}, {"@type": "Question", "name": "What data could the skimmer take?", "acceptedAnswer": {"@type": "Answer", "text": "On click-to-pay: card number, expiry, CVV, name, address, phone and email, RSA-encrypted in the browser and sent back over the WebRTC connection. DigiCert has not confirmed any theft or given live dates; it advises anyone who entered card details in its cart in the past 30 days to check statements and contact their issuer."}}, {"@type": "Question", "name": "Why did monitors miss it?", "acceptedAnswer": {"@type": "Answer", "text": "WebRTC is not HTTP, so request-only monitoring sees nothing, and CSP connect-src does not block WebRTC. The skimmer also only activates on the targeted checkout, doing nothing elsewhere."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Supply Chain · Card Skimmer</p>
+<h1>The translation widget <em>skimmed the checkout</em></h1>
+<div class="meta"><span class="pill">Group: QuickFetch</span><span class="pill">Route: OneLink / Clarip third-party JS</span><span class="pill">Exfil: WebRTC, RSA-encrypted</span><span class="pill">Status: DigiCert removed service; theft unconfirmed</span></div>
+<img class="hero" src="/img/digicert-quickfetch-card-skimmer-onelink-barnes-noble-clarip.jpg" alt="Dark shopping cart with lime card outline" loading="eager">
+<p class="cap">The skimmer never existed as a file — it arrived over a WebRTC connection at checkout and left the same way.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>QuickFetch</b> group planted a <b>card skimmer on DigiCert's checkout</b> through the <b>OneLink translation service</b>, and altered <b>Clarip privacy scripts</b> on Barnes &amp; Noble and other retailers a day earlier. DigiCert removed the service and says <b>certificates and accounts are unaffected</b>; actual card theft there is <b>unconfirmed</b>. If you paid in DigiCert's cart in the last 30 days, check your statement.</div>
+<h2>Why it matters</h2>
+<p>A certificate authority's own checkout skimming cards is a trust story, but the deeper lesson is mundane: translation, privacy and accessibility widgets are code deployments with checkout access. It is the same pattern as the <a href="/writeups/userway-widget-card-skimmer-webrtc-supply-chain">UserWay WebRTC skimmer</a> — DigiCert's site had even loaded the altered UserWay widget on 17 December — and the <a href="/writeups/pymilvus-306-pypi-supply-chain-credential-stealer">PyMilvus release-pipeline compromise</a>: one supplier file, many victims.</p>
+<h2>Technical mechanism</h2>
+<p>QuickFetch's playbook since October: add one line or block to a legitimate third-party JS or settings file — often a single customer's file, everything else intact. The loader hardcodes the victim domain and checkout path, opens a <b>WebRTC</b> connection to an attacker server (digicert.selusogrowh.com here), receives the skimmer over that connection so it never appears as a file, and on pay-click RSA-encrypts card number, expiry, CVV, name, address, phone and email back over the same channel. Sansec ties the group together by one RSA key reused since at least June 2026, shared servers, and loader domains registered in batches seconds apart — well over 100 six-letter .com domains in December alone. How each supplier file was accessed is unproven; Sansec's inference is stolen cloud-storage keys or publicly writable storage. The only confirmed customer-impact case in the whole campaign remains Fandango in October.</p>
+<table><tr><th>Target</th><th>Route</th><th>Status</th></tr>
+<tr><td>DigiCert cart</td><td>OneLink settings file, all languages</td><td>Service removed; theft unconfirmed; certs unaffected</td></tr>
+<tr><td>Barnes &amp; Noble + retailers</td><td>2 Clarip scripts, 21 Dec</td><td>Cleaned same day; Sansec lists 7 sites, BleepingComputer 5</td></tr>
+<tr><td>Other OneLink customers</td><td>77 files checked</td><td>Clean — targeted, not mass compromise</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>June 2026:</b> QuickFetch first detected on small stores; supply-chain phase from October.</li>
+<li><b>17 Dec:</b> DigiCert site loads altered UserWay widget (separate exposure).</li>
+<li><b>21 Dec:</b> Clarip scripts changed and cleaned same day.</li>
+<li><b>22–23 Dec:</b> Sansec publishes; DigiCert confirms removal via emailexpert, gives no live dates.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>No CVE — score the evidence. Proven: altered scripts and a working DigiCert skimmer. Unproven: any card actually stolen at DigiCert or Barnes &amp; Noble, victim counts, and entry routes. Headlines saying Barnes &amp; Noble was 'compromised to steal credit cards' overstate what Sansec showed. Nothing indicates DigiCert's CA systems were touched; do not imply certificates are compromised.</p>
+<h2>Defender actions</h2>
+<ul><li>DigiCert cart customers: check 30 days of statements, contact your issuer with concerns, prefer virtual cards with limits and alerts.</li>
+<li>Merchants: monitor third-party and per-customer settings files for single-line changes; audit cloud-storage write access for script buckets.</li>
+<li>Do not rely on CSP connect-src or HTTP-only monitoring against WebRTC exfiltration.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Inventory every third-party script that can run on checkout — including the boring translation and privacy ones — and diff them continuously. Attackers pick the vendor nobody watches.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Attack class in simple words:</b> a digital card skimmer glued inside a trusted helper script, reading the checkout form as you pay. <b>How the signal was caught:</b> Sansec's crawler diffs third-party scripts and requested the skimmer directly, recovering its RSA key. <b>Practice legally:</b> build a test shop, add a fake third-party script, and practise detecting changes with hashing and CSP reporting on your own pages.</p>
+<p><b>Sources:</b> Sansec, 'QuickFetch supply chain attacks hit DigiCert and Barnes &amp; Noble' (22 Dec, updated 23 Dec); BleepingComputer (23 Dec); emailexpert carrying DigiCert's statement (23 Dec).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

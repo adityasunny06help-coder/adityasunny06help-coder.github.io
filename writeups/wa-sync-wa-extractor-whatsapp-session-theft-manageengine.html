@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>WA Sync Malware: Fake Invoices Steal WhatsApp Web Sessions via Rogue ManageEngine Agent — Aditya Sunny</title>
+<meta name="description" content="WA Sync and WA Extractor steal WhatsApp Web sessions, browser cookies and saved passwords from APAC small businesses via fake invoice documents and a rogue ManageEngine agent, per Acronis. No WhatsApp flaw; removal order matters.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/wa-sync-wa-extractor-whatsapp-session-theft-manageengine">
+<meta property="og:type" content="article"><meta property="og:title" content="WA Sync Malware: Fake Invoices Steal WhatsApp Web Sessions via Rogue ManageEngine Agent">
+<meta property="og:description" content="WA Sync and WA Extractor steal WhatsApp Web sessions, browser cookies and saved passwords from APAC small businesses via fake invoice documents and a rogue ManageEngine agent, per Acronis. No WhatsApp flaw; removal order matters.">
+<meta property="og:image" content="https://adityasunny06.cv/img/wa-sync-wa-extractor-whatsapp-session-theft-manageengine.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WA Sync Malware: Fake Invoices Steal WhatsApp Web Sessions via Rogue ManageEngine Agent", "description": "WA Sync and WA Extractor steal WhatsApp Web sessions, browser cookies and saved passwords from APAC small businesses via fake invoice documents and a rogue ManageEngine agent, per Acronis. No WhatsApp flaw; removal order matters.", "image": "https://adityasunny06.cv/img/wa-sync-wa-extractor-whatsapp-session-theft-manageengine.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-24", "mainEntityOfPage": "https://adityasunny06.cv/writeups/wa-sync-wa-extractor-whatsapp-session-theft-manageengine"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is WA Sync malware?", "acceptedAnswer": {"@type": "Answer", "text": "A WhatsApp account-theft operation documented by Acronis Threat Research Unit (17 December 2026) targeting small and medium businesses in Southeast Asia and APAC. A fake business document sent over WhatsApp installs a genuine ManageEngine Endpoint Central agent pointed at an attacker-run server; a human operator then runs WA Extractor or WA Sync collectors that copy WhatsApp Web sessions, all browser cookies and saved passwords."}}, {"@type": "Question", "name": "Is this a WhatsApp vulnerability?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no WhatsApp exploit. The lure is a document-named program, a ZIP with a PDF-named script, or a disk image with a side-loaded library, often with a UAC prompt that repeats until the victim clicks Yes. The stolen session is restored into the operator's browser, logging them in as the victim within minutes \u2014 no password, OTP or QR scan."}}, {"@type": "Question", "name": "How many victims are there?", "acceptedAnswer": {"@type": "Answer", "text": "Acronis publishes no victim total and no financial-loss figure, and had not seen a stolen session in use. Sourced scale markers: about 50 rogue server addresses, agent kits recovered for 18, and 51 WA Extractor builds analysed. Beware secondary summaries inventing account counts and dollar losses \u2014 they contradict the primary report."}}, {"@type": "Question", "name": "What if we are hit?", "acceptedAnswer": {"@type": "Answer", "text": "Order matters: first remove the rogue agent and everything it deployed (startup scripts, tasks, loaders, proxy or miner), then log out all WhatsApp linked devices, change every browser-saved password, sign out important accounts everywhere, and warn customers recent invoices may be fake. Logging out first fails \u2014 the operator simply re-collects while the agent persists."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · WhatsApp · Session Theft</p>
+<h1>The invoice that <em>became your WhatsApp</em></h1>
+<div class="meta"><span class="pill">Malware: WA Sync / WA Extractor</span><span class="pill">Vector: Fake invoice over WhatsApp</span><span class="pill">Persistence: Rogue ManageEngine agent</span><span class="pill">Victims: APAC SMBs, total undisclosed</span></div>
+<img class="hero" src="/img/wa-sync-wa-extractor-whatsapp-session-theft-manageengine.jpg" alt="Dark chat bubbles with lime session key" loading="eager">
+<p class="cap">No password, OTP or QR code needed — the operator restores your stolen browser session and is simply logged in as you.</p>
+<div class="tldr"><b>TL;DR —</b> <b>WA Sync and WA Extractor</b> steal <b>WhatsApp Web sessions, browser cookies and saved passwords</b> from APAC small businesses. A <b>fake invoice sent over WhatsApp</b> installs a <b>genuine ManageEngine agent pointed at the attacker's server</b>; a human operator then copies the session and logs in as the victim — <b>no password, OTP or QR needed</b>. There is no WhatsApp flaw; the document is the exploit.</div>
+<h2>Why it matters</h2>
+<p>For many small businesses WhatsApp <i>is</i> the sales desk, invoicing system and customer list, so one hijacked account can send fake invoices to every customer and supplier — self-propagating fraud. Session theft bypasses the protections users trust, like the token exfiltration in the <a href="/writeups/viator-session-token-exfiltration">Viator session case</a>, and the lure discipline matches the <a href="/writeups/hostelworld-data-breach-whatsapp-scam-2026">Hostelworld WhatsApp scam</a>: the message arrives inside a trusted conversation.</p>
+<h2>Technical mechanism</h2>
+<p>The lure — supplier invoice, bank statement, rental agreement, often with Malay or Indonesian filenames — arrives over WhatsApp and is opened on WhatsApp Web or Desktop. It is a document-named Windows program, a ZIP holding a PDF-named VBScript, or a disk image with a clean signed program plus a malicious side-loaded library; the UAC prompt reportedly repeats until Yes. It silently installs Zoho's legitimate ManageEngine Endpoint Central agent configured to an attacker-run rogue server — one launcher even migrates an existing legitimate agent to the attacker's server. Then a human operator, working weekday afternoons and nights UTC+7/+8, runs collectors by remote shell. WA Extractor copies the WhatsApp Web session from browsers (its November C rewrite reads locked files via shadow copy, invisibly) and deletes itself. WA Sync goes further: all browser cookies decrypted including Chrome app-bound encryption, the saved-password database, and WhatsApp Desktop data, archived and uploaded; the 24 November build re-runs at startup, and the same tool in operator-side restore-panel mode writes the stolen session into the operator's browser. The same access rents the victim's IP as a residential proxy and can drop miners or other RATs.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Targets</td><td>SMBs, mainly Southeast Asia / APAC</td></tr>
+<tr><td>Persistence</td><td>Rogue ManageEngine agent; ~50 rogue servers, kits for 18</td></tr>
+<tr><td>Stolen</td><td>WhatsApp session, all cookies, saved passwords, Desktop data</td></tr>
+<tr><td>Scale</td><td>No victim total or loss figure published by Acronis</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>Feb–Mar 2026:</b> first Go collectors; <b>May:</b> first rogue servers.</li>
+<li><b>Aug–Nov:</b> WA Sync builds, WA Extractor C rewrite, restore-panel mode 24 Nov.</li>
+<li><b>17 Dec:</b> Acronis TRU publishes; operation still active.</li>
+<li><b>23 Dec:</b> The Hacker News coverage.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>No CVE and no WhatsApp bug — score the operation, not a flaw. Acronis assesses, with moderate confidence, a single operator or small team using tools from two separate developers; it is not attributed to a named group, and a reported Silver Fox link covers only a side-loading loader part at low–medium confidence. AI-assisted development is a style indicator, not proof. Any summary quoting thousands of accounts or millions in losses contradicts the primary source — ignore it.</p>
+<h2>Defender actions</h2>
+<ul><li>Inventory every RMM agent and the server it reports to; an agent reporting outside IT is rogue. Block unknown ManageEngine servers, especially ports 8027, 8383, 8443.</li>
+<li>Treat document-named programs, PDF-named scripts and disk images as malicious; a UAC prompt that repeats after No is a warning sign.</li>
+<li>If hit: remove agent and payloads first, then log out WhatsApp linked devices, rotate saved passwords, kill sessions, warn customers about fake invoices.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Legitimate RMM is the perfect implant: signed, trusted, and built for remote shells. Hunt the server an agent reports to, not the agent's signature — hashes will not help when every build is unique.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Attack class in simple words:</b> instead of guessing your password, thieves photocopy the 'already logged in' pass your browser keeps, then wear it themselves. <b>How the signal was caught:</b> Acronis traced rogue agent servers, collector builds and the restore panel that turns archives into working accounts. <b>Practice legally:</b> on your own PC, inspect WhatsApp linked devices and browser session storage, and practise spotting fake-invoice lures in phishing-awareness labs.</p>
+<p><b>Sources:</b> Acronis Threat Research Unit, Oleg Ishanov (17 Dec 2026); The Hacker News (23 Dec); Network Security Magazine explainer (23 Dec).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
