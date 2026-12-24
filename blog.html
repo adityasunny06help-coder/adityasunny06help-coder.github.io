@@ -62,7 +62,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/wa-sync-wa-extractor-whatsapp-session-theft-manageengine"><img src="/img/wa-sync-wa-extractor-whatsapp-session-theft-manageengine.jpg" alt="Dark chat bubbles with lime session key" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/mailcow-ghsa-wgf9-cross-tenant-alias-disclosure-sogo"><img src="/img/mailcow-ghsa-wgf9.jpg" alt="Dark envelope outlines on a grid with a lime dot in one address matching envelopes in other tenant boxes" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-24 · Mailcow (dockerized) · GHSA-wgf9-r8mw-jxp6</p>
+<h3><a href="/writeups/mailcow-ghsa-wgf9-cross-tenant-alias-disclosure-sogo">Mailcow GHSA-wgf9-r8mw-jxp6: A Dot in a Username Leaked Other Tenants&#x27; Aliases in SOGo (Low)</a></h3>
+<p>Published Mailcow advisory GHSA-wgf9-r8mw-jxp6 (Low, CVSS 2.7, no CVE): update_sogo_static_view() built a regex from the unescaped mailbox username, so dots and other regex characters matched other mailboxes&#x27; aliases across domains and SOGo listed them as sender identities. Fixed in 2026-12. I am credited as an analyst.</p>
+<a href="/writeups/mailcow-ghsa-wgf9-cross-tenant-alias-disclosure-sogo">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/wa-sync-wa-extractor-whatsapp-session-theft-manageengine"><img src="/img/wa-sync-wa-extractor-whatsapp-session-theft-manageengine.jpg" alt="Dark chat bubbles with lime session key" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-24 · WA Sync / WA Extractor · Fake invoice over WhatsApp</p>
 <h3><a href="/writeups/wa-sync-wa-extractor-whatsapp-session-theft-manageengine">WA Sync Malware: Fake Invoices Steal WhatsApp Web Sessions via Rogue ManageEngine Agent</a></h3>
 <p>WA Sync and WA Extractor steal WhatsApp Web sessions, browser cookies and saved passwords from APAC small businesses via fake invoice documents and a rogue ManageEngine agent, per Acronis. No WhatsApp flaw; removal order matters.</p>
