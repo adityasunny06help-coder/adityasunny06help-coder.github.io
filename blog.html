@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/argo-workflows-ghsa-f9x6-templatereferencing-configmap-read"><img src="/img/argo-workflows-ghsa-f9x6.jpg" alt="Dark workflow nodes on a grid with a lime arrow from a submitter box reaching a ConfigMap box past a grey padlock" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-mariadb-nodejs-connector-sql-injection-no-backslash-escapes"><img src="/img/h1-mariadb-escape-sqli.jpg" alt="A quoted string in a database query with a lime backslash dissolving, the quote breaking out of its container" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · MariaDB · SQL Injection</p>
+<h3><a href="/writeups/h1-mariadb-nodejs-connector-sql-injection-no-backslash-escapes">SQL Injection in MariaDB Node.js Connector: Pool.escape() Broke When the Session Used NO_BACKSLASH_ESCAPES — Medium</a></h3>
+<p>The MariaDB Node.js connector&#x27;s escape() always backslash-escaped quotes, but under the NO_BACKSLASH_ESCAPES sql_mode the server treats backslash as a literal — so the escaped quote ended the string and injection followed. HackerOne #4084798 by aamiralirajpoot, Medium 6.5, $500.</p>
+<a href="/writeups/h1-mariadb-nodejs-connector-sql-injection-no-backslash-escapes">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nodejs-dns-resolve-nul-ssrf-allowlist-bypass"><img src="/img/h1-nodejs-dns-nul-bypass.jpg" alt="A hostname string split by a glowing lime NUL marker, the left half arrowing to one server and the full string passing a checkpoint" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · Node.js · SSRF Allowlist Bypass</p>
+<h3><a href="/writeups/h1-nodejs-dns-resolve-nul-ssrf-allowlist-bypass">SSRF Allowlist Bypass in Node.js: dns.resolve Truncated Hostnames at a NUL Byte the Allowlist Could See — Medium</a></h3>
+<p>Node.js dns.resolve silently truncated hostnames at an embedded NUL byte while JavaScript allowlist checks saw the full string — so a name passing a suffix allowlist could resolve an attacker-chosen host. An incomplete-fix follow-up. HackerOne #4038342 by brumbelow, Medium 6.5.</p>
+<a href="/writeups/h1-nodejs-dns-resolve-nul-ssrf-allowlist-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-shopify-dev-store-ucp-mcp-broken-access-control"><img src="/img/h1-shopify-dev-store-catalog.jpg" alt="A locked shopfront with a side service window open, product boxes visible through it, lime arrow pointing at the window" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · Shopify · Broken Access Control</p>
+<h3><a href="/writeups/h1-shopify-dev-store-ucp-mcp-broken-access-control">Broken Access Control in Shopify: Password-Protected Dev Store Catalog Exposed via the UCP/MCP Endpoint — Informative</a></h3>
+<p>A password-protected Shopify development store blocked its storefront, but its UCP/MCP catalog endpoint answered unauthenticated product queries. Shopify rated it Informative — catalog data only, no orders, customers or checkout. HackerOne #4062639 by jashu19.</p>
+<a href="/writeups/h1-shopify-dev-store-ucp-mcp-broken-access-control">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-wordpress-gatherpress-rsvp-broken-access-control"><img src="/img/h1-wordpress-gatherpress-rsvp.jpg" alt="A locked event page beside an open guest list spilling names, connected by a lime arrow on a dark background" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · WordPress · Broken Access Control</p>
+<h3><a href="/writeups/h1-wordpress-gatherpress-rsvp-broken-access-control">Broken Access Control in WordPress GatherPress: Password-Protected Event RSVP List Readable via REST Without the Password — Medium</a></h3>
+<p>A GatherPress REST route returned RSVP responses for password-protected WordPress events to unauthenticated visitors — its permission check verified the event was published but never checked the post password, unlike its sibling routes. HackerOne #4029867 by jashu19, Medium 5.3.</p>
+<a href="/writeups/h1-wordpress-gatherpress-rsvp-broken-access-control">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-coinmate-otp-identity-verification-authentication-bypass"><img src="/img/h1-coinmate-otp-bypass.jpg" alt="A registration gate with three checkpoint doors, and a lime arrow jumping straight over them to an open account door" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · CoinMate.io · Authentication Bypass</p>
+<h3><a href="/writeups/h1-coinmate-otp-identity-verification-authentication-bypass">Authentication Bypass in CoinMate.io: OTP and Identity Verification Skipped by Calling the Final Registration API Directly — High</a></h3>
+<p>CoinMate.io registration asked for an email OTP and identity verification, but the final account-creation API never checked that those steps had happened. Replaying that one request with a fresh email created a usable account. HackerOne #3682095 by jashu19, High 7.5, $500 bounty.</p>
+<a href="/writeups/h1-coinmate-otp-identity-verification-authentication-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/argo-workflows-ghsa-f9x6-templatereferencing-configmap-read"><img src="/img/argo-workflows-ghsa-f9x6.jpg" alt="Dark workflow nodes on a grid with a lime arrow from a submitter box reaching a ConfigMap box past a grey padlock" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-25 · Argo Workflows · GHSA-f9x6-478v-8rxh</p>
 <h3><a href="/writeups/argo-workflows-ghsa-f9x6-templatereferencing-configmap-read">Argo Workflows GHSA-f9x6-478v-8rxh: Strict/Secure templateReferencing Let Submitters Read Parameter ConfigMaps (Low)</a></h3>
 <p>Published Argo Workflows advisory GHSA-f9x6-478v-8rxh (Low, no CVE): with templateReferencing Strict or Secure, a Workflow submitter could set arguments.parameters[].valueFrom.configMapKeyRef to any Parameter-labelled ConfigMap in the namespace and the Controller read it with its own permissions — no ConfigMap RBAC needed. Fixed in 4.1.9 and 4.0.18. I am credited as reporter.</p>
