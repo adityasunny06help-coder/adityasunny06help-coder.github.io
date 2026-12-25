@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>SQL Injection in MariaDB Node.js Connector: Pool.escape() Broke When the Session Used NO_BACKSLASH_ESCAPES — Medium — Aditya Sunny</title>
+<meta name="description" content="The MariaDB Node.js connector&#x27;s escape() always backslash-escaped quotes, but under the NO_BACKSLASH_ESCAPES sql_mode the server treats backslash as a literal — so the escaped quote ended the string and injection followed. HackerOne #4084798 by aamiralirajpoot, Medium 6.5, $500.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-mariadb-nodejs-connector-sql-injection-no-backslash-escapes">
+<meta property="og:type" content="article"><meta property="og:title" content="SQL Injection in MariaDB Node.js Connector: Pool.escape() Broke When the Session Used NO_BACKSLASH_ESCAPES — Medium">
+<meta property="og:description" content="The MariaDB Node.js connector&#x27;s escape() always backslash-escaped quotes, but under the NO_BACKSLASH_ESCAPES sql_mode the server treats backslash as a literal — so the escaped quote ended the string and injection followed. HackerOne #4084798 by aamiralirajpoot, Medium 6.5, $500.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-mariadb-escape-sqli.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SQL Injection in MariaDB Node.js Connector: Pool.escape() Broke When the Session Used NO_BACKSLASH_ESCAPES \u2014 Medium", "description": "The MariaDB Node.js connector's escape() always backslash-escaped quotes, but under the NO_BACKSLASH_ESCAPES sql_mode the server treats backslash as a literal \u2014 so the escaped quote ended the string and injection followed. HackerOne #4084798 by aamiralirajpoot, Medium 6.5, $500.", "image": "https://adityasunny06.cv/img/h1-mariadb-escape-sqli.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-25", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-mariadb-nodejs-connector-sql-injection-no-backslash-escapes"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "The MariaDB Connector/Node.js escape() function always escaped quotes with a backslash. But when the database session's sql_mode includes NO_BACKSLASH_ESCAPES, the server treats backslash as an ordinary character, so the supposedly escaped quote actually terminates the string \u2014 and whatever follows is parsed as SQL. The escaper and the server disagreed about the rules."}}, {"@type": "Question", "name": "What preconditions were needed?", "acceptedAnswer": {"@type": "Answer", "text": "Two: the application builds queries with escape()-style string interpolation instead of bound parameters, and the session runs with NO_BACKSLASH_ESCAPES enabled. Under the default sql_mode the escaping held, and prepared statements were never affected."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "SQL injection in applications matching that configuration \u2014 data read or modification within the database account's privileges. Injection under default settings was not shown."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "Run MariaDB in your own lab, set NO_BACKSLASH_ESCAPES on a test session, and compare escape()-built queries against parameterized ones with quote-containing input. PortSwigger Academy SQL injection labs teach the underlying string-breakout concept."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · MariaDB · SQL Injection</p>
+<h1>The escape character escaped. <em>The server was not listening.</em></h1>
+<div class="meta"><span class="pill">Program: MariaDB</span><span class="pill">Class: SQL Injection</span><span class="pill">Severity: Medium 6.5</span><span class="pill">HackerOne #4084798</span></div>
+<img class="hero" src="/img/h1-mariadb-escape-sqli.jpg" alt="A quoted string in a database query with a lime backslash dissolving, the quote breaking out of its container" loading="eager">
+<p class="cap">Escaping is a contract with the server's parser — change the server's mode and the contract silently breaks.</p>
+<div class="tldr"><b>TL;DR —</b> <b>SQL injection in the MariaDB Node.js connector</b>: <b>Pool.escape()</b> always backslash-escaped quotes, but when the session sql_mode included <b>NO_BACKSLASH_ESCAPES</b>, the server treated the backslash as a literal character — so the escaped quote <b>ended the string anyway</b> and attacker input broke out into SQL. Researcher <b>aamiralirajpoot</b> reported it as <b>HackerOne #4084798</b>, <b>Medium 6.5</b>, <b>$500 bounty</b>, reported 25 November 2026, disclosed <b>24 December 2026</b>, resolved 18 December 2026, no CVE assigned.</div>
+<h2>What the bug was</h2>
+<p>Escaping is a promise between two parsers. The connector's escape() function promised: "I put a backslash before every quote, so the quote cannot end the string." The MariaDB/MySQL server normally keeps its side of that promise. But sql_mode is a server-side dialect switch, and one of its settings — NO_BACKSLASH_ESCAPES — tells the server backslash is just an ordinary character with no escaping power. In that mode the connector kept writing backslashes the server no longer honoured: a quote in user input, dutifully "escaped" by the client, terminated the string literal on the server, and the rest of the input was parsed as SQL. Neither side was buggy in isolation; the contract between them was configuration-dependent, and the connector never asked which dialect the session was speaking.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Audit the escaping contract:</b> read how escape() neutralizes quotes, then ask what server settings could change how those escapes are parsed.</li>
+<li><b>Flip the dialect:</b> open a test connection with NO_BACKSLASH_ESCAPES in the session sql_mode.</li>
+<li><b>Feed quote-containing input</b> through escape() into a string-built query and watch the string break out — injection in a configuration where the developer believed escaping had them covered.</li>
+<li><b>Run the control:</b> the same input under the default sql_mode stays safely inside the string, proving the mode is the trigger. (Compare <a href="/writeups/h1-revive-adserver-sql-injection-array-keys">the Revive Adserver SQL injection via array keys</a> and <a href="/writeups/h1-essity-error-based-sql-injection-order-lookup">the Essity error-based SQL injection</a> — different doors, same room: input reaching the SQL parser as code.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>SQL injection</b> — reading or modifying data within the application's database privileges — in apps that both build queries with escape()-style interpolation <i>and</i> run sessions with NO_BACKSLASH_ESCAPES. <b>Honest limits:</b> that is a specific configuration, not the default; injection under default sql_mode was not shown, and <b>prepared statements with bound parameters were never affected</b>, because parameters never pass through the SQL parser as text at all. The severity, Medium 6.5, prices in exactly those preconditions.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>The connector was updated to <b>account for the session sql_mode</b> when escaping (resolved <b>18 December 2026</b>; MariaDB assigned no CVE).</li>
+<li>Application-side, the durable fix is older than this bug: <b>use bound parameters / prepared statements</b> everywhere, and treat escape() as a legacy fallback, not a security boundary.</li>
+<li>If you must escape, escape for the dialect you are actually connected to — and test with hostile sql_modes in CI, not just defaults.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>SQL injection through an escaping-context mismatch</i> — the code that neutralizes dangerous characters assumes one set of parsing rules, while the server is configured with another. The same family includes charset-based bypasses and second-order injection: the sanitizer and the sink disagree about what the bytes mean.</p>
+<p><b>The signal to look for:</b> any hand-rolled or library escaping standing between user input and a query, especially where configuration (sql_mode, charset, collation) can change parsing. Ask: does the escaper know the server's current dialect? Then ask the better question: why is this not a bound parameter?</p>
+<p><b>Where to practice legally:</b> your own MariaDB lab with NO_BACKSLASH_ESCAPES toggled on a test session; PortSwigger Academy SQL injection labs; HackTheBox/TryHackMe SQLi rooms.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4084798 — reported by <a href="https://hackerone.com/aamiralirajpoot">aamiralirajpoot</a> to MariaDB, disclosed 24 Dec 2026, Medium 6.5, $500 bounty, resolved 18 Dec 2026, no CVE assigned. Original report: <a href="https://hackerone.com/reports/4084798">hackerone.com/reports/4084798</a>. This post is an original beginner-oriented summary — read the original report for the full detail.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
