@@ -39,6 +39,7 @@
 <url><loc>https://adityasunny06.cv/writeups/apple-ios-cve-2026-145459-mobilebackup-zero-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ardian-whitearmor-cyberattack-581gb-claim</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/argo-cd-cve-2026-159562-cve-2026-159564-repo-server-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/aster-dm-healthcare-redwire-74-million-records-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/auroraex-ghostbroker-darkswordbroker-crypto-malware</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/australia-home-affairs-cyber-incident-non-core-services</loc></url>
@@ -102,6 +103,7 @@
 <url><loc>https://adityasunny06.cv/writeups/dc-water-brain-cipher-616gb-ransomware-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/delhi-nbfc-cyber-fraud-14-19-crore-arrests</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dell-order-without-payment</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/dell-system-update-cve-2026-128955-unauthenticated-rce-dsa-2026-553</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/deloitte-employee-payroll-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/deutz-serdia-updater-supply-chain-credential-stealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dicker-data-microsoft-csp-temporary-access-pass-breach</loc></url>
@@ -126,6 +128,7 @@
 <url><loc>https://adityasunny06.cv/writeups/f5-ai-guardrails-cve-2026-144435</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-bigip-cve-2026-145717</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-bigip-cve-2026-41225-privileged-api</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/facilemanager-cve-2026-159152-ssh-private-key-default-account</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fake-github-fixes-codex-claude-code-malware-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fake-indianoil-gift-card-app-rathat-malware</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fake-mcp-servers-apiiro</loc></url>
@@ -271,6 +274,7 @@
 <url><loc>https://adityasunny06.cv/writeups/hpe-central-cve-2026-137285</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hpe-ilo-cve-2026-155706-cve-2026-155716-13-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hyundai-card-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/ibm-verify-access-cve-2026-125351-template-rce-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/idunno-anticsrf-cve-2026-131914</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/iis-cve-2026-105519</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/iis2bleed-cve-2026-145705</loc></url>
@@ -350,6 +354,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nable-ncentral-cve-2026-90436</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/napkin-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nazara-kiddopia-paper-boat-apps-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/needrestart-cve-2026-124757-local-root-apt-notify</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nektos-act-json-log-secret-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nemesiis-autohunt-worm-cve-2026-142748</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nemesiis-cve-2026-142748</loc></url>
@@ -389,6 +394,7 @@
 <url><loc>https://adityasunny06.cv/writeups/pakistani-tv-channels-hijack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pangolin-cve-2026-149967-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/panos-cve-2026-0342</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/papercut-ng-mf-zero-day-exploited-december-2026-fix-dec-28</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pendlock-rust-backdoor-operator-approved-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pentestcode-ai-agent-hijack-five-gaming-download-sites</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/php-cve-2026-151070-december-2026-security-release</loc></url>
@@ -495,6 +501,7 @@
 <url><loc>https://adityasunny06.cv/writeups/windows-dns-cve-2026-122851</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/windows-kerberos-cve-2026-132566</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/windows-ole-cve-2026-135353</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/windows-smb-cve-2026-126983-aes-gmac-nonce-reuse-adv260003</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wizarr-cve-2026-150504</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wizz-air-data-breach-password-hashes</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wockhardt-ransomware-stock-exchange-disclosure</loc></url>
