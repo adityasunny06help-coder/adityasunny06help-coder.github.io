@@ -15,6 +15,7 @@
 <url><loc>https://adityasunny06.cv/writeups/adobe-experience-manager-cve-2025-54249-ssrf-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-race-condition</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adodb-cve-2025-46337-sql-injection-kev</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/adoptium-temurin-signing-key-leak-altered-download</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/advancedmd-cyberattack-offline-65000-providers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/agenta-cve-2026-155908-replace-me-default-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/aidkit-rhysida-ransomware-claim-38704-applicants</loc></url>
@@ -37,6 +38,7 @@
 <url><loc>https://adityasunny06.cv/writeups/apache-submarine-cve-2026-129817</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-traffic-server-cve-2026-150577-cve-2026-150543-39-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apereo-cas-ai-intrusion-mfa-seeds</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/apple-airdrop-cve-2026-114015-no-tap-pdf-calif</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apple-cve-2026-132473-december-2026-updates</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apple-ios-cve-2026-145459-mobilebackup-zero-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc></url>
@@ -114,6 +116,7 @@
 <url><loc>https://adityasunny06.cv/writeups/directus-ghsa-m6fh</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/django4shell-cve-2026-124827</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/dokploy-cve-2026-159640-patch-path-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/doordash-data-breach-ai-attack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dospara-thirdwave-breach-7275328-customers-bank-details</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/draytek-vigor2960-cve-2026-155966-command-injection</loc></url>
@@ -274,6 +277,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-secrets-api-predictable-wrapping-key-localized</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-updater-race-condition-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-wordcamp-csv-export-broken-authorization-pii</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/haproxy-cve-2026-159626-client-certificate-serial-heap-overflow</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hestia-control-panel-cve-2026-84976</loc></url>
@@ -363,6 +367,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nable-ncentral-cve-2026-90436</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/napkin-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nazara-kiddopia-paper-boat-apps-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nec-univerge-cve-2026-113346-uc-suite-unauthenticated-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/needrestart-cve-2026-124757-local-root-apt-notify</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nektos-act-json-log-secret-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nemesiis-autohunt-worm-cve-2026-142748</loc></url>
@@ -428,6 +433,7 @@
 <url><loc>https://adityasunny06.cv/writeups/queensland-health-maple-breach-28965</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/quest-diagnostics-quanum-breach-245-million</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rajasthan-government-100-websites-offline-ransomware-december-2026</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/rakuten-securities-breach-441-million-staging-production-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redis-ci-hijack-signing-key-replaced-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redis-stolen-credentials-used-unauthorized-access-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redsys-payment-gateway-breach-500000-cards</loc></url>
