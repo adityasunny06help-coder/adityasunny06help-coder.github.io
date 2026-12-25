@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Broken Access Control in Shopify: Password-Protected Dev Store Catalog Exposed via the UCP/MCP Endpoint — Informative — Aditya Sunny</title>
+<meta name="description" content="A password-protected Shopify development store blocked its storefront, but its UCP/MCP catalog endpoint answered unauthenticated product queries. Shopify rated it Informative — catalog data only, no orders, customers or checkout. HackerOne #4062639 by jashu19.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-shopify-dev-store-ucp-mcp-broken-access-control">
+<meta property="og:type" content="article"><meta property="og:title" content="Broken Access Control in Shopify: Password-Protected Dev Store Catalog Exposed via the UCP/MCP Endpoint — Informative">
+<meta property="og:description" content="A password-protected Shopify development store blocked its storefront, but its UCP/MCP catalog endpoint answered unauthenticated product queries. Shopify rated it Informative — catalog data only, no orders, customers or checkout. HackerOne #4062639 by jashu19.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-shopify-dev-store-catalog.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Broken Access Control in Shopify: Password-Protected Dev Store Catalog Exposed via the UCP/MCP Endpoint \u2014 Informative", "description": "A password-protected Shopify development store blocked its storefront, but its UCP/MCP catalog endpoint answered unauthenticated product queries. Shopify rated it Informative \u2014 catalog data only, no orders, customers or checkout. HackerOne #4062639 by jashu19.", "image": "https://adityasunny06.cv/img/h1-shopify-dev-store-catalog.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-25", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-shopify-dev-store-ucp-mcp-broken-access-control"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "A password-protected Shopify development store refused storefront visitors, but its UCP/MCP catalog endpoint \u2014 the interface AI agents and integrations use to query products \u2014 answered unauthenticated catalog and search requests. The password gate was not applied consistently across API surfaces."}}, {"@type": "Question", "name": "Why did Shopify rate it Informative?", "acceptedAnswer": {"@type": "Answer", "text": "Because what leaked was pre-launch catalog/product data only. Orders, customer PII, checkout and admin access were not demonstrated, and Shopify considers catalog data public-by-design once a store exists. Severity follows demonstrated impact, not the scariness of the word bypass."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "None beyond knowing or guessing the store's domain. No credentials, no account."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "Use your own Shopify development store (free for partners) or any lab app with a password gate, then test every surface \u2014 web, REST, GraphQL, MCP/agent endpoints \u2014 logged out, and honestly record what each one actually exposes before claiming impact."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Shopify · Broken Access Control</p>
+<h1>The storefront was locked. <em>The catalog API was not.</em></h1>
+<div class="meta"><span class="pill">Program: Shopify</span><span class="pill">Class: Broken Access Control</span><span class="pill">Severity: Informative 0.0</span><span class="pill">HackerOne #4062639</span></div>
+<img class="hero" src="/img/h1-shopify-dev-store-catalog.jpg" alt="A locked shopfront with a side service window open, product boxes visible through it, lime arrow pointing at the window" loading="eager">
+<p class="cap">A password gate has to cover every surface — storefront, API and AI-agent endpoints alike — or it covers nothing.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Broken access control in Shopify</b>: a <b>password-protected development store</b> blocked its storefront, but its <b>UCP/MCP catalog endpoint answered unauthenticated product queries</b> — the password gate did not cover the newer AI-agent API surface. Researcher <b>jashu19</b> reported it as <b>HackerOne #4062639</b>; Shopify closed it <b>Informative (0.0)</b> on 2 December 2026 because only <b>catalog data</b> leaked — no orders, customers or checkout. Disclosed <b>23 December 2026</b>, bounty not shown. This post is as much about <b>honest impact scoping</b> as about the bug.</div>
+<h2>What the bug was</h2>
+<p>Merchants password-protect development stores so the public cannot see a shop before launch. The storefront honoured that gate. But Shopify also exposes a UCP/MCP catalog endpoint — the machine-readable interface that AI shopping agents and integrations use to search a store's products — and that endpoint answered catalog queries with no password and no credentials at all. Every new API surface is a new door into the same building; this door was built without copying the lock from the front entrance.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Confirm the gate:</b> visit the dev store's storefront logged out — password prompt, as expected.</li>
+<li><b>Try the other surfaces:</b> send unauthenticated catalog/search requests to the store's UCP/MCP endpoint.</li>
+<li><b>Read the result:</b> product data comes back despite the password gate.</li>
+<li><b>Scope the impact honestly:</b> test whether checkout, orders or customer data are also reachable — they were not demonstrated. That last step is what separates a credible report from an inflated one. (Compare <a href="/writeups/h1-shopify-checkout-blocks-missing-authentication-employee-endpoints">the Shopify checkout-blocks missing-authentication report</a> and <a href="/writeups/h1-shopify-theme-access-scope">the Shopify theme-access scope report</a> — same platform, very different demonstrated impact.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Pre-launch catalog leakage:</b> product names, prices and descriptions of an unlaunched store readable by anyone who knows the domain — a competitive-intelligence and launch-secrecy problem, not a data breach. <b>Honest limits, and why this is Informative:</b> no orders, no customer PII, no checkout, no admin access were shown, and Shopify treats catalog data as public-by-design. The hunter's technique was sound; the demonstrated impact was small. Both halves of that sentence matter, and learning to write the second half yourself is what keeps triagers trusting your first half.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Apply the storefront password gate <b>at the platform layer for every surface</b> — web, REST, GraphQL and agent/MCP endpoints — so a new API cannot accidentally ship without it.</li>
+<li>When launching a new API surface, run a <b>gate-coverage checklist</b>: password-protected, unpublished and draft states tested logged-out on the new surface before release.</li>
+<li>Shopify closed this as <b>Informative</b>, considering catalog data public-by-design; no CVE or fix version was shown. Merchants who truly need pre-launch secrecy should not rely on the storefront password alone.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>broken access control across surfaces</i> — one entrance checks your permission, another entrance to the same data does not. Modern platforms keep adding entrances: mobile APIs, GraphQL, webhooks, and now MCP endpoints for AI agents. Each one must re-ask the permission question.</p>
+<p><b>The signal to look for:</b> any "private / password-protected / draft / unlisted" feature, then a list of every other way the same data can be fetched. And the career signal: report exactly what you proved. An honest Informative with clean scoping teaches you more — and burns less reputation — than an inflated Critical claim.</p>
+<p><b>Where to practice legally:</b> your own Shopify partner development store; PortSwigger Academy access-control labs; your own lab app with a password gate plus an API, testing each surface logged out.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #4062639 — reported by <a href="https://hackerone.com/jashu19">jashu19</a> to Shopify, disclosed 23 Dec 2026, Informative 0.0, bounty not shown, closed 2 Dec 2026. Original report: <a href="https://hackerone.com/reports/4062639">hackerone.com/reports/4062639</a>. This post is an original beginner-oriented summary — read the original report for the full detail.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
