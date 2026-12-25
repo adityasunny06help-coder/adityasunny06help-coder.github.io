@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Authentication Bypass in CoinMate.io: OTP and Identity Verification Skipped by Calling the Final Registration API Directly — High — Aditya Sunny</title>
+<meta name="description" content="CoinMate.io registration asked for an email OTP and identity verification, but the final account-creation API never checked that those steps had happened. Replaying that one request with a fresh email created a usable account. HackerOne #3682095 by jashu19, High 7.5, $500 bounty.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-coinmate-otp-identity-verification-authentication-bypass">
+<meta property="og:type" content="article"><meta property="og:title" content="Authentication Bypass in CoinMate.io: OTP and Identity Verification Skipped by Calling the Final Registration API Directly — High">
+<meta property="og:description" content="CoinMate.io registration asked for an email OTP and identity verification, but the final account-creation API never checked that those steps had happened. Replaying that one request with a fresh email created a usable account. HackerOne #3682095 by jashu19, High 7.5, $500 bounty.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-coinmate-otp-bypass.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Authentication Bypass in CoinMate.io: OTP and Identity Verification Skipped by Calling the Final Registration API Directly \u2014 High", "description": "CoinMate.io registration asked for an email OTP and identity verification, but the final account-creation API never checked that those steps had happened. Replaying that one request with a fresh email created a usable account. HackerOne #3682095 by jashu19, High 7.5, $500 bounty.", "image": "https://adityasunny06.cv/img/h1-coinmate-otp-bypass.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-25", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-coinmate-otp-identity-verification-authentication-bypass"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "CoinMate.io registration was multi-step \u2014 basic details, then an email OTP, then identity verification \u2014 but the final account-creation API did not verify that the earlier steps had actually completed. Sending that final request directly, with a fresh email, created a usable account with no OTP and no identity check."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "None. The attacker needed no account at all \u2014 just the ability to capture one normal registration request in a proxy and replay the final step with a new email address."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "Full account creation without proving email ownership or identity, which undermines the KYC/AML controls a crypto exchange depends on. Trading or withdrawal abuse and bypass on an existing account were not shown."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "In your own lab app or a scope-covered program, map every step of a signup or checkout flow, then try calling the final step first and each step out of order. PortSwigger Academy's authentication and business-logic labs teach exactly this step-skipping pattern."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · CoinMate.io · Authentication Bypass</p>
+<h1>The form asked for OTP. <em>The API never did.</em></h1>
+<div class="meta"><span class="pill">Program: CoinMate.io</span><span class="pill">Class: Authentication Bypass</span><span class="pill">Severity: High 7.5</span><span class="pill">HackerOne #3682095</span></div>
+<img class="hero" src="/img/h1-coinmate-otp-bypass.jpg" alt="A registration gate with three checkpoint doors, and a lime arrow jumping straight over them to an open account door" loading="eager">
+<p class="cap">A multi-step flow is only as strong as the server-side state check on the final step.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Authentication bypass in CoinMate.io</b>: the registration flow demanded an <b>email OTP and identity verification</b>, but the <b>final account-creation API never checked that those steps had completed</b>. Replaying that one request directly with a fresh email created a <b>usable account with no OTP and no identity check</b>. Researcher <b>jashu19</b> reported it as <b>HackerOne #3682095</b>, <b>High 7.5</b>, <b>$500 bounty</b>, reported 16 October 2026, disclosed <b>24 December 2026</b>, resolved 16 December 2026.</div>
+<h2>What the bug was</h2>
+<p>Registration on the exchange was a staircase: enter basic details, prove you own the email with a one-time code, then pass identity verification. The flaw was that the staircase existed only in the browser. The server-side endpoint that actually creates the account trusted that whoever called it had climbed the steps — it kept no server-side record of "this signup session passed OTP" or "this signup session passed identity verification" and checked nothing before creating the account. Client-side flow order is presentation, not enforcement, and here the presentation was the only enforcement there was.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Walk the flow once, honestly:</b> register normally with a proxy (Burp or similar) recording every request, and note which request is the final account-creation call.</li>
+<li><b>Ask the step-skipping question:</b> does the server remember that I passed OTP and identity checks, or does it just believe the order my browser sent requests in?</li>
+<li><b>Replay only the last step:</b> send the final registration request directly, with a brand-new email that never received an OTP and never went through identity verification.</li>
+<li><b>Check the result:</b> the account was created and usable. The two verification steps were decorative. (Same family as <a href="/writeups/h1-wordpress-camptix-login-bypass">the WordPress CampTix login bypass</a> and <a href="/writeups/h1-typo3-femanager-auth-bypass-cve-2023-45023">the TYPO3 femanager auth bypass</a> — the check lived in the flow, not on the server.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Accounts without verified email or identity on a crypto exchange</b> — exactly the accounts KYC/AML rules exist to prevent: disposable, unattributable accounts at scale, created by anyone with a proxy and a list of fresh email addresses. <b>Honest limits:</b> the report demonstrated account creation; it did not show trading, deposits or withdrawals being abused through such an account, and it did not bypass verification on an already-existing account.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Keep <b>server-side signup state</b>: each completed step (OTP verified, identity verified) is recorded against a server-issued signup session or token, never inferred from request order.</li>
+<li>The final account-creation endpoint <b>refuses to run</b> unless that server-side state shows every required step complete for that exact email/identity.</li>
+<li>Add regression tests that call the final step first, skip each middle step, and replay a completed step against a different email.</li>
+<li>CoinMate resolved the report on <b>16 December 2026</b>; no fix version or CVE was shown on the report.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>authentication / flow bypass</i> — the app checks who you are (or what you proved) in the user interface, but the API that does the real work forgets to check. If you talk to the API directly, the checks never happen.</p>
+<p><b>The signal to look for:</b> any multi-step flow — signup with OTP, checkout with payment, password reset with a code, KYC with document upload. Capture the final request, then ask: what stops me from sending only this? Try it first, try steps out of order, try step three with step one's token.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy authentication and business-logic labs; your own throwaway signup app; and only on programs whose scope explicitly covers the registration flow — never create fake accounts on a live exchange outside a bug bounty scope.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3682095 — reported by <a href="https://hackerone.com/jashu19">jashu19</a> to CoinMate.io, disclosed 24 Dec 2026, High 7.5, $500 bounty, resolved 16 Dec 2026. Original report: <a href="https://hackerone.com/reports/3682095">hackerone.com/reports/3682095</a>. This post is an original beginner-oriented summary — read the original report for the full detail.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
