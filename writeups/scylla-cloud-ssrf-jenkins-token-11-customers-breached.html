@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Scylla Cloud Breach: SSRF in a Build Monitor Leaked a Jenkins Token, 11 Customers&#x27; Data Read — Aditya Sunny</title>
+<meta name="description" content="Scylla Cloud incident (16–19 Dec 2026): an SSRF zero-day in an internet-facing build monitor leaked a Jenkins admin token; the attacker reached the production control plane in ~17 hours and read data on 11 customers&#x27; clusters. NebuSec report 22 Dec; ScyllaDB software itself was not vulnerable.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/scylla-cloud-ssrf-jenkins-token-11-customers-breached">
+<meta property="og:type" content="article"><meta property="og:title" content="Scylla Cloud Breach: SSRF in a Build Monitor Leaked a Jenkins Token, 11 Customers&#x27; Data Read">
+<meta property="og:description" content="Scylla Cloud incident (16–19 Dec 2026): an SSRF zero-day in an internet-facing build monitor leaked a Jenkins admin token; the attacker reached the production control plane in ~17 hours and read data on 11 customers&#x27; clusters. NebuSec report 22 Dec; ScyllaDB software itself was not vulnerable.">
+<meta property="og:image" content="https://adityasunny06.cv/img/scylla-cloud-ssrf-jenkins-token-11-customers-breached.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Scylla Cloud Breach: SSRF in a Build Monitor Leaked a Jenkins Token, 11 Customers' Data Read", "description": "Scylla Cloud incident (16\u201319 Dec 2026): an SSRF zero-day in an internet-facing build monitor leaked a Jenkins admin token; the attacker reached the production control plane in ~17 hours and read data on 11 customers' clusters. NebuSec report 22 Dec; ScyllaDB software itself was not vulnerable.", "image": "https://adityasunny06.cv/img/scylla-cloud-ssrf-jenkins-token-11-customers-breached.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-25", "mainEntityOfPage": "https://adityasunny06.cv/writeups/scylla-cloud-ssrf-jenkins-token-11-customers-breached"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How did the Scylla Cloud attacker get in?", "acceptedAnswer": {"@type": "Answer", "text": "Through a zero-day SSRF flaw in the build monitor, a small internal service for viewing Jenkins build status that was reachable from the internet. One endpoint could be made to send its Jenkins administrator token to an attacker-controlled server. With that token, the attacker used the Jenkins script console to decrypt stored credentials in bulk, then reached the production control plane about 17 hours after entry, at 20:47 UTC on 16 December."}}, {"@type": "Question", "name": "What data was affected?", "acceptedAnswer": {"@type": "Answer", "text": "ScyllaDB says the attacker read stored database credentials, opened network access to a limited number of customer clusters by adding firewall rules, and read data on some of them; network metrics show data leaving a small number. All 11 customers whose data was breached were notified. No evidence of data alteration. Self-hosted ScyllaDB Enterprise/open-source was not impacted \u2014 the database software had no vulnerability in this chain."}}, {"@type": "Question", "name": "Why did the attacker get back in on 19 December?", "acceptedAnswer": {"@type": "Answer", "text": "Containment on 18 December removed stolen credentials from Jenkins, but the services that issued some of them still accepted them. The attacker returned on 19 December with those credentials; last confirmed access was 18:52 UTC that day. ScyllaDB then locked AWS role trust policies and rotated credentials at their issuers. Deleting a secret from where it was stored is not revoking it where it is honoured."}}, {"@type": "Question", "name": "What should Scylla Cloud customers do?", "acceptedAnswer": {"@type": "Answer", "text": "Change every database user password, review allowed IP lists and remove unknown addresses, delete database users/roles/permissions you did not create, and if you run bring-your-own-account, review the ScyllaCloud role in your AWS audit logs for 16\u201318 December and share the export via a support ticket."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Cloud · SSRF to Control Plane</p>
+<h1>A build-status page <em>handed over the cloud</em></h1>
+<div class="meta"><span class="pill">Entry: SSRF zero-day, build monitor</span><span class="pill">Blast radius: 11 customers notified</span><span class="pill">Window: 16–19 Dec 2026</span><span class="pill">Report: NebuSec, 22 Dec</span></div>
+<img class="hero" src="/img/scylla-cloud-ssrf-jenkins-token-11-customers-breached.jpg" alt="Dark database cylinders with lime request arrow looping to a key" loading="eager">
+<p class="cap">The smallest internal tool held the biggest token — and deleted credentials still worked at their issuer.</p>
+<div class="tldr"><b>TL;DR — Scylla Cloud</b> was breached through an <b>SSRF zero-day in an internet-facing build monitor</b> that leaked a <b>Jenkins admin token</b>. In <b>~17 hours</b> the attacker went from build status page to <b>production control plane</b>, opened firewall paths to customer clusters and read data — <b>11 customers</b> notified. Worse: after containment, the attacker <b>returned on 19 December</b> with credentials deleted from Jenkins but <b>still valid at their issuers</b>.</div>
+<h2>Why it matters</h2>
+<p>This is the modern cloud breach in miniature: a forgotten internal tool, an over-privileged CI token, and credential revocation done in the wrong place. Every SaaS team has a build monitor, a status page or a Jenkins viewer that "only shows builds" — Scylla shows what it actually holds. Pair it with our <a href="/writeups/adobe-experience-manager-cve-2025-54249-ssrf-kev">AEM SSRF</a> and <a href="/writeups/cicd-takeover-supply-chain">CI/CD takeover</a> posts: SSRF plus CI credentials is a straight road to production.</p>
+<h2>Technical mechanism</h2>
+<p>Per NebuSec's 22 December report and ScyllaDB's updated letter: the build monitor's SSRF endpoint made the service send a request — carrying its <b>Jenkins administrator token</b> — to an attacker server. That token unlocked the Jenkins script console, which decrypted <b>all credentials stored in Jenkins</b> in bulk. The attacker cloned private GitHub repositories, moved through dev/test, and at <b>20:47 UTC on 16 December</b> used a production access key to reach the control plane and read stored database passwords for customer clusters. A stolen DB password alone was not enough — the attacker also added <b>security-group rules</b> to open network paths, which is exactly what a customer spotted on 18 December, triggering declaration at ~09:00 UTC. Containment removed the attacker's rules from the production AWS account within <b>21 minutes</b> — but credentials merely deleted from Jenkins remained valid at their issuers, enabling the 19 December return (last access 18:52 UTC) until trust policies were locked and secrets rotated at source.</p>
+<table><tr><th>Stage</th><th>What happened</th></tr>
+<tr><td>Entry (16 Dec)</td><td>SSRF in internet-facing build monitor leaks Jenkins admin token</td></tr>
+<tr><td>Escalation</td><td>Jenkins script console decrypts stored credentials in bulk; private repos cloned</td></tr>
+<tr><td>Production (16 Dec 20:47 UTC)</td><td>Prod access key reaches control plane; cluster DB passwords read</td></tr>
+<tr><td>Impact</td><td>Firewall rules opened to select clusters; data read; 11 customers notified</td></tr>
+<tr><td>Detection (18 Dec ~09:00 UTC)</td><td>Unexpected security-group entries in a customer's account</td></tr>
+<tr><td>Return (19 Dec)</td><td>Deleted-but-not-revoked credentials reused; last access 18:52 UTC</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>16 Dec:</b> SSRF entry; ~17 hours to production control plane.</li>
+<li><b>18 Dec:</b> incident declared, NebuSec engaged, console/API taken offline, mass rotation begins.</li>
+<li><b>19 Dec:</b> attacker returns with still-valid credentials; CEO letter published.</li>
+<li><b>20–22 Dec:</b> build monitor isolated and redeployed internal-only; NebuSec report published 22 Dec.</li>
+<li><b>24 Dec:</b> ScyllaDB aligns its FAQ to the final report, correcting the window to 16–19 Dec.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>No CVE or CVSS is assigned to the SSRF — it was a zero-day in an internal tool, so severity lives in the chain, not a score. Credit where due: ScyllaDB published a named-CEO letter within a day, corrected its own window publicly, and released the independent report. Open items: attacker identity unknown, exact data volumes per customer undisclosed, and the promised structured post-mortem has no date. "We believe we have eliminated every possible risk" while the investigation is still active is a claim to revisit, not a conclusion.</p>
+<h2>Defender actions</h2>
+<ul><li>Inventory internet-facing internal tools; put build/status viewers behind SSO/VPN or kill them. An SSRF there should reach nothing.</li>
+<li>Treat Jenkins as production: least-privilege tokens, no bulk-decryptable credential store, script console locked down.</li>
+<li>Revoke credentials at their issuers, not just where they were stored — and alert on security-group changes in customer accounts; that is what caught this.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>SSRF reports get underpaid when hunters stop at "server fetched my URL". The money question is what the fetching service can reach and what token rides along. In scope, always trace: SSRF → internal service identity → CI/cloud credentials → control plane. That chain is the finding.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Vuln class in simple words:</b> SSRF means tricking a server into making a request for you — here the tricked server attached its master key (Jenkins admin token) to the request and sent both to the attacker. <b>How the signal was caught:</b> a customer noticed strange firewall rules in their cloud account; investigators then traced backwards to the build monitor. <b>Practice legally:</b> PortSwigger's SSRF labs, then audit your own side projects for internal tools exposed to the internet.</p>
+<p><b>Sources:</b> ScyllaDB CEO letter and FAQ, updated 24 Dec 2026 (primary, read in full); NebuSec incident report (22 Dec) via ScyllaDB; The Hacker News coverage of the 19 December return.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
