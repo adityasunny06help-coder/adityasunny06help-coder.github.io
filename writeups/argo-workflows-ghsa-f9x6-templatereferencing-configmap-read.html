@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Argo Workflows GHSA-f9x6-478v-8rxh: Strict/Secure templateReferencing Let Submitters Read Parameter ConfigMaps (Low) — Aditya Sunny</title>
+<meta name="description" content="Published Argo Workflows advisory GHSA-f9x6-478v-8rxh (Low, no CVE): with templateReferencing Strict or Secure, a Workflow submitter could set arguments.parameters[].valueFrom.configMapKeyRef to any Parameter-labelled ConfigMap in the namespace and the Controller read it with its own permissions — no ConfigMap RBAC needed. Fixed in 4.1.9 and 4.0.18. I am credited as reporter.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/argo-workflows-ghsa-f9x6-templatereferencing-configmap-read">
+<meta property="og:type" content="article"><meta property="og:title" content="Argo Workflows GHSA-f9x6-478v-8rxh: Strict/Secure templateReferencing Let Submitters Read Parameter ConfigMaps (Low)">
+<meta property="og:description" content="Published Argo Workflows advisory GHSA-f9x6-478v-8rxh (Low, no CVE): with templateReferencing Strict or Secure, a Workflow submitter could set arguments.parameters[].valueFrom.configMapKeyRef to any Parameter-labelled ConfigMap in the namespace and the Controller read it with its own permissions — no ConfigMap RBAC needed. Fixed in 4.1.9 and 4.0.18. I am credited as reporter.">
+<meta property="og:image" content="https://adityasunny06.cv/img/argo-workflows-ghsa-f9x6.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Argo Workflows GHSA-f9x6-478v-8rxh: Strict/Secure templateReferencing Let Submitters Read Parameter ConfigMaps (Low)", "description": "Published Argo Workflows advisory GHSA-f9x6-478v-8rxh (Low, no CVE): with templateReferencing Strict or Secure, a Workflow submitter could set arguments.parameters[].valueFrom.configMapKeyRef to any Parameter-labelled ConfigMap in the namespace and the Controller read it with its own permissions \u2014 no ConfigMap RBAC needed. Fixed in 4.1.9 and 4.0.18. I am credited as reporter.", "image": "https://adityasunny06.cv/img/argo-workflows-ghsa-f9x6.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-25", "mainEntityOfPage": "https://adityasunny06.cv/writeups/argo-workflows-ghsa-f9x6-templatereferencing-configmap-read"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GHSA-f9x6-478v-8rxh?", "acceptedAnswer": {"@type": "Answer", "text": "A published GitHub Security Advisory for Argo Workflows (Low severity, CWE-284 and CWE-863, no CVE assigned). With templateReferencing set to Strict or Secure, a user who could submit Workflows could read any ConfigMap in the namespace carrying the workflows.argoproj.io/configmap-type: Parameter label, by setting valueFrom.configMapKeyRef on a parameter in the Workflow's arguments.parameters. The Workflow Controller read the ConfigMap with its own permissions and passed the value into the submitter's Workflow; the submitter needed no RBAC permission on ConfigMaps."}}, {"@type": "Question", "name": "Who is affected and what is the fix?", "acceptedAnswer": {"@type": "Answer", "text": "Per the advisory, the Go package github.com/argoproj/argo-workflows/v4 is affected in versions >= 4.1.0 and < 4.1.9 (patched in 4.1.9) and in versions < 4.0.18 (patched in 4.0.18) \u2014 and only on Controllers running templateReferencing Strict or Secure. Upgrade to 4.1.9 or 4.0.18 or later. After upgrading, a Workflow that sets its own configMapKeyRef on an argument parameter goes to Error; move the configMapKeyRef into the WorkflowTemplate or pass a plain value."}}, {"@type": "Question", "name": "What could an attacker actually get?", "acceptedAnswer": {"@type": "Answer", "text": "The data in any Parameter-labelled ConfigMap in the same namespace, including ConfigMaps meant only for other teams' WorkflowTemplates. The value became a workflow parameter, so the template's own steps could carry it into pods \u2014 for example as container arguments \u2014 where the submitter can read it in logs. It does not read Secrets or unlabelled ConfigMaps, and installations without Strict/Secure templateReferencing are not affected, because there a submitter can already run arbitrary Workflows."}}, {"@type": "Question", "name": "Who is credited?", "acceptedAnswer": {"@type": "Answer", "text": "I (adityasunny06help-coder) am credited in the advisory as the reporter, with tico24 as analyst and Joibel as remediation reviewer. I filed it on 24 November 2026 (filed as Moderate 6.5; the vendor published it as Low with no CVSS vector and no CVE) and it was published on 23 December 2026."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">GitHub Advisory · Argo Workflows · GHSA-f9x6-478v-8rxh</p>
+<h1>The allow-list said <em>arguments</em> — nobody checked what was inside</h1>
+<div class="meta"><span class="pill">Project: Argo Workflows</span><span class="pill">Advisory: GHSA-f9x6-478v-8rxh</span><span class="pill">Severity: Low (vendor), CWE-284/863</span><span class="pill">Status: Published 23 Dec 2026, fixed 4.1.9 / 4.0.18</span></div>
+<img class="hero" src="/img/argo-workflows-ghsa-f9x6.jpg" alt="Dark workflow nodes on a grid with a lime arrow from a submitter box reaching a ConfigMap box past a grey padlock" loading="eager">
+<p class="cap">Strict mode locked the template. The arguments field walked around it, carrying a ConfigMap reference of the submitter's choosing.</p>
+<div class="tldr"><b>TL;DR —</b> Argo Workflows has a hardening mode, <code>templateReferencing: Strict</code> (or <code>Secure</code>), whose whole point is that a submitter may only <i>run</i> approved WorkflowTemplates, not redefine them. The allow-list of fields a submitter may set includes <code>arguments</code> — as a whole, unchecked. So a submitter could put <code>valueFrom.configMapKeyRef</code> on an argument parameter, pointing at <b>any ConfigMap in the namespace labelled <code>workflows.argoproj.io/configmap-type: Parameter</code></b>, and the <b>Workflow Controller read it with its own permissions</b> and fed the value into the submitter's Workflow. No ConfigMap RBAC needed. <b>GHSA-f9x6-478v-8rxh</b> (Low, CWE-284/863, no CVE) was published <b>23 December 2026</b>; fixed in <b>4.1.9</b> and <b>4.0.18</b>. I am credited as reporter.</div>
+<h2>The boundary that was supposed to hold</h2>
+<p>Argo Workflows runs DAGs of container steps on Kubernetes. In multi-team clusters, platform teams publish <b>WorkflowTemplates</b> — the approved pipelines — and let other teams submit Workflows that reference them. <code>templateReferencing: Strict/Secure</code> is the control that makes that safe: the submitter cannot bring their own template logic, only fill in the arguments the template declares. The Controller, meanwhile, runs with broad permissions: it watches ConfigMaps through its informer so templates can pull parameter values from them. That split — <i>submitter chooses arguments, Controller holds the keys</i> — is exactly the boundary this bug crossed. A label, <code>workflows.argoproj.io/configmap-type: Parameter</code>, marks a ConfigMap as usable as a parameter source. As the advisory puts it, that label says a ConfigMap <i>may be used</i> as a parameter source; it does not say <i>who</i> may read it.</p>
+<h2>The gap: an allow-listed field, unchecked contents</h2>
+<p>Per the advisory, <code>arguments</code> is on the allow-list of fields a submitter may set on a Workflow that uses <code>workflowTemplateRef</code> — and the allow-list covers <code>arguments</code> <b>as a whole</b>, so nothing checked what each parameter contained. When the submitted Workflow is merged with its WorkflowTemplate, a parameter the submitter gives a <code>valueFrom</code> <b>replaces the template's parameter of the same name, including the template's own <code>valueFrom</code></b>. A submitter could therefore point any parameter — declared by the template or not — at a ConfigMap and key of their choosing:</p>
+<pre>arguments:
+  parameters:
+  - name: some-parameter
+    valueFrom:
+      configMapKeyRef:
+        name: another-teams-parameter-configmap
+        key: the-key-you-want</pre>
+<p>The Controller resolves <code>configMapKeyRef</code> from its ConfigMap informer, and the only check was the Parameter label. The resolved value became a workflow parameter, so the WorkflowTemplate's own steps could carry it into pods — for example as container arguments — where the submitter reads it back in logs. The submitter's own RBAC on ConfigMaps never entered the picture: this is the classic <b>confused-deputy</b> shape, where a privileged component performs a read the requester could not perform themselves, because the requester got to name the object.</p>
+<h2>Severity, honestly</h2>
+<p>I filed this as Moderate 6.5 on 24 November 2026; the Argo project published it as <b>Low</b>, with no CVSS vector and no CVE — and the constraints behind that rating are real, so they belong in the open. Only Controllers running <code>templateReferencing: Strict</code> or <code>Secure</code> are affected; without that restriction a submitter can already run arbitrary Workflows, so there is no boundary to cross. The read reaches only ConfigMaps carrying the Parameter label, in the same namespace — not Secrets, not arbitrary ConfigMaps, not other namespaces. And the attacker must already be able to create Workflows in that namespace.</p>
+<p>Within those limits, though, the break is genuine: Strict/Secure mode exists precisely so platform teams can share a namespace with submitters they do not fully trust, and Parameter ConfigMaps meant only for one team's templates became readable by every submitter in the namespace. If a team had put anything sensitive in a Parameter ConfigMap — an internal endpoint, a token someone should not have put there but did — the label that made it usable also made it readable. My verification at filing time was harness-level (the controller-side resolution path, without a live Kubernetes cluster), and the report said so plainly; the vendor reproduced, fixed and published it.</p>
+<h2>Affected versions and fix</h2>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Product</td><td>Argo Workflows (<code>github.com/argoproj/argo-workflows/v4</code>)</td></tr>
+<tr><td>Affected</td><td><code>&gt;= 4.1.0, &lt; 4.1.9</code> and <code>&lt; 4.0.18</code>, with <code>templateReferencing: Strict/Secure</code></td></tr>
+<tr><td>Fixed in</td><td><b>4.1.9</b> and <b>4.0.18</b></td></tr>
+<tr><td>Attacker needs</td><td>Ability to create Workflows in the namespace; no ConfigMap RBAC</td></tr>
+<tr><td>Impact</td><td>Read any Parameter-labelled ConfigMap in the namespace, via the Controller</td></tr></table>
+<p>The fix is the right shape: the Controller now <b>rejects</b> a Workflow whose argument parameter uses <code>valueFrom.configMapKeyRef</code> unless the ConfigMap and key match the ones the WorkflowTemplate gives that parameter — or the workflow defaults give it, when the template does not set it. Such a Workflow goes to <code>Error</code>. A plain <code>value</code> override is still allowed, and <code>WORKFLOW_USER_OVERRIDE_ALLOWLIST</code> does not relax the rule. <b>Upgrade note:</b> after upgrading, a Workflow that sets its own <code>configMapKeyRef</code> on an argument parameter will error — move the <code>configMapKeyRef</code> into the WorkflowTemplate, or pass a plain <code>value</code>. The advisory's workarounds for anyone who cannot upgrade immediately: keep sensitive values in <b>Secrets</b>, not in Parameter-labelled ConfigMaps, and keep different teams' Parameter ConfigMaps in <b>separate namespaces</b>.</p>
+<h2>Disclosure timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>24 Nov 2026</td><td>Filed via GitHub private vulnerability reporting (filed as Moderate 6.5, CWE-863/284; harness-level verification stated in the report); reporter credit accepted</td></tr>
+<tr><td>23 Dec 2026</td><td>Advisory GHSA-f9x6-478v-8rxh published as Low, no CVE; fixed in 4.1.9 and 4.0.18</td></tr>
+<tr><td>25 Dec 2026</td><td>This writeup</td></tr></table>
+<h2>Lessons</h2>
+<ul>
+<li><b>Allow-list fields, then validate their contents.</b> Permitting <code>arguments</code> as a whole field let a reference type (<code>valueFrom</code>) ride in where only values were expected. Whenever a restricted user may set a structured field, the check has to recurse into it — especially into anything that names another object.</li>
+<li><b>A label that enables use is not an access control.</b> The Parameter label marked ConfigMaps as parameter sources for templates; it was never a statement about which submitters may read them. The fix correctly moved the decision to <i>who declared the reference</i> (the template) instead of <i>what the object is labelled</i>.</li>
+<li><b>Controllers are confused deputies by design — audit what submitters can name.</b> Anywhere a privileged controller resolves a user-supplied reference (ConfigMap, Secret, artifact, image) with its own credentials, ask whether the user could read that object themselves. If not, the reference must come from the trusted side of the boundary.</li>
+<li><b>Merge semantics are a security surface.</b> The submitted parameter silently replaced the template's parameter, <code>valueFrom</code> and all. When user input merges over a trusted definition, every field the merge lets the user override is a field the user controls — list them and check each one.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>incorrect authorization via a confused deputy</i> — you cannot open the filing cabinet yourself, but the office manager can, and the form lets you write down which folder you want. The manager fetches it without asking whether it is yours.</p>
+<p><b>The signal to look for:</b> a privileged service (controller, worker, webhook) that takes an object name from a less-privileged user — a ConfigMap, Secret, file, bucket or record ID — and reads it with its own permissions, checking only that the object exists or carries some enabling label, never that the requester may access it. Then check the allow-lists and merge logic that were supposed to stop the user naming objects at all.</p>
+<p><b>Where to practice legally:</b> install Argo Workflows 4.1.9 or 4.0.18 (the fixed versions) in your own kind/minikube cluster, enable <code>templateReferencing: Strict</code>, create a Parameter-labelled ConfigMap and a WorkflowTemplate, and confirm that a submitter-supplied <code>configMapKeyRef</code> now sends the Workflow to <code>Error</code> while a plain <code>value</code> still works — all in a cluster you own.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: <a href="https://github.com/argoproj/argo-workflows/security/advisories/GHSA-f9x6-478v-8rxh">GHSA-f9x6-478v-8rxh</a> (published 23 Dec 2026, Low, CWE-284/863, no CVE, affected &gt;= 4.1.0 &lt; 4.1.9 and &lt; 4.0.18, patched in 4.1.9 and 4.0.18, credit adityasunny06help-coder as reporter) — re-verified via the GitHub repository advisory API on 25 Dec 2026; my filing record (24 Nov 2026, filed Moderate 6.5, harness-level verification). This post is an original writeup of that published advisory.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
