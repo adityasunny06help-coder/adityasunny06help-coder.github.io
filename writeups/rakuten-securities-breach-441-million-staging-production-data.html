@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Rakuten Securities Breach: 4.41 Million Records Stolen From Staging Holding Unmasked Production Data — Aditya Sunny</title>
+<meta name="description" content="Rakuten Securities breach (disclosed 17 Nov 2026; ITmedia analysis 25 Dec): attackers used SQL injection in a vendor API in staging — where unmasked production data sat behind a bypassable WAF — and extracted about 4.41 million rich personal-information records plus about 11.98 million code/login-ID accounts. Passwords and trading PINs were not leaked; about 2.71 million customers offered 2,000 yen.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/rakuten-securities-breach-441-million-staging-production-data">
+<meta property="og:type" content="article"><meta property="og:title" content="Rakuten Securities Breach: 4.41 Million Records Stolen From Staging Holding Unmasked Production Data">
+<meta property="og:description" content="Rakuten Securities breach (disclosed 17 Nov 2026; ITmedia analysis 25 Dec): attackers used SQL injection in a vendor API in staging — where unmasked production data sat behind a bypassable WAF — and extracted about 4.41 million rich personal-information records plus about 11.98 million code/login-ID accounts. Passwords and trading PINs were not leaked; about 2.71 million customers offered 2,000 yen.">
+<meta property="og:image" content="https://adityasunny06.cv/img/rakuten-securities-breach-441-million-staging-production-data.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Rakuten Securities Breach: 4.41 Million Records Stolen From Staging Holding Unmasked Production Data", "description": "Rakuten Securities breach (disclosed 17 Nov 2026; ITmedia analysis 25 Dec): attackers used SQL injection in a vendor API in staging \u2014 where unmasked production data sat behind a bypassable WAF \u2014 and extracted about 4.41 million rich personal-information records plus about 11.98 million code/login-ID accounts. Passwords and trading PINs were not leaked; about 2.71 million customers offered 2,000 yen.", "image": "https://adityasunny06.cv/img/rakuten-securities-breach-441-million-staging-production-data.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-25", "mainEntityOfPage": "https://adityasunny06.cv/writeups/rakuten-securities-breach-441-million-staging-production-data"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at Rakuten Securities?", "acceptedAnswer": {"@type": "Answer", "text": "Attackers accessed the staging environment from 27 October 2026 via a vulnerability in an external vendor's API, planted an unauthorised program through SQL injection, broke into internal systems on 8 November and extracted customer information on 11 and 15-16 November. Staff noticed on 16 November, shut down all staging servers and disclosed publicly on 17 November. The staging verification database held unmasked production data copied for a core-database upgrade, without the special-exception approval company policy required, and part of staging lacked the setting that blocks access bypassing the WAF."}}, {"@type": "Question", "name": "How many people are affected?", "acceptedAnswer": {"@type": "Answer", "text": "Print both official figures: the 17 November first report said up to about 4.47 million accounts for the rich personal-information set; the 24 November second report confirmed about 4.41 million records \u2014 records, not unique people, and duplicates are explicitly possible (about 3.22M existing account holders plus 1.19M who never opened an account). Separately, branch/customer code plus login ID for about 11.98 million accounts (first report: up to 11.25M). Inside the 4.41M: product asset information about 1.68M records, declared asset bands about 2.71M, declared income bands about 14,000."}}, {"@type": "Question", "name": "What data was taken, and what was not?", "acceptedAnswer": {"@type": "Answer", "text": "Name, kana name, date of birth, address, phone, email, employer, withdrawal-destination bank account, declared income/asset bands, product-by-product asset information and more. Passwords, trading PINs and other login/trading credentials were not confirmed leaked, and no unauthorised account access, trades or dark-web appearance had been confirmed as of the 11 December report. Rakuten says there was no confirmed intrusion into the core database or other production systems \u2014 the theft was from the staging copy."}}, {"@type": "Question", "name": "What is Rakuten doing for customers?", "acceptedAnswer": {"@type": "Answer", "text": "About 2.71 million customers whose leaked data included financial information were offered 2,000 yen cash-equivalent each (announced 11 December; note this 2.71M payment group is defined differently from the 2.71M declared-asset subset). Rakuten Bank expects an extraordinary loss of up to about 5.4 billion yen. All staging operations were suspended, live production data is now prohibited in staging, and customers are warned that Rakuten Securities emails contain no URLs and it never asks for login information by phone."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Japan · Staging Breach</p>
+<h1>Production data, staging defences, <em>predictable result</em></h1>
+<div class="meta"><span class="pill">Breach: Rakuten Securities</span><span class="pill">Rich PII: ~4.41M records</span><span class="pill">Code + login ID: ~11.98M accounts</span><span class="pill">Vector: vendor-API SQLi in staging</span></div>
+<img class="hero" src="/img/rakuten-securities-breach-441-million-staging-production-data.jpg" alt="Dark rising chart with lime arrow into a database cylinder" loading="eager">
+<p class="cap">The core database was never breached. It did not need to be — a full unmasked copy lived in staging.</p>
+<div class="tldr"><b>TL;DR — Rakuten Securities</b> lost about <b>4.41 million rich personal-information records</b> (first report said up to <b>4.47 million accounts</b> — both figures below) plus <b>~11.98 million</b> code/login-ID accounts, not from production but from <b>staging holding unmasked production data</b>. Attackers entered via <b>SQL injection in a vendor API</b>, past a <b>WAF that could be bypassed</b>, and dwelled about <b>20 days</b> (27 Oct–16 Nov 2026). Passwords/PINs were not leaked. Disclosed 17 November; trending again 25 December after ITmedia's independent analysis.</div>
+<h2>Why it matters</h2>
+<p>This is the staging-environment breach in its purest form, and every engineering org should read it as a mirror. Three ordinary decisions chained: real data copied to staging so a database upgrade could be verified exactly; the formal exception approval for that copy never filed; staging monitored and firewalled below production standard because, as an executive effectively conceded, staging was treated as allowed to be weaker. It pairs with our <a href="/writeups/dospara-thirdwave-breach-7275328-customers-bank-details">Dospara 26-years-of-records breach</a> (retention sets blast radius) and <a href="/writeups/scylla-cloud-ssrf-jenkins-token-11-customers-breached">Scylla Cloud SSRF-to-control-plane</a> post (the side system is the main event).</p>
+<h2>Technical mechanism</h2>
+<p>Per Rakuten's official reports: unauthorised access began <b>27 October</b> against an external vendor's API in staging; the attacker exploited its vulnerability and planted an unauthorised program <b>through SQL injection</b> (ITmedia calls it a webshell and the SQLi classic input-concatenation). Staging had a WAF, but in part of the environment the setting to block access <b>bypassing the WAF</b> was omitted — ITmedia frames it as direct-to-origin traffic skipping the CDN/WAF path: guard at the front door, back door open. On <b>8 November</b> the attacker broke from staging into internal systems; extraction followed on <b>11 and 15–16 November</b>; staff noticed on 16 November and shut down every staging server. The data was worth stealing because the verification database held <b>unmasked</b> production data — masking was judged to make pre/post-upgrade matching too difficult — copied under only a standard application, never the required special exception. ITmedia adds that an exception was also missing for a March use of production data (attributed to the 11 December press conference). Vendor name and API purpose are not in the official reports; how the attacker found staging is unknown — CT-log hostname exposure is expert speculation, not fact.</p>
+<table><tr><th>Figure</th><th>17 Nov first report</th><th>24 Nov second report</th></tr>
+<tr><td>Rich personal information</td><td>Up to ~4.47M accounts</td><td>~4.41M records (duplicates possible)</td></tr>
+<tr><td>Branch/customer code + login ID</td><td>Up to ~11.25M accounts</td><td>~11.98M accounts</td></tr>
+<tr><td>Product asset information</td><td>—</td><td>~1.68M records</td></tr>
+<tr><td>Declared assets / income (bands)</td><td>—</td><td>~2.71M / ~14,000 records</td></tr>
+<tr><td>Compensation</td><td>—</td><td>2,000 yen x ~2.71M eligible (11 Dec); up to ~5.4bn yen loss</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>27 Oct 2026:</b> staging access begins. <b>8 Nov:</b> staging-to-internal break. <b>11 + 15–16 Nov:</b> extraction. <b>16 Nov:</b> detected, staging shut down.</li>
+<li><b>17 Nov:</b> first disclosure; FSA and Personal Information Protection Commission notified. <b>24 Nov:</b> confirmed counts. <b>4 Dec:</b> causes report.</li>
+<li><b>11 Dec:</b> fourth report, presidential apology, 2,000-yen payment decision, staging production-data ban. <b>25 Dec:</b> ITmedia TechLIVE independent analysis — today's trending hook.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>No CVE, no CVSS — severity is data sensitivity: name, address, DOB, phone, employer, bank account and asset bands are a phishing and fraud kit even without passwords. Keep the units straight: <b>4.41M records is not 4.41M people</b> (duplicates admitted; 1.19M never even opened accounts — retention again). "No dark-web appearance, no unauthorised trades confirmed" is as of 11 December, not proof of no misuse. Attacker identity, discovery route and final forensic findings remain undisclosed; the investigation was still running at the fourth report.</p>
+<h2>Defender actions</h2>
+<ul><li>Customers: treat Rakuten-themed mail/SMS/calls as phishing (official mail has no URLs; they never ask for login info by phone); consider temporarily suspending transactions/withdrawals in security settings; enable passkeys.</li>
+<li>Engineering: <b>never unmasked production data in staging/test</b> — synthetic or masked, with approval tied technically to data access, not paperwork alone. ITmedia's expert point stands: approval rules without permission linkage get bypassed under deadline pressure.</li>
+<li>Staging reachable only via internal network/VPN with source-IP allowlisting; block direct-to-origin WAF bypass; vendor APIs get the same vuln management and pen-testing as first-party code; parameterised queries everywhere.</li>
+<li>Monitor staging at production frequency, inventory your externally visible hostnames (CT logs) like an attacker, and minimise retained applicant/former-customer data.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>In authorised testing, staging and dev subdomains are where WAFs are bypassable, vendor APIs are unpatched and real data sits unmasked. Enumerate CT logs for stg/dev/verify hostnames, check whether the origin answers directly without the CDN, and treat any staging SQLi as production-severity until proven the data is synthetic. Report the data-classification failure, not just the injection.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Attack class in simple words:</b> the bank kept a photocopy of the real customer vault in a practice room with a weaker lock and a side door; thieves picked the practice-room lock (SQL injection — tricking a database query with crafted input) and took the photocopies. <b>How the signal was caught:</b> Rakuten staff noticed on 16 November after extraction had already happened twice; the full chain only emerged across four official reports. <b>Practice legally:</b> PortSwigger SQLi labs, then audit your own projects: is any test database holding real user data?</p>
+<p><b>Sources:</b> Rakuten Securities official reports 17 Nov, 24 Nov, 4 Dec and 11 Dec 2026 (primary PDFs); Rakuten Bank loss notice (11 Dec); ITmedia TechLIVE analysis (25 Dec); Jiji via Nippon.com (11 Dec press conference).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
