@@ -182,6 +182,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-burp-openapi-id-rebasing-local-file-read</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-burp-suite-openapi-event-log-html-injection-smb</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-camptix-instamojo-payment-binding-business-logic</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-coinmate-otp-identity-verification-authentication-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-hsts-use-after-free</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-set-cookie-domain-parser</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-curl-xoauth2-crlf-disputed</loc></url>
@@ -211,6 +212,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-lemlist-removed-member-jwt</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-libfilezilla-http-https-connection-reuse-credential-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-mariadb-grant-option-enumeration</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-mariadb-nodejs-connector-sql-injection-no-backslash-escapes</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-caldav-calendar-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-calendar-business-logic-booking</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-e2ee-metadata-idor</loc></url>
@@ -218,6 +220,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-rtlo-filename-spoofing</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-subadmin-admin-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-usersaml-webdav-group-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-nodejs-dns-resolve-nul-ssrf-allowlist-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-json-parse-wrong-keys</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-proxy-credentials-error-message</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-tls-renegotiation-client-certificate-bypass</loc></url>
@@ -231,6 +234,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-rockstar-games-invite-name-spoofing-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-roundcube-csrf-mailbox-purge</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-shopify-checkout-blocks-missing-authentication-employee-endpoints</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-shopify-dev-store-ucp-mcp-broken-access-control</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-shopify-theme-access-scope</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-solidus-address-password-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-solidus-variant-price-swap</loc></url>
@@ -256,6 +260,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-classic-block-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-contributor-display-name-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gatherpress-meeting-url</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gatherpress-rsvp-broken-access-control</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-gutenberg-form-email-relay</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-media-processing-race-author-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-o2-draft-disclosure</loc></url>
