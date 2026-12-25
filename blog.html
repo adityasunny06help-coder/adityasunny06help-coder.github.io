@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/microsoft-cyberstrikeai-artex-agent-attacks-30-dollars-banks"><img src="/img/microsoft-cyberstrikeai-artex-agent-attacks-30-dollars-banks.jpg" alt="Dark bank columns with lime robot agent nodes and coins" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/needrestart-cve-2026-124757-local-root-apt-notify"><img src="/img/needrestart-cve-2026-124757-local-root-apt-notify.jpg" alt="Dark terminal window with lime root prompt" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · CVE-2026-124757 · 7.8 High</p>
+<h3><a href="/writeups/needrestart-cve-2026-124757-local-root-apt-notify">CVE-2026-124757: needrestart CVSS 7.8 Turns a Fake Process Name Into Root on Debian/Ubuntu apt Runs</a></h3>
+<p>CVE-2026-124757 needrestart before 3.11.1, CVSS 7.8: unanchored cgroup matching spoofs a root session and the notify hook runs an attacker-chosen process name in a root shell on the next apt/dpkg run. Fixed upstream 3.11.1; Debian 13 needs deb13u2.</p>
+<a href="/writeups/needrestart-cve-2026-124757-local-root-apt-notify">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/dell-system-update-cve-2026-128955-unauthenticated-rce-dsa-2026-553"><img src="/img/dell-system-update-cve-2026-128955-unauthenticated-rce-dsa-2026-553.jpg" alt="Dark server tower with lime update arrow broken" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · CVE-2026-128955, CVE-2026-128953 · 9.8 Critical</p>
+<h3><a href="/writeups/dell-system-update-cve-2026-128955-unauthenticated-rce-dsa-2026-553">CVE-2026-128955: Dell System Update CVSS 9.8 Unauthenticated RCE in DSA-2026-553 — Patch the Patcher to 2.3.0.2</a></h3>
+<p>CVE-2026-128955 Dell System Update (DSU) CVSS 9.8 stack overflow unauthenticated remote code execution, plus CVE-2026-128953 path traversal 9.0. All DSU before 2.3.0.2 affected; fixed in 2.3.0.2+. Nine CVEs in DSA-2026-553, no exploitation reported.</p>
+<a href="/writeups/dell-system-update-cve-2026-128955-unauthenticated-rce-dsa-2026-553">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/ibm-verify-access-cve-2026-125351-template-rce-auth-bypass"><img src="/img/ibm-verify-access-cve-2026-125351-template-rce-auth-bypass.jpg" alt="Dark identity gateway arch with lime keyhole" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · CVE-2026-125351 + 5 more · 9.8 Critical</p>
+<h3><a href="/writeups/ibm-verify-access-cve-2026-125351-template-rce-auth-bypass">CVE-2026-125351: IBM Verify Access CVSS 9.8 Template RCE Plus Five More Critical Auth Flaws — No Workaround</a></h3>
+<p>CVE-2026-125351 IBM Security Verify Access / Verify Identity Access CVSS 9.8 unauthenticated template-engine RCE, with CVE-2026-17205 auth bypass 9.8 and four more 9.0-9.1 flaws. Affected 10.0-10.0.9.4 IF1 and 11.0-11.0.3.2 IF1; fixed 10.0.9.5 / 11.0.4, no workaround.</p>
+<a href="/writeups/ibm-verify-access-cve-2026-125351-template-rce-auth-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/windows-smb-cve-2026-126983-aes-gmac-nonce-reuse-adv260003"><img src="/img/windows-smb-cve-2026-126983-aes-gmac-nonce-reuse-adv260003.jpg" alt="Dark file-share folders with lime signature seal cracking" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · CVE-2026-126983 · 7.4 Microsoft / 8.1 Samba</p>
+<h3><a href="/writeups/windows-smb-cve-2026-126983-aes-gmac-nonce-reuse-adv260003">CVE-2026-126983: Windows SMB AES-GMAC Signing Nonce Reuse (ADV260003) Lets Interceptors Forge Signed Traffic — No Patch Yet</a></h3>
+<p>CVE-2026-126983 SMB 3.1.1 AES-GMAC nonce reuse: Microsoft CVSS 7.4, Samba 8.1. Windows 11 23H2-26H2 and Server 2022/2025 affected, patch in development; Samba fixed in 4.25.3 / 4.24.10 / 4.23.14. Three mitigations, one RDMA trap.</p>
+<a href="/writeups/windows-smb-cve-2026-126983-aes-gmac-nonce-reuse-adv260003">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/facilemanager-cve-2026-159152-ssh-private-key-default-account"><img src="/img/facilemanager-cve-2026-159152-ssh-private-key-default-account.jpg" alt="Dark server rack with one lime master key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · CVE-2026-159152, CVE-2026-159443 · 10.0 Critical</p>
+<h3><a href="/writeups/facilemanager-cve-2026-159152-ssh-private-key-default-account">CVE-2026-159152: facileManager CVSS 10.0 Hands Its SSH Private Key to Anyone Who Asks With Key &#x27;default&#x27;</a></h3>
+<p>CVE-2026-159152 and CVE-2026-159443 in facileManager before 6.0.11, both CVSS 10.0: unauthenticated SSH private-key disclosure and SQL injection via admin-servers.php with the constant account key &#x27;default&#x27;. Fixed in 6.0.11; rotate the key.</p>
+<a href="/writeups/facilemanager-cve-2026-159152-ssh-private-key-default-account">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/argo-cd-cve-2026-159562-cve-2026-159564-repo-server-rce"><img src="/img/argo-cd-cve-2026-159562-cve-2026-159564-repo-server-rce.jpg" alt="Dark Git branch graph with lime symlink arrow" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · CVE-2026-159562, CVE-2026-159564 · 9.9 Critical</p>
+<h3><a href="/writeups/argo-cd-cve-2026-159562-cve-2026-159564-repo-server-rce">CVE-2026-159562 &amp; CVE-2026-159564: Argo CD CVSS 9.9 Repo-Server RCE via .git Symlinks and Helm Argument Injection</a></h3>
+<p>CVE-2026-159562 and CVE-2026-159564 in Argo CD, both CVSS 9.9 (v3.1) / 9.4 (v4.0): repo push or applications,get becomes repo-server command execution. Fixed in 3.4.19 / 3.5.13 / 3.6.7 — CVE records only landed 24 Dec.</p>
+<a href="/writeups/argo-cd-cve-2026-159562-cve-2026-159564-repo-server-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/papercut-ng-mf-zero-day-exploited-december-2026-fix-dec-28"><img src="/img/papercut-ng-mf-zero-day-exploited-december-2026-fix-dec-28.jpg" alt="Dark printer silhouette with lime attack rings" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-25 · not yet assigned · actively exploited</p>
+<h3><a href="/writeups/papercut-ng-mf-zero-day-exploited-december-2026-fix-dec-28">PaperCut NG/MF Zero-Day Exploited: AI-Built Attack Chains Hit Internet-Facing Print Servers, Fix Due Dec 28</a></h3>
+<p>PaperCut NG/MF zero-days actively exploited in targeted attacks (no CVE IDs or CVSS published yet). Versions 26.0.7 and 25.0.14 are not enough; fixes 26.0.8 / 25.0.15 land 28 Dec 23:00 UTC. Block internet access now.</p>
+<a href="/writeups/papercut-ng-mf-zero-day-exploited-december-2026-fix-dec-28">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/microsoft-cyberstrikeai-artex-agent-attacks-30-dollars-banks"><img src="/img/microsoft-cyberstrikeai-artex-agent-attacks-30-dollars-banks.jpg" alt="Dark bank columns with lime robot agent nodes and coins" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-24 · Microsoft Security, 23 Dec 2026 · CyberStrikeAI / ARTEX / DSH</p>
 <h3><a href="/writeups/microsoft-cyberstrikeai-artex-agent-attacks-30-dollars-banks">CyberStrikeAI and ARTEX: Microsoft Found AI Agent Attacks on 25 Bank Hostnames Cost About $30</a></h3>
 <p>Microsoft 23 Dec 2026: hundreds of exposed agentic offensive framework servers (CyberStrikeAI, ARTEX, DeepSeek Harness). One CyberStrikeAI run: 17,000+ model calls, 25 financial hostnames, ~1.6B tokens, est. $30. ARTEX log claimed 19.25M records in 9 minutes.</p>
