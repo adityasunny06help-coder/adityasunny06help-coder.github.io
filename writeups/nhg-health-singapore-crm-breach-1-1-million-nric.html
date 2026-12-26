@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>NHG Health Singapore CRM Breach: 1.1 Million People&#x27;s NRIC and Contact Data Accessed — Aditya Sunny</title>
+<meta name="description" content="NHG Health and Synapxe disclosed 24 December 2026 that about 1.1 million people&#x27;s names, contact details, NRIC numbers, ages and chronic-disease admin codes were accessed via a survey app linked to the CRM. Medical records and banking data were not accessed; exfiltration is not evidenced yet.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/nhg-health-singapore-crm-breach-1-1-million-nric">
+<meta property="og:type" content="article"><meta property="og:title" content="NHG Health Singapore CRM Breach: 1.1 Million People&#x27;s NRIC and Contact Data Accessed">
+<meta property="og:description" content="NHG Health and Synapxe disclosed 24 December 2026 that about 1.1 million people&#x27;s names, contact details, NRIC numbers, ages and chronic-disease admin codes were accessed via a survey app linked to the CRM. Medical records and banking data were not accessed; exfiltration is not evidenced yet.">
+<meta property="og:image" content="https://adityasunny06.cv/img/nhg-health-singapore-crm-breach-1-1-million-nric.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "NHG Health Singapore CRM Breach: 1.1 Million People's NRIC and Contact Data Accessed", "description": "NHG Health and Synapxe disclosed 24 December 2026 that about 1.1 million people's names, contact details, NRIC numbers, ages and chronic-disease admin codes were accessed via a survey app linked to the CRM. Medical records and banking data were not accessed; exfiltration is not evidenced yet.", "image": "https://adityasunny06.cv/img/nhg-health-singapore-crm-breach-1-1-million-nric.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-26", "mainEntityOfPage": "https://adityasunny06.cv/writeups/nhg-health-singapore-crm-breach-1-1-million-nric"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at NHG Health?", "acceptedAnswer": {"@type": "Answer", "text": "NHG Health and Synapxe disclosed on 24 December 2026 that an attacker accessed NHG Health's customer relationship management system on three occasions in August-September 2026, entering through an internet-facing feedback and customer-experience survey app linked to the CRM. A vendor-service application weakness and a misused session key are the preliminary findings."}}, {"@type": "Question", "name": "What data was accessed?", "acceptedAnswer": {"@type": "Answer", "text": "Personal information of approximately 1.1 million individuals: names, contact details, NRIC national ID numbers, ages and administrative codes for chronic diseases. Patient medical records, credit card and banking details were not accessed \u2014 they sit in separate systems. Officials say there is no evidence so far that data was downloaded or exfiltrated."}}, {"@type": "Question", "name": "Was it an AI attack?", "acceptedAnswer": {"@type": "Answer", "text": "That is unconfirmed. Health Minister Ong Ye Kung suggested it may have been an opportunistic attack using AI tools because no ransom was received \u2014 his inference, not an investigator finding, and no tool was named. Singapore's CSA had separately raised the national cyber threat alert citing AI-driven attack speed and scale."}}, {"@type": "Question", "name": "What should affected people do?", "acceptedAnswer": {"@type": "Answer", "text": "Be vigilant for phishing and impersonation using name, NRIC and contact details; verify unexpected NHG or government contact through official website details; never share passwords or OTPs or click suspicious links. NHG published a contact email, crmfeedback@nhghealth.com.sg."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · NHG Health · Healthcare Breach</p>
+<h1>A feedback survey app opened <em>1.1 million national ID records</em></h1>
+<div class="meta"><span class="pill">Disclosed: 24 Dec 2026</span><span class="pill">Scale: ~1.1M people accessed</span><span class="pill">Data: name, contact, NRIC, age, admin codes</span><span class="pill">Not accessed: medical / banking records</span></div>
+<img class="hero" src="/img/nhg-health-singapore-crm-breach-1-1-million-nric.jpg" alt="Dark hospital building with lime survey form and ID card" loading="eager">
+<p class="cap">Segmentation held for medical records — but the CRM next door held national IDs.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>NHG Health CRM breach</b>, disclosed <b>24 December 2026</b> by NHG Health and Synapxe, saw <b>~1.1 million people's</b> names, contact details, <b>NRIC national ID numbers</b>, ages and chronic-disease admin codes <b>accessed</b> via a humble <b>feedback survey app</b> linked to the CRM. Medical records and banking data were <b>not</b> accessed, exfiltration is <b>not evidenced yet</b>, and the 'AI attack' framing is a minister's inference, not a finding.</div>
+<h2>Why it matters</h2>
+<p>NHG Health is Singapore's public healthcare cluster for the central and northern regions — Tan Tock Seng, Khoo Teck Puat and Woodlands hospitals among them — and Synapxe runs public healthcare IT for the Ministry of Health. Two lessons collide. The good: segmentation worked, and the crown jewels (medical records, payments) stayed untouched, unlike the <a href="/writeups/voya-financial-breach-8400-advisors-ssn-portals">Voya advisor-portal breach</a> pattern where one system held everything. The bad: a 'minor' internet-facing survey app sat adjacent to a CRM holding 1.1 million national IDs, access ran on three occasions across August–September, and detection took until 22 December — a roughly three-month gap. National ID plus contact details is prime impersonation and phishing material even without a single medical record.</p>
+<h2>Technical mechanism</h2>
+<p>The CRM lives in an external cloud environment, physically separated from critical healthcare systems, and handles administrative interactions. Entry was the linked feedback/customer-experience survey app, commissioned in June 2026. Preliminary findings point to an application weakness associated with a vendor service supporting the surveys, plus a <b>misused session key</b> — which made authorised and unauthorised access hard to distinguish, because a valid session looks like a legitimate user. The minister named vendors involved with the app (NTT, Avanade, Microsoft, Sitecore, Vercel and others) without identifying whose software held the weakness, so no vendor should be blamed from this record. Detection came during a cybersecurity-threat check on 22 Dec: unusual access patterns triggered a historical log review that surfaced the August–September activity. Log retention long enough to reconstruct months-old access is what made the timeline knowable at all.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Accessed</td><td>~1.1M people: name, contact, NRIC, age, chronic-disease admin codes</td></tr>
+<tr><td>Not accessed</td><td>Medical records, credit card, banking details (separate systems)</td></tr>
+<tr><td>Access window</td><td>Three occasions, Aug–Sep 2026; none detected after Oct security update</td></tr>
+<tr><td>Detected / disclosed</td><td>22 Dec / 24 Dec 2026</td></tr>
+<tr><td>Ransom / actor</td><td>No ransom received; no group has claimed it</td></tr></table>
+<h2>Exploitation timeline</h2>
+<ul><li><b>Jun 2026:</b> survey app commissioned. <b>Aug–Sep:</b> unauthorised access on three occasions.</li>
+<li><b>Oct 2026:</b> regular security update; no breaches detected after it.</li>
+<li><b>22 Dec:</b> detected in a threat check; log review reveals the earlier access.</li>
+<li><b>23 Dec:</b> CSA's raised National Cyber Threat Alert Level announced (effective 21 Dec), citing AI changing attack speed/scale; reported incidents Sep–mid-Nov averaged 3x the Jan–Aug monthly rate.</li>
+<li><b>24 Dec:</b> joint disclosure; account disabled, surveys offline, CSA/PDPC notified, police report lodged. Initial checks found no similar breach in SingHealth or NUHS CRMs.</li></ul>
+<h2>Honest scoring / uncertainty</h2>
+<p>'Accessed' is the verified word; 'leaked' is not — officials say no evidence of download or exfiltration so far, which is not proof none happened, especially with August–September logs as the evidence base. The AI angle is explicitly the minister's suggestion from the absence of ransom, in a week when Singapore raised its national alert over AI-driven attacks generally; CSA said recent incidents show no indication of being linked. Attacker identity, exact weakness and how the session key was obtained remain under investigation, and individual notification to the 1.1 million was not stated in the primary statement.</p>
+<h2>Defender actions</h2>
+<ul><li>People affected: phishing vigilance; verify NHG/government contact via official channels; never share OTPs or passwords.</li>
+<li>Defenders: treat every internet-facing 'minor' app connected to a CRM of national IDs as crown-jewel adjacent — scope its access to the minimum.</li>
+<li>Session-key lifecycle: rotation, binding and anomaly detection on legitimate-looking access, not just login checks.</li>
+<li>Keep logs long enough to reconstruct months-old access, and copy the segmentation that protected medical and financial systems here.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>The boring survey/feedback app is the door. In authorised testing, map every internet-facing app a target runs and ask what each one's session or API key can reach — the answer is often a CRM nobody remembered connecting.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> a session key is the wristband that proves you already logged in; whoever holds a valid one looks legitimate, so misuse hides in normal-looking traffic. <b>How the signal was caught:</b> a proactive threat check spotted unusual access patterns, and old logs revealed the earlier visits. <b>Practice legally:</b> PortSwigger Academy session-management labs, or build a toy survey app plus CRM in your own lab and test what a stolen session token can reach.</p>
+<p><b>Sources:</b> NHG Health + Synapxe joint statement (24 Dec 2026, primary); The Straits Times (24 Dec, independent, incl. minister's post); CNA reporting (23–24 Dec) cross-checked.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
