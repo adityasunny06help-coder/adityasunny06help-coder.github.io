@@ -103,6 +103,8 @@
 <url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/convex-auth-ghsa-hmvv-g278-4x95-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cpanel-cve-2026-41940-shellpanel-december-wave</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/csg-cyberattack-billing-vendor-comcast-spectrum-dish-f1tv</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/csx-whitearmor-extortion-claim-180154-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cve-2026-70094-cursor-antigravity-zero-click-rce-folder-open</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/czech-interior-ministry-cyberattack-december-2026</loc></url>
@@ -118,6 +120,7 @@
 <url><loc>https://adityasunny06.cv/writeups/digicert-quickfetch-card-skimmer-onelink-barnes-noble-clarip</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/directus-ghsa-m6fh</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/django4shell-cve-2026-124827</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/dnssec-cve-2026-11721-cve-2026-52688-wildcard-cache-poisoning</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dokploy-cve-2026-159640-patch-path-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/doordash-data-breach-ai-attack</loc></url>
@@ -290,6 +293,7 @@
 <url><loc>https://adityasunny06.cv/writeups/haproxy-cve-2026-159626-client-certificate-serial-heap-overflow</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/hellofresh-breach-ai-powered-methods-customer-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hestia-control-panel-cve-2026-84976</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hmrc-8-5-million-records-cve-2017-10271-weblogic</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hostelworld-data-breach-whatsapp-scam-2026</loc></url>
@@ -303,6 +307,7 @@
 <url><loc>https://adityasunny06.cv/writeups/iis2bleed-cve-2026-145705</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/imd-website-cyberattack-weather-india-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/incus-cve-2026-150339-restricted-project-host-root</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/instacart-emperador-extortion-claim-slack-salesforce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/isentia-cyber-breach-platform-offline</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ivanti-itsm-cloud-credential-theft-storm-3429</loc></url>
@@ -321,6 +326,7 @@
 <url><loc>https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kmart-yotpo-aldi-australia-cyberattacks-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/konami-style-breach-224-million-accounts-2026</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/korea-customs-breach-860000-travellers-suspected-ai-hack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kotak-mahindra-bank-cloud-suspicious-activity</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-capz-cve-2026-153060-azure-credential-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-cve-2026-124275</loc></url>
@@ -388,6 +394,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nerves-ssh-cve-2026-154286-password-timing</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nestle-data-breach-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nestle-emperador-ransom</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nexi-breach-42000-transactions-card-data-cvv-stolen</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nextcloud-cve-2026-155682-2fa-bypass-nul-byte</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nextjs-cve-2025-29927-middleware-bypass-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nhg-health-singapore-crm-breach-1-1-million-nric</loc></url>
