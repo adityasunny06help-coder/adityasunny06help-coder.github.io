@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>GHSA-ppcf-545x-q33p: Adminer Pre-Auth RCE CVSS 9.8 — Fixed in 6.3.4, Docker latest Still Vulnerable — Aditya Sunny</title>
+<meta name="description" content="GHSA-ppcf-545x-q33p in Adminer, CVSS 9.8, no CVE assigned yet: a visitor with no account runs code via the login page (PDO PostgreSQL NUL byte). Affected 6.3.3 and earlier incl. 5.x; fixed 6.3.4. Official Docker latest was still 6.3.2 on 25 Dec.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest">
+<meta property="og:type" content="article"><meta property="og:title" content="GHSA-ppcf-545x-q33p: Adminer Pre-Auth RCE CVSS 9.8 — Fixed in 6.3.4, Docker latest Still Vulnerable">
+<meta property="og:description" content="GHSA-ppcf-545x-q33p in Adminer, CVSS 9.8, no CVE assigned yet: a visitor with no account runs code via the login page (PDO PostgreSQL NUL byte). Affected 6.3.3 and earlier incl. 5.x; fixed 6.3.4. Official Docker latest was still 6.3.2 on 25 Dec.">
+<meta property="og:image" content="https://adityasunny06.cv/img/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GHSA-ppcf-545x-q33p: Adminer Pre-Auth RCE CVSS 9.8 \u2014 Fixed in 6.3.4, Docker latest Still Vulnerable", "description": "GHSA-ppcf-545x-q33p in Adminer, CVSS 9.8, no CVE assigned yet: a visitor with no account runs code via the login page (PDO PostgreSQL NUL byte). Affected 6.3.3 and earlier incl. 5.x; fixed 6.3.4. Official Docker latest was still 6.3.2 on 25 Dec.", "image": "https://adityasunny06.cv/img/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-26", "mainEntityOfPage": "https://adityasunny06.cv/writeups/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GHSA-ppcf-545x-q33p?", "acceptedAnswer": {"@type": "Answer", "text": "A pre-authentication remote code execution flaw in Adminer (CVSS 3.1 9.8, no CVE assigned as of 25 December 2026). Adminer connects to the visitor-supplied database server before checking the password; through the PDO PostgreSQL path a NUL byte in the database name truncates the connection string, turning the username field into libpq options, and an sslkey engine path makes OpenSSL load an attacker-supplied library uploaded in the same request."}}, {"@type": "Question", "name": "Who is affected?", "acceptedAnswer": {"@type": "Answer", "text": "Adminer 6.3.3 and earlier, including the 5.x line, where pdo_pgsql is present, the web server can reach an attacker-controlled host, the temp directory is not noexec, and OpenSSL 3.x engine support exists. Both official 6.x Docker builds install pdo_pgsql, so even MySQL-only users can be exposed."}}, {"@type": "Question", "name": "What is the fix?", "acceptedAnswer": {"@type": "Answer", "text": "Replace every Adminer copy with 6.3.4 (released 25 December 2026). As of 25 December the official Docker latest, 6, standalone and fastcgi tags still contained vulnerable 6.3.2, so Docker users must check the version inside the container and mount the 6.3.4 file themselves rather than trusting a pull."}}, {"@type": "Question", "name": "Is it exploited?", "acceptedAnswer": {"@type": "Answer", "text": "No attacks on real installations were publicly reported by 25 December and it is not in CISA KEV \u2014 but the advisory itself includes a working proof of concept, so exposed instances should be treated as urgent."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Adminer · Pre-Auth RCE</p>
+<h1>No account, no password — <em>code execution from the login page</em></h1>
+<div class="meta"><span class="pill">Advisory: GHSA-ppcf-545x-q33p</span><span class="pill">CVSS: 9.8 Critical</span><span class="pill">Affected: Adminer 6.3.3 and earlier</span><span class="pill">Fix: 6.3.4 (Docker latest lagging)</span></div>
+<img class="hero" src="/img/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest.jpg" alt="Dark database login panel with lime crack" loading="eager">
+<p class="cap">The fix exists. The Docker tag most people pull did not have it — as of 25 December.</p>
+<div class="tldr"><b>TL;DR —</b> <b>GHSA-ppcf-545x-q33p</b> in <b>Adminer (CVSS 9.8, no CVE yet)</b> lets a visitor with <b>no account</b> run code on the web server through the <b>login page</b>. <b>6.3.3 and earlier (including 5.x)</b> are affected; <b>6.3.4</b> fixes it. The trap: as of 25 Dec the official <b>Docker <i>latest</i> tag still shipped vulnerable 6.3.2</b> — pulling the newest image did not patch you.</div>
+<h2>Why it matters</h2>
+<p>Adminer is the single-file database manager people drop onto servers and forget — exactly the forgotten-admin-panel pattern behind the <a href="/writeups/facilemanager-cve-2026-159152-ssh-private-key-default-account">facileManager SSH-key disclosure</a> and the <a href="/writeups/webmin-cve-2026-156569-pam-whitespace-auth-bypass-root">Webmin auth bypass</a>. Here the login page itself is the entry point, so a strong database password does not save you, and neither does the login-ip plugin: the advisory demonstrated code execution even against a 127.0.0.1-only setup. Docker pulls are reported as more than 100 million (The Hacker News) or over 416 million (Corgea) — sources disagree, and downloads are not running copies, but either number says this file is everywhere.</p>
+<h2>Technical mechanism</h2>
+<p>Two small mistakes chain. First, <b>order of operations</b>: Adminer connects to the database server the visitor names <i>before</i> checking the password. Second, an <b>incomplete fix</b>: version 6.3.1 added a NUL-byte check to the plain pgsql driver but not the PDO variant, and a visitor can force the PDO path with <i>?ext=pdo</i>. A NUL byte in the database name makes PDO cut the connection string early, the closing quote disappears, and the username field is reinterpreted as libpq connection options. Setting an <i>sslkey</i> engine path makes OpenSSL 3.x load a shared library — which the attacker supplies in the same request, because PHP keeps a large request body in a temp file reachable via <i>/proc/self/fd/</i>. Code runs as the web-server user; in the Docker image that user owns the web root, so Adminer itself can be modified to harvest future database logins. A Docker host escape was <b>not</b> demonstrated. The fix refuses NUL bytes in the shared PDO DSN builder, covering every PDO driver. The same 6.3.4 release fixes GHSA-g58q-jvwr-x3pg (CVSS 8.0), where imported MySQL/MariaDB dump text could execute as the admin's SQL.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Advisory / score</td><td>GHSA-ppcf-545x-q33p, CVSS 3.1 9.8, no CVE assigned (25 Dec)</td></tr>
+<tr><td>Affected</td><td>Adminer 6.3.3 and earlier incl. 5.x (no fixed 5.x listed)</td></tr>
+<tr><td>Preconditions</td><td>pdo_pgsql present, outbound to attacker host, temp dir not noexec, OpenSSL 3.x engines</td></tr>
+<tr><td>Fix</td><td>6.3.4 (25 Dec 2026); Docker latest/6/standalone/fastcgi still 6.3.2 on 25 Dec</td></tr>
+<tr><td>Credit</td><td>Researcher thecasual; maintainer Jakub Vrána published with PoC</td></tr></table>
+<h2>Exploitation timeline</h2>
+<ul><li><b>18 Dec 2026:</b> Adminer 6.3.3 released; Docker tags never moved to it.</li>
+<li><b>24 Dec:</b> fix commit lands. <b>25 Dec 10:15 UTC:</b> 6.3.4 released; advisory with working PoC published minutes later.</li>
+<li><b>25 Dec afternoon:</b> THN and Corgea both find Docker <i>latest</i> still on 6.3.2, no fixed image, no CVE.</li>
+<li><b>As of 25 Dec:</b> no reported in-the-wild exploitation, not in CISA KEV. Note Adminer's older SSRF CVE-2021-21311 is in KEV — this product gets scanned.</li></ul>
+<h2>Honest scoring / uncertainty</h2>
+<p>9.8 is maintainer-scored reusing an older advisory's vector, and four preconditions gate the chain — but the official Docker image satisfies them by default, which is the realistic deployment. The Docker-tag and CVE status here is as of 25 December; re-check before assuming today's pull is safe.</p>
+<h2>Defender actions</h2>
+<ul><li>Replace <b>every</b> Adminer copy with 6.3.4 — hunt renamed copies too, not just adminer.php.</li>
+<li>Docker: check the version <i>inside</i> the container; mount the 6.3.4 file over /var/www/html/adminer.php and recreate the container.</li>
+<li>Interim (advisory says untested): HTTP auth or VPN in front, or block %00 in the query string.</li>
+<li>Hunt logs for db=...%00 with sslkey in the username; if exposed, compare files against known-good and rotate database passwords used through that Adminer.</li>
+<li>Hardening: remove pdo_pgsql if PostgreSQL is unused, restrict outbound connections to your DB servers, mount /tmp noexec.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>When one driver variant gets a fix, test the sibling variants — incomplete-fix hunting found this. And always ask what a login page does <i>before</i> authentication: connecting to an attacker-named server pre-auth is a whole bug class.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> a NUL byte is a string's full-stop; Adminer forgot to reject it in one code path, so the rest of the connection string fell off and the next field was read as settings instead of a name — classic injection. <b>How the signal was caught:</b> the 6.3.1 fix patched the plain driver; checking whether the PDO twin had the same check exposed the gap. <b>Practice legally:</b> run old Adminer plus your own PostgreSQL in Docker and reproduce the advisory PoC against your own lab only, then upgrade to 6.3.4 and confirm it fails.</p>
+<p><b>Sources:</b> GitHub advisory GHSA-ppcf-545x-q33p, vrana/adminer (25 Dec 2026, primary, includes PoC and fix); The Hacker News (25 Dec); Corgea research (25 Dec); Rescana summary (25 Dec).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
