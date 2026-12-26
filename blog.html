@@ -62,7 +62,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/censys-wordpress-file-upload-mass-exploitation-university-firewall"><img src="/img/censys-wordpress-file-upload-mass-exploitation-university-firewall.jpg" alt="Dark university firewall with lime webshell upload arrows" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/dozzle-ghsa-9cxj-nat64-ssrf-guard-bypass"><img src="/img/dozzle-ghsa-9cxj.jpg" alt="Dark log-viewer panel with a lime arrow carrying an IPv6 address past a grey shield toward a loopback box" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · Dozzle · GHSA-9cxj-2h3q-79m4</p>
+<h3><a href="/writeups/dozzle-ghsa-9cxj-nat64-ssrf-guard-bypass">Dozzle GHSA-9cxj-2h3q-79m4: NAT64 /48 Prefix Slipped Past the Webhook SSRF Guard (Low)</a></h3>
+<p>Published Dozzle advisory GHSA-9cxj-2h3q-79m4 (Low, CWE-918, no CVE): the webhook SSRF guard only recognised the NAT64 well-known prefix 64:ff9b::/96, so a /48 form embedding 127.0.0.1 or 169.254.169.254 was dialled instead of refused. Affected &gt;= 10.6.15, &lt;= 11.5.0; fix shipped in v11.6.0. I am credited as reporter.</p>
+<a href="/writeups/dozzle-ghsa-9cxj-nat64-ssrf-guard-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/censys-wordpress-file-upload-mass-exploitation-university-firewall"><img src="/img/censys-wordpress-file-upload-mass-exploitation-university-firewall.jpg" alt="Dark university firewall with lime webshell upload arrows" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-26 · Censys, cutoff 23 Dec 2026 · 351,366 sites (one sweep)</p>
 <h3><a href="/writeups/censys-wordpress-file-upload-mass-exploitation-university-firewall">Censys: WordPress File-Upload Mass Exploitation From a University Firewall, 351,366 Sites Scanned</a></h3>
 <p>Censys documented a December 2026 WordPress campaign run from an Indonesian university OPNsense firewall: 351,366 sites scanned in one plugin sweep, 14 CVEs across 13 plugins, webshells confirmed on 6 sites. Ninja Forms CVE-2026-0740 needs 3.3.27; patching alone does not remove planted shells.</p>
