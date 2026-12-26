@@ -181,6 +181,7 @@
 <url><loc>https://adityasunny06.cv/writeups/groupoffice-stored-xss-detectxss-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/gskill-website-backdoor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/guitar-center-data-breach-44-million-payment-cards</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-aws-httpbin-cookie-tossing-open-redirect</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-aws-mcp-sandbox-escape-python</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-37signals-account-takeover-redirect-uri</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-oauth-redirect-credential</loc></url>
@@ -200,6 +201,8 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-discourse-idor-reactions-received-notifications</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-discourse-mcp-dns-rebinding-api-privileges</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-django-dot-segment-cache-poisoning</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-duckduckgo-android-webview-bridge-race-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-duckduckgo-audio-proxy-ssrf-allowlist-bypass-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-duckduckgo-dependabot-poisoned-pipeline</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-author-enumeration-email-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-error-based-sql-injection-order-lookup</loc></url>
@@ -223,6 +226,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-libfilezilla-http-https-connection-reuse-credential-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-mariadb-grant-option-enumeration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-mariadb-nodejs-connector-sql-injection-no-backslash-escapes</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-myndr-cors-wildcard-subdomain-broken-access-control</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-caldav-calendar-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-calendar-business-logic-booking</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-e2ee-metadata-idor</loc></url>
@@ -237,6 +241,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-openverse-svg-thumbnail-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-phpbb-csrf-held-messages</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-phpbb-mcp-topic-view-idor</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-r3-jfrog-artifactory-default-join-key-admin-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-reflected-xss-macro-reinjection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-sql-injection-array-keys</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-vast-xml-injection</loc></url>
