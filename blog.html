@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/haproxy-cve-2026-159626-client-certificate-serial-heap-overflow"><img src="/img/haproxy-cve-2026-159626-client-certificate-serial-heap-overflow.jpg" alt="Dark load-balancer nodes with lime certificate card" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/censys-wordpress-file-upload-mass-exploitation-university-firewall"><img src="/img/censys-wordpress-file-upload-mass-exploitation-university-firewall.jpg" alt="Dark university firewall with lime webshell upload arrows" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · Censys, cutoff 23 Dec 2026 · 351,366 sites (one sweep)</p>
+<h3><a href="/writeups/censys-wordpress-file-upload-mass-exploitation-university-firewall">Censys: WordPress File-Upload Mass Exploitation From a University Firewall, 351,366 Sites Scanned</a></h3>
+<p>Censys documented a December 2026 WordPress campaign run from an Indonesian university OPNsense firewall: 351,366 sites scanned in one plugin sweep, 14 CVEs across 13 plugins, webshells confirmed on 6 sites. Ninja Forms CVE-2026-0740 needs 3.3.27; patching alone does not remove planted shells.</p>
+<a href="/writeups/censys-wordpress-file-upload-mass-exploitation-university-firewall">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/zerotier-breach-hosted-controller-keys-recreate-networks"><img src="/img/zerotier-breach-hosted-controller-keys-recreate-networks.jpg" alt="Dark mesh network nodes with lime controller key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · 24–25 Dec 2026 · 18–22 Dec 2026</p>
+<h3><a href="/writeups/zerotier-breach-hosted-controller-keys-recreate-networks">ZeroTier Breach: Hosted Controller Keys May Have Been Reached — Recreate Your Networks</a></h3>
+<p>ZeroTier breach disclosed 24-25 December 2026: unauthorised access 18-22 December to internal network, databases and limited billing data, possibly code repositories. Hosted controller key access is unconfirmed but cannot be ruled out, so ZeroTier tells customers to create new networks, migrate devices and reset MFA.</p>
+<a href="/writeups/zerotier-breach-hosted-controller-keys-recreate-networks">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/nhg-health-singapore-crm-breach-1-1-million-nric"><img src="/img/nhg-health-singapore-crm-breach-1-1-million-nric.jpg" alt="Dark hospital building with lime survey form and ID card" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · 24 Dec 2026 · ~1.1M people accessed</p>
+<h3><a href="/writeups/nhg-health-singapore-crm-breach-1-1-million-nric">NHG Health Singapore CRM Breach: 1.1 Million People&#x27;s NRIC and Contact Data Accessed</a></h3>
+<p>NHG Health and Synapxe disclosed 24 December 2026 that about 1.1 million people&#x27;s names, contact details, NRIC numbers, ages and chronic-disease admin codes were accessed via a survey app linked to the CRM. Medical records and banking data were not accessed; exfiltration is not evidenced yet.</p>
+<a href="/writeups/nhg-health-singapore-crm-breach-1-1-million-nric">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/kfc-japan-breach-17-45-million-app-members-analytics-vendor"><img src="/img/kfc-japan-breach-17-45-million-app-members-analytics-vendor.jpg" alt="Dark fried chicken bucket silhouette with lime data leak rings" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · 23 Dec 2026 · up to ~17.45M app members</p>
+<h3><a href="/writeups/kfc-japan-breach-17-45-million-app-members-analytics-vendor">KFC Japan Breach: Up to 17.45 Million App Members in Vendor Analytics Hack, Card PINs at Risk</a></h3>
+<p>KFC Japan breach disclosed 23 December 2026: attackers extracted data from a third-party cloud analytics service holding up to about 17.45 million app member records, including KFC Card numbers and PINs. Credit cards and passwords were not held; actual leaked count is unconfirmed.</p>
+<a href="/writeups/kfc-japan-breach-17-45-million-app-members-analytics-vendor">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/adalflow-pypi-malicious-1-1-5-1-1-13-credential-stealer"><img src="/img/adalflow-pypi-malicious-1-1-5-1-1-13-credential-stealer.jpg" alt="Dark Python package box with lime leaking keys" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · adalflow on PyPI · 1.1.5–1.1.13 (9 versions)</p>
+<h3><a href="/writeups/adalflow-pypi-malicious-1-1-5-1-1-13-credential-stealer">AdalFlow PyPI Compromise: Malicious 1.1.5–1.1.13 Steal Credentials on Import, Pin 1.1.4</a></h3>
+<p>AdalFlow PyPI compromise, no CVE assigned: nine malicious versions 1.1.5 to 1.1.13 (wheel and sdist) run a credential stealer on import, with persistence that survives uninstall. Safe pin is 1.1.4; any host that imported 1.1.5-1.1.13 should be treated as compromised.</p>
+<a href="/writeups/adalflow-pypi-malicious-1-1-5-1-1-13-credential-stealer">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/haivision-streamhub-cve-2026-150062-hardcoded-jwt-secret"><img src="/img/haivision-streamhub-cve-2026-150062-hardcoded-jwt-secret.jpg" alt="Dark broadcast hub with lime forged key token" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · CVE-2026-150062, CVE-2026-150061 · 9.8 / 9.1 Critical</p>
+<h3><a href="/writeups/haivision-streamhub-cve-2026-150062-hardcoded-jwt-secret">CVE-2026-150062: Haivision Streamhub Hardcoded JWT Secret Auth Bypass CVSS 9.8, Fixed in 4.0.0</a></h3>
+<p>CVE-2026-150062 in Haivision (Aviwest) Streamhub before 4.0.0, CVSS 9.8: a hardcoded value lets anyone forge an admin JWT for WebSocket access. Companion CVE-2026-150061 (CVSS 9.1) command injection affects before 4.4.9 — upgrade to 4.4.9+ for both.</p>
+<a href="/writeups/haivision-streamhub-cve-2026-150062-hardcoded-jwt-secret">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest"><img src="/img/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest.jpg" alt="Dark database login panel with lime crack" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · GHSA-ppcf-545x-q33p · 9.8 Critical</p>
+<h3><a href="/writeups/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest">GHSA-ppcf-545x-q33p: Adminer Pre-Auth RCE CVSS 9.8 — Fixed in 6.3.4, Docker latest Still Vulnerable</a></h3>
+<p>GHSA-ppcf-545x-q33p in Adminer, CVSS 9.8, no CVE assigned yet: a visitor with no account runs code via the login page (PDO PostgreSQL NUL byte). Affected 6.3.3 and earlier incl. 5.x; fixed 6.3.4. Official Docker latest was still 6.3.2 on 25 Dec.</p>
+<a href="/writeups/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/haproxy-cve-2026-159626-client-certificate-serial-heap-overflow"><img src="/img/haproxy-cve-2026-159626-client-certificate-serial-heap-overflow.jpg" alt="Dark load-balancer nodes with lime certificate card" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-25 · CVE-2026-159626 · CVSS 8.8 / 8.2 · HAProxy 3.5.0 – 3.5.1 only</p>
 <h3><a href="/writeups/haproxy-cve-2026-159626-client-certificate-serial-heap-overflow">CVE-2026-159626 HAProxy: Oversized Client Certificate Serial Overflows the Heap in do-ocsp-request, CVSS 8.8</a></h3>
 <p>CVE-2026-159626 (CVSS 8.8 v4.0 / 8.2 v3.1; HAProxy graded the fix BUG/MEDIUM): HAProxy 3.5.0 and 3.5.1 with the new do-ocsp-request action encode an OCSP request without a size check, so a client certificate with an oversized serial number heap-overflows and crashes the worker. Fixed in 3.5.2 (23 Dec 2026); CVE published 25 Dec.</p>
