@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Coinbase Deposit Bug: Corporate Cash Stolen on Christmas Day, Customer Funds Safe — Aditya Sunny</title>
+<meta name="description" content="Coinbase confirmed on 25 Dec 2026 that a deposit-processing bug was exploited to take a &#x27;small amount&#x27; of corporate cash; the bug is patched and customer funds were not impacted. Analysts traced $80M–$86M+ in same-day withdrawals, but Coinbase has not confirmed those flows are the theft.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas">
+<meta property="og:type" content="article"><meta property="og:title" content="Coinbase Deposit Bug: Corporate Cash Stolen on Christmas Day, Customer Funds Safe">
+<meta property="og:description" content="Coinbase confirmed on 25 Dec 2026 that a deposit-processing bug was exploited to take a &#x27;small amount&#x27; of corporate cash; the bug is patched and customer funds were not impacted. Analysts traced $80M–$86M+ in same-day withdrawals, but Coinbase has not confirmed those flows are the theft.">
+<meta property="og:image" content="https://adityasunny06.cv/img/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Coinbase Deposit Bug: Corporate Cash Stolen on Christmas Day, Customer Funds Safe", "description": "Coinbase confirmed on 25 Dec 2026 that a deposit-processing bug was exploited to take a 'small amount' of corporate cash; the bug is patched and customer funds were not impacted. Analysts traced $80M\u2013$86M+ in same-day withdrawals, but Coinbase has not confirmed those flows are the theft.", "image": "https://adityasunny06.cv/img/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-26", "mainEntityOfPage": "https://adityasunny06.cv/writeups/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at Coinbase on 25 December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Coinbase said on Christmas Day 2026 that it detected a deposit-processing bug that was exploited to take a small amount of its own corporate cash. The bug has been patched, Coinbase is pursuing those responsible and working to recover funds, and it states there was no access to Coinbase systems or accounts and no impact on customer funds or corporate operations. No customer action was asked for."}}, {"@type": "Question", "name": "How much was stolen from Coinbase?", "acceptedAnswer": {"@type": "Answer", "text": "Coinbase has not disclosed a figure \u2014 only 'a small amount' of corporate cash. Separately, on-chain analysts traced large same-day withdrawals: MLM Onchain put them at about $80 million, Lookonchain at more than $86 million across roughly 40 wallets, and Arkham data cited by Cryptonews valued the addresses at $86.49 million. Coinbase did not confirm to reporters that those withdrawals are linked to the exploit, so headlines stating 'Coinbase lost $80 million' go further than Coinbase's own statement."}}, {"@type": "Question", "name": "Were customer funds or accounts affected?", "acceptedAnswer": {"@type": "Answer", "text": "Per Coinbase: no. It said there was no access to Coinbase systems or accounts, customer funds were not impacted, and corporate operations were unaffected. The loss it confirmed is its own corporate cash taken through the deposit bug. That is a different shape from a hot-wallet hack or an account breach."}}, {"@type": "Question", "name": "What was the bug exactly?", "acceptedAnswer": {"@type": "Answer", "text": "Undisclosed. Coinbase named only a 'deposit processing bug' \u2014 which crediting logic failed, how it was triggered, when it was introduced, how long it was exploited and whether funds have been recovered are all unpublished. Explanations like double-crediting are outside inference, not Coinbase confirmation. A secondhand claim linking the pattern to another compromised bank is unreconciled speculation with no primary source."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Crypto · Exchange Incident</p>
+<h1>Christmas morning, <em>the deposit ledger lied</em></h1>
+<div class="meta"><span class="pill">Incident: Coinbase deposit bug</span><span class="pill">Date: 25 Dec 2026</span><span class="pill">Customer funds: not impacted</span><span class="pill">Amount: undisclosed ('small amount')</span></div>
+<img class="hero" src="/img/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas.jpg" alt="Dark coin outline with lime deposit arrow and warning ring" loading="eager">
+<p class="cap">Coinbase says small and corporate; analysts saw $80M+ move. Both numbers need labels.</p>
+<div class="tldr"><b>TL;DR — Coinbase deposit bug:</b> on <b>25 December 2026</b> Coinbase confirmed a <b>deposit-processing bug</b> was exploited to take a <b>'small amount' of corporate cash</b>; the bug is <b>patched</b> and <b>customer funds were not impacted</b>. Analysts separately traced <b>$80M–$86M+</b> in same-day withdrawals — <b>Coinbase has not confirmed</b> those flows are the theft, so do not merge the two numbers.</div>
+<h2>Why it matters</h2>
+<p>Coinbase is a publicly listed custodian; a bug that mints or releases corporate cash through deposit processing is a ledger-integrity story, not a wallet story. Deposit crediting is where exchanges decide 'money arrived' — get it wrong and balances appear that were never paid for. Contrast our <a href="/writeups/coinbase-au10tix-breach-id-verification-data">Coinbase AU10TIX ID-verification breach</a> post (vendor data exposure) and the <a href="/writeups/nexi-breach-42000-transactions-card-data-cvv-stolen">Nexi card-data breach</a>: this time the confirmed loss is the house's own cash through its own logic.</p>
+<h2>Technical mechanism</h2>
+<p>Honest limit: <b>Coinbase disclosed almost no mechanism</b> — just 'deposit processing bug', detected the morning of 25 December and patched the same day. Which crediting rule failed, what input triggered it, which assets Coinbase itself lost and how long exploitation ran are all undisclosed. What is public is the on-chain trail analysts flagged before and around the statement: MLM Onchain reported roughly <b>$80M</b> withdrawn over several hours, mostly USDC plus some cbBTC, swapped into about 38,000 ETH and 18.7M DAI; Lookonchain counted <b>more than $86M</b> across about 40 wallets (80M+ USDC plus 115.5 cbBTC), with ETH acquired put at 41,791; Arkham data cited by Cryptonews valued the addresses at <b>$86.49M</b>. Coinbase declined to confirm the linkage and referred reporters to its statements. A claim circulating via MLM, attributed secondhand to investigator ZachXBT, likens the pattern to November's Crédit Mutuel Arkéa attack and suggests another institution may have been compromised with withdrawals passing through Coinbase — no primary post exists, so treat it as speculation.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Detected</td><td>Morning of 25 Dec 2026 (Coinbase)</td></tr>
+<tr><td>Confirmed loss</td><td>'Small amount' of corporate cash — no figure</td></tr>
+<tr><td>Analyst-traced flows</td><td>~$80M (MLM) / $86M+ (Lookonchain) / $86.49M (Arkham) — linkage unconfirmed</td></tr>
+<tr><td>Customer funds/accounts</td><td>Not impacted; no system/account access (Coinbase)</td></tr>
+<tr><td>Status</td><td>Bug patched; recovery and pursuit ongoing</td></tr></table>
+<h2>Timeline</h2>
+<ul><li><b>Early 25 Dec 2026:</b> MLM Onchain flags ~$80M in withdrawals.</li>
+<li><b>~12:10 UTC:</b> Coinbase Support states corporate cash was taken through a platform bug, now patched, customer funds safe.</li>
+<li><b>~13:06 UTC:</b> security chief Jeff Lunglhofer specifies a deposit-processing bug detected that morning.</li>
+<li><b>14:24 UTC:</b> CoinDesk publishes, updating with Lookonchain's $86M estimate.</li></ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>No CVE, no CVSS — severity here is ledger trust. The defensible headline is narrow: Coinbase confirmed an undisclosed corporate loss through a deposit bug. The $80M+ figure is real on-chain movement but unconfirmed as theft, and 'small amount' sits awkwardly next to it; both can be true if the traced wallets are not (only) the exploit, or if 'small' is relative to Coinbase's balance sheet. Until Coinbase publishes a figure or a post-mortem, any single-number version of this story is overclaiming.</p>
+<h2>Defender actions</h2>
+<ul><li>Customers: no action requested; stay alert for phishing that uses the incident as bait, and verify any 'Coinbase' message inside the app.</li>
+<li>Exchanges and fintechs: deposit crediting needs idempotency keys, reconciliation between on-chain deposits and internal ledger credits, and withdrawal holds when credited balances do not match settled deposits.</li>
+<li>Monitor public outflows against known corporate wallets — analysts spotted this before the statement, but wallet attribution alone does not prove theft.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Money-creation surfaces — deposit crediting, refunds, referral bonuses, balance adjustments — are business-logic gold. In authorised testing, the questions are always the same: can one deposit credit twice, can a pending deposit withdraw, does a reorg or a duplicate webhook re-credit? Idempotency and reconciliation are the controls; their absence is the finding.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Attack class in simple words:</b> the machine that records 'money arrived' had a flaw, and someone used it to walk out with the company's own cash — customers' money was not touched, says Coinbase. <b>How the signal was caught:</b> blockchain analysts saw unusually large withdrawals on Christmas morning and flagged them publicly; Coinbase then confirmed a deposit bug. <b>Practice legally:</b> build a toy ledger in your own code and test double-credit and replay cases against it, and study PortSwigger's business-logic labs — never probe a real exchange's deposit system.</p>
+<p><b>Sources:</b> Coinbase Support and Jeff Lunglhofer statements, 25 Dec 2026, as quoted identically by CoinDesk, Cointelegraph and Cryptonews (X posts themselves could not be opened in this session — flagged); MLM Onchain and Lookonchain analyst figures via those outlets; Arkham data via Cryptonews.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
