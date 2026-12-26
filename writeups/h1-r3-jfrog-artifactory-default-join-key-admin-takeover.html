@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Authentication Bypass in R3 JFrog Artifactory: Default Empty Join Key Allowed Forged Admin Trust — Critical — Aditya Sunny</title>
+<meta name="description" content="R3 JFrog Artifactory ran with a default empty join key, so an unauthenticated attacker could forge a join token, register a rogue trusted service, and take full admin of the artifact registry. HackerOne #3994056 by qw3rjo, Critical, CVE-2026-82329.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-r3-jfrog-artifactory-default-join-key-admin-takeover">
+<meta property="og:type" content="article"><meta property="og:title" content="Authentication Bypass in R3 JFrog Artifactory: Default Empty Join Key Allowed Forged Admin Trust — Critical">
+<meta property="og:description" content="R3 JFrog Artifactory ran with a default empty join key, so an unauthenticated attacker could forge a join token, register a rogue trusted service, and take full admin of the artifact registry. HackerOne #3994056 by qw3rjo, Critical, CVE-2026-82329.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-r3-jfrog-default-key.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Authentication Bypass in R3 JFrog Artifactory: Default Empty Join Key Allowed Forged Admin Trust \u2014 Critical", "description": "R3 JFrog Artifactory ran with a default empty join key, so an unauthenticated attacker could forge a join token, register a rogue trusted service, and take full admin of the artifact registry. HackerOne #3994056 by qw3rjo, Critical, CVE-2026-82329.", "image": "https://adityasunny06.cv/img/h1-r3-jfrog-default-key.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-26", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-r3-jfrog-artifactory-default-join-key-admin-takeover"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "R3 JFrog Artifactory was running with a default or empty join key. In JFrog trust model the join key signs join tokens that let a new service register as trusted. With the key effectively known, an unauthenticated attacker could forge a valid join JWT, register a rogue trusted service, and from there obtain full administrative access."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "None \u2014 only network reachability of the Artifactory instance and knowledge of JFrog default-key behaviour."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "Full admin control of the artifact registry: users, repositories and stored credentials were enumerable, and write access was proven. That is supply-chain crown-jewel access, though actual tampering with artifacts or downstream compromise was not evidenced."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "Install JFrog Artifactory or a similar registry in your own lab, leave defaults in place, then harden it and compare. Study vendor hardening guides for join keys and default credentials, and only ever test instances you own or that are explicitly in scope."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · R3 · Authentication Bypass</p>
+<h1>The master key was blank. <em>Anyone could sign themselves in.</em></h1>
+<div class="meta"><span class="pill">Program: R3</span><span class="pill">Class: Authentication Bypass</span><span class="pill">Severity: Critical 10.0</span><span class="pill">HackerOne #3994056</span></div>
+<img class="hero" src="/img/h1-r3-jfrog-default-key.jpg" alt="An artifact warehouse vault with an empty key slot, a forged lime key token opening the admin door" loading="eager">
+<p class="cap">Default or empty secrets in infrastructure software are not misconfigurations — they are authentication bypasses.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Authentication bypass in R3 JFrog Artifactory</b>: the registry at software.r3.com ran with a <b>default/empty join key</b> — the secret that signs tokens letting new services join as trusted. An <b>unauthenticated attacker could forge a join token</b>, register a rogue trusted service, and walk away with <b>full admin access</b>. Researcher <b>qw3rjo</b> reported it as <b>HackerOne #3994056</b>, <b>Critical</b>, reported 3 September 2026, disclosed <b>8 October 2026</b>, resolved, <b>CVE-2026-82329</b>, bounty not shown.</div>
+<h2>What the bug was</h2>
+<p>Artifact registries are where a company software supply chain physically lives: build outputs, dependencies, signing material, and often credentials for everything downstream. JFrog services trust each other through join tokens signed with a shared join key. If that key is empty or left at a predictable default, the signature proves nothing — anyone can mint a token that says trust me, register their own service into the cluster trust fabric, and inherit administrative power over the registry. No password guessing, no exploit chain: the front door key was blank, and blank is a value every attacker knows.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Spot the crown jewel:</b> an internet-reachable Artifactory instance belonging to a blockchain infrastructure company.</li>
+<li><b>Check the trust bootstrap:</b> does it accept join tokens signed with the default/empty key?</li>
+<li><b>Forge and join:</b> mint a valid join JWT with the known key and register a rogue trusted service.</li>
+<li><b>Prove admin:</b> enumerate users and repositories and demonstrate write access. (Default-secret cousins: <a href="/writeups/h1-essity-sap-oauth-default-credentials">the Essity SAP OAuth default credentials</a> and <a href="/writeups/h1-wordpress-secrets-api-predictable-wrapping-key-localized">the WordPress predictable wrapping key</a> — predictable secrets fail the same way at every scale.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Full administrative takeover of the artifact registry</b> — hundreds of users and repositories under attacker control, with stored tokens and keys exposed. From there, poisoning artifacts that downstream systems trust is the obvious next step, which is why registries are supply-chain targets. <b>Honest limits:</b> potential impact is not proven impact — there is no evidence artifacts were actually tampered with or downstream systems compromised. And an ethics note every beginner should absorb: proving admin needs one harmless action. Extracting everyone tokens goes far beyond minimal proof and can turn a great finding into a scope problem.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Set a <b>strong, unique join key</b> at install time and refuse to start, or loudly warn, when it is empty or default.</li>
+<li><b>Rotate all trust material and stored credentials</b> after any exposure, and audit tokens issued while the default was live.</li>
+<li>Keep registries off the public internet where possible; where they must be reachable, treat them like production crown jewels with monitoring on service-join events.</li>
+<li>Resolved and disclosed with <b>CVE-2026-82329</b>.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>authentication bypass via default secret</i> — the system checks a signature, but the signing key is public knowledge, so the check passes for everyone. A lock whose key ships in the manual is decoration.</p>
+<p><b>The signal to look for:</b> infrastructure software with join keys, cluster secrets, default admin accounts, or setup wizards that let you skip the security step. Vendor hardening guides list exactly the defaults attackers try first.</p>
+<p><b>Where to practice legally:</b> your own lab registry or CI server, default then hardened; HackTheBox machines with default-credential themes. Never forge tokens against a company registry outside an explicit scope.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3994056 — reported by <a href="https://hackerone.com/qw3rjo">qw3rjo</a> to R3, disclosed 8 Oct 2026, Critical, CVE-2026-82329, bounty not shown, resolved. Original report: <a href="https://hackerone.com/reports/3994056">hackerone.com/reports/3994056</a>. This post is an original beginner-oriented summary — read the original report for the full detail.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
