@@ -62,7 +62,37 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/dnssec-cve-2026-11721-cve-2026-52688-wildcard-cache-poisoning"><img src="/img/dnssec-cve-2026-11721-cve-2026-52688-wildcard-cache-poisoning.jpg" alt="Dark DNS tree with lime forged wildcard branch and stamp ring" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/fidelity-international-breach-email-platform-customer-data"><img src="/img/fidelity-international-breach-email-platform-customer-data.jpg" alt="Dark envelope outline with lime identity card and warning ring" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · Fidelity International (UK) · name, email, DOB, postcode</p>
+<h3><a href="/writeups/fidelity-international-breach-email-platform-customer-data">Fidelity International Breach: Names, Emails, Dates of Birth and Postcodes Taken via Email Platform</a></h3>
+<p>Fidelity International disclosed in December 2026 that an unauthorised third party obtained some UK Personal Investing customers&#x27; names, emails, dates of birth and postcodes through its customer-email platform. Money and investments are safe; the number affected is undisclosed — 1.7M is total UK customers, not victims.</p>
+<a href="/writeups/fidelity-international-breach-email-platform-customer-data">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas"><img src="/img/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas.jpg" alt="Dark coin outline with lime deposit arrow and warning ring" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · Coinbase deposit bug · 25 Dec 2026</p>
+<h3><a href="/writeups/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas">Coinbase Deposit Bug: Corporate Cash Stolen on Christmas Day, Customer Funds Safe</a></h3>
+<p>Coinbase confirmed on 25 Dec 2026 that a deposit-processing bug was exploited to take a &#x27;small amount&#x27; of corporate cash; the bug is patched and customer funds were not impacted. Analysts traced $80M–$86M+ in same-day withdrawals, but Coinbase has not confirmed those flows are the theft.</p>
+<a href="/writeups/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/opensign-cve-2026-160093-defaultdata-otp-account-takeover"><img src="/img/opensign-cve-2026-160093-defaultdata-otp-account-takeover.jpg" alt="Dark document outline with lime signature line and forged code digits" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · CVE-2026-160093 · 9.3 / 9.1 Critical</p>
+<h3><a href="/writeups/opensign-cve-2026-160093-defaultdata-otp-account-takeover">CVE-2026-160093 OpenSign: Forge Any Email Login Code, Take Over Any Account</a></h3>
+<p>CVE-2026-160093 (CVSS 4.0: 9.3 / 3.1: 9.1) is a missing-authorization flaw in OpenSign&#x27;s Parse class defaultdata_Otp: with only the public app ID, an unauthenticated attacker writes a chosen OTP for any email and logs in as that user. Affected: OpenSign before 3.3.1. Fixed in 3.3.1.</p>
+<a href="/writeups/opensign-cve-2026-160093-defaultdata-otp-account-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/solace-event-broker-cve-2026-146900-web-transport-heap-overflow"><img src="/img/solace-event-broker-cve-2026-146900-web-transport-heap-overflow.jpg" alt="Dark message queue outline with lime overflow burst" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · CVE-2026-146900 · 9.9 Critical</p>
+<h3><a href="/writeups/solace-event-broker-cve-2026-146900-web-transport-heap-overflow">CVE-2026-146900 Solace Event Broker: Unauthenticated Heap Overflow in Web Transport, CVSS 9.9</a></h3>
+<p>CVE-2026-146900 (CVSS 4.0: 9.9) is a heap-based buffer overflow in Solace Event Broker web transport message reassembly, triggerable remotely without authentication. Fixed in 10.8.1.638, 10.25.0.435, 10.26.0.9280 and 10.26.11.15216 — but a second companion overflow, SOL-158648, needs 10.26.12.15409.</p>
+<a href="/writeups/solace-event-broker-cve-2026-146900-web-transport-heap-overflow">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/authentik-cve-2026-160087-cve-2026-160086-authentication-bypass"><img src="/img/authentik-cve-2026-160087-cve-2026-160086-authentication-bypass.jpg" alt="Dark gate outline with lime keyhole bypass arrows" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · CVE-2026-160087 + CVE-2026-160086 · 9.4 / 9.3 (v4.0)</p>
+<h3><a href="/writeups/authentik-cve-2026-160087-cve-2026-160086-authentication-bypass">CVE-2026-160087 + CVE-2026-160086 authentik: Two Authentication Bypasses in the SSO Server</a></h3>
+<p>CVE-2026-160087 (CVSS 4.0: 9.4 / 3.1: 8.7) lets a federated JWT matched by username alone take over any authentik user; CVE-2026-160086 (9.3 / 9.1) lets encoded traversal paths skip nginx forward-auth session checks. Affected: authentik before 2026.5.9 and 2026.8.0–2026.8.6. Fixed in 2026.5.9 and 2026.8.7.</p>
+<a href="/writeups/authentik-cve-2026-160087-cve-2026-160086-authentication-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/rsa-authentication-manager-cve-2026-103052-ct-kip-unauthenticated-rce"><img src="/img/rsa-authentication-manager-cve-2026-103052-ct-kip-unauthenticated-rce.jpg" alt="Dark key token outline with lime provisioning arc and warning ring" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-26 · CVE-2026-103052 · 9.8 Critical</p>
+<h3><a href="/writeups/rsa-authentication-manager-cve-2026-103052-ct-kip-unauthenticated-rce">CVE-2026-103052 RSA Authentication Manager: Unauthenticated RCE in the CT-KIP SecurID Provisioning Service</a></h3>
+<p>CVE-2026-103052 (CVSS 9.8) is an unauthenticated remote code execution chain in RSA Authentication Manager&#x27;s CT-KIP service, which faces untrusted networks by design. Affected: 8.9–8.9 P3, 8.8–8.8 P4, 8.7–8.7 SP2 P7 and earlier. Fixed in 8.9 P4, 8.8 P5 and 8.7 SP2 P8.</p>
+<a href="/writeups/rsa-authentication-manager-cve-2026-103052-ct-kip-unauthenticated-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/dnssec-cve-2026-11721-cve-2026-52688-wildcard-cache-poisoning"><img src="/img/dnssec-cve-2026-11721-cve-2026-52688-wildcard-cache-poisoning.jpg" alt="Dark DNS tree with lime forged wildcard branch and stamp ring" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-26 · CVE-2026-11721 · CVSS 7.5 · CVE-2026-52688 · CVSS 7.5</p>
 <h3><a href="/writeups/dnssec-cve-2026-11721-cve-2026-52688-wildcard-cache-poisoning">CVE-2026-11721 and CVE-2026-52688 DNSSEC: Forged Answers Stamped Authenticated in BIND, PowerDNS, Knot</a></h3>
 <p>CVE-2026-11721 (BIND), CVE-2026-52688 (PowerDNS Recursor) and CVE-2026-44690 (Unbound), CVSS 7.5: a DNSSEC spec gap let resolvers cache a forged wildcard and answer nonexistent names with attacker IPs marked authenticated. Fixed July 2026; full details published 22 Dec.</p>
