@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>CORS Misconfiguration in Myndr: Wildcard Subdomain Reflection With Credentials Exposed Admin Endpoints — Aditya Sunny</title>
+<meta name="description" content="Myndr CORS policy reflected any *.myndr.net origin, including http, together with Allow-Credentials on admin and dashboard endpoints — extending trust to every subdomain, including forgotten ones. HackerOne #3930102 by shubham71, no rating, resolved.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-myndr-cors-wildcard-subdomain-broken-access-control">
+<meta property="og:type" content="article"><meta property="og:title" content="CORS Misconfiguration in Myndr: Wildcard Subdomain Reflection With Credentials Exposed Admin Endpoints">
+<meta property="og:description" content="Myndr CORS policy reflected any *.myndr.net origin, including http, together with Allow-Credentials on admin and dashboard endpoints — extending trust to every subdomain, including forgotten ones. HackerOne #3930102 by shubham71, no rating, resolved.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-myndr-cors-reflection.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "CORS Misconfiguration in Myndr: Wildcard Subdomain Reflection With Credentials Exposed Admin Endpoints", "description": "Myndr CORS policy reflected any *.myndr.net origin, including http, together with Allow-Credentials on admin and dashboard endpoints \u2014 extending trust to every subdomain, including forgotten ones. HackerOne #3930102 by shubham71, no rating, resolved.", "image": "https://adityasunny06.cv/img/h1-myndr-cors-reflection.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-26", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-myndr-cors-wildcard-subdomain-broken-access-control"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "Myndr CORS policy reflected any *.myndr.net origin, including plain http origins, together with Access-Control-Allow-Credentials, on sensitive endpoints including admin, login-admin, new-password and dashboard. Script on any subdomain could make credentialed cross-origin requests and read the responses, and the login form nonce could be read cross-origin, weakening CSRF protection."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "Exploitation needed attacker-controlled content on a myndr.net subdomain \u2014 for example a takeover or user-content subdomain \u2014 plus a logged-in victim visiting it. The header reflection itself was visible to anyone."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "A trust boundary stretched across every subdomain. Actual subdomain control, an authenticated admin response read, or account takeover were not demonstrated, which is why the report carried no rating despite a claimed CVSS 7.5."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy CORS labs teach origin reflection and credentialed reads safely. In your own lab app, reflect origins with credentials, then fix it to an exact allowlist and compare browser behaviour."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Myndr · CORS Misconfiguration</p>
+<h1>Every subdomain was trusted. <em>Including the forgotten ones.</em></h1>
+<div class="meta"><span class="pill">Program: Myndr</span><span class="pill">Class: CORS Misconfiguration</span><span class="pill">Severity: No rating</span><span class="pill">HackerOne #3930102</span></div>
+<img class="hero" src="/img/h1-myndr-cors-reflection.jpg" alt="A central admin vault reflecting lime trust beams out to a ring of small subdomain houses, one dark and abandoned" loading="eager">
+<p class="cap">Wildcard-subdomain CORS with credentials means your weakest subdomain speaks for your admin panel.</p>
+<div class="tldr"><b>TL;DR —</b> <b>CORS misconfiguration in Myndr</b>: the policy <b>reflected any *.myndr.net origin</b> — including plain <b>http</b> — together with <b>Access-Control-Allow-Credentials</b>, on sensitive endpoints like <b>admin, login-admin, new-password and dashboard</b>. Any subdomain script could make <b>credentialed cross-origin requests and read responses</b>. Researcher <b>shubham71</b> reported it as <b>HackerOne #3930102</b>, <b>no rating</b>, reported 10 August 2026, resolved 8 September 2026, disclosed <b>10 September 2026</b>, no bounty.</div>
+<h2>What the bug was</h2>
+<p>CORS is the browser permission slip for cross-origin reads. Reflecting an origin back with credentials allowed says: this other site may read responses as the logged-in user. Doing that for an exact, trusted partner origin can be fine. Doing it for every subdomain, over http as well as https, quietly redefines your security boundary to include every test box, marketing page, user-content host, and forgotten subdomain you have ever created — plus any future subdomain takeover. Even the login form nonce became readable cross-origin, sawing at the CSRF protection that nonce exists to provide.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Send a crafted Origin:</b> request sensitive endpoints with an Origin header from a sibling subdomain and watch what comes back.</li>
+<li><b>Read the reflection:</b> the response echoes the subdomain origin and allows credentials — the dangerous pair.</li>
+<li><b>Check the scope:</b> admin, login, password and dashboard endpoints all behave the same, and http origins are accepted too.</li>
+<li><b>Map the chain honestly:</b> full exploitation still needs attacker content on some subdomain and a logged-in victim. (Trust-boundary cousins: <a href="/writeups/h1-shopify-dev-store-ucp-mcp-broken-access-control">the Shopify dev-store catalog exposure</a> and <a href="/writeups/h1-wordpress-gatherpress-rsvp-broken-access-control">the WordPress GatherPress RSVP disclosure</a> — a boundary drawn wider than intended.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Credentialed cross-origin reads from any subdomain</b> — if any one subdomain falls to takeover or hosts user content, admin responses become readable as the victim. <b>Honest limits:</b> subdomain control, an actual admin data read, and account takeover were not demonstrated, and the claimed CVSS overstated it by assuming no privileges and no user interaction. The vendor still fixed it fast — confirmation was requested the next day — because a boundary this wide is a loaded foot-gun even before anyone pulls the trigger.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Reflect only an <b>exact allowlist of origins</b> that genuinely need credentialed reads; never wildcard subdomains, never http.</li>
+<li>Keep admin and password endpoints <b>off CORS entirely</b> unless a real cross-origin client exists.</li>
+<li>Treat subdomain inventory as part of your auth boundary: remove dangling records before they become takeovers.</li>
+<li>Fixed and researcher-confirmed by <b>7 September 2026</b>, resolved 8 September; no CVE was shown.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>CORS misconfiguration</i> — the server tells browsers that other sites may read its responses with your cookies attached. The bug is rarely CORS itself; it is who gets reflected. Every reflected origin is a site you have decided to trust with your users sessions.</p>
+<p><b>The signal to look for:</b> send Origin headers — sibling subdomain, http variant, null, lookalike domains — and read Access-Control-Allow-Origin plus Allow-Credentials in the response. Reflection plus credentials on sensitive endpoints is the pattern.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy CORS labs; your own two-origin lab app. On live programs, header probing is usually in scope, but never chain it into real user data.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: HackerOne report #3930102 — reported by <a href="https://hackerone.com/shubham71">shubham71</a> to Myndr, disclosed 10 Sep 2026, no rating, no bounty, resolved 8 Sep 2026. Original report: <a href="https://hackerone.com/reports/3930102">hackerone.com/reports/3930102</a>. This post is an original beginner-oriented summary — read the original report for the full detail.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
