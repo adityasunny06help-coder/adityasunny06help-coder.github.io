@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Dozzle GHSA-9cxj-2h3q-79m4: NAT64 /48 Prefix Slipped Past the Webhook SSRF Guard (Low) — Aditya Sunny</title>
+<meta name="description" content="Published Dozzle advisory GHSA-9cxj-2h3q-79m4 (Low, CWE-918, no CVE): the webhook SSRF guard only recognised the NAT64 well-known prefix 64:ff9b::/96, so a /48 form embedding 127.0.0.1 or 169.254.169.254 was dialled instead of refused. Affected &gt;= 10.6.15, &lt;= 11.5.0; fix shipped in v11.6.0. I am credited as reporter.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/dozzle-ghsa-9cxj-nat64-ssrf-guard-bypass">
+<meta property="og:type" content="article"><meta property="og:title" content="Dozzle GHSA-9cxj-2h3q-79m4: NAT64 /48 Prefix Slipped Past the Webhook SSRF Guard (Low)">
+<meta property="og:description" content="Published Dozzle advisory GHSA-9cxj-2h3q-79m4 (Low, CWE-918, no CVE): the webhook SSRF guard only recognised the NAT64 well-known prefix 64:ff9b::/96, so a /48 form embedding 127.0.0.1 or 169.254.169.254 was dialled instead of refused. Affected &gt;= 10.6.15, &lt;= 11.5.0; fix shipped in v11.6.0. I am credited as reporter.">
+<meta property="og:image" content="https://adityasunny06.cv/img/dozzle-ghsa-9cxj.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Dozzle GHSA-9cxj-2h3q-79m4: NAT64 /48 Prefix Slipped Past the Webhook SSRF Guard (Low)", "description": "Published Dozzle advisory GHSA-9cxj-2h3q-79m4 (Low, CWE-918, no CVE): the webhook SSRF guard only recognised the NAT64 well-known prefix 64:ff9b::/96, so a /48 form embedding 127.0.0.1 or 169.254.169.254 was dialled instead of refused. Affected >= 10.6.15, <= 11.5.0; fix shipped in v11.6.0. I am credited as reporter.", "image": "https://adityasunny06.cv/img/dozzle-ghsa-9cxj.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-26", "mainEntityOfPage": "https://adityasunny06.cv/writeups/dozzle-ghsa-9cxj-nat64-ssrf-guard-bypass"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GHSA-9cxj-2h3q-79m4?", "acceptedAnswer": {"@type": "Answer", "text": "A published GitHub Security Advisory for Dozzle (Low severity, CWE-918 Server-Side Request Forgery, no CVE assigned). Dozzle's webhook SSRF guard unwraps IPv6 transition addresses and re-checks the embedded IPv4 address, but for the NAT64 well-known prefix 64:ff9b:: it only recognised the /96 form. RFC 6052 also allows /32, /40, /48, /56 and /64, where the embedded IPv4 sits at a different position. At those lengths the guard returned 'not blocked' and the webhook dispatcher dialled the address \u2014 so in a deployment with a NAT64 gateway in the network path, http://[64:ff9b:0:7f00:1::]/ translates to 127.0.0.1 and http://[64:ff9b:0:a9fe:a9fe::]/ to the cloud-metadata address 169.254.169.254, both of which the guard exists to refuse."}}, {"@type": "Question", "name": "Who is affected and what is the fix?", "acceptedAnswer": {"@type": "Answer", "text": "Per the advisory, the Go package github.com/amir20/dozzle is affected in versions >= 10.6.15 and <= 11.5.0 \u2014 every version carrying the earlier CVE-2026-73087 transition-address fix. The fix commit c2419b3 ('block every NAT64 well-known prefix length in the webhook guard', 25 November 2026) shipped in v11.6.0, so upgrade to v11.6.0 or later. Versions before 10.6.15 are covered by CVE-2026-73087 itself."}}, {"@type": "Question", "name": "What could an attacker actually get?", "acceptedAnswer": {"@type": "Answer", "text": "Only in a deployment whose network path includes a NAT64 gateway (IPv6-only, mobile/edge or some cloud VPC networks): a caller able to test a webhook URL \u2014 any user in the default no-auth deployment, or a user with the notifications role under SIMPLE auth \u2014 could make Dozzle issue HTTP POSTs to internal IPv4 services, including loopback and 169.254.169.254. The dispatcher does not reflect response bodies, so read-out is limited to the target's HTTP status code and timing; the write side is a POST with a JSON event body, which can trigger state-changing endpoints on internal services that accept unauthenticated POSTs."}}, {"@type": "Question", "name": "Who is credited?", "acceptedAnswer": {"@type": "Answer", "text": "I (adityasunny06help-coder) am credited in the advisory as the reporter. I filed it on 25 November 2026 as Moderate 4.8 (CWE-918), with guard-level and live-dial proof on v11.5.0; the vendor published it as Low with no CVSS vector and no CVE on 1 December 2026."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">GitHub Advisory · Dozzle · GHSA-9cxj-2h3q-79m4</p>
+<h1>The guard checked one prefix length — <em>NAT64 allows six</em></h1>
+<div class="meta"><span class="pill">Project: Dozzle</span><span class="pill">Advisory: GHSA-9cxj-2h3q-79m4</span><span class="pill">Severity: Low (vendor), CWE-918</span><span class="pill">Status: Published 1 Dec 2026, fix in v11.6.0</span></div>
+<img class="hero" src="/img/dozzle-ghsa-9cxj.jpg" alt="Dark log-viewer panel with a lime arrow carrying an IPv6 address past a grey shield toward a loopback box" loading="eager">
+<p class="cap">64:ff9b::7f00:1 was refused. 64:ff9b:0:7f00:1:: — the same 127.0.0.1 at a different prefix length — was dialled.</p>
+<div class="tldr"><b>TL;DR —</b> Dozzle's webhook feature lets a user point a notification at a URL, so an SSRF guard (<code>isBlockedIP</code>) refuses targets that resolve to loopback, private or metadata addresses — including IPv6 transition forms that <i>embed</i> an IPv4 address. For the NAT64 well-known prefix <code>64:ff9b::</code> the guard only recognised the <b>/96</b> form. RFC 6052 allows six prefix lengths, and at <b>/48</b> the same embedded <code>127.0.0.1</code> — <code>64:ff9b:0:7f00:1::</code> — was <b>dialled instead of refused</b>. <b>GHSA-9cxj-2h3q-79m4</b> (Low, CWE-918, no CVE) was published <b>1 December 2026</b>; affected <b>&gt;= 10.6.15, &lt;= 11.5.0</b>, fix shipped in <b>v11.6.0</b>. I am credited as reporter.</div>
+<h2>The boundary that was supposed to hold</h2>
+<p>Dozzle is a real-time log viewer for Docker. Its notification webhooks POST events to a user-supplied URL, which is a textbook SSRF surface: without a guard, anyone who can configure or test a webhook can make the Dozzle server call internal services — loopback admin panels, the cloud-metadata endpoint at <code>169.254.169.254</code>, anything reachable from the host. The guard in <code>internal/notification/dispatcher/webhook.go</code> therefore checks the target IP, and because attackers hide IPv4 addresses inside IPv6 transition forms (IPv4-mapped, 6to4, Teredo, NAT64), it unwraps those forms and re-checks the embedded IPv4. That unwrapping is exactly what an earlier fix, for <b>CVE-2026-73087</b> (shipped in v10.6.15), added. This finding is a variant of that fix: one transition form was unwrapped incompletely.</p>
+<h2>The gap: one prefix length checked, five missed</h2>
+<p>NAT64 translates IPv6 addresses into IPv4 ones through a gateway. RFC 6052 defines the well-known prefix <code>64:ff9b::</code> at six possible lengths — <b>/32, /40, /48, /56, /64 and /96</b> — and the embedded IPv4 address sits at a position that depends on the length. Dozzle's NAT64 case required <code>isZeros(ip16[4:12])</code>, i.e. the IPv4 in the low 32 bits: only the /96 form. For <code>64:ff9b:0:7f00:1::</code> (the /48 form embedding 127.0.0.1) those middle bytes are not zero, the case is skipped, the local-use-prefix case also fails, and <code>embeddedIPv4()</code> returns nil — so <code>isBlockedIP()</code> returns false and the dispatcher dials.</p>
+<p>The irony, which I noted in the report: the same fix <i>does</i> handle variable prefix lengths for the NAT64 local-use prefix (<code>64:ff9b:1::/48</code>) — the code comment there says the embedded IPv4 position depends on the operator's prefix length, so it blocks the whole range rather than guess. The well-known prefix simply never got the same treatment. My suggested fix mirrored that approach: either enumerate all six RFC 6052 lengths and extract the IPv4 from the length-dependent position, or block the whole <code>64:ff9b::/32</code> supernet in the guard, since that range is reserved for NAT64 and has no legitimate public use.</p>
+<h2>How it was verified</h2>
+<p>Two levels, stated plainly in the report. <b>Guard level:</b> the guard functions copied verbatim from v11.5.0 into a stdlib-only harness — 8 pass, 3 fail. Literal loopback, IPv4-mapped, 6to4, NAT64 /96, Teredo and 0.0.0.0 were all blocked; public addresses were correctly allowed; and the three /48 NAT64 forms embedding 127.0.0.1, 169.254.169.254 and 0.0.0.1 were <b>not blocked</b>. <b>Live level:</b> on the official v11.5.0 binary, <code>POST /api/notifications/test-webhook</code> with the /48 loopback URL returned a <i>dial error</i> — the client demonstrably attempted the TCP connection — while every control form returned the guard rejection, <code>webhook target resolves to a blocked address range</code>. What was <b>not</b> demonstrated: end-to-end translation of the /48 address to 127.0.0.1, because the test sandbox has no NAT64 gateway; that translation is the gateway's documented function (RFC 6052 §2.2). The finding is that the guard, whose stated purpose is to refuse exactly these addresses, does not refuse this form.</p>
+<h2>Severity, honestly</h2>
+<p>I filed this as Moderate 4.8 on 25 November 2026; the vendor published it as <b>Low</b>, with no CVSS vector and no CVE — and the constraints behind that are real. Exploitation needs a <b>NAT64 gateway in the deployment's network path</b> (IPv6-only, mobile/edge or some cloud VPC setups); without one, the /48 address simply does not reach 127.0.0.1. The webhook dispatcher also <b>does not reflect response bodies</b> — the caller sees only success, status code and timing — so this is a blind SSRF: useful for triggering unauthenticated POST endpoints on internal services and for status-code probing, not for reading metadata responses directly. In the default no-auth deployment any caller can test a webhook; under SIMPLE auth it needs the notifications role.</p>
+<h2>Affected versions and fix</h2>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Product</td><td>Dozzle (<code>github.com/amir20/dozzle</code>)</td></tr>
+<tr><td>Affected</td><td><code>&gt;= 10.6.15, &lt;= 11.5.0</code> (every version with the CVE-2026-73087 fix)</td></tr>
+<tr><td>Fixed in</td><td><b>v11.6.0</b> (fix commit <code>c2419b3</code>, 25 Nov 2026)</td></tr>
+<tr><td>Attacker needs</td><td>Webhook test access (anyone in default no-auth; notifications role under SIMPLE auth) + a NAT64 gateway in the network path</td></tr>
+<tr><td>Impact</td><td>Blind SSRF POSTs to internal IPv4 services, incl. loopback and 169.254.169.254</td></tr></table>
+<p>Upgrade to <b>v11.6.0 or later</b>. If you run Dozzle behind NAT64 and cannot upgrade immediately, restrict who can configure/test webhooks (enable auth, limit the notifications role) and make sure internal services do not accept unauthenticated state-changing POSTs from the Dozzle host.</p>
+<h2>Disclosure timeline</h2>
+<table><tr><th>When</th><th>What</th></tr>
+<tr><td>25 Nov 2026</td><td>Filed via GitHub private vulnerability reporting (filed as Moderate 4.8, CWE-918; guard-level + live-dial proof on v11.5.0, no-NAT64-gateway limit stated); reporter credit accepted</td></tr>
+<tr><td>25 Nov 2026</td><td>Fix commit c2419b3: block every NAT64 well-known prefix length in the webhook guard</td></tr>
+<tr><td>30 Nov 2026</td><td>v11.6.0 released with the fix</td></tr>
+<tr><td>1 Dec 2026</td><td>Advisory GHSA-9cxj-2h3q-79m4 published as Low, no CVE</td></tr>
+<tr><td>26 Dec 2026</td><td>This writeup</td></tr></table>
+<h2>Lessons</h2>
+<ul>
+<li><b>A fix for a bug class is a map of where to look next.</b> CVE-2026-73087 added transition-address unwrapping; the variant lived in the one form the unwrapping handled incompletely. When a vendor fixes SSRF-via-transition-addresses, re-test every transition form — mapped, 6to4, Teredo, NAT64 at every prefix length.</li>
+<li><b>Spec-defined variability is attack surface.</b> RFC 6052's six prefix lengths are obscure, and the guard's author clearly knew about variable lengths — they handled it for the local-use prefix. The gap was applying that knowledge to one prefix and not its sibling. Wherever a spec says "the position depends on X", check every X.</li>
+<li><b>Block the range when you cannot parse it reliably.</b> The local-use case's approach — refuse the whole reserved range instead of guessing the embedding — is the robust pattern for SSRF guards. Reserved ranges like 64:ff9b::/32 have no legitimate public targets to break.</li>
+<li><b>State your verification level.</b> Guard-level plus live-dial proof, with the missing NAT64 gateway named explicitly, is a stronger report than an overstated end-to-end claim. The vendor fixed it the same day.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>SSRF guard bypass via address encoding</i> — the bouncer has a list of banned guests (127.0.0.1, the metadata address), so the attacker arrives wearing the same identity written in a different format the bouncer was never taught to read.</p>
+<p><b>The signal to look for:</b> any SSRF guard, allow-list or block-list that parses IP addresses — then ask which encodings it understands. IPv4-mapped IPv6, 6to4, Teredo, NAT64 at every RFC 6052 prefix length, 0x7f000001, 2130706433, 0177.0.0.1: each format the guard cannot decode but the network stack or a gateway can is a potential bypass. Read the guard's own comments too — here one comment described the correct approach for a sibling case.</p>
+<p><b>Where to practice legally:</b> run Dozzle v11.6.0 (the fixed version) in your own Docker lab, enable notifications, and send test webhooks at the transition forms above — every one should now return the blocked-range error. Compare against the guard harness idea: extract the check function, feed it a battery of encodings, and diff blocked vs allowed. Only ever test systems you own.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: <a href="https://github.com/amir20/dozzle/security/advisories/GHSA-9cxj-2h3q-79m4">GHSA-9cxj-2h3q-79m4</a> (published 1 Dec 2026, Low, CWE-918, no CVE, affected &gt;= 10.6.15 &lt;= 11.5.0, credit adityasunny06help-coder as reporter) and fix commit c2419b3 in v11.6.0 — re-verified via the GitHub repository advisory API on 26 Dec 2026; my filing record (25 Nov 2026, filed Moderate 4.8, guard-level + live-dial proof on v11.5.0). This post is an original writeup of that published advisory.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
