@@ -50,6 +50,7 @@
 <url><loc>https://adityasunny06.cv/writeups/aster-dm-healthcare-redwire-74-million-records-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/auroraex-ghostbroker-darkswordbroker-crypto-malware</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/australia-home-affairs-cyber-incident-non-core-services</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/authentik-cve-2026-160087-cve-2026-160086-authentication-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/automatorwp-cve-2026-141082-object-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/avant-data-breach-10-986-148-vendor-credentials</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/aws-deep-java-library-cve-2026-155221-model-rce</loc></url>
@@ -98,6 +99,7 @@
 <url><loc>https://adityasunny06.cv/writeups/cockpit-cms-cve-2026-150505</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/codesys-cve-2026-127148</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/coinbase-au10tix-breach-id-verification-data</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/compiler-explorer-kernel-exploit-hack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/connectwise-r1soft-cve-2026-155756-predictable-prng</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc></url>
@@ -150,6 +152,7 @@
 <url><loc>https://adityasunny06.cv/writeups/fastmcp-ghsa-c2xp-w798-5c6j-client-code-execution</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fbi-shinyhunters-breach-100000-people</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fbi-tradertraitor-cita-lab-fake-blockchain-binance-63-billion</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/fidelity-international-breach-email-platform-customer-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/firefox-19-malicious-addons-banco-do-brasil</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/first-community-credit-union-rhysida-claim-1176gb</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/flowise-cve-2026-41268-parameter-override-rce</loc></url>
@@ -413,6 +416,7 @@
 <url><loc>https://adityasunny06.cv/writeups/openmage-zero-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/opensaml-cve-2026-145755</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openshift-ai-cve-2026-11599-cluster-admin-ssrf</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/opensign-cve-2026-160093-defaultdata-otp-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openssh-windows-cve-2026-125570</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openwrt-uhttpd-ghsa-788h-unauthenticated-root-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/operation-goldpan-lazarus-fake-coding-test-wallet-theft</loc></url>
@@ -461,6 +465,7 @@
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rolex-data-breach-first-disclosure-customer-emails</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/royal-boskalis-spacebears-ransomware-claim-sdj</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/rsa-authentication-manager-cve-2026-103052-ct-kip-unauthenticated-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rsvpmaker-cve-2026-110683-wordpress-option-update</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ryanair-apexx-data-breach-500000-passengers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/safepay-apple-ransomware-claim-unverified-radar-records</loc></url>
@@ -487,6 +492,7 @@
 <url><loc>https://adityasunny06.cv/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/skills-sh-leaderboardcoup-fake-ai-skills-infostealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/socket-proxy-cve-2026-150514</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/solace-event-broker-cve-2026-146900-web-transport-heap-overflow</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sompo-japan-scala-ientry-breach-2757-million</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sonicwall-sma1000-cve-2026-152654-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/suomirat-clickfix-rust-backdoor-worm-module</loc></url>
