@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>ZeroTier Breach: Hosted Controller Keys May Have Been Reached — Recreate Your Networks — Aditya Sunny</title>
+<meta name="description" content="ZeroTier breach disclosed 24-25 December 2026: unauthorised access 18-22 December to internal network, databases and limited billing data, possibly code repositories. Hosted controller key access is unconfirmed but cannot be ruled out, so ZeroTier tells customers to create new networks, migrate devices and reset MFA.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/zerotier-breach-hosted-controller-keys-recreate-networks">
+<meta property="og:type" content="article"><meta property="og:title" content="ZeroTier Breach: Hosted Controller Keys May Have Been Reached — Recreate Your Networks">
+<meta property="og:description" content="ZeroTier breach disclosed 24-25 December 2026: unauthorised access 18-22 December to internal network, databases and limited billing data, possibly code repositories. Hosted controller key access is unconfirmed but cannot be ruled out, so ZeroTier tells customers to create new networks, migrate devices and reset MFA.">
+<meta property="og:image" content="https://adityasunny06.cv/img/zerotier-breach-hosted-controller-keys-recreate-networks.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ZeroTier Breach: Hosted Controller Keys May Have Been Reached \u2014 Recreate Your Networks", "description": "ZeroTier breach disclosed 24-25 December 2026: unauthorised access 18-22 December to internal network, databases and limited billing data, possibly code repositories. Hosted controller key access is unconfirmed but cannot be ruled out, so ZeroTier tells customers to create new networks, migrate devices and reset MFA.", "image": "https://adityasunny06.cv/img/zerotier-breach-hosted-controller-keys-recreate-networks.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-26", "mainEntityOfPage": "https://adityasunny06.cv/writeups/zerotier-breach-hosted-controller-keys-recreate-networks"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened in the ZeroTier breach?", "acceptedAnswer": {"@type": "Answer", "text": "ZeroTier detected unauthorised access on 21 December 2026, with a preliminary access window of 18-22 December covering its internal network, databases and limited billing data, and potentially code repositories. It disclosed the incident on 24-25 December and says investigation is ongoing, with independent forensics and law-enforcement reporting planned."}}, {"@type": "Question", "name": "Were customer networks compromised?", "acceptedAnswer": {"@type": "Answer", "text": "Unconfirmed. ZeroTier says the attacker could have accessed hosted controller keys but it cannot confirm this and has no evidence it happened, nor evidence any unauthorised device was added to a customer network. If keys were taken, a sophisticated adversary could modify network configurations and add unauthorised devices. Traffic itself is end-to-end encrypted and cannot be read by ZeroTier or outsiders."}}, {"@type": "Question", "name": "What customer data may have been accessed?", "acceptedAnswer": {"@type": "Answer", "text": "Customer emails differed by variant: the archived New Central notice listed administrator display names, email addresses and hashed passwords where set; other reported variants also listed network and device metadata, and one report added TOTP authenticator seeds. Limited billing data was not itemised; do not assume card numbers were exposed."}}, {"@type": "Question", "name": "What must customers do?", "acceptedAnswer": {"@type": "Answer", "text": "Create new ZeroTier networks and migrate all devices \u2014 new networks use new hosted controller keys; changing settings on the old network is not equivalent. Remove and re-enrol MFA with new recovery codes, and audit for unrecognised devices, administrators and settings."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · ZeroTier · Control-Plane Breach</p>
+<h1>Traffic stayed encrypted — <em>the keys that decide membership may not have</em></h1>
+<div class="meta"><span class="pill">Disclosed: 24–25 Dec 2026</span><span class="pill">Access window: 18–22 Dec 2026</span><span class="pill">Risk: hosted controller keys (unconfirmed)</span><span class="pill">Action: recreate networks + reset MFA</span></div>
+<img class="hero" src="/img/zerotier-breach-hosted-controller-keys-recreate-networks.jpg" alt="Dark mesh network nodes with lime controller key" loading="eager">
+<p class="cap">When a vendor cannot prove a trust-anchor key stayed safe, the fix is a new trust domain.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>ZeroTier breach</b> (disclosed 24–25 Dec 2026; access <b>18–22 Dec</b>) reached ZeroTier's <b>internal network, databases and limited billing data</b>, and <b>potentially code repositories</b>. The scary unknown: <b>hosted controller keys</b> — ZeroTier <b>cannot confirm</b> they were accessed and has <b>no evidence</b> they were, but cannot rule it out. Its instruction is unusually strong: <b>create new networks, migrate every device, reset MFA</b>.</div>
+<h2>Why it matters</h2>
+<p>ZeroTier is the mesh VPN countless homelabs, startups and remote teams use to stitch machines together. The lesson is control-plane versus data-plane: your traffic is end-to-end encrypted and stays unreadable, but the hosted controller decides <i>who may join</i> and pushes routes, DNS and flow rules. Whoever holds controller keys does not need to break encryption — they can add their own device to your network and become an insider. That is the same trust-anchor logic as the <a href="/writeups/scylla-cloud-ssrf-jenkins-token-11-customers-breached">ScyllaDB CI-token breach</a> and the <a href="/writeups/fujifilm-cloud-breach-15761-authentication-tokens-684-secrets">Fujifilm token exposure</a>: the keys around the system matter as much as the system. Affected services listed: Legacy and New Central dashboards, Controller Pool and Identity Management; public roots, websites and API were not marked affected.</p>
+<h2>Technical mechanism — what is actually known</h2>
+<p>Entry vector, attacker identity and affected-customer count are undisclosed. Detection on 21 Dec falls <i>inside</i> the stated 18–22 Dec access window, and ZeroTier has not explained that sequence. Confirmed: internal network, databases, limited billing data; credentials rotated, vulnerabilities patched, new servers deployed, monitoring increased. Possible but unconfirmed: hosted controller key access, code repository access, any device actually added to a customer network (no evidence). Customer-data lists differed between email variants — the archived New Central notice named admin display names, emails and hashed passwords; other variants reportedly added network/device metadata, and one report added TOTP seeds, so treat TOTP exposure as reported-for-some, not universal. Self-hosted controllers were not addressed in the notice; claiming them safe or affected would both be invention. No CVE, and no CISA KEV entry as of 25 Dec.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Access window / detected</td><td>18–22 Dec 2026 / 21 Dec 2026</td></tr>
+<tr><td>Confirmed accessed</td><td>Internal network, databases, limited billing data</td></tr>
+<tr><td>Possible, unconfirmed</td><td>Hosted controller keys; code repositories</td></tr>
+<tr><td>Traffic encryption</td><td>End-to-end; not readable by ZeroTier or outsiders</td></tr>
+<tr><td>Required action</td><td>New networks + migrate devices; reset MFA; audit members/settings</td></tr></table>
+<h2>Exploitation timeline</h2>
+<ul><li><b>18–22 Dec 2026:</b> preliminary unauthorised-access window.</li>
+<li><b>21 Dec:</b> ZeroTier detects access, begins investigation and re-securing.</li>
+<li><b>24 Dec 20:00 EST / 25 Dec 01:00 UTC:</b> status-page incident notice. <b>25 Dec 03:00 UTC:</b> customer security emails.</li>
+<li><b>At disclosure:</b> investigation ongoing; independent forensics to be engaged; law enforcement reporting planned.</li></ul>
+<h2>Honest scoring / uncertainty</h2>
+<p>This is a 'cannot prove a negative' incident: no evidence controller keys were taken, and no way to prove they were not. ZeroTier's recreate-everything instruction is the honest response to that uncertainty, not confirmation of compromise. Disclosure dates differ across reports only because 24 Dec evening EST is 25 Dec UTC/IST. One sourcing caveat: ZeroTier's status page returned 403 to the research fetcher, so its wording here comes from verbatim quotes in independent analysis plus the archived customer email read in full.</p>
+<h2>Defender actions</h2>
+<ul><li><b>Create new networks and migrate all devices</b> — new networks get new hosted controller keys; editing the old network does not rotate its identity.</li>
+<li>Reset MFA fully: remove the old authenticator entry, re-enrol, save new recovery codes; enable MFA if it was off.</li>
+<li>Before migrating, inventory members, routes, DNS and flow rules; check rules for unexpected tee/watch/redirect actions; review and rotate API tokens and service accounts.</li>
+<li>Ensure every device actually leaves the old network, change any reused ZeroTier password, and expect phishing using admin emails and the incident theme.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>When auditing any hosted control plane — VPN controllers, CI runners, device management — ask what single key or token, if copied, silently grants membership or configuration control, and whether rotation means rebuild or just a password change.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> encryption protects the conversation, but the controller is the bouncer with the guest list; steal the bouncer's master key and you can add yourself to any party without breaking any lock. <b>How the signal was caught:</b> ZeroTier detected the intrusion on 21 Dec but has not published the detection method. <b>Practice legally:</b> run your own ZeroTier or self-hosted controller lab, add and remove members, inspect routes and rules, then rehearse a full network migration.</p>
+<p><b>Sources:</b> ZeroTier customer security email (25 Dec 2026, primary, archived copy read in full); CyberInsider (25 Dec); Rescana analysis quoting the 24 Dec status notice (25 Dec); Unauthorised Access report (25 Dec, TOTP-seed claim).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
