@@ -11,7 +11,9 @@
 <url><loc>https://adityasunny06.cv/writeups/acronis-backup-cve-2026-87887</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/acronis-cpanel-cve-2026-152070-cve-2026-152079-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/acronis-cve-2026-87887</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/adalflow-pypi-malicious-1-1-5-1-1-13-credential-stealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adamnetworks-host-header-and-key</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-experience-manager-cve-2025-54249-ssrf-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-race-condition</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adodb-cve-2025-46337-sql-injection-kev</loc></url>
@@ -77,6 +79,7 @@
 <url><loc>https://adityasunny06.cv/writeups/canada-nexcol-breach-ai-assisted-125000-files</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/carnegie-mellon-duke-ai-assisted-attack-default-deny</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/casio-yotpo-breach-1350867-records</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/censys-wordpress-file-upload-mass-exploitation-university-firewall</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/changi-airport-data-breach-1-7-million-passports</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/chaos-ransomware-operation-checkmate-takedown</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/chrome-159-236-fixes-22-critical-2026</loc></url>
@@ -277,6 +280,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-secrets-api-predictable-wrapping-key-localized</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-updater-race-condition-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-wordcamp-csv-export-broken-authorization-pii</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/haivision-streamhub-cve-2026-150062-hardcoded-jwt-secret</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/haproxy-cve-2026-159626-client-certificate-serial-heap-overflow</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach</loc></url>
@@ -306,6 +310,7 @@
 <url><loc>https://adityasunny06.cv/writeups/keenadu-android-backdoor-bsi-warning-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kenya-airways-everest-ransomware-244gb-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/keycloak-cve-2026-127227-identity-brokering-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/kfc-japan-breach-17-45-million-app-members-analytics-vendor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kiro-cve-2026-149931-cve-2026-152905-ai-agent</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kitchenowl-household-recipe-search-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kmart-yotpo-aldi-australia-cyberattacks-december-2026</loc></url>
@@ -379,6 +384,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nestle-emperador-ransom</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nextcloud-cve-2026-155682-2fa-bypass-nul-byte</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nextjs-cve-2025-29927-middleware-bypass-kev</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nhg-health-singapore-crm-breach-1-1-million-nric</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nhn-payco-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nodejs-cve-2026-143945-json-parse-rce</loc></url>
@@ -535,6 +541,7 @@
 <url><loc>https://adityasunny06.cv/writeups/yazio-data-breach-265-million-users-analytics-credentials</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/yodeck-malicious-widget-cryptomining-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zed-cve-2026-44464-agent-prompt-injection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/zerotier-breach-hosted-controller-keys-recreate-networks</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zimbra-rapid7-part2</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zitadel-cve-2026-155594-cve-2026-155597-instance-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zotero-mcp-server-pypi-supply-chain-malware</loc></url>
