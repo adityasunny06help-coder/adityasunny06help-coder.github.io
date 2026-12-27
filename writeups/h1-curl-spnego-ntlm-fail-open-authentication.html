@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Improper Authentication in curl: SPNEGO Failed Open and Leaked NTLM Tokens — Medium — Aditya Sunny</title>
+<meta name="description" content="Improper authentication in curl: when the SPNEGO/Negotiate NTLM-restriction check errored instead of cleanly denying, curl proceeded and emitted an NTLM token even though NTLM was configured disallowed. HackerOne #4351849 by srlordelk, Medium, closed Informative.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-curl-spnego-ntlm-fail-open-authentication">
+<meta property="og:type" content="article"><meta property="og:title" content="Improper Authentication in curl: SPNEGO Failed Open and Leaked NTLM Tokens — Medium">
+<meta property="og:description" content="Improper authentication in curl: when the SPNEGO/Negotiate NTLM-restriction check errored instead of cleanly denying, curl proceeded and emitted an NTLM token even though NTLM was configured disallowed. HackerOne #4351849 by srlordelk, Medium, closed Informative.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-curl-spnego-ntlm-fail-open.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Improper Authentication in curl: SPNEGO Failed Open and Leaked NTLM Tokens \u2014 Medium", "description": "Improper authentication in curl: when the SPNEGO/Negotiate NTLM-restriction check errored instead of cleanly denying, curl proceeded and emitted an NTLM token even though NTLM was configured disallowed. HackerOne #4351849 by srlordelk, Medium, closed Informative.", "image": "https://adityasunny06.cv/img/h1-curl-spnego-ntlm-fail-open.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-27", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-curl-spnego-ntlm-fail-open-authentication"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "SPNEGO/Negotiate authentication in curl can fall back to NTLM. Operators can restrict that fallback, but when the restriction check hit an error instead of cleanly denying, the code proceeded anyway and emitted an NTLM token despite NTLM being configured disallowed."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "A client using Negotiate authentication with NTLM explicitly restricted, talking to a server that offers Negotiate. The attacker controls or compromises that server."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "A malicious server could harvest NTLM material for relay or offline cracking even though the operator had disabled NTLM. The report was rated Medium and closed Informative, with no CVE and bounty not shown."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "In your own lab, configure a client to forbid a fallback mechanism, make the check error, and observe whether the client denies or proceeds. PortSwigger Academy authentication labs teach the fail-open pattern safely."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · curl · Improper Authentication</p>
+<h1>NTLM was switched off. <em>The error path switched it back on.</em></h1>
+<div class="meta"><span class="pill">Program: curl</span><span class="pill">Class: Improper Authentication</span><span class="pill">Severity: Medium</span><span class="pill">HackerOne #4351849</span></div>
+<img class="hero" src="/img/h1-curl-spnego-ntlm-fail-open.jpg" alt="A gate labelled by shape only, with a token slipping through a crack beside the closed door" loading="eager">
+<p class="cap">A security check that errors must deny — failing open turns a guard into a door-opener.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Improper authentication in curl</b>: SPNEGO/Negotiate can fall back to <b>NTLM</b>, and operators can forbid that fallback — but when curl's <b>NTLM-restriction check errored</b> instead of cleanly denying, the code <b>failed open</b> and emitted an NTLM token anyway. Researcher <b>srlordelk</b> reported it as <b>HackerOne #4351849</b>, rated <b>Medium</b>, reported 23 December 2026, disclosed <b>25 December 2026</b>, closed <b>Informative</b>, bounty not shown, no CVE shown.</div>
+<h2>What the bug was</h2>
+<p>Negotiate authentication is a wrapper: underneath, it may speak Kerberos or fall back to the much weaker NTLM. Because NTLM tokens can be relayed or cracked offline, many operators explicitly restrict that fallback. The restriction is only as good as its error handling. In the reported path, the check that was supposed to enforce the restriction could return an error state — and instead of treating "I could not confirm this is allowed" as a denial, the flow continued into emitting the very token the operator had banned.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Read the policy surface:</b> find where a user-facing restriction (no NTLM) is enforced in code, and list every return path of that check — allowed, denied, and error.</li>
+<li><b>Force the error path:</b> set up a local server offering Negotiate and a client configured to forbid NTLM, then drive the restriction check into its error branch.</li>
+<li><b>Catch the token:</b> the local server received an NTLM-type token from a client that was configured never to send one — clean, self-contained proof. (Cousins: <a href="/writeups/h1-wordpress-camptix-improper-authentication-token">the WordPress CampTix improper-authentication token case</a> and <a href="/writeups/h1-coinmate-otp-identity-verification-authentication-bypass">the CoinMate OTP authentication bypass</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Policy bypass with credential exposure:</b> an operator who deliberately disabled NTLM could still have clients hand NTLM material to a malicious or compromised server, where it can be relayed to other services or cracked offline. <b>Honest limits:</b> it needs Negotiate with an NTLM restriction configured, plus a server the client authenticates to; curl closed it <b>Informative</b> with no CVE or fix in the disclosure.</p>
+<h2>The defender fix</h2>
+<ul>
+<li><b>Fail closed:</b> any error in an authorization or policy check must deny, never proceed.</li>
+<li>Make the three outcomes explicit in code review — allow, deny, error — and test the error branch, not just the happy path.</li>
+<li>Log policy-check errors loudly; a silent fallback is how disabled mechanisms come back to life.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>fail-open improper authentication</i> — the guard's radio broke, so instead of stopping everyone, he waved people through. Secure systems do the opposite: uncertainty means no.</p>
+<p><b>The signal to look for:</b> configuration switches that disable a weak mechanism, plus error handling around the check that enforces them. Ask: what happens when this check itself fails?</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy authentication labs, HackTheBox machines, and your own client/server lab where you can force error paths safely.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: original disclosed report <a href="https://hackerone.com/reports/4351849">HackerOne #4351849</a> by srlordelk (curl program, Medium, Informative, disclosed 25 December 2026). This post is an original summary for learning; credit for the finding belongs to the researcher.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
