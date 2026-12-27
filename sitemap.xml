@@ -41,6 +41,7 @@
 <url><loc>https://adityasunny06.cv/writeups/apache-submarine-cve-2026-129817</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-traffic-server-cve-2026-150577-cve-2026-150543-39-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apereo-cas-ai-intrusion-mfa-seeds</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/apinizer-cve-2026-160191-hardcoded-key-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apple-airdrop-cve-2026-114015-no-tap-pdf-calif</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apple-cve-2026-132473-december-2026-updates</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apple-ios-cve-2026-145459-mobilebackup-zero-day</loc></url>
@@ -121,6 +122,7 @@
 <url><loc>https://adityasunny06.cv/writeups/dell-order-without-payment</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dell-system-update-cve-2026-128955-unauthenticated-rce-dsa-2026-553</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/deloitte-employee-payroll-data-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/dentons-sirote-rx00rx-ransomware-claim-95gb-law-firm</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/deutz-serdia-updater-supply-chain-credential-stealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dicker-data-microsoft-csp-temporary-access-pass-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/digicert-quickfetch-card-skimmer-onelink-barnes-noble-clarip</loc></url>
@@ -130,12 +132,14 @@
 <url><loc>https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dokploy-cve-2026-159640-patch-path-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/doordash-data-breach-ai-attack</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/dosher-memorial-hospital-osiris-ransomware-claim-156gb</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dospara-thirdwave-breach-7275328-customers-bank-details</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dozzle-ghsa-9cxj-nat64-ssrf-guard-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/draytek-vigor2960-cve-2026-155966-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/drupal-cve-2026-154269-jsonapi-information-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/drupal-fail2install</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dynamatic-technologies-orova-ransomware-claim</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/entra-device-code-phishing</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/erlang-otp-cve-2026-124286</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/espocrm-stream-attachment-acl-bypass</loc></url>
@@ -393,6 +397,7 @@
 <url><loc>https://adityasunny06.cv/writeups/movable-type-cve-2026-139968-rce-cve-2026-144980-exploited</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/msquic-cve-2026-139922-use-after-free</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/msrc-signalr-cross-user-connection-hijack-cve-2026-114146</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/mysqlconnector-cve-2026-160212-tls-authentication-relay</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/n8n-cve-2026-65014</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nable-ncentral-cve-2026-90436</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/napkin-account-takeover</loc></url>
@@ -544,6 +549,7 @@
 <url><loc>https://adityasunny06.cv/writeups/vite-cve-2026-140097</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vmware-vcenter-cve-2026-123903-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vmware-vmsa-2026-0012-cve-2026-149556-vm-escape</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/volumio-cve-2026-160415-unauthenticated-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/voya-financial-breach-8400-advisors-ssn-portals</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/w3c-nu-html-checker-ghsa-h42g-x9f9-rgvr-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wa-sync-wa-extractor-whatsapp-session-theft-manageengine</loc></url>
@@ -567,6 +573,7 @@
 <url><loc>https://adityasunny06.cv/writeups/woori-bank-data-breach-14175-records-ai-2fa</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wp-rocket-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xen-orchestra-cve-2026-91974-unauthenticated-root-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/xmlseclibs-cve-2026-160417-empty-hmac-signature-forgery</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xwiki-cve-2026-154961-attachment-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xyron-flagfall-2027-ctf-competition-india</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/yazio-data-breach-265-million-users-analytics-credentials</loc></url>
