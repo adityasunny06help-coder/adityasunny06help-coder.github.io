@@ -62,7 +62,37 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection"><img src="/img/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection.jpg" alt="Dark forum speech bubbles with lime database" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/dify-cve-2026-160079-execution-bindings-path-traversal-unpatched"><img src="/img/dify-cve-2026-160079-execution-bindings-path-traversal-unpatched.jpg" alt="Dark workflow nodes with lime escaping path" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · CVE-2026-160079 · CVSS 4.0 5.5 / 3.1 5.3 · dify 1.20.0 and 1.21.0</p>
+<h3><a href="/writeups/dify-cve-2026-160079-execution-bindings-path-traversal-unpatched">CVE-2026-160079 Dify: Execution Bindings Path Traversal CVSS 5.5, No Patch Yet</a></h3>
+<p>CVE-2026-160079 Dify path traversal in Execution Bindings resolve_binding_path: unauthenticated remote traversal in dify 1.20.0 and 1.21.0. CVSS 4.0 5.5 Medium (3.1: 5.3). No fixed version listed; 1.21.1 exists but no source says it patches this. Vendor did not respond.</p>
+<a href="/writeups/dify-cve-2026-160079-execution-bindings-path-traversal-unpatched">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/jarvis-registry-cve-2026-160207-a2a-proxy-path-traversal"><img src="/img/jarvis-registry-cve-2026-160207-a2a-proxy-path-traversal.jpg" alt="Dark agent gateway arch with lime traversal path" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · CVE-2026-160207 · CVSS 4.0 8.4 / 3.1 8.5 · asc0.3.0–asc0.5.24</p>
+<h3><a href="/writeups/jarvis-registry-cve-2026-160207-a2a-proxy-path-traversal">CVE-2026-160207 Jarvis Registry: A2A Proxy Path Traversal CVSS 8.4, Fixed asc0.6.0</a></h3>
+<p>CVE-2026-160207 Jarvis Registry A2A proxy traversal: unnormalised ../ paths reached other Azure Foundry projects/AgentCore runtimes with federation credentials. CVSS 4.0 8.4 High (3.1: 8.5). Affected asc0.3.0–asc0.5.24, fixed asc0.6.0. Credential misused, not disclosed.</p>
+<a href="/writeups/jarvis-registry-cve-2026-160207-a2a-proxy-path-traversal">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/eating-recovery-center-redwire-extortion-claim-38-million-records"><img src="/img/eating-recovery-center-redwire-extortion-claim-38-million-records.jpg" alt="Dark clinic building with lime countdown ring" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · 26 Dec 2026, 20:28 UTC · 3.8M+ records incl. minors</p>
+<h3><a href="/writeups/eating-recovery-center-redwire-extortion-claim-38-million-records">Eating Recovery Center Redwire Claim: 3.8M Records Alleged, Deadline 28 Dec, Unverified</a></h3>
+<p>Eating Recovery Center Redwire extortion claim listed 26 December 2026: group alleges 3.8M+ records including minors&#x27; treatment data, deadline 28 Dec 20:03 UTC. Unverified — no victim confirmation or public statement; breakdown sums to ~3.45M, not 3.8M.</p>
+<a href="/writeups/eating-recovery-center-redwire-extortion-claim-38-million-records">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/oco-server-cve-2026-160090-deployment-rule-authorization-bypass"><img src="/img/oco-server-cve-2026-160090-deployment-rule-authorization-bypass.jpg" alt="Dark server fleet grid with lime deployment arrows" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · CVE-2026-160090 · CVSS 4.0 9.4 / vendor 7.2 · &lt;1.3.0 (tested 1.2.3–1.2.4)</p>
+<h3><a href="/writeups/oco-server-cve-2026-160090-deployment-rule-authorization-bypass">CVE-2026-160090 OCO-Server: Deployment-Rule Auth Bypass CVSS 9.4, Fixed in 1.3.0</a></h3>
+<p>CVE-2026-160090 OCO-Server incorrect authorization: deployment rules checked group write but not per-computer deploy rights, letting restricted users push packages as root/SYSTEM to unauthorized machines. CVSS 4.0 9.4 Critical (vendor GHSA 7.2). Affected before 1.3.0, fixed 1.3.0 on 17 Dec 2026.</p>
+<a href="/writeups/oco-server-cve-2026-160090-deployment-rule-authorization-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/crush-cve-2026-160396-git-grep-glob-argument-injection"><img src="/img/crush-cve-2026-160396-git-grep-glob-argument-injection.jpg" alt="Dark terminal window with lime glob asterisk" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · CVE-2026-160396 · CVSS 4.0 7.3 / 3.1 7.0 · Crush &lt;1.2.0</p>
+<h3><a href="/writeups/crush-cve-2026-160396-git-grep-glob-argument-injection">CVE-2026-160396 Crush: git grep Glob Argument Injection CVSS 7.3, Fixed in 1.2.0</a></h3>
+<p>CVE-2026-160396 Charmbracelet Crush argument injection: bash auto-approval checked git grep flags before shell glob expansion, so a malicious repo filename expanding to -O&lt;command&gt; ran without a prompt. CVSS 4.0 7.3 High (3.1: 7.0). Affected before 1.2.0, fixed 1.2.0 on 24 Dec 2026.</p>
+<a href="/writeups/crush-cve-2026-160396-git-grep-glob-argument-injection">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/minio-aistor-cve-2026-55802-multi-oidc-issuer-confusion"><img src="/img/minio-aistor-cve-2026-55802-multi-oidc-issuer-confusion.jpg" alt="Dark storage buckets with lime crossed identity keys" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · CVE-2026-55802 · CVSS 4.0 8.7 High · multi-OIDC, RELEASE.2022-04-29 → &lt;2026-05-28</p>
+<h3><a href="/writeups/minio-aistor-cve-2026-55802-multi-oidc-issuer-confusion">CVE-2026-55802 MinIO AIStor: Multi-OIDC Issuer Confusion CVSS 8.7, Fixed RELEASE.2026-05-28</a></h3>
+<p>CVE-2026-55802 MinIO AIStor multi-OIDC confusion: STS checked signature and audience but never the iss claim, so a token from one provider could claim another provider&#x27;s role. CVSS 4.0 8.7 High. Affected RELEASE.2022-04-29 to before RELEASE.2026-05-28T20-50-32Z; archived OSS minio has no fix.</p>
+<a href="/writeups/minio-aistor-cve-2026-55802-multi-oidc-issuer-confusion">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection"><img src="/img/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection.jpg" alt="Dark forum speech bubbles with lime database" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-27 · CVE-2026-156692 · CVSS 4.0 9.3 + CVE-2026-155584 8.8 · EasyDiscuss 1.0.0–5.0.20 (Joomla)</p>
 <h3><a href="/writeups/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection">CVE-2026-156692 EasyDiscuss Joomla: Unauthenticated SQL Injection CVSS 9.3, Fixed 5.0.21 — Check Your Updater</a></h3>
 <p>CVE-2026-156692 EasyDiscuss Joomla unauthenticated SQL injection CVSS 4.0 9.3 plus CVE-2026-155584 admin-controller access 8.8. Affected 1.0.0–5.0.20, fixed 5.0.21 on 26 Dec 2026. Warning: the single-click updater shipped an empty file list, so sites showing 5.0.19 may still run vulnerable code.</p>
