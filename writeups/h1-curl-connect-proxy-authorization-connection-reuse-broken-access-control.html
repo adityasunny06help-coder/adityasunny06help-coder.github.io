@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Broken Access Control in curl: CONNECT Tunnel Reused Across Different Proxy-Authorization Headers — Medium — Aditya Sunny</title>
+<meta name="description" content="Broken access control in curl: connection reuse matched proxy and destination but ignored custom Proxy-Authorization headers, so a tunnel opened with one transfer&#x27;s credentials was reused by a later transfer with different or no credentials. HackerOne #4336400 by gube-dev, Medium, closed Informative.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-curl-connect-proxy-authorization-connection-reuse-broken-access-control">
+<meta property="og:type" content="article"><meta property="og:title" content="Broken Access Control in curl: CONNECT Tunnel Reused Across Different Proxy-Authorization Headers — Medium">
+<meta property="og:description" content="Broken access control in curl: connection reuse matched proxy and destination but ignored custom Proxy-Authorization headers, so a tunnel opened with one transfer&#x27;s credentials was reused by a later transfer with different or no credentials. HackerOne #4336400 by gube-dev, Medium, closed Informative.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-curl-connect-proxy-reuse.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Broken Access Control in curl: CONNECT Tunnel Reused Across Different Proxy-Authorization Headers \u2014 Medium", "description": "Broken access control in curl: connection reuse matched proxy and destination but ignored custom Proxy-Authorization headers, so a tunnel opened with one transfer's credentials was reused by a later transfer with different or no credentials. HackerOne #4336400 by gube-dev, Medium, closed Informative.", "image": "https://adityasunny06.cv/img/h1-curl-connect-proxy-reuse.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-27", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-curl-connect-proxy-authorization-connection-reuse-broken-access-control"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "curl reuses connections when proxy, destination and stored proxy credentials match. But authentication supplied through a custom Proxy-Authorization header is sent on the CONNECT request without being recorded in the connection identity, so a tunnel opened with one transfer's custom credentials could be reused by a later transfer carrying different or no credentials."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "An application sharing a connection cache (shared or multi handle), the same proxy and destination, and proxy authentication done via custom headers rather than stored credentials."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "Proxy access-control and tenant-isolation bypass inside one application process \u2014 a transfer without valid proxy credentials could reach destinations through another transfer's authenticated tunnel. Rated Medium, closed Informative, no CVE, bounty not shown."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "Build a local proxy that logs CONNECT requests, run two transfers with different custom headers through one shared handle, and count how many CONNECTs actually happen. PortSwigger Academy access-control labs cover the underlying idea."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · curl · Broken Access Control</p>
+<h1>One transfer paid the toll. <em>The next rode through free.</em></h1>
+<div class="meta"><span class="pill">Program: curl</span><span class="pill">Class: Broken Access Control</span><span class="pill">Severity: Medium</span><span class="pill">HackerOne #4336400</span></div>
+<img class="hero" src="/img/h1-curl-connect-proxy-reuse.jpg" alt="A tunnel gate opened by one key card while a second figure walks through behind it" loading="eager">
+<p class="cap">A cache key that forgets authorization turns one user's access into everyone's.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Broken access control in curl</b>: connection reuse compared proxy, destination and stored credentials, but <b>custom Proxy-Authorization headers</b> were sent on CONNECT and <b>never recorded in the connection identity</b> — so a tunnel opened with one transfer's credentials was <b>reused by a later transfer with different or no credentials</b>. Researcher <b>gube-dev</b> reported it as <b>HackerOne #4336400</b>, rated <b>Medium</b>, reported and disclosed <b>21 December 2026</b>, closed <b>Informative</b>, bounty not shown, no CVE shown.</div>
+<h2>What the bug was</h2>
+<p>Connection reuse is a performance feature with a security shadow: a pooled connection carries the authentication state of whoever opened it. Reuse is safe only if the matcher compares <i>everything</i> that determined access. curl's matcher compared proxy type, peer and stored proxy credentials — but when an application supplies proxy authentication as a custom header instead of through the credential options, that header influenced the CONNECT handshake yet was invisible to the matcher. Two transfers that differed only in that header looked identical to the pool, so the second inherited the first one's authenticated tunnel.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>List the identity inputs:</b> read the connection-reuse matching logic and write down what it compares — then list what actually affects authorization on the wire. The gap between those lists is the bug.</li>
+<li><b>Build a counting proxy:</b> a local proxy that accepts only one credential and logs every CONNECT it receives.</li>
+<li><b>Run the pair:</b> first transfer with valid custom-header credentials, second with none, same proxy and destination, shared handle. The proxy logged no second CONNECT, yet the unauthenticated transfer still reached the destination — reuse proven. (Cousins: <a href="/writeups/h1-vercel-revoked-collaborator-private-comments-access-control">the Vercel revoked-collaborator access-control case</a> and <a href="/writeups/h1-myndr-cors-wildcard-subdomain-broken-access-control">the Myndr CORS broken-access-control case</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p><b>Proxy access-control bypass within one process:</b> in multi-tenant or shared-handle applications, one tenant's proxy credentials could silently authorize another tenant's traffic — an isolation failure that is invisible in logs, because the second CONNECT never happens. <b>Honest limits:</b> same process, shared connection cache and custom-header auth are all required; curl closed it <b>Informative</b> with no CVE or fix in the disclosure.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Include <b>every authorization-affecting input</b> in the reuse identity — custom auth headers included — or refuse reuse when custom Proxy-Authorization is present.</li>
+<li>Treat pooled connections as credentialed objects: whoever reuses one inherits its access.</li>
+<li>Test isolation explicitly: two tenants, different credentials, one pool, and assert separate handshakes.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>broken access control via cache-key omission</i> — the cloakroom ticket did not say whose coat it was, so anyone holding a similar ticket got the coat. Caches and pools must key on identity, not just destination.</p>
+<p><b>The signal to look for:</b> connection pools, response caches, session reuse — then compare what the key includes against what actually grants access.</p>
+<p><b>Where to practice legally:</b> your own local proxy lab, PortSwigger Academy access-control labs, and HackTheBox.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: original disclosed report <a href="https://hackerone.com/reports/4336400">HackerOne #4336400</a> by gube-dev (curl program, Medium, Informative, disclosed 21 December 2026). This post is an original summary for learning; credit for the finding belongs to the researcher.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
