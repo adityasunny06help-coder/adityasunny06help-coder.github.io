@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>BESCOM LockBit Ransomware Attack: Bengaluru Solar Rooftop Server Encrypted, FIR Filed — Aditya Sunny</title>
+<meta name="description" content="BESCOM LockBit ransomware attack 24 December 2026: the Bengaluru power utility&#x27;s SRTPV/DSPV solar rooftop application server on Azure was allegedly encrypted by LockBit 3.0, website down, FIR filed 25 Dec under IT Act Sections 66 and 66(C). No power disruption reported; ransom and data theft unconfirmed.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/bescom-lockbit-ransomware-solar-rooftop-server-bengaluru">
+<meta property="og:type" content="article"><meta property="og:title" content="BESCOM LockBit Ransomware Attack: Bengaluru Solar Rooftop Server Encrypted, FIR Filed">
+<meta property="og:description" content="BESCOM LockBit ransomware attack 24 December 2026: the Bengaluru power utility&#x27;s SRTPV/DSPV solar rooftop application server on Azure was allegedly encrypted by LockBit 3.0, website down, FIR filed 25 Dec under IT Act Sections 66 and 66(C). No power disruption reported; ransom and data theft unconfirmed.">
+<meta property="og:image" content="https://adityasunny06.cv/img/bescom-lockbit-ransomware-solar-rooftop-server-bengaluru.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "BESCOM LockBit Ransomware Attack: Bengaluru Solar Rooftop Server Encrypted, FIR Filed", "description": "BESCOM LockBit ransomware attack 24 December 2026: the Bengaluru power utility's SRTPV/DSPV solar rooftop application server on Azure was allegedly encrypted by LockBit 3.0, website down, FIR filed 25 Dec under IT Act Sections 66 and 66(C). No power disruption reported; ransom and data theft unconfirmed.", "image": "https://adityasunny06.cv/img/bescom-lockbit-ransomware-solar-rooftop-server-bengaluru.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-27", "mainEntityOfPage": "https://adityasunny06.cv/writeups/bescom-lockbit-ransomware-solar-rooftop-server-bengaluru"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at BESCOM?", "acceptedAnswer": {"@type": "Answer", "text": "BESCOM, Bengaluru's electricity supply company, reported that its SRTPV/DSPV solar rooftop application server \u2014 hosted on Microsoft Azure through a private provider, Virtual Technologies \u2014 was hit on 24 December 2026 around 15:00-15:30 IST by alleged LockBit 3.0 ransomware. Files including the MySQL 8.0 database were encrypted with a LockBit extension and a ransom note left; the solar web app and BESCOM website became completely inaccessible."}}, {"@type": "Question", "name": "Was Bengaluru's power supply affected?", "acceptedAnswer": {"@type": "Answer", "text": "No power disruption has been reported. Primary reports say only the solar rooftop application and website went down; they say nothing about SCADA, grid operations or billing being hit or spared. Aggregator claims that grid systems are confirmed unaffected are unverified \u2014 the honest line is: no outage reported, full scope unconfirmed."}}, {"@type": "Question", "name": "Was data stolen or ransom paid?", "acceptedAnswer": {"@type": "Answer", "text": "Unknown. Police described LockBit 3.0 generally as a double-extortion variant, which is not evidence BESCOM data was stolen. No ransom amount, payment, leak-site claim, initial-access vector or restoration update had been published as of 27 December 2026."}}, {"@type": "Question", "name": "What action was taken?", "acceptedAnswer": {"@type": "Answer", "text": "BESCOM's GM Demand Side Management, Uma H.M., complained; the incident was reported on the National Cyber Crime Reporting Portal, CERT-In was informed, and Central CEN Crime police registered an FIR on 25 December against an unknown person under IT Act Sections 66 and 66(C)."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · BESCOM · LockBit Ransomware</p>
+<h1>Bengaluru's solar portal met <em>LockBit on Christmas Eve</em></h1>
+<div class="meta"><span class="pill">Attack: 24 Dec 2026, ~15:00-15:30 IST</span><span class="pill">Target: SRTPV/DSPV solar rooftop server (Azure)</span><span class="pill">FIR: 25 Dec, IT Act 66 + 66(C)</span><span class="pill">Status: no restoration update by 27 Dec</span></div>
+<img class="hero" src="/img/bescom-lockbit-ransomware-solar-rooftop-server-bengaluru.jpg" alt="Dark electricity pylon and solar panel with lime lock" loading="eager">
+<p class="cap">The grid kept running in reports — but the public-facing solar application server did not.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>BESCOM LockBit ransomware attack</b> on <b>24 December 2026</b> allegedly encrypted the Bengaluru power utility's <b>SRTPV/DSPV solar rooftop application server</b> (Azure-hosted via a private vendor), including its <b>MySQL database</b>, taking the solar portal and website down. An <b>FIR was filed 25 Dec</b> and CERT-In informed. <b>No power disruption is reported</b>; ransom, data theft and recovery status are <b>unconfirmed</b>.</div>
+<h2>Why it matters</h2>
+<p>Indian power utilities are critical infrastructure, and this is the pattern that should worry every state DISCOM: a public-facing application — here rooftop-solar and net-metering applications, reportedly including PM Surya Ghar workflows — hosted by a third-party vendor on cloud infrastructure, encrypted on a holiday afternoon. It echoes the <a href="/writeups/rajasthan-government-100-websites-offline-ransomware-december-2026">Rajasthan government ransomware outage</a> and the vendor-copy problem in the <a href="/writeups/kfc-japan-breach-17-45-million-app-members-analytics-vendor">KFC Japan analytics breach</a>. History says Indian energy IT does get hit: Tata Power's IT systems were breached in October 2022 with employee data leaked while critical operations kept running. The reassuring part here is also the unverified part — nobody official has yet stated the blast radius.</p>
+<h2>What is actually known</h2>
+<p>Everything rests on one chain: BESCOM complaint to Central CEN FIR to press reports. There is no public BESCOM statement, CERT-In advisory or attacker leak claim to cross-check, and 'LockBit 3.0' is the complaint's allegation, not a forensic finding. Do not blame Azure itself — the server was vendor-managed, and initial access (phishing, exposed service, vendor credential, unpatched app) is undisclosed. Whether backups exist, whether applicant data was exfiltrated for double extortion, and when the portal returns are all unknown as of 27 Dec morning.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Target</td><td>SRTPV/DSPV solar rooftop application server, Azure via Virtual Technologies</td></tr>
+<tr><td>Attack window</td><td>24 Dec 2026, 15:00-15:30 IST (Hindu) / detected ~15:30 (Deccan Herald)</td></tr>
+<tr><td>Impact</td><td>Files + MySQL 8.0 encrypted, LockBit extension, ransom note; app + website inaccessible</td></tr>
+<tr><td>Response</td><td>NCRP report, CERT-In informed, FIR 25 Dec (IT Act 66, 66(C)), unknown accused</td></tr>
+<tr><td>Not reported</td><td>Power/grid disruption, ransom amount, data theft, restoration ETA</td></tr></table>
+<h2>Exploitation timeline</h2>
+<ul><li><b>24 Dec ~15:00-15:30 IST:</b> alleged LockBit 3.0 encryption of the solar application server.</li>
+<li><b>25 Dec:</b> BESCOM complaint; FIR registered at Central CEN Crime police station; CERT-In informed.</li>
+<li><b>26 Dec:</b> Hindu, Deccan Herald, CNBC-TV18 and Business Standard report the FIR.</li>
+<li><b>27 Dec morning:</b> New Indian Express update; still no restoration or scope statement.</li></ul>
+<h2>Honest scoring / uncertainty</h2>
+<p>Attack-window versus detection-time and SRTPV/DSPV naming differ slightly between reports — same server. The biggest gap is scope: primary reports neither confirm nor deny impact beyond the solar portal and website, so both 'grid attacked' and 'grid confirmed safe' headlines outrun evidence today.</p>
+<h2>Defender actions</h2>
+<ul><li>Utilities: treat vendor-hosted public portals as your own attack surface — contractual patching, MFA, logging and incident-notification duties, verified, not assumed.</li>
+<li>Segment public application servers from billing and operational networks; test offline, immutable backups of application databases before you need them.</li>
+<li>Applicants: expect phishing impersonating BESCOM/solar-subsidy officials while the portal is down; verify through official BESCOM channels only.</li>
+<li>Report incidents fast like BESCOM did — NCRP plus CERT-In plus FIR within a day is the right reflex.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Holiday-afternoon timing, a vendor-managed cloud server and a public application: that triangle is where Indian critical-infrastructure risk actually lives. In authorised assessments, the vendor-managed portal nobody in-house patches is always worth mapping first.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> ransomware encrypts files and demands payment for the key; double extortion adds 'pay or we publish your stolen data'. LockBit is a ransomware brand whose tools affiliates reuse. <b>How the signal was caught:</b> the encrypted files, renamed extensions and ransom note on the server desktop made it unmissable. <b>Practice legally:</b> set up a home lab VM, snapshot it, simulate a restore-from-backup drill — recovery practice is the skill that matters, never test real utility systems.</p>
+<p><b>Sources:</b> The Hindu (26 Dec 2026), Deccan Herald (26 Dec), New Indian Express (updated 27 Dec), CNBC-TV18 (26 Dec) — all reporting the BESCOM complaint/FIR, read in full. No BESCOM or CERT-In public statement found as of 27 Dec.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
