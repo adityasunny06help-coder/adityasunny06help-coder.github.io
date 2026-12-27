@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/h1-ruby-on-rails-action-text-stored-xss-markdown-injection"><img src="/img/h1-rails-action-text-xss.jpg" alt="A text document whose fenced code block cracks open and spills markup into the page" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection"><img src="/img/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection.jpg" alt="Dark forum speech bubbles with lime database" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · CVE-2026-156692 · CVSS 4.0 9.3 + CVE-2026-155584 8.8 · EasyDiscuss 1.0.0–5.0.20 (Joomla)</p>
+<h3><a href="/writeups/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection">CVE-2026-156692 EasyDiscuss Joomla: Unauthenticated SQL Injection CVSS 9.3, Fixed 5.0.21 — Check Your Updater</a></h3>
+<p>CVE-2026-156692 EasyDiscuss Joomla unauthenticated SQL injection CVSS 4.0 9.3 plus CVE-2026-155584 admin-controller access 8.8. Affected 1.0.0–5.0.20, fixed 5.0.21 on 26 Dec 2026. Warning: the single-click updater shipped an empty file list, so sites showing 5.0.19 may still run vulnerable code.</p>
+<a href="/writeups/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/apinizer-cve-2026-160191-hardcoded-key-auth-bypass"><img src="/img/apinizer-cve-2026-160191-hardcoded-key-auth-bypass.jpg" alt="Dark API gateway arch with lime key" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · CVE-2026-160191 · CVSS 3.1 9.8 (TR-CERT CNA) · Apinizer API GW before 2027.01.02</p>
+<h3><a href="/writeups/apinizer-cve-2026-160191-hardcoded-key-auth-bypass">CVE-2026-160191 Apinizer API Gateway: Hard-Coded Key Auth Bypass CVSS 9.8, Fixed 2027.01.2</a></h3>
+<p>CVE-2026-160191 Apinizer API GW hard-coded key authentication bypass, CVSS 9.8 Critical (CNA TR-CERT, CWE-321). Affected before 2027.01.02; fixed in vendor release 2027.01.2 on 26 Dec 2026 with sibling CVEs 160189/160190. No confirmed exploitation, not in KEV.</p>
+<a href="/writeups/apinizer-cve-2026-160191-hardcoded-key-auth-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/volumio-cve-2026-160415-unauthenticated-command-injection"><img src="/img/volumio-cve-2026-160415-unauthenticated-command-injection.jpg" alt="Dark speaker cone with lime terminal prompt" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · CVE-2026-160415 · CVSS 3.1 9.8 / 4.0 9.3 · Volumio before 4.264</p>
+<h3><a href="/writeups/volumio-cve-2026-160415-unauthenticated-command-injection">CVE-2026-160415 Volumio: Unauthenticated Command Injection CVSS 9.8 via Socket.IO, Fixed 4.264</a></h3>
+<p>CVE-2026-160415 Volumio unauthenticated OS command injection: Socket.IO callMethod on port 3000 invoked plugin methods whose values reached shell via execSync, as volumio or root. CVSS 3.1 9.8 Critical (4.0: 9.3). Affected before 4.264; fix released 11 Dec 2026, CVE disclosed 26 Dec.</p>
+<a href="/writeups/volumio-cve-2026-160415-unauthenticated-command-injection">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/mysqlconnector-cve-2026-160212-tls-authentication-relay"><img src="/img/mysqlconnector-cve-2026-160212-tls-authentication-relay.jpg" alt="Dark database cylinder with lime relay arrows" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · CVE-2026-160212 · CVSS 4.0 9.1 / 3.1 7.4 · 2.4.0–3.0.0 (VerifyCA/VerifyFull)</p>
+<h3><a href="/writeups/mysqlconnector-cve-2026-160212-tls-authentication-relay">CVE-2026-160212 MySqlConnector: TLS Auth Relay CVSS 9.1, VerifyFull Checked After Login, Fixed 3.1.0</a></h3>
+<p>CVE-2026-160212 MySqlConnector authentication relay: SslMode VerifyCA/VerifyFull accepted bad certificates provisionally and checked only after authentication, letting an on-path attacker relay your login to the real server. CVSS 4.0 9.1 (3.1: 7.4). Affected 2.4.0–3.0.0, fixed 3.1.0 on 25 Dec 2026.</p>
+<a href="/writeups/mysqlconnector-cve-2026-160212-tls-authentication-relay">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/xmlseclibs-cve-2026-160417-empty-hmac-signature-forgery"><img src="/img/xmlseclibs-cve-2026-160417-empty-hmac-signature-forgery.jpg" alt="Dark XML document with lime broken signature seal" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · CVE-2026-160417 · CVSS 4.0 9.1 / 3.1 7.4 · &lt;3.2.1 and 4.0.0–5.0.2</p>
+<h3><a href="/writeups/xmlseclibs-cve-2026-160417-empty-hmac-signature-forgery">CVE-2026-160417 xmlseclibs: Empty-HMAC Signature Forgery CVSS 9.1, Fixed in 3.2.1 and 5.0.3</a></h3>
+<p>CVE-2026-160417 xmlseclibs signature forgery: verifySignature() accepted an empty HMAC key, so forged XML/SAML assertions validate when the app key is empty or unset. CVSS 4.0 9.1 Critical (3.1: 7.4 High). Affected before 3.2.1 and 4.0.0–5.0.2; fixed 3.2.1 and 5.0.3 on 26 Dec 2026.</p>
+<a href="/writeups/xmlseclibs-cve-2026-160417-empty-hmac-signature-forgery">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/dosher-memorial-hospital-osiris-ransomware-claim-156gb"><img src="/img/dosher-memorial-hospital-osiris-ransomware-claim-156gb.jpg" alt="Dark hospital building with lime countdown ring" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · 26 Dec 2026, 21:17 UTC · 156.61 GB exfiltrated</p>
+<h3><a href="/writeups/dosher-memorial-hospital-osiris-ransomware-claim-156gb">Dosher Memorial Hospital Osiris Ransomware Claim: 156.61 GB Alleged, Deadline 2 Jan 2027</a></h3>
+<p>Dosher Memorial Hospital Osiris claim 26 December 2026: the Osiris ransomware group alleges 156.61 GB exfiltrated from the US hospital, publication deadline 2 January 2027 19:55 UTC. Unverified — hospital has not publicly confirmed ransomware or data theft.</p>
+<a href="/writeups/dosher-memorial-hospital-osiris-ransomware-claim-156gb">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/dentons-sirote-rx00rx-ransomware-claim-95gb-law-firm"><img src="/img/dentons-sirote-rx00rx-ransomware-claim-95gb-law-firm.jpg" alt="Dark courthouse columns with lime leaking folder" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-27 · 26 Dec / detected 27 Dec 01:50 UTC · 95 GB held, 13.26 GB published</p>
+<h3><a href="/writeups/dentons-sirote-rx00rx-ransomware-claim-95gb-law-firm">Dentons Sirote Rx00rx Ransomware Claim: 95 GB Alleged, 13.26 GB Already Published, Deadline 29 Dec</a></h3>
+<p>Dentons Sirote Rx00rx claim 27 December 2026: new extortion group Rx00rx alleges 95 GB stolen from the Birmingham, Alabama law firm, 13.26 GB (3,881 files) already released, deadline 29 Dec 00:00 UTC. Unverified — no firm confirmation; Ransomware.live flags Rx00rx as emerging, treat with caution.</p>
+<a href="/writeups/dentons-sirote-rx00rx-ransomware-claim-95gb-law-firm">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-ruby-on-rails-action-text-stored-xss-markdown-injection"><img src="/img/h1-rails-action-text-xss.jpg" alt="A text document whose fenced code block cracks open and spills markup into the page" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-27 · Ruby on Rails · Stored XSS</p>
 <h3><a href="/writeups/h1-ruby-on-rails-action-text-stored-xss-markdown-injection">Stored XSS in Ruby on Rails: Action Text Markdown Conversion Let Code Content Escape Its Delimiter — Medium 4.3</a></h3>
 <p>Stored XSS in Ruby on Rails: Action Text to_markdown exempted code and pre content from escaping and trusted delimiters that blank lines and mid-line fences could break, letting a stored rich-text body inject arbitrary Markdown and dangerous links. HackerOne #3994016 by thepo1es, Medium 4.3, Resolved, no bounty.</p>
