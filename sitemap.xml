@@ -34,6 +34,7 @@
 <url><loc>https://adityasunny06.cv/writeups/anthropic-oss-scanner-21337-flaws-patched-85077-reports</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/antifox-ai-iis-aws-intrusions</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-httpd-cve-2026-137827</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/apache-mina-sshd-cve-2026-113878-cve-2026-145781-six-flaws-2-21-0</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-ofbiz-cve-2026-83542-groovy-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-ofbiz-december-2026-cves</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-pinot-cve-2026-138352-24-vulnerabilities</loc></url>
@@ -63,9 +64,11 @@
 <url><loc>https://adityasunny06.cv/writeups/barnes-and-noble-yotpo-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/barracuda-esg-cve-2026-151754-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bazaarvoice-officeworks-breach-review-data</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/bescom-lockbit-ransomware-solar-rooftop-server-bengaluru</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/better-auth-cve-2026-150674-emailotp-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bex-github-actions-secrets-public-logs</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bitcoin-taproot-678-private-keys-weak-nonces</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/blackboard-lms-offline-worldwide-security-incident-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bolt-cms-blind-sqli-traversal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bolttech-syntax-ransomware-claim-450000-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/booba-project-healthcare-ransomware-extortion</loc></url>
@@ -98,6 +101,7 @@
 <url><loc>https://adityasunny06.cv/writeups/cloudsek-whitearmor-18gb-claim-retaliation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cockpit-cms-cve-2026-150505</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/codesys-cve-2026-127148</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/cognex-partner-portal-breach-claim-800k-ransom-108198-companies</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/coinbase-au10tix-breach-id-verification-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/compiler-explorer-kernel-exploit-hack-december-2026</loc></url>
@@ -417,6 +421,7 @@
 <url><loc>https://adityasunny06.cv/writeups/opensaml-cve-2026-145755</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openshift-ai-cve-2026-11599-cluster-admin-ssrf</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/opensign-cve-2026-160093-defaultdata-otp-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/opensign-cve-2026-160414-email-as-password-account-takeover-unpatched</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openssh-windows-cve-2026-125570</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/openwrt-uhttpd-ghsa-788h-unauthenticated-root-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/operation-goldpan-lazarus-fake-coding-test-wallet-theft</loc></url>
@@ -460,6 +465,7 @@
 <url><loc>https://adityasunny06.cv/writeups/redis-ci-hijack-signing-key-replaced-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redis-stolen-credentials-used-unauthorized-access-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redsys-payment-gateway-breach-500000-cards</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/redwire-blue-kc-bcbs-north-dakota-premier-healthcare-extortion-claims</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/resy-suspicious-activity-offline-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
@@ -564,5 +570,6 @@
 <url><loc>https://adityasunny06.cv/writeups/zimbra-rapid7-part2</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zitadel-cve-2026-155594-cve-2026-155597-instance-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zotero-mcp-server-pypi-supply-chain-malware</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/zurich-life-japan-breach-1-5-million-data-items-mypage</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zyxel-cve-2022-0342-firewall-auth-bypass-kev</loc></url>
 </urlset>
