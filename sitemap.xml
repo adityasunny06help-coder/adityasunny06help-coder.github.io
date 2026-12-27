@@ -110,6 +110,7 @@
 <url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/convex-auth-ghsa-hmvv-g278-4x95-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cpanel-cve-2026-41940-shellpanel-december-wave</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/crush-cve-2026-160396-git-grep-glob-argument-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/csg-cyberattack-billing-vendor-comcast-spectrum-dish-f1tv</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/csx-whitearmor-extortion-claim-180154-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cve-2026-70094-cursor-antigravity-zero-click-rce-folder-open</loc></url>
@@ -125,6 +126,7 @@
 <url><loc>https://adityasunny06.cv/writeups/dentons-sirote-rx00rx-ransomware-claim-95gb-law-firm</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/deutz-serdia-updater-supply-chain-credential-stealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dicker-data-microsoft-csp-temporary-access-pass-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/dify-cve-2026-160079-execution-bindings-path-traversal-unpatched</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/digicert-quickfetch-card-skimmer-onelink-barnes-noble-clarip</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/directus-ghsa-m6fh</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/django4shell-cve-2026-124827</loc></url>
@@ -140,6 +142,7 @@
 <url><loc>https://adityasunny06.cv/writeups/drupal-fail2install</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dynamatic-technologies-orova-ransomware-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/eating-recovery-center-redwire-extortion-claim-38-million-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/entra-device-code-phishing</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/erlang-otp-cve-2026-124286</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/espocrm-stream-attachment-acl-bypass</loc></url>
@@ -329,6 +332,7 @@
 <url><loc>https://adityasunny06.cv/writeups/ivanti-itsm-cloud-credential-theft-storm-3429</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ivanti-itsm-cve-2026-126124</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/japan-mynaportal-unauthorized-access-16-functions-suspended</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/jarvis-registry-cve-2026-160207-a2a-proxy-path-traversal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/java4shell-siemens-cve-2026-114938</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/jetty-ghsa-453j</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/jira-cve-2026-21606</loc></url>
@@ -385,6 +389,7 @@
 <url><loc>https://adityasunny06.cv/writeups/microsoft-purview-cve-2026-125148-dataverse-cve-2026-122186</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/microsoft-quic-cve-2026-135352</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/midea-whitearmor-ransomware-claim-unverified</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/minio-aistor-cve-2026-55802-multi-oidc-issuer-confusion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/miniorange-otp-cve-2026-100742-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mirth-connect-cve-2026-128050-default-credentials-exploited</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mit-krb5-cve-2026-155441-kadmind</loc></url>
@@ -422,6 +427,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nova-scotia-cyberattack-17007-files-fake-it-support</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nsw-just-connect-breach-550000-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ntfy-cve-2026-150763</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/oco-server-cve-2026-160090-deployment-rule-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/omaha-douglas-county-ransomware-nemesiis-cve-2026-142748</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/omega-data-breach-2017-2021-orders</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/onlyoffice-workspace-cve-2026-142119-viewstate-rce</loc></url>
