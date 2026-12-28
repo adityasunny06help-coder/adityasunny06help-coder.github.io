@@ -13,6 +13,7 @@
 <url><loc>https://adityasunny06.cv/writeups/acronis-cve-2026-87887</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adalflow-pypi-malicious-1-1-5-1-1-13-credential-stealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adamnetworks-host-header-and-key</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/adesso-jira-confluence-aurum-cyber-incident</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-experience-manager-cve-2025-54249-ssrf-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/adobe-race-condition</loc></url>
@@ -316,6 +317,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-updater-race-condition-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-wordcamp-csv-export-broken-authorization-pii</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/haivision-streamhub-cve-2026-150062-hardcoded-jwt-secret</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/halopsa-halo2shell-unauthenticated-rce-hosted-offline</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/haproxy-cve-2026-159626-client-certificate-serial-heap-overflow</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach</loc></url>
@@ -402,6 +404,7 @@
 <url><loc>https://adityasunny06.cv/writeups/minio-aistor-cve-2026-55802-multi-oidc-issuer-confusion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/miniorange-otp-cve-2026-100742-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mirth-connect-cve-2026-128050-default-credentials-exploited</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/mistral-ai-vibe-sandbox-breach-november-3-4-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mit-krb5-cve-2026-155441-kadmind</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mitel-micollab-cve-2026-146868-kev-eight-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mitel-micollab-misa-2026-0015</loc></url>
@@ -434,6 +437,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nhn-payco-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nodejs-cve-2026-143945-json-parse-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nordstrom-x-corp-extortion-claim-63gb-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nova-scotia-cyberattack-17007-files-fake-it-support</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nsw-just-connect-breach-550000-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ntfy-cve-2026-150763</loc></url>
@@ -543,6 +547,7 @@
 <url><loc>https://adityasunny06.cv/writeups/tenable-identity-exposure-cve-2026-119314-ad-pdce-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tesco-whoosh-data-breach-delivery-partner</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tooljet-cve-2026-151641-sql-injection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/toss-nightfall-vendor-breach-4507-employees</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/totolink-x6000r-cve-2026-155295-vpn-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/trellix-hx-console-cve-2026-13403</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/trend-micro-nemesiis-cve-2026-142748-data-breach</loc></url>
@@ -563,6 +568,7 @@
 <url><loc>https://adityasunny06.cv/writeups/viator-session-token-exfiltration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vikappointments-cve-2026-141957</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vim-cve-2026-151185</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/vim-cve-2026-160591-modeline-command-execution</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vite-cve-2026-140097</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vmware-vcenter-cve-2026-123903-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vmware-vmsa-2026-0012-cve-2026-149556-vm-escape</loc></url>
@@ -596,6 +602,7 @@
 <url><loc>https://adityasunny06.cv/writeups/xyron-flagfall-2027-ctf-competition-india</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/yazio-data-breach-265-million-users-analytics-credentials</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/yodeck-malicious-widget-cryptomining-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/yonsei-university-breach-resident-registration-bank-accounts</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zed-cve-2026-44464-agent-prompt-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zerotier-breach-hosted-controller-keys-recreate-networks</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/zimbra-rapid7-part2</loc></url>
