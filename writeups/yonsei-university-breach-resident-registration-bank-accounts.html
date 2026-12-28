@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Yonsei University Data Breach: Resident Registration and Bank Account Numbers Leaked in Second Attack in Two Months — Aditya Sunny</title>
+<meta name="description" content="Yonsei University data breach confirmed 27 December 2026: an outsider accessed the main website and Yonsei Portal on 24 Dec for 2 hours 15 minutes, leaking resident registration numbers, bank account numbers, IDs, names, dates of birth and academic records for an undisclosed number of members. Second breach since October; police suspect ransomware, unverified 420.86 GB claim separate.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/yonsei-university-breach-resident-registration-bank-accounts">
+<meta property="og:type" content="article"><meta property="og:title" content="Yonsei University Data Breach: Resident Registration and Bank Account Numbers Leaked in Second Attack in Two Months">
+<meta property="og:description" content="Yonsei University data breach confirmed 27 December 2026: an outsider accessed the main website and Yonsei Portal on 24 Dec for 2 hours 15 minutes, leaking resident registration numbers, bank account numbers, IDs, names, dates of birth and academic records for an undisclosed number of members. Second breach since October; police suspect ransomware, unverified 420.86 GB claim separate.">
+<meta property="og:image" content="https://adityasunny06.cv/img/yonsei-university-breach-resident-registration-bank-accounts.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Yonsei University Data Breach: Resident Registration and Bank Account Numbers Leaked in Second Attack in Two Months", "description": "Yonsei University data breach confirmed 27 December 2026: an outsider accessed the main website and Yonsei Portal on 24 Dec for 2 hours 15 minutes, leaking resident registration numbers, bank account numbers, IDs, names, dates of birth and academic records for an undisclosed number of members. Second breach since October; police suspect ransomware, unverified 420.86 GB claim separate.", "image": "https://adityasunny06.cv/img/yonsei-university-breach-resident-registration-bank-accounts.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-28", "mainEntityOfPage": "https://adityasunny06.cv/writeups/yonsei-university-breach-resident-registration-bank-accounts"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at Yonsei University?", "acceptedAnswer": {"@type": "Answer", "text": "Yonsei University confirmed on 27 December 2026 that an outsider accessed its main website and Yonsei Portal by an unauthorised method on 24 December from 10:51 to 13:06 KST, about 2 hours 15 minutes, and leaked personal data. Affected members, including students on leave or dropped out, were texted and emailed on the morning of 27 December, with a per-person lookup from 09:00 KST on 28 December."}}, {"@type": "Question", "name": "What data was leaked?", "acceptedAnswer": {"@type": "Answer", "text": "Varying by person across about 11 categories: resident registration numbers, bank account numbers, student and employee IDs, Korean and English names, dates of birth, contact details, email, addresses, basic academic and employment records, and military service information. The affected count was not disclosed."}}, {"@type": "Question", "name": "Is this connected to the October breach?", "acceptedAnswer": {"@type": "Answer", "text": "Unknown. Yonsei's portal was hacked on 20-21 October 2026, disclosed 22 October, affecting about 10,000-plus people by most reports, about 15,000 including staff by others \u2014 both figures stand. Resident registration numbers were explicitly not involved then, which makes December an escalation. No link between the incidents is established."}}, {"@type": "Question", "name": "Was it ransomware?", "acceptedAnswer": {"@type": "Answer", "text": "Unverified. Police suspect ransomware with an extortion email, but encryption is unconfirmed. A leak-site listing by 'Obsoft' claims 420.86 GB and about 3.6 million records; Yonsei has not attributed it and its link to the 24 December access is unverified, with tracker deadlines disagreeing between 26 and 30 December."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Yonsei University · Data Breach</p>
+<h1>Yonsei breached again: <em>this time the national IDs</em></h1>
+<div class="meta"><span class="pill">Access: 24 Dec 2026, 10:51-13:06 KST</span><span class="pill">Data: resident registration + bank accounts</span><span class="pill">Count: undisclosed</span><span class="pill">Status: police investigating, vector unknown</span></div>
+<img class="hero" src="/img/yonsei-university-breach-resident-registration-bank-accounts.jpg" alt="Dark university building with lime ID card and warning shield" loading="eager">
+<p class="cap">October took IDs and emails. December took the numbers that cannot be reissued.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>Yonsei University data breach</b>, confirmed <b>27 December 2026</b>, saw an outsider inside the <b>main website and Yonsei Portal on 24 Dec, 10:51-13:06 KST</b>, leaking <b>resident registration numbers, bank account numbers</b>, IDs, names, birth dates and academic records for an <b>undisclosed number</b> of members. It is Yonsei's <b>second breach in two months</b>; police suspect ransomware, and a separate <b>420.86 GB leak claim is unverified</b>.</div>
+<h2>Why it matters</h2>
+<p>Resident registration numbers are Korea's permanent national identifier — they cannot be rotated like a password, and paired with bank account numbers they enable identity fraud for years. That is the escalation: October's portal hack took IDs, names and emails but explicitly not resident registration numbers; December took the crown jewels. Universities hold exactly this mix for decades of students and staff, the same concentration seen in the <a href="/writeups/university-of-basel-54000-records-universe-portal-breach">University of Basel portal breach</a> and Korea's own <a href="/writeups/korea-customs-breach-860000-travellers-suspected-ai-hack">Korea Customs breach</a>. A second intrusion two months after the first also raises the question every repeat victim faces: was the first hole really closed, or was December a new door? Yonsei has not said.</p>
+<h2>What is actually known</h2>
+<p>From Yonsei's 27 December notice via Chosun, CHOSUNBIZ and Kyunghyang Shinmun (the notice itself was not opened directly): unauthorised access by an outsider using an undisclosed method, servers isolated, attacker IP and leak route blocked, reports to the Education Ministry, PIPC and KISA, Seoul Metropolitan Police cyber unit investigating. Off-campus Portal and LearnUs access was restricted, disrupting double-major and scholarship applications and assignments, with deadline extensions under review. Yonsei apologised, warned of impersonation scams and said it sends no link-bearing texts. Keep separate: the police ransomware suspicion (encryption unconfirmed) and the Obsoft leak-site claim of 420.86 GB / about 3.6 million records, unattributed by Yonsei, with deadlines reported as both 26 Dec 21:00 UTC and 30 Dec 09:00 UTC. October's count also disagrees — about 10,000-plus versus about 15,000 including staff — and whether October exposed passwords or only login keys and failed attempts is reported both ways.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Access window</td><td>24 Dec 2026, 10:51-13:06 KST (2h15m)</td></tr>
+<tr><td>Systems</td><td>Main website + Yonsei Portal</td></tr>
+<tr><td>Data</td><td>Resident registration, bank accounts, IDs, DOB, records</td></tr>
+<tr><td>Affected count</td><td>Undisclosed ('some members')</td></tr>
+<tr><td>Prior breach</td><td>20-21 Oct 2026, ~10,000+ / ~15,000 reported</td></tr>
+<tr><td>420.86 GB claim</td><td>Obsoft listing, unverified, unattributed</td></tr></table>
+<h2>Honest scoring / uncertainty</h2>
+<p>Without a count, severity rests on data type — and on that axis this is severe. But do not merge the confirmed 2h15m access with the unverified 420.86 GB claim, and do not report ransomware as fact. Vector, dwell time before 24 December, and any October link are all unknown.</p>
+<h2>Defender actions</h2>
+<ul><li>Affected members: use Yonsei's per-person lookup, watch bank accounts, and treat calls or texts quoting your student ID or registration number as impersonation; Yonsei sends no link-bearing texts.</li>
+<li>Universities: resident registration and bank fields should not sit reachable from a web portal tier; tokenise or vault them, alert on bulk reads, and re-audit after any first incident as if persistence were assumed.</li>
+<li>Restrict portal access off-campus during investigation, as Yonsei did, and publish the count when known.</li>
+<li>Prepare identity-protection support proportionate to permanent identifiers, not just an apology.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>In authorised university testing, trace which portal roles can reach national-ID and bank fields and whether exports are logged. Repeat-incident reviews should hunt persistence and sibling flaws, not just patch the reported hole.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> a resident registration number is a lifelong ID number; once leaked with your bank account, strangers can impersonate you for years. <b>How the signal was caught:</b> Yonsei detected the 24 December access and isolated servers; detection method undisclosed. <b>Practice legally:</b> in a lab app, practise masking national IDs and logging every read of sensitive fields.</p>
+<p><b>Sources:</b> Chosun (27 Dec 2026 12:04 KST), CHOSUNBIZ (27 Dec 13:23 KST), Kyunghyang Shinmun (27 Dec 15:05 KST), all quoting Yonsei's notice, read in full; October coverage Herald, JoongAng and Korea Times (22 Oct 2026).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
