@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Mistral AI Vibe Sandbox Breach: Code, Files and Session History Possibly Exposed for 3-4 November Workspaces — Aditya Sunny</title>
+<meta name="description" content="Mistral AI Vibe sandbox breach confirmed 27 December 2026: an unidentified third party accessed a limited number of Vibe sandboxes created 3-4 November 2026. GitHub source code, uploaded files and session history may have been exposed; Mistral cannot confirm what was copied. Customers emailed 24 Dec, stolen system credentials revoked, no CVE.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/mistral-ai-vibe-sandbox-breach-november-3-4-2026">
+<meta property="og:type" content="article"><meta property="og:title" content="Mistral AI Vibe Sandbox Breach: Code, Files and Session History Possibly Exposed for 3-4 November Workspaces">
+<meta property="og:description" content="Mistral AI Vibe sandbox breach confirmed 27 December 2026: an unidentified third party accessed a limited number of Vibe sandboxes created 3-4 November 2026. GitHub source code, uploaded files and session history may have been exposed; Mistral cannot confirm what was copied. Customers emailed 24 Dec, stolen system credentials revoked, no CVE.">
+<meta property="og:image" content="https://adityasunny06.cv/img/mistral-ai-vibe-sandbox-breach-november-3-4-2026.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Mistral AI Vibe Sandbox Breach: Code, Files and Session History Possibly Exposed for 3-4 November Workspaces", "description": "Mistral AI Vibe sandbox breach confirmed 27 December 2026: an unidentified third party accessed a limited number of Vibe sandboxes created 3-4 November 2026. GitHub source code, uploaded files and session history may have been exposed; Mistral cannot confirm what was copied. Customers emailed 24 Dec, stolen system credentials revoked, no CVE.", "image": "https://adityasunny06.cv/img/mistral-ai-vibe-sandbox-breach-november-3-4-2026.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-28", "mainEntityOfPage": "https://adityasunny06.cv/writeups/mistral-ai-vibe-sandbox-breach-november-3-4-2026"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at Mistral AI?", "acceptedAnswer": {"@type": "Answer", "text": "Mistral confirmed on 27 December 2026 that an unidentified third party accessed a limited number of Vibe sandboxes \u2014 temporary cloud workspaces for its Vibe Code and Vibe Work assistants \u2014 created on 3 and 4 November 2026 and active during the attack. Affected customers were emailed on 24 December. Nothing shared after 4 November was affected, Mistral says."}}, {"@type": "Question", "name": "What data may be exposed?", "acceptedAnswer": {"@type": "Answer", "text": "GitHub repository source code, uploaded files and Vibe session content and history. Mistral told customers it cannot confirm precisely what data was present in each sandbox or what was actually copied, so customer-data theft is possible, not established. It advised revoking and replacing stored credentials and secrets."}}, {"@type": "Question", "name": "How did the attacker get in?", "acceptedAnswer": {"@type": "Answer", "text": "Undisclosed. Mistral told AFP it contained the incident within a few hours, revoked stolen system credentials, decommissioned the affected sandboxes and secured the platform, with an independent investigation alongside unnamed authorities. The customer email never mentioned stolen credentials \u2014 that detail came only in the public statement. Discovery date, attacker and customer count are unknown."}}, {"@type": "Question", "name": "What should Vibe users do?", "acceptedAnswer": {"@type": "Answer", "text": "If you used Vibe sandboxes on 3-4 November, revoke and reissue GitHub tokens, API keys and cloud secrets used there, and hunt for their use from unknown addresses. Note GitHub audit logs for those dates have already aged out, so absence of log evidence proves little."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Mistral AI · Sandbox Breach</p>
+<h1>Mistral Vibe breach: <em>the sandbox held the keys</em></h1>
+<div class="meta"><span class="pill">Sandboxes: created 3-4 Nov 2026</span><span class="pill">Customers emailed: 24 Dec 2026</span><span class="pill">Possible data: code, files, sessions</span><span class="pill">Status: contained, vector undisclosed</span></div>
+<img class="hero" src="/img/mistral-ai-vibe-sandbox-breach-november-3-4-2026.jpg" alt="Dark cloud sandbox cube with lime code brackets and warning" loading="eager">
+<p class="cap">A temporary workspace is only temporary if its tokens die with it.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>Mistral AI Vibe sandbox breach</b>, confirmed <b>27 December 2026</b>, gave an unidentified third party access to a <b>limited number of Vibe sandboxes created 3-4 November 2026</b>. <b>GitHub source code, uploaded files and session history</b> may have been exposed; Mistral <b>cannot confirm what was copied</b>. Customers were emailed <b>24 Dec</b>, <b>stolen system credentials were revoked</b>, and the sandboxes were decommissioned. Entry vector and affected count are undisclosed; no CVE.</div>
+<h2>Why it matters</h2>
+<p>AI coding sandboxes concentrate exactly what attackers want: cloned private repositories, uploaded files, session history and live tokens, all in a workspace marketed as temporary. Vibe Code's web sandbox holds a GitHub token able to clone, read, push and open pull requests on selected repositories — capped by user and GitHub App grants, and unable to bypass branch protection, but still a working key. This is the same concentration risk as the <a href="/writeups/docker-sandboxes-api-key-leak">Docker sandboxes API-key leak</a> and the <a href="/writeups/servicenow-cve-2026-138442-sandbox-escape">ServiceNow AI Platform sandbox escape</a>: the isolation boundary is the product, so its failure is the breach. The roughly 50-day gap between the November window and the 24 December email also matters — GitHub's 7-day audit-log retention for 3-4 November expired long before customers were told to look.</p>
+<h2>What is actually known</h2>
+<p>There is no public Mistral advisory; the primary record is the 24 December customer email, quoted by MACCUS via Fuites Infos, plus Mistral's 27 December statement to AFP/Reuters after Cyberattaque.org revealed the email. Only sandboxes created 3-4 November and active during the attack were reachable; nothing shared after 4 November was affected. Mistral says it contained the incident within a few hours, revoked stolen system credentials, decommissioned affected sandboxes and strengthened the platform, calling sandboxes a very minor part of its infrastructure. Keep the disagreement visible: the customer email never mentions stolen credentials; the AFP statement adds them. Unknown: discovery date (so the 50-day gap is not proof of late notification), entry vector, attacker, how many customers or sandboxes, whether secrets or tokens were reached, and which systems the stolen credentials belonged to.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Reachable sandboxes</td><td>Created 3-4 Nov 2026, active during attack</td></tr>
+<tr><td>Customers emailed</td><td>24 Dec 2026</td></tr>
+<tr><td>Public confirmation</td><td>27 Dec 2026 (AFP/Reuters)</td></tr>
+<tr><td>Possible data</td><td>Repo source code, uploaded files, session content/history</td></tr>
+<tr><td>Copying confirmed?</td><td>No — Mistral cannot confirm what was copied</td></tr>
+<tr><td>Unknown</td><td>Vector, attacker, count, discovery date</td></tr></table>
+<h2>Honest scoring / uncertainty</h2>
+<p>Do not report this as confirmed code theft. Access to sandboxes is confirmed; copying is not. Equally, 'limited number' and 'very minor part' are Mistral's characterisations without numbers behind them. The token question is the sharpest unknown: an 8-hour default GitHub token expiry exists, apps may opt out, and Mistral's setting is unknown.</p>
+<h2>Defender actions</h2>
+<ul><li>Affected users: revoke and reissue every secret used in 3-4 November sandboxes — GitHub tokens, API keys, cloud credentials — and monitor for use from unknown addresses.</li>
+<li>AI platform teams: short-lived, narrowly scoped tokens per sandbox; no long-lived credentials inside ephemeral workspaces; per-sandbox egress logging retained beyond a week.</li>
+<li>Customers of any coding agent: treat sandbox contents as potentially public after an incident like this, and keep production secrets out of agent workspaces entirely.</li>
+<li>Publish a real advisory with dates and counts; a leaked customer email should not be the public record.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>In authorised testing of AI agent platforms, map what a sandbox can reach: which tokens it holds, their scope and lifetime, and whether one tenant's workspace can touch another's. Token scope in agent sandboxes is the new over-privileged service account.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> a sandbox is an isolated temporary computer where an AI assistant runs code; if an outsider gets into it, they see your code and any keys you left there. <b>How the signal was caught:</b> Mistral says its investigation confirmed the access and it contained the incident within hours; detection details are undisclosed. <b>Practice legally:</b> in your own lab, run code in a container with a fake token and practise scoping that token to read-only, one repository, one hour.</p>
+<p><b>Sources:</b> The Hacker News (28 Dec 2026, read in full); MACCUS (28 Dec, quoting Mistral's 24 Dec customer email) and AFP statement (27 Dec); Network Security Magazine and Gadgets Now (27-28 Dec, corroboration). No public Mistral advisory existed as of 28 Dec.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
