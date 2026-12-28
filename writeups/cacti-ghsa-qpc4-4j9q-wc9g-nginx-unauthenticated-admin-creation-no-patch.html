@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Cacti GHSA-qpc4-4j9q-wc9g: Unauthenticated Admin Creation on nginx Setups, CVSS 9.8, No Patch Yet — Aditya Sunny</title>
+<meta name="description" content="Cacti GHSA-qpc4-4j9q-wc9g disclosed 27 December 2026: unauthenticated admin account creation on nginx plus PHP-FPM setups without file-existence checks, CVSS 9.8 (8.1 alternate), affecting Cacti 1.2.0 to 1.2.31 and develop. No patched version and no CVE yet; fix PR 10208 approved 28 Dec but unmerged. Restrict the UI and fix nginx now.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/cacti-ghsa-qpc4-4j9q-wc9g-nginx-unauthenticated-admin-creation-no-patch">
+<meta property="og:type" content="article"><meta property="og:title" content="Cacti GHSA-qpc4-4j9q-wc9g: Unauthenticated Admin Creation on nginx Setups, CVSS 9.8, No Patch Yet">
+<meta property="og:description" content="Cacti GHSA-qpc4-4j9q-wc9g disclosed 27 December 2026: unauthenticated admin account creation on nginx plus PHP-FPM setups without file-existence checks, CVSS 9.8 (8.1 alternate), affecting Cacti 1.2.0 to 1.2.31 and develop. No patched version and no CVE yet; fix PR 10208 approved 28 Dec but unmerged. Restrict the UI and fix nginx now.">
+<meta property="og:image" content="https://adityasunny06.cv/img/cacti-ghsa-qpc4-4j9q-wc9g-nginx-unauthenticated-admin-creation-no-patch.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cacti GHSA-qpc4-4j9q-wc9g: Unauthenticated Admin Creation on nginx Setups, CVSS 9.8, No Patch Yet", "description": "Cacti GHSA-qpc4-4j9q-wc9g disclosed 27 December 2026: unauthenticated admin account creation on nginx plus PHP-FPM setups without file-existence checks, CVSS 9.8 (8.1 alternate), affecting Cacti 1.2.0 to 1.2.31 and develop. No patched version and no CVE yet; fix PR 10208 approved 28 Dec but unmerged. Restrict the UI and fix nginx now.", "image": "https://adityasunny06.cv/img/cacti-ghsa-qpc4-4j9q-wc9g-nginx-unauthenticated-admin-creation-no-patch.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-28", "mainEntityOfPage": "https://adityasunny06.cv/writeups/cacti-ghsa-qpc4-4j9q-wc9g-nginx-unauthenticated-admin-creation-no-patch"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GHSA-qpc4-4j9q-wc9g?", "acceptedAnswer": {"@type": "Answer", "text": "A critical authentication bypass in Cacti disclosed 27 December 2026, CVSS 9.8, CWE-288, with no CVE assigned yet. On nginx plus PHP-FPM setups without a file-existence check, an unauthenticated attacker can create a permanent Cacti admin account by appending /logout.php/ to an admin page URL. Cacti 1.2.0 to 1.2.31 and develop are affected and there is no patched version."}}, {"@type": "Question", "name": "Why only nginx setups?", "acceptedAnswer": {"@type": "Answer", "text": "Cacti skips its login check for logout.php and auth_changepassword.php based on basename(SCRIPT_NAME). With nginx path-info handling, /cacti/user_admin.php/logout.php/ makes PHP-FPM walk back and run user_admin.php while SCRIPT_NAME still says logout.php, so the check is skipped. Setups with a file-existence check or cgi.fix_pathinfo=0 block it; Apache, Debian, Ubuntu and Docker were untested, which is not the same as safe."}}, {"@type": "Question", "name": "Is there a fix?", "acceptedAnswer": {"@type": "Answer", "text": "Not released. Fix PR 10208 was opened 27 December and approved 28 December but unmerged, and 1.2.32 is unreleased. The suggested code fix is basename(SCRIPT_FILENAME), lab-tested on 1.2.31. Until then, restrict the Cacti UI to VPN or management networks and add an nginx file-existence check."}}, {"@type": "Question", "name": "What should admins do now?", "acceptedAnswer": {"@type": "Answer", "text": "Audit every nginx PHP location including the default server with nginx -T, add if (!-f $document_root$fastcgi_script_name) { return 404; } or try_files $uri =404;, or set cgi.fix_pathinfo=0, then verify the bypass URL returns 404. Hunt for unknown admin accounts \u2014 a config fix does not delete an account already created \u2014 search logs for .php/ patterns and rotate SNMP community strings."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Cacti · Auth Bypass</p>
+<h1>Cacti GHSA-qpc4-4j9q-wc9g: <em>admin creation, no login, no patch</em></h1>
+<div class="meta"><span class="pill">CVSS: 9.8 (8.1 alternate)</span><span class="pill">Affected: Cacti 1.2.0-1.2.31</span><span class="pill">Patch: none yet</span><span class="pill">Status: PoC public, no ITW confirmed</span></div>
+<img class="hero" src="/img/cacti-ghsa-qpc4-4j9q-wc9g-nginx-unauthenticated-admin-creation-no-patch.jpg" alt="Dark network monitoring graph with lime admin key and warning" loading="eager">
+<p class="cap">The login check trusted the name in the URL, not the file that actually ran.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Cacti GHSA-qpc4-4j9q-wc9g</b>, disclosed <b>27 December 2026</b>, lets an <b>unauthenticated attacker create a permanent admin account</b> on <b>nginx + PHP-FPM</b> setups without a file-existence check. <b>CVSS 9.8</b> (8.1 alternate), <b>Cacti 1.2.0–1.2.31</b> affected, <b>no patch and no CVE yet</b>; fix PR 10208 was approved 28 Dec but unmerged. No in-the-wild exploitation confirmed as of 28 Dec.</div>
+<h2>Why it matters</h2>
+<p>Cacti watches networks for a living, so its admin account holds every monitored device, user, setting and SNMP community string — a map of the network plus keys to query it. Unauthenticated admin creation with a public PoC and no patch is the worst combination short of confirmed exploitation, the same shape as the <a href="/writeups/adminer-ghsa-ppcf-545x-q33p-pre-auth-rce-docker-latest">Adminer pre-auth RCE</a> and the <a href="/writeups/quantum-catdv-cve-2026-156441-admin-account-creation">Quantum CatDV admin-creation flaw</a>. The honest qualifier matters too: this is configuration-dependent. Tested-vulnerable setups include Rocky 9's packaged default server, CentOS Stream php.conf and nginx's own published PHP example; a file-existence check, cgi.fix_pathinfo=0 or the EPEL package block it. Many admins will not know which side they are on until they check.</p>
+<h2>Mechanism</h2>
+<p>Cacti's auth.php skips the login check for logout.php and auth_changepassword.php, deciding via get_current_page() = basename(SCRIPT_NAME). Request /cacti/user_admin.php/logout.php/ on a vulnerable nginx setup and PHP-FPM walks back the path and executes user_admin.php, while SCRIPT_NAME still reports logout.php — so the login check is skipped and the admin page runs for a stranger. The lineage is instructive: this descends from the CVE-2018-10059 fix that moved from PHP_SELF to SCRIPT_NAME. The suggested fix, basename(SCRIPT_FILENAME), asks which file actually ran instead of what the URL claimed. Reporter musicurgy disclosed AI assistance in the advisory; the PoC is public in the advisory itself. This is separate from Cacti's November SQL injection and 4HTTP2SHELL coverage — do not conflate them.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Advisory</td><td>GHSA-qpc4-4j9q-wc9g, 27 Dec 2026; no CVE yet</td></tr>
+<tr><td>CVSS 3.1</td><td>9.8 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H; 8.1 if nginx condition = AC:H</td></tr>
+<tr><td>Affected</td><td>Cacti 1.2.0–1.2.31 + develop; latest 1.2.31 vulnerable</td></tr>
+<tr><td>Patched</td><td>None; PR 10208 approved 28 Dec, unmerged; 1.2.32 unreleased</td></tr>
+<tr><td>Precondition</td><td>nginx + PHP-FPM without file-existence check</td></tr>
+<tr><td>Exploitation</td><td>None confirmed ITW as of 28 Dec; not in CISA KEV</td></tr></table>
+<h2>Honest scoring / uncertainty</h2>
+<p>Both scores stand: 9.8 as published, 8.1 if you price the nginx precondition as high attack complexity. Exposed-instance count is unknown, untested platforms (Apache, Debian, Ubuntu, Docker, Fedora, Alma, Rocky 10) are untested rather than safe, and the CWE list disagrees slightly — CWE-288 in the advisory body, with one tracker adding CWE-20 and CWE-424. No RCE is claimed; permanent admin plus SNMP strings is impact enough.</p>
+<h2>Defender actions</h2>
+<ul><li>Put the Cacti UI behind VPN or management-network allowlists until 1.2.32 ships.</li>
+<li>Audit nginx -T output for every PHP location including the default server; add a file-existence check or try_files $uri =404;, remove stray default servers, or set cgi.fix_pathinfo=0.</li>
+<li>Verify the /user_admin.php/logout.php/ pattern returns 404 on your instance.</li>
+<li>Hunt unknown admin accounts and .php/ log patterns; rotate SNMP community strings — a config fix does not evict an account already created.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>In authorised testing, path-info tricks against allowlisted page names are a durable class: wherever auth decisions read SCRIPT_NAME, PHP_SELF or the URL instead of the executed file, test the walk-back. Server-config-dependent bugs still pay when the vulnerable config is the vendor's own example.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> the bouncer checked the name on your envelope instead of who walked in — label the request logout.php and the admin page opens. <b>How the signal was caught:</b> a researcher found and responsibly disclosed it; detection on real networks means hunting unknown admins and odd .php/ URLs in logs. <b>Practice legally:</b> run Cacti in your own lab behind nginx, reproduce the walk-back, then apply the file-existence check and watch it 404.</p>
+<p><b>Sources:</b> Cacti GHSA-qpc4-4j9q-wc9g advisory (27 Dec 2026, primary, read in full); The Hacker News (28 Dec); KyberKit and SearchAndShield analyses (28 Dec).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
