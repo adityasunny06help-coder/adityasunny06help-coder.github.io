@@ -33,6 +33,7 @@
 <url><loc>https://adityasunny06.cv/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/anthropic-oss-scanner-21337-flaws-patched-85077-reports</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/antifox-ai-iis-aws-intrusions</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/apache-activemq-cve-2026-149118-websocket-unauthenticated-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-httpd-cve-2026-137827</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-mina-sshd-cve-2026-113878-cve-2026-145781-six-flaws-2-21-0</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-ofbiz-cve-2026-83542-groovy-rce</loc></url>
@@ -58,6 +59,7 @@
 <url><loc>https://adityasunny06.cv/writeups/aws-deep-java-library-cve-2026-155221-model-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/aws-systems-manager-chef-cve-2026-150272</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/axios-cve-2026-151510-151522</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/axis-bank-cyber-security-incident-filing-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azuracast-mount-config-injection-ssrf-redirect</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-apim-cve-2026-139934</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/azure-sap-cve-2026-133300</loc></url>
@@ -314,6 +316,7 @@
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-hcsec-2026-64-hcp-terraform-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hellofresh-breach-ai-powered-methods-customer-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hestia-control-panel-cve-2026-84976</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/hestiacp-cve-2026-160185-cve-2026-160184-tenant-to-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hmrc-8-5-million-records-cve-2017-10271-weblogic</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hostelworld-data-breach-whatsapp-scam-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hostile-harbor-microsoft-365-phishing-kit</loc></url>
@@ -329,6 +332,7 @@
 <url><loc>https://adityasunny06.cv/writeups/instacart-emperador-extortion-claim-slack-salesforce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/intersolve-hack-dutch-gift-cards-offline-data-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/isentia-cyber-breach-platform-offline</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/itch-io-breach-2015-database-43000-password-resets</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ivanti-itsm-cloud-credential-theft-storm-3429</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ivanti-itsm-cve-2026-126124</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/japan-mynaportal-unauthorized-access-16-functions-suspended</loc></url>
@@ -368,6 +372,7 @@
 <url><loc>https://adityasunny06.cv/writeups/litellm-ghsa-6g5v-v6mm-qqfv-master-key-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lobechat-cve-2026-156250-missing-authentication</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lot-polish-airlines-claims-supplier-data-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/loxone-samurai-201-6gb-extortion-claim-resurfaces</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lunex-stealer-fake-google-translate</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/macos-securityd-cve-2026-114016-system-keychain-master-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/magnolia-cms-cve-2026-141170-freemarker-ssti</loc></url>
@@ -486,6 +491,7 @@
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/resy-suspicious-activity-offline-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/rogers-canada-breach-account-numbers-internet-tv-customers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rolex-data-breach-first-disclosure-customer-emails</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/royal-boskalis-spacebears-ransomware-claim-sdj</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rsa-authentication-manager-cve-2026-103052-ct-kip-unauthenticated-rce</loc></url>
@@ -555,6 +561,7 @@
 <url><loc>https://adityasunny06.cv/writeups/vite-cve-2026-140097</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vmware-vcenter-cve-2026-123903-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vmware-vmsa-2026-0012-cve-2026-149556-vm-escape</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/vodafone-uk-breach-bank-account-sort-codes-25000-customers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/volumio-cve-2026-160415-unauthenticated-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/voya-financial-breach-8400-advisors-ssn-portals</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/w3c-nu-html-checker-ghsa-h42g-x9f9-rgvr-breach</loc></url>
