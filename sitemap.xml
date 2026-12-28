@@ -83,6 +83,7 @@
 <url><loc>https://adityasunny06.cv/writeups/brillio-takahashi-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bseb-certin-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/budibase-cve-2026-152009-plugin-loader-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/cacti-ghsa-qpc4-4j9q-wc9g-nginx-unauthenticated-admin-creation-no-patch</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/calico-cve-2026-129109</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/canada-nexcol-breach-ai-assisted-125000-files</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/carnegie-mellon-duke-ai-assisted-attack-default-deny</loc></url>
@@ -183,6 +184,7 @@
 <url><loc>https://adityasunny06.cv/writeups/fujifilm-cloud-breach-15761-authentication-tokens-684-secrets</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fusionpbx-cve-2026-151154</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/gemini-cli-cve-2026-85259</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/geode-server-cve-2026-160691-cve-2026-160690-github-token-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/geovision-cryptomining</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/github-4300-internal-repositories-nx-console-cve-2026-48027</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/github-fork-pr-ci-secret-theft-gemini-cli-supabase</loc></url>
@@ -381,6 +383,7 @@
 <url><loc>https://adityasunny06.cv/writeups/lot-polish-airlines-claims-supplier-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/loxone-samurai-201-6gb-extortion-claim-resurfaces</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lunex-stealer-fake-google-translate</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/lyondellbasell-whitearmor-ransomware-claim-150gb-5-million</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/macos-securityd-cve-2026-114016-system-keychain-master-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/magnolia-cms-cve-2026-141170-freemarker-ssti</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mailbird-next-4-38-2-installer-malware</loc></url>
@@ -401,6 +404,7 @@
 <url><loc>https://adityasunny06.cv/writeups/microsoft-purview-cve-2026-125148-dataverse-cve-2026-122186</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/microsoft-quic-cve-2026-135352</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/midea-whitearmor-ransomware-claim-unverified</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/mimori-ransomware-law-firms-grsm-blank-rome-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/minio-aistor-cve-2026-55802-multi-oidc-issuer-confusion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/miniorange-otp-cve-2026-100742-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mirth-connect-cve-2026-128050-default-credentials-exploited</loc></url>
@@ -477,6 +481,7 @@
 <url><loc>https://adityasunny06.cv/writeups/pingam-cve-2026-133146-self-registration-privilege-escalation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pingidm-cve-2026-80325</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pizza-hut-japan-data-breach-4074382-records-payment-api</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/pkgdiagpygl6ybc-ghsa-6mqq-4f2f-54hg-pypi-openai-sandbox-malware</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pnpm-cve-2026-145650</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pnpm-cve-2026-151531-lockfile-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/popup-maker-supply-chain-notice-feed-compromise</loc></url>
@@ -533,6 +538,7 @@
 <url><loc>https://adityasunny06.cv/writeups/solace-event-broker-cve-2026-146900-web-transport-heap-overflow</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sompo-japan-scala-ientry-breach-2757-million</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sonicwall-sma1000-cve-2026-152654-auth-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/sshpiper-cve-2026-160651-any-password-authentication-bypass-kubernetes-yaml</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/suomirat-clickfix-rust-backdoor-worm-module</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/supre-card-skimmer-32462-shoppers-skyglue-quickfetch</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/syncjacking-cve-2026-20961</loc></url>
