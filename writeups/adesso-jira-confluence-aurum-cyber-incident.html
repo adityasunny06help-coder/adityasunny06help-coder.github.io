@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>adesso Cyber Incident: Jira, Confluence and Access Tool Aurum Taken Offline After 18 December Intrusion — Aditya Sunny</title>
+<meta name="description" content="adesso SE cyber incident disclosed 24 December 2026: initial activity 18 Dec, detected 21 Dec, affecting externally hosted Jira and Confluence plus proprietary access-management tool Aurum in the Mobile Solutions unit. Systems taken offline, accounts deactivated, authorities informed; vector, data accessed and counts undisclosed. Internal systems reportedly unaffected.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/adesso-jira-confluence-aurum-cyber-incident">
+<meta property="og:type" content="article"><meta property="og:title" content="adesso Cyber Incident: Jira, Confluence and Access Tool Aurum Taken Offline After 18 December Intrusion">
+<meta property="og:description" content="adesso SE cyber incident disclosed 24 December 2026: initial activity 18 Dec, detected 21 Dec, affecting externally hosted Jira and Confluence plus proprietary access-management tool Aurum in the Mobile Solutions unit. Systems taken offline, accounts deactivated, authorities informed; vector, data accessed and counts undisclosed. Internal systems reportedly unaffected.">
+<meta property="og:image" content="https://adityasunny06.cv/img/adesso-jira-confluence-aurum-cyber-incident.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "adesso Cyber Incident: Jira, Confluence and Access Tool Aurum Taken Offline After 18 December Intrusion", "description": "adesso SE cyber incident disclosed 24 December 2026: initial activity 18 Dec, detected 21 Dec, affecting externally hosted Jira and Confluence plus proprietary access-management tool Aurum in the Mobile Solutions unit. Systems taken offline, accounts deactivated, authorities informed; vector, data accessed and counts undisclosed. Internal systems reportedly unaffected.", "image": "https://adityasunny06.cv/img/adesso-jira-confluence-aurum-cyber-incident.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-28", "mainEntityOfPage": "https://adityasunny06.cv/writeups/adesso-jira-confluence-aurum-cyber-incident"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened at adesso?", "acceptedAnswer": {"@type": "Answer", "text": "adesso SE disclosed on 24 December 2026 that initial attacker activity dated to 18 December was detected by internal IT on the morning of 21 December. Three systems in its Mobile Solutions unit were affected: Atlassian Jira and Confluence run by an external service provider outside adesso's IT, and Aurum, adesso's proprietary tool for setting up project environments and managing access rights, which was publicly reachable."}}, {"@type": "Question", "name": "What was taken offline?", "acceptedAnswer": {"@type": "Answer", "text": "Aurum's public access was blocked immediately, affected Atlassian accounts were deactivated, and Jira and Confluence were taken offline. adesso says they return only after the attack method is identified and hardening is done, with no restoration date given."}}, {"@type": "Question", "name": "What data was accessed?", "acceptedAnswer": {"@type": "Answer", "text": "Undisclosed. adesso informed authorities, is notifying affected clients and employees without published numbers, and is running forensics with an external provider. Entry vector, provider identity, attacker and any exfiltration are unknown, and there is no evidence a Jira or Confluence product CVE was responsible."}}, {"@type": "Question", "name": "Has adesso been hit before?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 a May 2022 Confluence attack via CVE-2022-26134 reached its internal network, detected in January 2023 and public that February. No link to the 2026 incident is established."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · adesso · Cyber Incident</p>
+<h1>adesso incident: <em>the access tool was in scope</em></h1>
+<div class="meta"><span class="pill">Initial activity: 18 Dec 2026</span><span class="pill">Detected: 21 Dec, disclosed 24 Dec</span><span class="pill">Affected: Jira, Confluence, Aurum</span><span class="pill">Status: offline, forensics ongoing</span></div>
+<img class="hero" src="/img/adesso-jira-confluence-aurum-cyber-incident.jpg" alt="Dark project board columns with lime access key and warning" loading="eager">
+<p class="cap">When the tool that manages access rights is breached, the question is what it could open.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>adesso SE cyber incident</b>, disclosed <b>24 December 2026</b>, began with activity on <b>18 Dec</b>, was detected <b>21 Dec</b>, and hit <b>externally hosted Jira and Confluence</b> plus <b>Aurum</b>, adesso's proprietary <b>access-rights management tool</b>, in its Mobile Solutions unit. Systems are <b>offline</b>, accounts deactivated, authorities informed; <b>vector, data accessed and counts are undisclosed</b>. Internal systems were reportedly unaffected.</div>
+<h2>Why it matters</h2>
+<p>Aurum is the worrying word in this disclosure: a tool that sets up project environments and manages access rights is a skeleton key factory, and it was publicly reachable. Whether it managed access to client systems is exactly what adesso has not said. The pattern echoes the <a href="/writeups/exalate-cloud-breach-salesforce-jira-tokens-revoked">Exalate Jira token breach</a> and the <a href="/writeups/jira-cve-2026-21606">Jira CVE-2026-21606</a> coverage: project platforms hold client architecture, credentials in tickets and the map of who can reach what. adesso also carries history — its 2022 Confluence compromise via CVE-2022-26134 reached the internal network — so a second Atlassian-adjacent incident, even at an external provider, will draw regulator and client scrutiny. No link between the two is established, and no product CVE is evidenced this time; do not blame Atlassian on this record.</p>
+<h2>What is actually known</h2>
+<p>adesso's own 24 December press release is unusually specific about systems and scope: Mobile Solutions only, Jira and Confluence at an external provider outside adesso IT, Aurum publicly reachable and now blocked, internal systems and other business lines' platforms unaffected with normal availability. That scope limit is adesso's initial-investigation claim, not a guarantee. Authorities were informed, affected clients and employees are being notified with no numbers published, forensics run with an external provider, and a privacy contact was named. Unknown: entry vector, provider identity, whether Aurum touched client-system access, what data was accessed or exfiltrated, counts, attacker, and whether ransomware is involved — it is not mentioned.</p>
+<table><tr><th>Date</th><th>Event</th></tr>
+<tr><td>18 Dec 2026</td><td>Initial activity (preliminary logs)</td></tr>
+<tr><td>21 Dec 2026</td><td>Detected by internal IT, morning</td></tr>
+<tr><td>24 Dec 2026</td><td>Public disclosure; systems offline</td></tr>
+<tr><td>Affected</td><td>Jira + Confluence (external provider), Aurum</td></tr>
+<tr><td>Restoration</td><td>No date; after method identified + hardening</td></tr></table>
+<h2>Honest scoring / uncertainty</h2>
+<p>Three days from detection to disclosure over Christmas, with named systems, is comparatively transparent. Severity cannot be scored until adesso says what Aurum could reach and what was accessed. 'Internal systems unaffected' should be read as 'so far, in initial investigation'.</p>
+<h2>Defender actions</h2>
+<ul><li>adesso clients: ask directly whether Aurum managed access to your environments and rotate any credentials shared through Jira or Confluence tickets.</li>
+<li>IT consultancies: access-management tooling must never be publicly reachable; put it behind VPN, phishing-resistant MFA and full audit logging.</li>
+<li>Audit external-provider Atlassian instances as your own — provider hosting does not outsource accountability.</li>
+<li>Publish counts and data categories when forensics allow; named-system transparency deserves named-impact follow-through.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>In authorised testing, hunt the access brokers: tools that provision environments and grant rights are privilege-escalation highways. Map what they can open before testing what they expose.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> Jira tracks work, Confluence holds documents, and Aurum decided who could access project systems — breaching the third can unlock the rest. <b>How the signal was caught:</b> adesso's internal IT detected the activity on 21 December, three days after it began. <b>Practice legally:</b> in a lab, practise putting an admin tool behind a VPN and logging every access grant it makes.</p>
+<p><b>Sources:</b> adesso SE press release, Dortmund (24 Dec 2026, read in full); iPCRiME (25 Dec 2026); Der Perimeter (27-28 Dec 2026, independent, incl. 2022 context).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
