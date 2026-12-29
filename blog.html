@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/amazon-health-ai-rein-security-planted-memory-admin-58-tools"><img src="/img/amazon-health-ai-rein-security-planted-memory-admin-58-tools.jpg" alt="Dark health app chat and memory cards with lime warning shield" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-nextcloud-android-custom-url-scheme-open-redirect-account-hijack"><img src="/img/h1-nextcloud-nc-scheme.jpg" alt="A phone with an incoming link arrow pointing its file folder toward an unknown server" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-29 · Nextcloud · Open Redirect</p>
+<h3><a href="/writeups/h1-nextcloud-android-custom-url-scheme-open-redirect-account-hijack">Open Redirect in Nextcloud Android: nc:// Login Links Silently Add Attacker Servers — Medium 5.2</a></h3>
+<p>Open redirect / improper authorization in the Nextcloud Android custom URL scheme handler: nc://login/ links from websites or other apps silently added the contained account and server without confirmation, so files could later upload to an attacker server. HackerOne #3604109 by alitoni224, Medium 5.2, Resolved, fixed in Android 34.1.0.</p>
+<a href="/writeups/h1-nextcloud-android-custom-url-scheme-open-redirect-account-hijack">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-revive-adserver-reflected-xss-adlayer-colour"><img src="/img/h1-revive-adlayer-xss.jpg" alt="A colour palette swatch cracking open into a script bracket shape" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-29 · Revive Adserver · Reflected XSS</p>
+<h3><a href="/writeups/h1-revive-adserver-reflected-xss-adlayer-colour">Reflected XSS in Revive Adserver: Adlayer Invocation Colour Settings — Medium 6.1</a></h3>
+<p>Reflected XSS in Revive Adserver: the adlayer invocation colour parameter was reflected into the page/script context without adequate encoding or validation, so a crafted link could execute script in an authenticated victim&#x27;s browser. HackerOne #4249532 by hunter0x7_, Medium 6.1, Resolved.</p>
+<a href="/writeups/h1-revive-adserver-reflected-xss-adlayer-colour">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-revive-adserver-tracker-idor-cross-agency-takeover"><img src="/img/h1-revive-tracker-idor.jpg" alt="A row of tenant doors with one key opening a neighbour&#x27;s door" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-29 · Revive Adserver · IDOR</p>
+<h3><a href="/writeups/h1-revive-adserver-tracker-idor-cross-agency-takeover">IDOR in Revive Adserver: Cross-Agency Tracker Access and Takeover — Medium 6.5</a></h3>
+<p>IDOR in Revive Adserver: tracker-edit.php loaded a tracker by the supplied ID and saved changes without verifying it belonged to the user&#x27;s agency or advertiser, letting a low-privileged user view and take over another agency&#x27;s tracker. HackerOne #4247648 by hunter0x7_, Medium 6.5, Resolved.</p>
+<a href="/writeups/h1-revive-adserver-tracker-idor-cross-agency-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-mail-delegation-alias-impersonation-access-control"><img src="/img/h1-nextcloud-mail-alias.jpg" alt="An envelope leaving one mailbox wearing the name badge of another" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-29 · Nextcloud · Broken Access Control</p>
+<h3><a href="/writeups/h1-nextcloud-mail-delegation-alias-impersonation-access-control">Broken Access Control in Nextcloud Mail: Delegate Sends From Non-Delegated Aliases — Medium 6.5</a></h3>
+<p>Broken access control in Nextcloud Mail delegation: a delegate could send mail from aliases belonging to the owner&#x27;s other, non-delegated accounts because the alias was validated against the owner, not the specific delegated account. HackerOne #4029778 by jakubk, Medium 6.5, Resolved, fixed in Mail 5.13.2.</p>
+<a href="/writeups/h1-nextcloud-mail-delegation-alias-impersonation-access-control">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-basecamp-launchpad-csrf-oauth-account-takeover"><img src="/img/h1-basecamp-launchpad-csrf.jpg" alt="A browser window with an identity key card being swapped behind a shield" loading="lazy"></a>
+<div class="pb"><p class="pm">2026-12-29 · Basecamp · CSRF</p>
+<h3><a href="/writeups/h1-basecamp-launchpad-csrf-oauth-account-takeover">CSRF in Basecamp Launchpad: Identity Replace to OAuth Account Takeover — High 7.1, $4,000</a></h3>
+<p>CSRF in Basecamp Launchpad: the /identity/replace endpoint lacked CSRF protection and accepted identity credentials in a GET, so an attacker page could link an attacker-controlled identity to a logged-in victim and then log in with OAuth access to the victim account. HackerOne #4378032 by samsar4, High 7.1, $4,000, Resolved.</p>
+<a href="/writeups/h1-basecamp-launchpad-csrf-oauth-account-takeover">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/amazon-health-ai-rein-security-planted-memory-admin-58-tools"><img src="/img/amazon-health-ai-rein-security-planted-memory-admin-58-tools.jpg" alt="Dark health app chat and memory cards with lime warning shield" loading="lazy"></a>
 <div class="pb"><p class="pm">2026-12-29 · 28 Dec 2026, Rein Security · 14 Jun, fix 22 Jun 2026</p>
 <h3><a href="/writeups/amazon-health-ai-rein-security-planted-memory-admin-58-tools">Amazon Health AI: Researchers Planted Fake Memories and the Agent Treated Them as Admins</a></h3>
 <p>Amazon Health AI agent manipulation disclosed 28 December 2026 by Rein Security: planted memories and fake context made the One Medical and Amazon Pharmacy assistant treat researchers as operators, disclose its system prompt and about 58 internal tools, and run real backend tool calls on their own test accounts. Amazon says claims overstate the findings and safeguards prevented user-data breach; fixes shipped in two rounds, retest clean, small bounty paid.</p>
