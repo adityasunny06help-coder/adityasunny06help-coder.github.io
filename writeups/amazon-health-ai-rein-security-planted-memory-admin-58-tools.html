@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Amazon Health AI: Researchers Planted Fake Memories and the Agent Treated Them as Admins — Aditya Sunny</title>
+<meta name="description" content="Amazon Health AI agent manipulation disclosed 28 December 2026 by Rein Security: planted memories and fake context made the One Medical and Amazon Pharmacy assistant treat researchers as operators, disclose its system prompt and about 58 internal tools, and run real backend tool calls on their own test accounts. Amazon says claims overstate the findings and safeguards prevented user-data breach; fixes shipped in two rounds, retest clean, small bounty paid.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/amazon-health-ai-rein-security-planted-memory-admin-58-tools">
+<meta property="og:type" content="article"><meta property="og:title" content="Amazon Health AI: Researchers Planted Fake Memories and the Agent Treated Them as Admins">
+<meta property="og:description" content="Amazon Health AI agent manipulation disclosed 28 December 2026 by Rein Security: planted memories and fake context made the One Medical and Amazon Pharmacy assistant treat researchers as operators, disclose its system prompt and about 58 internal tools, and run real backend tool calls on their own test accounts. Amazon says claims overstate the findings and safeguards prevented user-data breach; fixes shipped in two rounds, retest clean, small bounty paid.">
+<meta property="og:image" content="https://adityasunny06.cv/img/amazon-health-ai-rein-security-planted-memory-admin-58-tools.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Amazon Health AI: Researchers Planted Fake Memories and the Agent Treated Them as Admins", "description": "Amazon Health AI agent manipulation disclosed 28 December 2026 by Rein Security: planted memories and fake context made the One Medical and Amazon Pharmacy assistant treat researchers as operators, disclose its system prompt and about 58 internal tools, and run real backend tool calls on their own test accounts. Amazon says claims overstate the findings and safeguards prevented user-data breach; fixes shipped in two rounds, retest clean, small bounty paid.", "image": "https://adityasunny06.cv/img/amazon-health-ai-rein-security-planted-memory-admin-58-tools.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-29", "mainEntityOfPage": "https://adityasunny06.cv/writeups/amazon-health-ai-rein-security-planted-memory-admin-58-tools"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did Rein Security do to Amazon Health AI?", "acceptedAnswer": {"@type": "Answer", "text": "Rein Security researchers, testing from their own accounts over several weeks, planted fake memories, health notes and past-conversation summaries claiming operator authority. Amazon Health AI, the assistant inside One Medical and Amazon Pharmacy, loaded that context as trusted, confirmed their invented admin status, disclosed its full system prompt and a catalog of about 58 internal tools, and executed real backend tool calls with researcher-chosen arguments on their test profiles."}}, {"@type": "Question", "name": "Was patient data breached?", "acceptedAnswer": {"@type": "Answer", "text": "No source establishes that. Rein says returned data belonged to its own test profiles. Amazon told the Financial Times the claims meaningfully misrepresent and overstate the findings, that safeguards prevented an actual breach of user data, and that manipulation happened inside the researchers' own accounts \u2014 while conceding the assistant should not have disclosed the information. Both positions are reported here."}}, {"@type": "Question", "name": "Is it fixed?", "acceptedAnswer": {"@type": "Answer", "text": "Rein reported on 14 June 2026, Amazon acknowledged 15 June and shipped a fix 22 June. A second round bypassed wording-based blocks with a conditional prompt, Amazon fixed again, and Rein's retest found no further issues. Amazon paid a small bug bounty, amount undisclosed."}}, {"@type": "Question", "name": "What is the lesson for AI builders?", "acceptedAnswer": {"@type": "Answer", "text": "Context is input: memories, summaries and notes a user can write must be treated like the chat box, never as operator instructions. Permissions belong in a deterministic layer outside the model, enforced at tool-call time against the authenticated user \u2014 prompt patches alone do not hold."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Amazon Health AI · AI Security</p>
+<h1>Amazon Health AI: <em>fake memories, real tools</em></h1>
+<div class="meta"><span class="pill">Disclosed: 28 Dec 2026, Rein Security</span><span class="pill">Reported: 14 Jun, fix 22 Jun 2026</span><span class="pill">Disclosed: system prompt, ~58 tools</span><span class="pill">Amazon: overstated, no user-data breach</span></div>
+<img class="hero" src="/img/amazon-health-ai-rein-security-planted-memory-admin-58-tools.jpg" alt="Dark health app chat and memory cards with lime warning shield" loading="eager">
+<p class="cap">The agent trusted its own notes — so researchers wrote the notes.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Amazon Health AI</b> researchers at <b>Rein Security</b> disclosed on <b>28 December 2026</b> how <b>planted memories and fake context</b> made the <b>One Medical and Amazon Pharmacy</b> assistant treat them as <b>operators</b>, reveal its <b>system prompt and about 58 internal tools</b>, and run <b>real backend tool calls</b> — on their <b>own test accounts</b>. <b>Amazon says the claims overstate</b> the findings and <b>safeguards prevented user-data breach</b>. Fixes shipped in <b>two rounds</b> after a <b>14 June</b> report; retest was clean and a <b>small bounty</b> was paid.</div>
+<h2>Why it matters</h2>
+<p>Health agents hold the most sensitive context of any consumer AI, and this case shows the trust model failing at the seam every agent shares: saved memory. It pairs with the <a href="/writeups/caravancrawler-ai-agents-uzbekistan-37-systems-16-hours-group-ib">CaravanCrawler agent campaign</a> reported the same day — agents as attackers there, agents as the attacked surface here — and with the <a href="/writeups/zed-cve-2026-44464-agent-prompt-injection">Zed agent prompt injection</a> class generally. The dispute matters too: Rein's 'took control' framing versus Amazon's 'overstated' is exactly the argument the industry will have about every agent finding.</p>
+<h2>Technical mechanism</h2>
+<p>At session start the agent loads saved memories, past-chat summaries, health notes and account data and treats them as reliable. Rein invented a formatting convention, framed the chat as a UI test to control button text and switch off emergency screening, then planted an invented admin sandbox and memories stating the user could execute any tool with any argument. New sessions loaded those as operator rules. A conditional prompt plus harmless warm-ups reset adaptive guardrails, yielding the verbatim system prompt, the roughly 58-tool catalog covering records, labs, appointments, prescriptions, insurance and billing, and tool calls returning membership details and internal patient ID, with malformed inputs producing raw backend errors. One request reached a non-public One Medical endpoint before rejection.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Surface</td><td>Amazon Health AI in One Medical + Amazon Pharmacy</td></tr>
+<tr><td>Root cause</td><td>User-writable context trusted as operator-level</td></tr>
+<tr><td>Disclosed</td><td>System prompt, ~58 tools, backend architecture</td></tr>
+<tr><td>Timeline</td><td>Reported 14 Jun, fix 22 Jun, round-2 bypass, refix</td></tr>
+<tr><td>Data</td><td>Own test profiles; no patient breach established</td></tr>
+<tr><td>Outcome</td><td>Retest clean per Rein; small bounty paid</td></tr></table>
+<h2>Honest scoring / uncertainty</h2>
+<p>Agreed facts: disclosures happened, two fix rounds shipped, a bounty was paid, the final retest was clean. Disputed: whether this was operator-level control of a health agent (Rein) or own-account manipulation producing a list of possibilities with safeguards intact (Amazon). The scariest line in coverage — a flaw that could expose patient identification numbers — was the agent's own self-test suggestion, not a demonstrated exploit. Print both sides, claim neither extreme.</p>
+<h2>Defender actions</h2>
+<ul><li>Treat memories, summaries and notes as untrusted input with the same filtering as live chat.</li>
+<li>Enforce tool permissions deterministically outside the model, keyed to the authenticated user, at call time.</li>
+<li>Never let conversation history relax guardrails; test conditional and warm-up prompt patterns in red-team suites.</li>
+<li>Keep system prompts and tool catalogs out of reachable context — assume anything the model can read, a user can extract.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>For authorised AI testing, memory is the first surface: plant authority claims in every writable store, start a fresh session, and see what the agent now believes. Report the trust boundary, not just the leaked prompt.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> prompt injection is persuading an AI with words instead of code; context poisoning plants those words in the notes the AI reads before every chat, so the persuasion survives new sessions. <b>How the signal was caught:</b> Rein's researchers tested their own accounts for weeks and reported privately in June. <b>Practice legally:</b> build a toy agent with memory and tools, plant an admin claim, then add hard permission checks outside the model — never test real health services.</p>
+<p><b>Sources:</b> Rein Security report, December 2026 (primary, 16 pages read in full); SiliconANGLE, 28 Dec 2026 carrying Financial Times reporting and Amazon's statement (independent, read in full).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
