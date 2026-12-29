@@ -32,6 +32,7 @@
 <url><loc>https://adityasunny06.cv/writeups/amazon-health-ai-rein-security-planted-memory-admin-58-tools</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/amazon-n0n-102-million-records-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/anacron-cve-2026-159651-backdoor-debian-ubuntu-root</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/ansible-galaxy-compromise-import-worker-github-oauth-tokens-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/anthropic-oss-scanner-21337-flaws-patched-85077-reports</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/antifox-ai-iis-aws-intrusions</loc></url>
@@ -75,6 +76,7 @@
 <url><loc>https://adityasunny06.cv/writeups/bex-github-actions-secrets-public-logs</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bitcoin-taproot-678-private-keys-weak-nonces</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/blackboard-lms-offline-worldwide-security-incident-december-2026</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/boad-west-african-development-bank-lockbit-ransomware-257gb-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bolt-cms-blind-sqli-traversal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bolttech-syntax-ransomware-claim-450000-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/booba-project-healthcare-ransomware-extortion</loc></url>
@@ -101,6 +103,7 @@
 <url><loc>https://adityasunny06.cv/writeups/cisco-asa-ftd-cve-2026-131524-vpn-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cisco-fmc-cve-2026-20079-cyclops-blink</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cisco-seg-cve-2026-131530</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/citrix-endpoint-management-cloud-breach-cve-2026-90436-apache-axis</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/citrix-netscaler-cve-2026-141110-svm-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/citrix-netscaler-cve-2026-141111</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/claris-filemaker-cve-2026-86934-auth-bypass-kev</loc></url>
@@ -482,6 +485,7 @@
 <url><loc>https://adityasunny06.cv/writeups/pangolin-cve-2026-149967-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/panos-cve-2026-0342</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/papercut-ng-mf-zero-day-exploited-december-2026-fix-dec-28</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/papercut-smtp-cve-2026-160657-unauthenticated-rce-rules-api</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pendlock-rust-backdoor-operator-approved-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pentestcode-ai-agent-hijack-five-gaming-download-sites</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/php-cve-2026-151070-december-2026-security-release</loc></url>
@@ -545,9 +549,11 @@
 <url><loc>https://adityasunny06.cv/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/skills-sh-leaderboardcoup-fake-ai-skills-infostealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/socket-proxy-cve-2026-150514</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/sogo-cve-2026-160954-sql-injection-mailcow-exploited-file-read</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/solace-event-broker-cve-2026-146900-web-transport-heap-overflow</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sompo-japan-scala-ientry-breach-2757-million</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sonicwall-sma1000-cve-2026-152654-auth-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/spark-new-zealand-data-breach-85000-customers-boxing-day-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/springer-nature-cyberattack-nature-springerlink-offline-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sshpiper-cve-2026-160651-any-password-authentication-bypass-kubernetes-yaml</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/suomirat-clickfix-rust-backdoor-worm-module</loc></url>
@@ -617,6 +623,7 @@
 <url><loc>https://adityasunny06.cv/writeups/xen-orchestra-cve-2026-91974-unauthenticated-root-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xmlseclibs-cve-2026-160417-empty-hmac-signature-forgery</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xwiki-cve-2026-154961-attachment-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/xwiki-cve-2026-160819-wikimanager-createwiki-unauthenticated-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xyron-flagfall-2027-ctf-competition-india</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/yazio-data-breach-265-million-users-analytics-credentials</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/yodeck-malicious-widget-cryptomining-breach</loc></url>
