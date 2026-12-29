@@ -50,6 +50,7 @@
 <url><loc>https://adityasunny06.cv/writeups/apple-cve-2026-132473-december-2026-updates</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apple-ios-cve-2026-145459-mobilebackup-zero-day</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/appsheet-deserialization-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/arangodb-cve-2026-161269-jwt-algorithm-confusion-superuser</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ardian-whitearmor-cyberattack-581gb-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/argo-cd-cve-2026-159562-cve-2026-159564-repo-server-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/argo-workflows-ghsa-f9x6-templatereferencing-configmap-read</loc></url>
@@ -81,6 +82,7 @@
 <url><loc>https://adityasunny06.cv/writeups/bolttech-syntax-ransomware-claim-450000-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/booba-project-healthcare-ransomware-extortion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/booking-com-passport-identity-verification-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/booster-kiwisaver-data-breach-ird-numbers-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/boots-online-doctor-data-breach-health-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bp-international-hong-kong-ransomware-guest-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bricksforge-cve-2026-147724-wordpress-rce</loc></url>
@@ -121,10 +123,12 @@
 <url><loc>https://adityasunny06.cv/writeups/convex-auth-ghsa-hmvv-g278-4x95-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cpanel-cve-2026-41940-shellpanel-december-wave</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/crush-cve-2026-160396-git-grep-glob-argument-injection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/cryraster-npm-raster-svg-crybound-rat-svg-metadata</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/csg-cyberattack-billing-vendor-comcast-spectrum-dish-f1tv</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/csx-whitearmor-extortion-claim-180154-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cve-2026-70094-cursor-antigravity-zero-click-rce-folder-open</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cve-2026-97631-pxecute-edk2-pxe-secure-boot-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/cverc-windows-trojan-claude-code-cursor-credentials-crypto-mining</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/czech-interior-ministry-cyberattack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dark-side-of-bug-hunting</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/darksword-coruna-ios-exploit-kits-news-sites-khaleej-times</loc></url>
@@ -488,6 +492,7 @@
 <url><loc>https://adityasunny06.cv/writeups/papercut-smtp-cve-2026-160657-unauthenticated-rce-rules-api</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pendlock-rust-backdoor-operator-approved-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pentestcode-ai-agent-hijack-five-gaming-download-sites</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/pexip-infinity-cve-2026-138599-cve-2026-156884-conferencing-node-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/php-cve-2026-151070-december-2026-security-release</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/php-mod-php-cve-2026-151113-cve-2026-150630</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc></url>
@@ -589,6 +594,7 @@
 <url><loc>https://adityasunny06.cv/writeups/usps-cabal-extortion-cyberattack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vbulletin-cve-2026-137330</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/veeam-spc-cve-2026-58072</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/velociraptor-cve-2026-156984-unauthenticated-stored-xss-debug-log</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/viator-session-token-exfiltration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vikappointments-cve-2026-141957</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/vim-cve-2026-151185</loc></url>
