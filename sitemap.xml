@@ -211,6 +211,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-aws-mcp-sandbox-escape-python</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-37signals-account-takeover-redirect-uri</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-avatar-upload-libwmf-use-after-free-command-execution</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-basecamp-launchpad-csrf-oauth-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-oauth-redirect-credential</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-public-board-cache-information-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-stored-xss-admin-takeover</loc></url>
@@ -261,10 +262,12 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-mariadb-grant-option-enumeration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-mariadb-nodejs-connector-sql-injection-no-backslash-escapes</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-myndr-cors-wildcard-subdomain-broken-access-control</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-android-custom-url-scheme-open-redirect-account-hijack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-caldav-calendar-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-calendar-business-logic-booking</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-e2ee-metadata-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-mail-avatar-enumeration</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-mail-delegation-alias-impersonation-access-control</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-rtlo-filename-spoofing</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-subadmin-admin-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-usersaml-webdav-group-bypass</loc></url>
@@ -276,8 +279,10 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-phpbb-csrf-held-messages</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-phpbb-mcp-topic-view-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-r3-jfrog-artifactory-default-join-key-admin-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-reflected-xss-adlayer-colour</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-reflected-xss-macro-reinjection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-sql-injection-array-keys</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-tracker-idor-cross-agency-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-vast-xml-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-rocketchat-mass-assignment-message-forgery</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-rockstar-games-invite-name-spoofing-idor</loc></url>
