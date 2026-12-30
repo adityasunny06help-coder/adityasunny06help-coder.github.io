@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>ezTaxReturn Data Breach: 2.6 Million SSNs and W-2 Wage Data Accessed Before Filing Season — Aditya Sunny</title>
+<meta name="description" content="ezTaxReturn data breach affecting about 2.6 million customers: incident 10 December 2026, public notified 21 December, reported to Oregon 29 December. Names, Social Security numbers, W-2 wage and income data and tax documents accessed. Exfiltration and entry vector unknown, no company statement found. IRS IP PIN tool offline until mid-January 2027.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/eztaxreturn-data-breach-2-6-million-ssn-w2">
+<meta property="og:type" content="article"><meta property="og:title" content="ezTaxReturn Data Breach: 2.6 Million SSNs and W-2 Wage Data Accessed Before Filing Season">
+<meta property="og:description" content="ezTaxReturn data breach affecting about 2.6 million customers: incident 10 December 2026, public notified 21 December, reported to Oregon 29 December. Names, Social Security numbers, W-2 wage and income data and tax documents accessed. Exfiltration and entry vector unknown, no company statement found. IRS IP PIN tool offline until mid-January 2027.">
+<meta property="og:image" content="https://adityasunny06.cv/img/eztaxreturn-data-breach-2-6-million-ssn-w2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ezTaxReturn Data Breach: 2.6 Million SSNs and W-2 Wage Data Accessed Before Filing Season", "description": "ezTaxReturn data breach affecting about 2.6 million customers: incident 10 December 2026, public notified 21 December, reported to Oregon 29 December. Names, Social Security numbers, W-2 wage and income data and tax documents accessed. Exfiltration and entry vector unknown, no company statement found. IRS IP PIN tool offline until mid-January 2027.", "image": "https://adityasunny06.cv/img/eztaxreturn-data-breach-2-6-million-ssn-w2.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-30", "mainEntityOfPage": "https://adityasunny06.cv/writeups/eztaxreturn-data-breach-2-6-million-ssn-w2"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many people are in the ezTaxReturn breach?", "acceptedAnswer": {"@type": "Answer", "text": "About 2.6 million customers. Oregon's Department of Justice lists 2,600,000 affected, reported 29 December 2026; Wisconsin's DATCP lists about 2.6 million with its own resident count still being determined. Oregon's figure comes from the initial report and may change."}}, {"@type": "Question", "name": "What data was accessed at ezTaxReturn?", "acceptedAnswer": {"@type": "Answer", "text": "Wisconsin DATCP lists names, Social Security numbers, Form W-2 wage and income information and tax-related documents. Passwords and bank account numbers are not mentioned \u2014 which is not confirmation they are safe. Whether data was copied out is unknown; listings say accessed."}}, {"@type": "Question", "name": "When did the ezTaxReturn breach happen?", "acceptedAnswer": {"@type": "Answer", "text": "Both state listings give 10 December 2026 as the incident date, Oregon adding it was discovered the same day. The public was notified 21 December per Wisconsin, and Oregon received its report 29 December. SecurityWeek reported it 30 December; no company statement or notification letter could be located."}}, {"@type": "Question", "name": "What should ezTaxReturn customers do?", "acceptedAnswer": {"@type": "Answer", "text": "Freeze credit at Equifax, Experian and TransUnion, change the ezTaxReturn password anywhere reused, and get an IRS Identity Protection PIN when the online tool returns in mid-January 2027 \u2014 it has been offline for maintenance since 16 November. File early and watch for tax-refund fraud."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · ezTaxReturn · Data Breach</p>
+<h1>ezTaxReturn breach: <em>2.6 million SSNs before tax season</em></h1>
+<div class="meta"><span class="pill">Affected: ~2.6 million customers</span><span class="pill">Incident: 10 Dec 2026</span><span class="pill">Data: names, SSNs, W-2, tax docs</span><span class="pill">Status: exfiltration unknown</span></div>
+<img class="hero" src="/img/eztaxreturn-data-breach-2-6-million-ssn-w2.jpg" alt="Dark tax form and calculator with lime warning shield" loading="eager">
+<p class="cap">The worst data to lose, at the worst time: SSNs plus W-2s weeks before filing season.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>ezTaxReturn data breach</b> accessed <b>names, Social Security numbers, W-2 wage data and tax documents of about 2.6 million customers</b> on <b>10 December 2026</b>, weeks before filing season. Public notified <b>21 December</b>, Oregon report <b>29 December</b>. <b>Exfiltration and entry vector are unknown</b> and no company statement has been found.</div>
+<h2>Why it matters</h2>
+<p>Name plus SSN plus W-2 is a complete tax-refund-fraud kit: enough to file a return in someone else's name and claim the refund, the exact crime the IRS warns about every season. It lands beside the <a href="/writeups/ohiohealth-data-breach-3-million-ssn-december-2026">OhioHealth 3 million SSN breach</a> and the <a href="/writeups/simpology-loanapp-amp-bank-4950-home-loan-breach-restoration">Simpology loan breach</a> as December's identity-data drumbeat — with the twist that the IRS IP PIN defence is offline until mid-January.</p>
+<h2>What is actually known</h2>
+<p>Everything public comes from two state breach listings, not the company: Wisconsin DATCP (incident 10 December, public notified 21 December, data types listed, Wisconsin resident count pending, contact 888-629-8800) and Oregon DOJ (2,600,000 affected, discovered 10 December, reported 29 December, initial-report figure). SecurityWeek on 30 December could not locate a company statement or customer letter and got no comment; no group has claimed the attack. ezTaxReturn says it has been an authorised IRS e-file provider since 1999.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Incident</td><td>10 Dec 2026, discovered same day (Oregon)</td></tr>
+<tr><td>Affected</td><td>~2.6 million customers (initial report)</td></tr>
+<tr><td>Data</td><td>Names, SSNs, W-2 wage/income, tax documents</td></tr>
+<tr><td>Notified</td><td>Public 21 Dec; Oregon report 29 Dec 2026</td></tr>
+<tr><td>Defence gap</td><td>IRS IP PIN tool offline to mid-Jan 2027</td></tr>
+<tr><td>Unknown</td><td>Entry vector, exfiltration, actor</td></tr></table>
+<h2>Honest scoring / uncertainty</h2>
+<p>Accessed is not the same as stolen, and 2.6 million is an initial-report number, not an audited final. But with SSN and W-2 data, defenders must act as if exfiltration happened — the cost of waiting for certainty is a fraudulent return filed in January. The missing company statement is itself a finding.</p>
+<h2>Defender actions</h2>
+<ul><li>Customers: credit freezes at all three bureaus, password changes, IP PIN in mid-January, file early.</li>
+<li>Watch for IRS letters about returns you did not file; respond through irs.gov only.</li>
+<li>Tax platforms: W-2 and SSN stores need the strongest access logging you own — December is your threat season.</li>
+<li>Publish a statement and customer letter; state listings should not be the only record.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>State breach-notification portals are an underused OSINT source: they surface incidents before press coverage and carry structured dates and data types. In authorised recon, check them for your target's sector every week.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> someone reached tax records that can be used to steal refunds in victims' names. <b>How the signal was caught:</b> state regulator listings, not a company announcement. <b>Practice legally:</b> look up your own state's breach portal and read how listings are structured.</p>
+<p><b>Sources:</b> Wisconsin DATCP and Oregon DOJ breach listings, Dec 2026 (primary records, via reporting read in full); SecurityWeek, 30 Dec 2026 (independent).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
