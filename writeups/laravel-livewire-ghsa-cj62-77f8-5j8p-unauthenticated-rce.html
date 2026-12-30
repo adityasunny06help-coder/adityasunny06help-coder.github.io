@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>GHSA-cj62-77f8-5j8p: Laravel Livewire Unauthenticated RCE in WithPagination, Fixed in 4.4.14 — Aditya Sunny</title>
+<meta name="description" content="GHSA-cj62-77f8-5j8p Laravel Livewire unauthenticated remote code execution, Critical, no CVE or numeric CVSS yet: livewire/livewire 4.3.2 through 4.4.13 affected where a WithPagination component is reachable, fixed in 4.4.14 on 29 December 2026. No workaround. Livewire 3.x and 4.0.0-4.3.1 unaffected. Rotate APP_KEY and credentials if exposed.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce">
+<meta property="og:type" content="article"><meta property="og:title" content="GHSA-cj62-77f8-5j8p: Laravel Livewire Unauthenticated RCE in WithPagination, Fixed in 4.4.14">
+<meta property="og:description" content="GHSA-cj62-77f8-5j8p Laravel Livewire unauthenticated remote code execution, Critical, no CVE or numeric CVSS yet: livewire/livewire 4.3.2 through 4.4.13 affected where a WithPagination component is reachable, fixed in 4.4.14 on 29 December 2026. No workaround. Livewire 3.x and 4.0.0-4.3.1 unaffected. Rotate APP_KEY and credentials if exposed.">
+<meta property="og:image" content="https://adityasunny06.cv/img/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GHSA-cj62-77f8-5j8p: Laravel Livewire Unauthenticated RCE in WithPagination, Fixed in 4.4.14", "description": "GHSA-cj62-77f8-5j8p Laravel Livewire unauthenticated remote code execution, Critical, no CVE or numeric CVSS yet: livewire/livewire 4.3.2 through 4.4.13 affected where a WithPagination component is reachable, fixed in 4.4.14 on 29 December 2026. No workaround. Livewire 3.x and 4.0.0-4.3.1 unaffected. Rotate APP_KEY and credentials if exposed.", "image": "https://adityasunny06.cv/img/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-30", "mainEntityOfPage": "https://adityasunny06.cv/writeups/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GHSA-cj62-77f8-5j8p?", "acceptedAnswer": {"@type": "Answer", "text": "It is a Critical unauthenticated remote code execution flaw in Laravel Livewire disclosed 29 December 2026. Where any component using WithPagination is reachable \u2014 including behind open registration \u2014 an unauthenticated attacker can get the server to sign crafted data that is later trusted as type information, instantiating arbitrary classes and reaching APP_KEY/config exposure, database read and arbitrary PHP execution. No CVE or numeric CVSS has been assigned yet."}}, {"@type": "Question", "name": "Which Livewire versions are affected?", "acceptedAnswer": {"@type": "Answer", "text": "livewire/livewire 4.3.2 through 4.4.13. Version 4.4.14, released 29 December 2026, contains the fix. Livewire 3.x and 4.0.0-4.3.1 are not affected. Production mode is affected; this is separate from the 2025 Livewire 3.x RCE."}}, {"@type": "Question", "name": "Is it being exploited?", "acceptedAnswer": {"@type": "Answer", "text": "No confirmed in-the-wild exploitation as of 30 December 2026. Independent lab work confirms arbitrary-class instantiation, but the full stock WithPagination-to-RCE chain has not been independently reproduced end to end \u2014 the advisory's impact claim and the lab evidence are both printed here because they differ in strength."}}, {"@type": "Question", "name": "What should defenders do?", "acceptedAnswer": {"@type": "Answer", "text": "Upgrade to Livewire 4.4.14 or later \u2014 maintainers say there is no workaround. Verify the resolved version in composer.lock and in production, run composer audit, and if an affected app was internet-reachable, rotate APP_KEY plus database, mail and third-party credentials."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Laravel Livewire · GHSA-cj62-77f8-5j8p</p>
+<h1>Livewire RCE: <em>pagination to PHP execution</em></h1>
+<div class="meta"><span class="pill">Advisory: GHSA-cj62-77f8-5j8p, 29 Dec 2026</span><span class="pill">Severity: Critical, no CVE/CVSS yet</span><span class="pill">Affected: Livewire 4.3.2-4.4.13</span><span class="pill">Fix: 4.4.14, no workaround</span></div>
+<img class="hero" src="/img/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce.jpg" alt="Dark pagination controls and injected class brackets with lime bolt" loading="eager">
+<p class="cap">A reachable pagination component is the only precondition — login is not required.</p>
+<div class="tldr"><b>TL;DR —</b> <b>GHSA-cj62-77f8-5j8p</b> is a <b>Critical unauthenticated RCE in Laravel Livewire 4.3.2-4.4.13</b>, disclosed <b>29 December 2026</b>, fixed in <b>4.4.14</b> with <b>no workaround</b> and <b>no CVE or numeric CVSS yet</b>. Any reachable <b>WithPagination</b> component is enough; <b>3.x and 4.0.0-4.3.1 are unaffected</b>. No confirmed exploitation in the wild.</div>
+<h2>Why it matters</h2>
+<p>Livewire powers a large share of Laravel admin panels and SaaS dashboards, and pagination is everywhere — the precondition is a component type, not an exotic feature. It continues December's PHP-surface theme from the <a href="/writeups/php-cve-2026-151070-december-2026-security-release">PHP December security release</a> and the <a href="/writeups/php-mod-php-cve-2026-151113-cve-2026-150630">mod_php flaws</a>: framework trust boundaries, not language bugs, are where unauthenticated RCE now lives. Claims that Filament 5 apps are exposed are third-party inference, not advisory text, and are labelled as such.</p>
+<h2>Technical mechanism</h2>
+<p>Per the advisory, an unauthenticated attacker gets the server to sign crafted data that a later component update trusts as type information, enabling arbitrary class instantiation (CWE-470/CWE-915 by secondary attribution). Independent code analysis locates it in getMetaForPath() walking into opaque synthesizer data, with an attacker-shaped array arriving via the untyped $paginators property and returning as trusted metadata; fix commit d82869e. Credits go to kryzi and vicevirus; no researcher write-up has appeared. Lab PoCs confirm class instantiation, while the complete stock chain to PHP execution remains unreproduced independently — an honest gap, not a dismissal.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Advisory</td><td>GHSA-cj62-77f8-5j8p, 29 Dec 2026, Critical</td></tr>
+<tr><td>Affected</td><td>livewire/livewire 4.3.2-4.4.13, WithPagination reachable</td></tr>
+<tr><td>Fixed</td><td>4.4.14 (29 Dec 2026); no workaround</td></tr>
+<tr><td>Not affected</td><td>Livewire 3.x, 4.0.0-4.3.1</td></tr>
+<tr><td>CVE/CVSS</td><td>None assigned yet — do not invent</td></tr>
+<tr><td>Exploitation</td><td>None confirmed; lab instantiation only</td></tr></table>
+<h2>Honest scoring / uncertainty</h2>
+<p>Critical without a number is the maintainers' rating; secondary CVSS guesses circulating online are not in the advisory and are not repeated here. The 2025 Livewire RCE affected 3.x — conflating the two sends defenders to patch the wrong branch.</p>
+<h2>Defender actions</h2>
+<ul><li>Upgrade to 4.4.14+ and confirm the deployed lockfile, not just the repository.</li>
+<li>Run composer audit across every Laravel app; flag any 4.3.2-4.4.13 resolution.</li>
+<li>If exposed, rotate APP_KEY and all config, database, mail and API credentials.</li>
+<li>Inventory public Livewire components; pagination on a public page was the whole attack surface.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Signed-but-attacker-shaped state is a recurring framework bug class: whenever a server signs client-carried data, test whether the signed payload's structure — not just its values — is trusted on return. In authorised Laravel testing, component metadata is a first-class input.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> Livewire keeps component state in the browser and signs it so users cannot tamper; here the attacker got the server to sign poisoned structure itself. <b>How the signal was caught:</b> two credited researchers reported it privately; maintainers shipped 4.4.14 the same day as disclosure. <b>Practice legally:</b> build a local Laravel + Livewire app, add a WithPagination component, and inspect the signed snapshot traffic in your browser tools.</p>
+<p><b>Sources:</b> GitHub advisory GHSA-cj62-77f8-5j8p, 29 Dec 2026 (primary, read in full); Corgea code analysis, 29 Dec 2026 (independent, read in full); GBHackers, 30 Dec 2026 (independent).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
