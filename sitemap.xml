@@ -223,7 +223,9 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-aws-mcp-sandbox-escape-python</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-37signals-account-takeover-redirect-uri</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-avatar-upload-libwmf-use-after-free-command-execution</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-basecamp-client-zero-click-csrf-trash-project</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-launchpad-csrf-oauth-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-basecamp-launchpad-shared-signing-key-authentication-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-oauth-redirect-credential</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-public-board-cache-information-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-stored-xss-admin-takeover</loc></url>
@@ -287,12 +289,15 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-json-parse-wrong-keys</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-proxy-credentials-error-message</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-tls-renegotiation-client-certificate-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-openmage-customer-api-password-reset-token-disclosure-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-openmage-widget-type-validation-broken-access-control-newsletter-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-openverse-svg-thumbnail-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-phpbb-csrf-held-messages</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-phpbb-mcp-topic-view-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-r3-jfrog-artifactory-default-join-key-admin-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-reflected-xss-adlayer-colour</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-reflected-xss-macro-reinjection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-report-scope-cross-agency-information-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-sql-injection-array-keys</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-tracker-idor-cross-agency-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-vast-xml-injection</loc></url>
