@@ -44,6 +44,7 @@
 <url><loc>https://adityasunny06.cv/writeups/apache-ofbiz-december-2026-cves</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-pinot-cve-2026-138352-24-vulnerabilities</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-submarine-cve-2026-129817</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/apache-syncope-cve-2026-149407-asf-demo-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apache-traffic-server-cve-2026-150577-cve-2026-150543-39-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apereo-cas-ai-intrusion-mfa-seeds</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/apinizer-cve-2026-160191-hardcoded-key-auth-bypass</loc></url>
@@ -171,6 +172,7 @@
 <url><loc>https://adityasunny06.cv/writeups/exalate-cloud-breach-salesforce-jira-tokens-revoked</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/exchange-owa-cve-2026-145693</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/exiftool-cve-2026-151084</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/eztaxreturn-data-breach-2-6-million-ssn-w2</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-ai-guardrails-cve-2026-144435</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-bigip-cve-2026-145717</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/f5-bigip-cve-2026-41225-privileged-api</loc></url>
@@ -195,6 +197,7 @@
 <url><loc>https://adityasunny06.cv/writeups/fortiweb-cve-2026-142383</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fortra-cobalt-strike-license-revocation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/foxconn-whitearmor-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/france-cadastre-land-registry-breach-81-million-records-claimed</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/freertos-plus-tcp-cve-2026-144287-v4-4-3</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fujifilm-cloud-breach-15761-authentication-tokens-684-secrets</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fusionpbx-cve-2026-151154</loc></url>
@@ -510,6 +513,7 @@
 <url><loc>https://adityasunny06.cv/writeups/pendlock-rust-backdoor-operator-approved-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pentestcode-ai-agent-hijack-five-gaming-download-sites</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pexip-infinity-cve-2026-138599-cve-2026-156884-conferencing-node-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/phoenix-contact-cyberattack-data-theft-ransomware-preparation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/php-cve-2026-151070-december-2026-security-release</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/php-mod-php-cve-2026-151113-cve-2026-150630</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pine-labs-idor</loc></url>
@@ -528,6 +532,7 @@
 <url><loc>https://adityasunny06.cv/writeups/progress-sharefile-cve-2026-133833-storage-zones</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/proxmox-cve-2026-157312-console-root-escape</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pymilvus-306-pypi-supply-chain-credential-stealer</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/qemu-cve-2026-137688-vhost-net-vm-escape-host-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/quantum-catdv-cve-2026-156441-admin-account-creation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/queensland-health-maple-breach-28965</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/quest-diagnostics-quanum-breach-245-million</loc></url>
@@ -645,6 +650,7 @@
 <url><loc>https://adityasunny06.cv/writeups/woolworths-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/woori-bank-data-breach-14175-records-ai-2fa</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/wp-rocket-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/wyoming-cyberattack-state-emergency-four-incidents-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xen-orchestra-cve-2026-91974-unauthenticated-root-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xmlseclibs-cve-2026-160417-empty-hmac-signature-forgery</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/xwiki-cve-2026-154961-attachment-rce</loc></url>
