@@ -91,6 +91,7 @@
 <url><loc>https://adityasunny06.cv/writeups/brillio-takahashi-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/bseb-certin-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/budibase-cve-2026-152009-plugin-loader-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/bytedance-ui-tars-cve-2026-81735-mcp-unauthenticated-rce-exploited</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cacti-ghsa-qpc4-4j9q-wc9g-nginx-unauthenticated-admin-creation-no-patch</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/calico-cve-2026-129109</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/canada-nexcol-breach-ai-assisted-125000-files</loc></url>
@@ -116,6 +117,7 @@
 <url><loc>https://adityasunny06.cv/writeups/clickdimensions-click-entra-app-secret-abuse-18-tenants</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cloudsek-whitearmor-18gb-claim-retaliation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cockpit-cms-cve-2026-150505</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/code-server-cve-2026-111497-brotli-unauthenticated-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/codesys-cve-2026-127148</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cognex-partner-portal-breach-claim-800k-ransom-108198-companies</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/coinbase-au10tix-breach-id-verification-data</loc></url>
@@ -391,6 +393,7 @@
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-capz-cve-2026-153060-azure-credential-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-cve-2026-124275</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubio-extendthemes-feed-hijack-hidden-admins</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/latitude-sh-security-incident</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ledger-taproot-bitcoin-app-2-6-0-private-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/letta-cve-2026-150649</loc></url>
@@ -399,6 +402,8 @@
 <url><loc>https://adityasunny06.cv/writeups/libya-government-websites-cyberattack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linksys-mr6350-cve-2026-155989-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linktree-cicd-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/linux-bunkerbuster-cve-2026-157642-ipv6-firewall-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/linux-confusedtcp-cve-2026-157840-remote-kernel-corruption</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-dirty-wrap-cve-2026-145930-ktls-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-kernel-cve-2026-52910</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-kernel-cve-2026-98432-tcp-use-after-free</loc></url>
@@ -473,6 +478,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nsw-just-connect-breach-550000-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ntfy-cve-2026-150763</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/oco-server-cve-2026-160090-deployment-rule-authorization-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/ohiohealth-data-breach-3-million-ssn-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/omaha-douglas-county-ransomware-nemesiis-cve-2026-142748</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/omega-data-breach-2017-2021-orders</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/onlyoffice-workspace-cve-2026-142119-viewstate-rce</loc></url>
@@ -570,6 +576,7 @@
 <url><loc>https://adityasunny06.cv/writeups/solace-event-broker-cve-2026-146900-web-transport-heap-overflow</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sompo-japan-scala-ientry-breach-2757-million</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sonicwall-sma1000-cve-2026-152654-auth-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/south-korea-immigration-breach-398000-records-passport-numbers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/spark-new-zealand-data-breach-85000-customers-boxing-day-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/springer-nature-cyberattack-nature-springerlink-offline-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sshpiper-cve-2026-160651-any-password-authentication-bypass-kubernetes-yaml</loc></url>
