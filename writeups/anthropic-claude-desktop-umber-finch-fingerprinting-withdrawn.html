@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Anthropic Umber Finch: Claude Desktop Fingerprinting Module Withdrawn After Researcher Teardown — Aditya Sunny</title>
+<meta name="description" content="Anthropic Umber Finch fingerprinting in Claude Desktop withdrawn late December 2026: a fraud-prevention test ran 15-27 December on under 10% of Free/Pro/Max/Ultra accounts, never Team/Enterprise/API/Claude Code. Researcher teardown found 153 native queries and a 136-field capability report; live sessions requested 26 checks. Test off, data being deleted, removal in 20.3155.2 and later.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/anthropic-claude-desktop-umber-finch-fingerprinting-withdrawn">
+<meta property="og:type" content="article"><meta property="og:title" content="Anthropic Umber Finch: Claude Desktop Fingerprinting Module Withdrawn After Researcher Teardown">
+<meta property="og:description" content="Anthropic Umber Finch fingerprinting in Claude Desktop withdrawn late December 2026: a fraud-prevention test ran 15-27 December on under 10% of Free/Pro/Max/Ultra accounts, never Team/Enterprise/API/Claude Code. Researcher teardown found 153 native queries and a 136-field capability report; live sessions requested 26 checks. Test off, data being deleted, removal in 20.3155.2 and later.">
+<meta property="og:image" content="https://adityasunny06.cv/img/anthropic-claude-desktop-umber-finch-fingerprinting-withdrawn.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Anthropic Umber Finch: Claude Desktop Fingerprinting Module Withdrawn After Researcher Teardown", "description": "Anthropic Umber Finch fingerprinting in Claude Desktop withdrawn late December 2026: a fraud-prevention test ran 15-27 December on under 10% of Free/Pro/Max/Ultra accounts, never Team/Enterprise/API/Claude Code. Researcher teardown found 153 native queries and a 136-field capability report; live sessions requested 26 checks. Test off, data being deleted, removal in 20.3155.2 and later.", "image": "https://adityasunny06.cv/img/anthropic-claude-desktop-umber-finch-fingerprinting-withdrawn.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-30", "mainEntityOfPage": "https://adityasunny06.cv/writeups/anthropic-claude-desktop-umber-finch-fingerprinting-withdrawn"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Umber Finch?", "acceptedAnswer": {"@type": "Answer", "text": "Umber Finch is the name a researcher gave an undocumented device-fingerprinting module inside Claude Desktop. Anthropic says it was a fraud-prevention test running 15-27 December 2026 on under 10% of Free, Pro, Max and Ultra accounts \u2014 never Team, Enterprise, API or Claude Code terminal \u2014 aimed at bulk fake-account farms and resellers. It admits the code was broader than required and could access data it says it did not collect."}}, {"@type": "Question", "name": "What did it collect?", "acceptedAnswer": {"@type": "Answer", "text": "Per Anthropic: hashed machine IDs, hardware serials and TPM public keys (hashed on-device), CPU/RAM/GPU/disk details, OS, encryption and antivirus state, VPN/proxy use, timezone, language, country, remote or managed-device flags, and disguise-tool presence. No chats, documents or typed content, and no device control. A researcher teardown found capability for 153 native queries and a 136-field report in an offline harness, while a live session requested 26 checks \u2014 capability is not proof of what real users sent."}}, {"@type": "Question", "name": "Is it removed?", "acceptedAnswer": {"@type": "Answer", "text": "The test is off and Anthropic says collected data is being deleted, subject to legal hold. Removal ships in stable 20.3155.2, latest 20.9373.0 and later, and staggered 19.39161.8 and later; similar iOS/Android code is off with removal in upcoming updates. The researcher byte-verified removal in 20.3155.2 on 28 December. No opt-out switch was found while it ran."}}, {"@type": "Question", "name": "What should users do?", "acceptedAnswer": {"@type": "Answer", "text": "Update Claude Desktop to a removal version and check the version number, not just the file's presence \u2014 Anthropic says the file existing does not mean collection happened. No action is needed for deletion, and there is no checker to learn whether your account was included."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Anthropic · Umber Finch</p>
+<h1>Umber Finch: <em>the fingerprint nobody announced</em></h1>
+<div class="meta"><span class="pill">Test: 15-27 Dec 2026, under 10% of personal plans</span><span class="pill">Capability: 153 queries, 136 fields (offline harness)</span><span class="pill">Live session: 26 checks requested</span><span class="pill">Status: off, data deletion underway</span></div>
+<img class="hero" src="/img/anthropic-claude-desktop-umber-finch-fingerprinting-withdrawn.jpg" alt="Dark desktop window and fingerprint scan lines with lime warning mark" loading="eager">
+<p class="cap">Fraud prevention or spyware depends on disclosure — and this one was never announced.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Anthropic's Umber Finch</b> device-fingerprinting module in <b>Claude Desktop</b> has been <b>withdrawn</b>: a <b>fraud-prevention test ran 15-27 December 2026</b> on <b>under 10%</b> of personal-plan accounts, never Team/Enterprise/API/Claude Code. A researcher teardown found <b>153 native queries and a 136-field report capability</b> offline, while a live session requested <b>26 checks</b>. The test is <b>off, data deletion is underway</b>, and removal ships in <b>20.3155.2+</b>.</div>
+<h2>Why it matters</h2>
+<p>Every AI vendor fights account farms; few ship an encrypted, server-granted fingerprinting module without telling users. The gap between capability and collection is the whole story, and it rhymes with this week's <a href="/writeups/google-gemini-4-hydrogen-carbon-code-theft-december-2026">Gemini 4 code theft</a> and the <a href="/writeups/cverc-windows-trojan-claude-code-cursor-credentials-crypto-mining">CVERC trojan</a>: developer machines and AI accounts are now contested ground, from attackers and from vendors. Critics call Umber Finch spyware; the researcher who tore it down says it is not a RAT or backdoor. Both labels are printed here because the facts support neither extreme cleanly.</p>
+<h2>Technical mechanism</h2>
+<p>The researcher's teardown (capture 25 Dec evening, Windows build 20.3155.1) found umber-finch.bin, 255,597 bytes encrypted; a 670-byte server grant supplied an AES-256-GCM key unlocking a 61,712-byte WebAssembly module. In an offline harness it made 153 native queries assembling a 136-field report; a live session requested 26 checks. Key and mouse activity were counted over five seconds — counts only, no characters. Anthropic's collected list covers hashed identifiers, hardware specs, OS/encryption/antivirus state, VPN/proxy, locale, and remote/managed flags, with no chats or typed content. Disclosure dates disagree — 26 Dec per MacRumors, 27 Dec per CyberInsider, Help Center updated 29 Dec 00:52 UTC — so the range stands. No CVE or CVSS exists.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Test window</td><td>15-27 Dec 2026, under 10% Free/Pro/Max/Ultra</td></tr>
+<tr><td>Never included</td><td>Team, Enterprise, API, Claude Code terminal</td></tr>
+<tr><td>Capability</td><td>153 queries, 136 fields (offline harness)</td></tr>
+<tr><td>Live session</td><td>26 checks requested</td></tr>
+<tr><td>Removal</td><td>20.3155.2 stable, 20.9373.0+ latest, 19.39161.8+ staggered</td></tr>
+<tr><td>Unknown</td><td>Exact accounts, mobile scope, deletion completion</td></tr></table>
+<h2>Honest scoring / uncertainty</h2>
+<p>Three numbers — 26, 136, 153 — measure three different things and must not be merged into one scary figure. Anthropic admits the code was broader than required while denying collection of the extra data; that claim is unverifiable from outside, which is precisely why undisclosed fingerprinting corrodes trust even when the motive is fraud prevention.</p>
+<h2>Defender actions</h2>
+<ul><li>Update Claude Desktop and verify the version is a removal build; file presence alone proves nothing.</li>
+<li>Enterprises: inventory which AI desktop apps run on managed devices and what telemetry they send.</li>
+<li>Vendors: announce fingerprinting before shipping it, scope it to the stated purpose, and offer an opt-out.</li>
+<li>Watch for the iOS/Android removal updates Anthropic promised.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Diff every desktop-app update: new encrypted blobs, WASM modules and server-granted keys are where undisclosed telemetry hides. In authorised reviews, capability-versus-collection is the question to force vendors to answer in writing.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> device fingerprinting identifies a machine from its hardware and settings, even across accounts. <b>How the signal was caught:</b> a researcher noticed the undocumented module, captured its traffic and ran it in a harness to enumerate its queries. <b>Practice legally:</b> diff two versions of an app you own the licence to inspect, and list new files and network endpoints between releases.</p>
+<p><b>Sources:</b> Anthropic Help Center, updated 29 Dec 2026 (primary); LiteLoaderCC Umber Finch teardown on GitHub (original researcher, read in full); Engadget and MacRumors, 29 Dec 2026 (independent).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
