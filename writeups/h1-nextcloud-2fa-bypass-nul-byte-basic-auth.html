@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>2FA Bypass in Nextcloud: A Trailing NUL Byte in the Basic-Auth Login Name Skipped the Second Factor — Medium 6.8 — Aditya Sunny</title>
+<meta name="description" content="2FA bypass in Nextcloud: a Basic-auth login name with a trailing NUL byte was recognised by the password check but did not match the 2FA-enrolled user in the second-factor check, skipping the 2FA gate for WebDAV and OCS access. HackerOne #4139495 by dexx-tech, Medium 6.8, Resolved, GHSA-5q85-8q3r-99f7.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-nextcloud-2fa-bypass-nul-byte-basic-auth">
+<meta property="og:type" content="article"><meta property="og:title" content="2FA Bypass in Nextcloud: A Trailing NUL Byte in the Basic-Auth Login Name Skipped the Second Factor — Medium 6.8">
+<meta property="og:description" content="2FA bypass in Nextcloud: a Basic-auth login name with a trailing NUL byte was recognised by the password check but did not match the 2FA-enrolled user in the second-factor check, skipping the 2FA gate for WebDAV and OCS access. HackerOne #4139495 by dexx-tech, Medium 6.8, Resolved, GHSA-5q85-8q3r-99f7.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-nextcloud-nul-byte-2fa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "2FA Bypass in Nextcloud: A Trailing NUL Byte in the Basic-Auth Login Name Skipped the Second Factor \u2014 Medium 6.8", "description": "2FA bypass in Nextcloud: a Basic-auth login name with a trailing NUL byte was recognised by the password check but did not match the 2FA-enrolled user in the second-factor check, skipping the 2FA gate for WebDAV and OCS access. HackerOne #4139495 by dexx-tech, Medium 6.8, Resolved, GHSA-5q85-8q3r-99f7.", "image": "https://adityasunny06.cv/img/h1-nextcloud-nul-byte-2fa.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-31", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-nextcloud-2fa-bypass-nul-byte-basic-auth"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "A Basic-auth login name with a trailing NUL byte was accepted as the account for the password check, but the 2FA check did not match it to the 2FA-enrolled user, so the second-factor gate was skipped on WebDAV and OCS."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "A valid password \u2014 the first factor \u2014 for a 2FA-enabled account, used through WebDAV or OCS Basic authentication."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "Authenticated file and API access with only the password, defeating the second factor. Rated Medium 6.8 (staff lowered it from High 8.1), Resolved, GHSA-5q85-8q3r-99f7."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy authentication labs cover 2FA bypass patterns; in your own lab, test how login names with trailing spaces, case changes and control characters are normalised."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Nextcloud · 2FA Bypass</p>
+<h1>One invisible byte. <em>The second factor never asked.</em></h1>
+<div class="meta"><span class="pill">Program: Nextcloud</span><span class="pill">Class: 2FA Bypass</span><span class="pill">Severity: Medium 6.8</span><span class="pill">HackerOne #4139495</span></div>
+<img class="hero" src="/img/h1-nextcloud-nul-byte-2fa.jpg" alt="A login gate with two locks, one glowing lock slipping open beside a null symbol" loading="eager">
+<p class="cap">Canonicalise identities once, reject control characters, and fail closed on mismatch.</p>
+<div class="tldr"><b>TL;DR —</b> <b>2FA bypass in Nextcloud</b>: a <b>Basic-auth login name with a trailing NUL byte</b> was recognised by the <b>password check</b> but did <b>not match the 2FA-enrolled user</b> in the second-factor check, so the <b>2FA gate was skipped</b> for <b>WebDAV and OCS</b> access. Researcher <b>dexx-tech</b> reported it as <b>HackerOne #4139495</b>, <b>Medium, CVSS 6.8</b> (staff lowered it from High 8.1), no bounty, disclosed <b>21 December 2026</b>, <b>Resolved</b>, advisory <b>GHSA-5q85-8q3r-99f7</b>.</div>
+<h2>What the bug was</h2>
+<p>Two components looked at the same login name and saw two different users. The password verification treated the name with a trailing NUL byte as the real account — somewhere along the path the name was normalised or truncated to the account identity. The second-factor check compared the name differently and found no 2FA enrolment for that exact string, so it let the login through without ever asking for a code. That is an <b>input-normalisation mismatch</b>: authentication and policy enforcement must agree on who you are, byte for byte, or the stricter check can be dodged by a spelling the lenient check accepts. NUL bytes are the classic wedge because C-style string handling treats them as terminators while other layers pass them through.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Pick the non-browser doors:</b> WebDAV and OCS Basic auth are where 2FA enforcement is most often bolted on separately from the web login.</li>
+<li><b>Vary the identity spelling:</b> trailing spaces, case changes, Unicode lookalikes — and control characters like a trailing NUL — while keeping the correct password.</li>
+<li><b>Watch which check blinks:</b> password accepted plus no 2FA challenge equals the two checks disagreeing about the account. (Related: <a href="/writeups/h1-coinmate-otp-identity-verification-authentication-bypass">the Coinmate OTP identity-verification auth bypass</a> and <a href="/writeups/h1-typo3-femanager-auth-bypass-cve-2023-45023">the TYPO3 femanager authentication bypass</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p>Anyone who obtained a victim's password — phishing, reuse, a breach elsewhere — could <b>walk past the second factor</b> and reach files and APIs over WebDAV/OCS, exactly the access 2FA was enabled to prevent. It still needs the password, which is why staff settled at Medium 6.8 rather than High.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Canonicalise the login name once, early, and use that single canonical identity for password verification, 2FA policy and session creation.</li>
+<li>Reject control characters — especially NUL — in usernames at every entry point, not just registration.</li>
+<li>Fail closed: if the identity cannot be matched exactly to an account's security policy, deny rather than skip the check.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>improper second-factor enforcement via normalisation mismatch</i> — two checks spell your username differently, so the strict check thinks you are someone with no 2FA.</p>
+<p><b>The signal to look for:</b> alternative login paths (WebDAV, APIs, Basic auth) enforcing 2FA separately from the web UI; usernames accepted with odd trailing characters.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy authentication labs, HackTheBox web challenges, and your own lab app with a 2FA gate you can probe. Only test programs whose scope includes the target.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: original disclosed report <a href="https://hackerone.com/reports/4139495">HackerOne #4139495</a> by dexx-tech (Nextcloud program, Medium 6.8, Resolved, disclosed 21 December 2026); advisory GHSA-5q85-8q3r-99f7. This post is an original summary for learning; credit for the finding belongs to the researcher.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
