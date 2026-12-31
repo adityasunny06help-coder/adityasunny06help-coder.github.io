@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Command Injection RCE in AWS EKS Hardened AMI Tooling: Crafted Input Broke Out of the Shell — Medium — Aditya Sunny</title>
+<meta name="description" content="Command injection RCE in the AWS awslabs/security-hardened-amis-for-eks tooling: user-controlled input reached a shell command without adequate sanitisation or argument separation, so crafted input executed attacker-chosen commands in the AMI build context. HackerOne #3719306 by codelancer, Medium, Resolved, fixed in v20260518.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-aws-eks-hardened-ami-command-injection-rce">
+<meta property="og:type" content="article"><meta property="og:title" content="Command Injection RCE in AWS EKS Hardened AMI Tooling: Crafted Input Broke Out of the Shell — Medium">
+<meta property="og:description" content="Command injection RCE in the AWS awslabs/security-hardened-amis-for-eks tooling: user-controlled input reached a shell command without adequate sanitisation or argument separation, so crafted input executed attacker-chosen commands in the AMI build context. HackerOne #3719306 by codelancer, Medium, Resolved, fixed in v20260518.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-aws-ami-command-injection.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Command Injection RCE in AWS EKS Hardened AMI Tooling: Crafted Input Broke Out of the Shell \u2014 Medium", "description": "Command injection RCE in the AWS awslabs/security-hardened-amis-for-eks tooling: user-controlled input reached a shell command without adequate sanitisation or argument separation, so crafted input executed attacker-chosen commands in the AMI build context. HackerOne #3719306 by codelancer, Medium, Resolved, fixed in v20260518.", "image": "https://adityasunny06.cv/img/h1-aws-ami-command-injection.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-31", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-aws-eks-hardened-ami-command-injection-rce"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "In the awslabs/security-hardened-amis-for-eks project, user-controlled input reached a shell command without adequate sanitisation or argument separation, allowing command injection."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "The ability to run or influence the AMI-building tooling's inputs \u2014 a build/operator context \u2014 which is why the severity is Medium rather than Critical despite code execution."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "Arbitrary command execution on the build host, potentially compromising the AMIs and EKS node images produced downstream. Resolved, fixed in release v20260518; AWS declined a CVE."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy OS command injection labs; in your own scripts, grep for shell=True and string-built commands and refactor them to argument lists."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · AWS VDP · Command Injection / RCE</p>
+<h1>Build tooling runs commands. <em>Untrusted input should never join them.</em></h1>
+<div class="meta"><span class="pill">Program: AWS VDP</span><span class="pill">Class: Command Injection</span><span class="pill">Severity: Medium</span><span class="pill">HackerOne #3719306</span></div>
+<img class="hero" src="/img/h1-aws-ami-command-injection.jpg" alt="A machine image block with a glowing terminal prompt breaking out of a frame" loading="eager">
+<p class="cap">Never build shell strings from input — pass arguments as a list, validate with allowlists.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Command injection RCE in AWS EKS hardened AMI tooling</b>: in the open-source <b>awslabs/security-hardened-amis-for-eks</b> project, <b>user-controlled input reached a shell command</b> without adequate sanitisation or argument separation, so crafted input <b>broke out of the intended argument and executed attacker-chosen commands</b> in the build context. Researcher <b>codelancer</b> reported it as <b>HackerOne #3719306</b> to the <b>AWS VDP</b>, <b>Medium</b> severity, no cash bounty disclosed, disclosed <b>30 December 2026</b>, <b>Resolved</b>, fixed in <b>v20260518</b>; AWS declined to assign a CVE.</div>
+<h2>What the bug was</h2>
+<p>The project builds security-hardened Amazon Machine Images for EKS nodes — exactly the kind of supply-chain tooling where a compromise poisons everything downstream. Somewhere in that tooling, input a user controls was woven into a shell command string. When a program builds a command by string concatenation and hands it to a shell, the shell cannot tell which parts were the program's intent and which parts were data: separators and substitutions inside the input become new commands. The hunter demonstrated the classic outcome — input that escapes its argument slot and runs an attacker-chosen command with the privileges of whoever runs the build.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Audit the tooling, not just the product:</b> build scripts and image pipelines run with real privileges and often receive less review than the shipped code.</li>
+<li><b>Trace input to shell:</b> follow user-controlled values until one lands inside a command string, then test whether shell metacharacters in that value are interpreted.</li>
+<li><b>Prove execution, not an error:</b> a harmless marker command running is the difference between "looks injectable" and RCE. (Related: <a href="/writeups/h1-weblate-backup-revision-option-injection-rce">the Weblate backup revision option-injection RCE</a> and <a href="/writeups/h1-wordpress-media-processing-race-author-rce">the WordPress media-processing race to author RCE</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p>Whoever can influence the tooling's inputs could <b>execute arbitrary commands on the build host</b> — and a build host for hardened node images is a high-value perch: tampered images would flow into every cluster that launches them. The Medium rating reflects the precondition (you must be able to run or feed the tooling), not a small impact once inside.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>AWS staff say the fix shipped in <b>v20260518</b> with layered hardening: validating and allow-listing inputs and tightening the affected code paths.</li>
+<li>Avoid shell interpretation entirely — execute programs with an argument list so input is always data, never syntax.</li>
+<li>Where a shell is unavoidable, quote rigorously and reject metacharacters with an allowlist, not a denylist.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>OS command injection</i> — the program pastes your input into a command it asks the operating system to run, so your input can add commands of its own.</p>
+<p><b>The signal to look for:</b> code that builds command strings with formatting/concatenation, shell=True-style calls, and any feature that runs external tools on user-supplied names, paths or options.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy OS command injection labs, HackTheBox machines, and your own scripts — refactor one string-built command into an argument list to feel the difference. Only test programs whose scope includes the target.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: original disclosed report <a href="https://hackerone.com/reports/3719306">HackerOne #3719306</a> by codelancer (AWS VDP program, Medium, Resolved, disclosed 30 December 2026). This post is an original summary for learning; credit for the finding belongs to the researcher.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
