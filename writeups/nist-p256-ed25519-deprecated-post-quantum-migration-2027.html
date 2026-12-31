@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>NIST Deprecates P-256 and Ed25519: Post-Quantum Migration Deadlines Moved to 2027, 2028 and 2032 — Aditya Sunny</title>
+<meta name="description" content="NIST deprecated P-256, Ed25519 and all elliptic curves under 384 bits on 30 December 2026, disallowing new use after 31 December 2027. RSA and P-384 are deprecated after 2028 and generally disallowed after 2032, as five US agencies urge faster post-quantum migration to ML-KEM, ML-DSA and SLH-DSA.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/nist-p256-ed25519-deprecated-post-quantum-migration-2027">
+<meta property="og:type" content="article"><meta property="og:title" content="NIST Deprecates P-256 and Ed25519: Post-Quantum Migration Deadlines Moved to 2027, 2028 and 2032">
+<meta property="og:description" content="NIST deprecated P-256, Ed25519 and all elliptic curves under 384 bits on 30 December 2026, disallowing new use after 31 December 2027. RSA and P-384 are deprecated after 2028 and generally disallowed after 2032, as five US agencies urge faster post-quantum migration to ML-KEM, ML-DSA and SLH-DSA.">
+<meta property="og:image" content="https://adityasunny06.cv/img/nist-p256-ed25519-deprecated-post-quantum-migration-2027.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "NIST Deprecates P-256 and Ed25519: Post-Quantum Migration Deadlines Moved to 2027, 2028 and 2032", "description": "NIST deprecated P-256, Ed25519 and all elliptic curves under 384 bits on 30 December 2026, disallowing new use after 31 December 2027. RSA and P-384 are deprecated after 2028 and generally disallowed after 2032, as five US agencies urge faster post-quantum migration to ML-KEM, ML-DSA and SLH-DSA.", "image": "https://adityasunny06.cv/img/nist-p256-ed25519-deprecated-post-quantum-migration-2027.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-31", "mainEntityOfPage": "https://adityasunny06.cv/writeups/nist-p256-ed25519-deprecated-post-quantum-migration-2027"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did NIST announce on 30 December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "NIST published an accelerated cryptographic transition schedule: elliptic curves smaller than 384 bits, including P-256 and Ed25519, are deprecated now and disallowed for new use after 31 December 2027, with limited exceptions for verifying old signatures. RSA and P-384 or larger curves are deprecated after 31 December 2028 and planned to be generally disallowed after 31 December 2032."}}, {"@type": "Question", "name": "Has P-256 been broken?", "acceptedAnswer": {"@type": "Answer", "text": "No agency has said so. Five US agencies said mathematical discoveries by US frontier AI labs pose a risk to some traditional public-key cryptography, and NIST cited cryptanalytic advances plus quantum progress. The underlying research is unpublished, so outsiders cannot check it."}}, {"@type": "Question", "name": "What should organisations migrate to?", "acceptedAnswer": {"@type": "Answer", "text": "NIST's post-quantum standards: ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for signatures. Hybrid schemes containing a post-quantum algorithm remain usable, and AES and SHA-256 are not affected."}}, {"@type": "Question", "name": "What needs immediate action?", "acceptedAnswer": {"@type": "Answer", "text": "DSA, deprecated Diffie-Hellman groups 22 to 24, and pairing-based cryptography should be mitigated immediately, per the joint statement. Then inventory P-256 and Ed25519 use \u2014 certificates, signing keys, tokens \u2014 and plan migration before the end of 2027."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · NIST · Post-Quantum</p>
+<h1>NIST retires P-256 early: <em>your certificates have a deadline now</em></h1>
+<div class="meta"><span class="pill">Deprecated 30 Dec 2026</span><span class="pill">P-256 disallowed after 2027</span><span class="pill">RSA deprecated after 2028</span><span class="pill">Move to ML-KEM / ML-DSA</span></div>
+<img class="hero" src="/img/nist-p256-ed25519-deprecated-post-quantum-migration-2027.jpg" alt="Dark key shape dissolving into lime pixels" loading="eager">
+<p class="cap">The maths did not break overnight. The timetable did.</p>
+<div class="tldr"><b>TL;DR —</b> On <b>30 December 2026</b>, <b>NIST deprecated P-256, Ed25519</b> and every elliptic curve under 384 bits, with <b>new use disallowed after 31 December 2027</b>. <b>RSA and P-384</b> are deprecated after <b>2028</b> and generally disallowed after <b>2032</b>. Five US agencies urged faster migration to <b>ML-KEM, ML-DSA and SLH-DSA</b>, citing unpublished cryptanalytic advances from frontier AI labs.</div>
+<h2>Why it matters</h2>
+<p>P-256 and Ed25519 are everywhere: TLS certificates, code signing, SSH keys, passkeys, JWTs, firmware. A deprecation date one year out turns "post-quantum someday" into a 2027 engineering project, especially for certificate chains and signing infrastructure that are slow to change. This follows the <a href="/writeups/anthropic-openai-crypto-weakness-chrome-p256-distrust">Chrome P-256 CA distrust</a> story — browsers move first, standards follow — and it lands while teams are still absorbing breaches like <a href="/writeups/zoho-data-breach-two-employee-accounts-customer-records">Zoho's employee-account compromise</a>. Cryptography migration is now a board-level deadline, not a research topic.</p>
+<h2>The new timetable</h2>
+<table><tr><th>Algorithms</th><th>Status</th><th>Key date</th></tr>
+<tr><td>DSA, DH groups 22–24, pairing-based crypto</td><td>Mitigate immediately</td><td>Now</td></tr>
+<tr><td>P-256, Ed25519, curves under 384 bits</td><td>Deprecated now</td><td>Disallowed after 31 Dec 2027</td></tr>
+<tr><td>RSA, P-384, P-521, safe-prime DH</td><td>Acceptable for now</td><td>Deprecated after 31 Dec 2028</td></tr>
+<tr><td>All quantum-vulnerable public-key crypto</td><td>Planned general disallowance</td><td>After 31 Dec 2032</td></tr>
+<tr><td>ML-KEM, ML-DSA, SLH-DSA (+ hybrids)</td><td>The destination standards</td><td>Adopt now</td></tr></table>
+<p>The joint statement was signed by ODNI, the National Cyber Director's office, NSA, CISA and NIST, following up a 2 December warning. NIST says its new timelines page supersedes SP 800-131A and IR 8547 guidance and will be revised as research develops.</p>
+<h2>Honest scoring</h2>
+<p>Nobody has announced that P-256 is broken, and the AI-lab findings behind the acceleration are unpublished — that is a real transparency gap, and this post flags it rather than filling it. What is verifiable is the policy itself: dates, algorithm lists and the migration destination are published. Treat 31 December 2027 as a latest date for leftovers and supplier-controlled systems, not a start date; signing keys and CA chains should move first. AES and SHA-256 are untouched — this is about public-key cryptography only.</p>
+<h2>Defender actions</h2>
+<ul>
+<li>Inventory where P-256, Ed25519, DSA and old DH groups are used: certificates, signing keys, tokens, VPNs, firmware.</li>
+<li>Remove or isolate DSA, DH groups 22–24 and pairing-based crypto first.</li>
+<li>Ask vendors and CAs for their ML-KEM/ML-DSA hybrid roadmaps in writing.</li>
+<li>Prioritise long-lived sensitive data and trust-anchor keys — "harvest now, decrypt later" is the threat model.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The concept, in simple words:</b> <i>public-key cryptography</i> lets strangers agree on secrets and verify signatures. Quantum computers and new maths threaten the old algorithms, so standards bodies set retirement dates and publish replacements.</p>
+<p><b>The signal to look for:</b> "deprecated" means assess and plan; "disallowed" means no new use. The gap between those two dates is your migration window.</p>
+<p><b>Where to practice legally:</b> NIST's post-quantum pages, Cryptopals-style exercises on your own code, and TryHackMe cryptography rooms.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: CISA/NIST joint statement and NIST timelines, 30 Dec 2026, via <a href="https://forethreat.com/news/us-post-quantum-cryptography-follow-up-nist-accelerated-transition-dec-2026/">ForeThreat</a> and <a href="https://postquantum.com/urgent-pqc-migration/">PostQuantum.com</a>. Underlying cryptanalysis unpublished. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
