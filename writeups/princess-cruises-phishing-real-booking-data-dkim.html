@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Princess Cruises Phishing: Real Booking Data and DKIM-Passing Email Used to Steal Card Details — Aditya Sunny</title>
+<meta name="description" content="Princess Cruises phishing campaign since 27 December 2026: emails quoting real booking references, cabin numbers and exact prices, sent from a princesscruises.com address passing SPF, DKIM and DMARC, link to a fake payment page harvesting card details. Princess Cruises confirms awareness and investigation; how the data and sending access were obtained is undisclosed.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/princess-cruises-phishing-real-booking-data-dkim">
+<meta property="og:type" content="article"><meta property="og:title" content="Princess Cruises Phishing: Real Booking Data and DKIM-Passing Email Used to Steal Card Details">
+<meta property="og:description" content="Princess Cruises phishing campaign since 27 December 2026: emails quoting real booking references, cabin numbers and exact prices, sent from a princesscruises.com address passing SPF, DKIM and DMARC, link to a fake payment page harvesting card details. Princess Cruises confirms awareness and investigation; how the data and sending access were obtained is undisclosed.">
+<meta property="og:image" content="https://adityasunny06.cv/img/princess-cruises-phishing-real-booking-data-dkim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Princess Cruises Phishing: Real Booking Data and DKIM-Passing Email Used to Steal Card Details", "description": "Princess Cruises phishing campaign since 27 December 2026: emails quoting real booking references, cabin numbers and exact prices, sent from a princesscruises.com address passing SPF, DKIM and DMARC, link to a fake payment page harvesting card details. Princess Cruises confirms awareness and investigation; how the data and sending access were obtained is undisclosed.", "image": "https://adityasunny06.cv/img/princess-cruises-phishing-real-booking-data-dkim.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-31", "mainEntityOfPage": "https://adityasunny06.cv/writeups/princess-cruises-phishing-real-booking-data-dkim"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is happening to Princess Cruises customers?", "acceptedAnswer": {"@type": "Answer", "text": "Since 27 December 2026 guests have received emails warning their reservation will be cancelled unless they update payment details. The messages quote accurate full name, voyage, booking reference, sailing dates, cabin number, guest count and exact price, and link to a lookalike payment site that harvests card details. That site has since been taken down."}}, {"@type": "Question", "name": "Were the emails really from Princess Cruises?", "acceptedAnswer": {"@type": "Answer", "text": "Headers reviewed by BleepingComputer show the examined messages were sent from the princesscruises.com domain and passed SPF, DKIM and DMARC, including a valid DKIM signature \u2014 which suggests access to authorised sending infrastructure, though Princess has not confirmed any compromise. One secondary report framed the sender differently, so the authenticated-sending claim rests on BleepingComputer's header review."}}, {"@type": "Question", "name": "Is this linked to the April 2026 breach?", "acceptedAnswer": {"@type": "Answer", "text": "Unknown. BleepingComputer says it is unclear whether the campaign relates to the April 2026 Carnival Corporation breach affecting nearly six million people. One guest said the quoted price reflected a booking change made less than two weeks earlier, which points to current data rather than an old dump \u2014 but Princess has not answered how the data was obtained."}}, {"@type": "Question", "name": "What should guests do?", "acceptedAnswer": {"@type": "Answer", "text": "Do not click, reply or call numbers in the email. Check the booking by typing the official site yourself or using the official app, or contact Princess through a known number. Princess says it will never demand immediate payment by call, email or text, or send an unsolicited payment link. Anyone who entered card details should contact their card issuer immediately."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Phishing · Princess Cruises</p>
+<h1>Princess Cruises phishing: <em>real booking, real domain, fake payment page</em></h1>
+<div class="meta"><span class="pill">Campaign since 27 Dec 2026</span><span class="pill">Real booking data quoted</span><span class="pill">SPF/DKIM/DMARC passed</span><span class="pill">Fake payment site taken down</span></div>
+<img class="hero" src="/img/princess-cruises-phishing-real-booking-data-dkim.jpg" alt="Dark cruise ship with a lime envelope outline" loading="eager">
+<p class="cap">Every check a careful user is taught to make — sender, details, authentication — pointed the wrong way.</p>
+<div class="tldr"><b>TL;DR —</b> A <b>Princess Cruises phishing campaign since 27 December 2026</b> quotes <b>real booking references, cabin numbers and exact prices</b>, arrives from a <b>princesscruises.com address passing SPF, DKIM and DMARC</b>, and links to a <b>fake payment page</b> harvesting card details. Princess Cruises confirms it is <b>aware and investigating</b>; <b>how the booking data and sending access were obtained is undisclosed</b>.</div>
+<h2>Why it matters</h2>
+<p>This campaign defeats the standard advice. Check the sender? It is the real domain. Check the details? They are accurate, in one case reflecting a change made less than two weeks earlier. Check authentication? It passes. Like the <a href="/writeups/france-cadastre-land-registry-breach-81-million-records-claimed">France cadastre breach</a> and the <a href="/writeups/eztaxreturn-data-breach-2-6-million-ssn-w2">EZTaxReturn breach</a>, the damage comes from identity-grade data in attacker hands — here weaponised immediately for card fraud rather than sold.</p>
+<h2>What is actually known</h2>
+<p>Guests began reporting the emails on Reddit and social media on 27 December. The sender shown is airfamilyassistance@princesscruises.com with subject "Payment incomplete: update payment method for booking [number]"; the button led to princesscruises-booking[.]com, since taken down. BleepingComputer reviewed headers and found valid DKIM signing for princesscruises.com, which may mean attackers accessed email systems authorised to send for the company. Princess told BleepingComputer it is aware guests were contacted by people falsely claiming to represent it and demanding payment or refunds, and that it will never demand immediate payment or send unsolicited payment links. It did not answer how reservation data was obtained or how the mail was authenticated. Whether this connects to April 2026's Carnival breach of nearly six million records is explicitly unclear, and victim count is undisclosed.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Campaign start</td><td>27 Dec 2026, guest reports on Reddit/social</td></tr>
+<tr><td>Data quoted</td><td>Name, voyage, booking ref, dates, cabin, guests, exact price</td></tr>
+<tr><td>Sender</td><td>airfamilyassistance@princesscruises.com, SPF/DKIM/DMARC pass</td></tr>
+<tr><td>Lure</td><td>princesscruises-booking[.]com card harvest, taken down</td></tr>
+<tr><td>Company</td><td>Aware, investigating; source questions unanswered</td></tr>
+<tr><td>Unknown</td><td>Data source, sending access, victim count, April breach link</td></tr></table>
+<h2>Honest scoring / uncertainty</h2>
+<p>Authenticated sending is supported by one outlet's header review of examined messages; it does not prove which system or account was misused, or that booking data and sending access came from the same place. No Princess statement confirms a breach of its systems. Both the alarming reading and the unconfirmed status belong in print.</p>
+<h2>Defender actions</h2>
+<ul><li>Guests: never pay via an email link; verify bookings only on the official site/app or known phone number.</li>
+<li>Anyone who entered card details: contact the card issuer now and dispute.</li>
+<li>Travel and hospitality operators: audit sending platforms for new API keys, sender identities, templates and off-campaign volume since mid-December.</li>
+<li>Publish what happened fast; silence leaves guests unable to tell real mail from fake.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>DKIM passing proves a system was authorised to sign, not that the message is honest. In authorised phishing-resilience work, test whether users verify through an independent channel rather than inspecting the message itself.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> scammers knew real trip details and sent mail that passed the internet's sender checks, so it looked completely genuine. <b>How the signal was caught:</b> guests compared notes publicly, and BleepingComputer inspected the email headers. <b>Practice legally:</b> send yourself mail from your own domain and read its SPF, DKIM and DMARC results in the headers.</p>
+<p><b>Sources:</b> BleepingComputer, 30 Dec 2026, via CyberMerge, ScyScan and ShadowMap summaries (independent, read in full); Princess Cruises statement via BleepingComputer. Primary BleepingComputer page was not directly opened for this post.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

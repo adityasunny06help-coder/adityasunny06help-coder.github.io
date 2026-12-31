@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>P7 iPhone Stealer: C2 Servers Hidden in Nike, Facebook and Telegram Logos, Thousands Infected — Aditya Sunny</title>
+<meta name="description" content="P7 iPhone stealer reported by iVerify on 29 December 2026: thousands of iPhones in more than 90 countries infected via a DarkSword-derived exploit kit, reading its C2 server list from steganography hidden in Nike, Facebook and Telegram logo PNGs on 25 cloud buckets. Steals iCloud Keychain, crypto wallets and WeChat data. Update to iOS 27.3.1 or 18.7.13.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/iphone-p7-stealer-logo-steganography-c2">
+<meta property="og:type" content="article"><meta property="og:title" content="P7 iPhone Stealer: C2 Servers Hidden in Nike, Facebook and Telegram Logos, Thousands Infected">
+<meta property="og:description" content="P7 iPhone stealer reported by iVerify on 29 December 2026: thousands of iPhones in more than 90 countries infected via a DarkSword-derived exploit kit, reading its C2 server list from steganography hidden in Nike, Facebook and Telegram logo PNGs on 25 cloud buckets. Steals iCloud Keychain, crypto wallets and WeChat data. Update to iOS 27.3.1 or 18.7.13.">
+<meta property="og:image" content="https://adityasunny06.cv/img/iphone-p7-stealer-logo-steganography-c2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "P7 iPhone Stealer: C2 Servers Hidden in Nike, Facebook and Telegram Logos, Thousands Infected", "description": "P7 iPhone stealer reported by iVerify on 29 December 2026: thousands of iPhones in more than 90 countries infected via a DarkSword-derived exploit kit, reading its C2 server list from steganography hidden in Nike, Facebook and Telegram logo PNGs on 25 cloud buckets. Steals iCloud Keychain, crypto wallets and WeChat data. Update to iOS 27.3.1 or 18.7.13.", "image": "https://adityasunny06.cv/img/iphone-p7-stealer-logo-steganography-c2.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-31", "mainEntityOfPage": "https://adityasunny06.cv/writeups/iphone-p7-stealer-logo-steganography-c2"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the P7 iPhone stealer?", "acceptedAnswer": {"@type": "Answer", "text": "An iOS data stealer tracked by iVerify, reported 29 December 2026. It is delivered by fake video, short-drama and book sites loading a DarkSword-derived exploit kit, runs inside SpringBoard until the phone restarts, and steals iCloud Keychain passwords, crypto wallet data, Apple Notes, WeChat databases and messaging images without waiting for a command."}}, {"@type": "Question", "name": "How does the logo trick work?", "acceptedAnswer": {"@type": "Answer", "text": "The stealer carries no server address. It holds 25 encrypted cloud-storage bucket addresses, picks one at random, downloads a 512x512 PNG that looks like a Nike, Facebook or Telegram logo, and reads the upload-server list hidden in the least significant bits of the pixel colours. Operators rotate servers by replacing the image; each customer channel has its own encryption key. Thirty-six channels with 86 upload servers are known."}}, {"@type": "Question", "name": "How many iPhones are infected?", "acceptedAnswer": {"@type": "Answer", "text": "Thousands across more than 90 countries and territories, per iVerify \u2014 an estimate from IP addresses seen sending data, not an exact device count. At least 107 live sites loaded the kit as of 22 December. AWS disabled its six buckets; Alibaba and Tencent buckets remained online at publication."}}, {"@type": "Question", "name": "What should iPhone users do?", "acceptedAnswer": {"@type": "Answer", "text": "Update to iOS 27.3.1, or iOS 18.7.13 if the device cannot run iOS 27; older iPhones should take iOS 16.7.16 or 15.8.8. Patch first, then rotate passwords and move crypto to a new wallet \u2014 rotating on an infected phone hands the stealer the new values. Avoid fake streaming and short-drama sites pushing profiles or updates."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · iPhone Malware · P7 Stealer</p>
+<h1>P7 stealer: <em>a logo tells your iPhone where to send passwords</em></h1>
+<div class="meta"><span class="pill">Reported 29 Dec 2026, iVerify</span><span class="pill">Thousands infected, 90+ countries</span><span class="pill">C2 hidden in logo pixels, 25 buckets</span><span class="pill">Fix: iOS 27.3.1 / 18.7.13</span></div>
+<img class="hero" src="/img/iphone-p7-stealer-logo-steganography-c2.jpg" alt="Dark phone outline with lime pixels hidden in a grid" loading="eager">
+<p class="cap">Block the server and the operator swaps the picture. The stealer reads the new address from the logo.</p>
+<div class="tldr"><b>TL;DR —</b> The <b>P7 iPhone stealer</b>, reported by <b>iVerify on 29 December 2026</b>, has infected <b>thousands of iPhones in more than 90 countries</b> via a <b>DarkSword-derived exploit kit</b> on fake video sites. Its <b>C2 server list hides in the pixels of Nike, Facebook and Telegram logos</b> stored on <b>25 cloud buckets</b>, so operators rotate servers by swapping an image. It steals <b>keychain passwords, crypto wallets and WeChat data</b>. Update to <b>iOS 27.3.1 or 18.7.13</b>.</div>
+<h2>Why it matters</h2>
+<p>Dead-drop resolvers break the standard playbook: there is no malicious domain in the code to block, and fetching a logo from AWS, Alibaba or Tencent looks like normal app traffic. P7 extends the exploit-kit economy seen in the <a href="/writeups/whatsapp-ios-forced-update-coruna-darksword">Coruna/DarkSword iOS campaigns</a> — a second stealer on the same servers, linked with high confidence to Coruna, targets iOS 13.7 to 17.2.1. One operator likely rents the kit to many customers, assessed with moderate confidence as financially motivated and likely based in mainland China.</p>
+<h2>Technical mechanism</h2>
+<p>Earlier P7 builds hardcoded an upload server; blocking it cut them off. New builds carry 25 encrypted bucket addresses and no server, fetch a 512x512 logo PNG from a random bucket with fallback, and decode the server list from the least significant bit of each red, green and blue value — steganography invisible to the eye. Report URI first decoded the images; iVerify independently recovered three channels and Report URI 33 more, totalling 36 channels and 86 upload servers. Once running in SpringBoard, P7 collects immediately: iCloud Keychain, wallet data checked against 62 app identifiers, Apple Notes, WeChat databases, WhatsApp/Telegram images and the installed-app list. Version 261112 adds a wallet keystroke logger reading text fields five times a second, though its server address is empty in analysed builds. Buckets have been active since 19 June 2026; iVerify reported them on 22 December and AWS disabled its six, while 19 remained online.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Scale</td><td>Thousands of iPhones, 90+ countries (IP-based estimate)</td></tr>
+<tr><td>Delivery</td><td>Fake video/short-drama/book sites, 107+ live on 22 Dec</td></tr>
+<tr><td>C2</td><td>Logo steganography, 25 buckets, 36 channels, 86 servers</td></tr>
+<tr><td>Steals</td><td>Keychain, wallets (62 apps), Notes, WeChat, chat images</td></tr>
+<tr><td>Fix</td><td>iOS 27.3.1 / 18.7.13; older 16.7.16 / 15.8.8</td></tr>
+<tr><td>Unknown</td><td>Exact count, named group; no CVE named</td></tr></table>
+<h2>Honest scoring / uncertainty</h2>
+<p>"Thousands" is an IP-based estimate, not a census, and attribution is moderate-confidence assessment, not identification. The keylogger's empty server address means that capability may not yet exfiltrate. What is proven is the mechanism: decoded logo images, live buckets, and data flowing to the servers they name.</p>
+<h2>Defender actions</h2>
+<ul><li>Update every iPhone to iOS 27.3.1 or 18.7.13 (older: 16.7.16 / 15.8.8), then rotate passwords and move crypto.</li>
+<li>Security teams: block the exact bucket hostnames and C2 servers in iVerify's report; one DNS match to those buckets from a phone is strong evidence.</li>
+<li>Do not try to block AWS/Alibaba/Tencent wholesale — it breaks legitimate apps and misses the point.</li>
+<li>Treat fake streaming/short-drama sites as exploit delivery, not just piracy.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>Steganographic dead drops are moving from CTF trivia to commodity malware. In authorised research, image files fetched from cloud storage by unexpected processes deserve the same scrutiny as DNS TXT records.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> the malware downloads a normal-looking logo and reads secret instructions hidden in tiny colour changes nobody can see. <b>How the signal was caught:</b> researchers decoded the logo pixels and recovered the server lists, then watched infected phones sending data there. <b>Practice legally:</b> hide a message in a PNG's least significant bits with Python and decode it — the same principle, on your own files.</p>
+<p><b>Sources:</b> iVerify Threat Intelligence, P7 report, 29 Dec 2026, via The Hacker News (read in full) and SecurityAffairs, 30 Dec 2026 (independent).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>

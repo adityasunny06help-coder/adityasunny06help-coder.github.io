@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>RPG Stealer macOS Malware: Fake Chrome Updater Steals Keychain, Wallets and AI Tool Credentials — Aditya Sunny</title>
+<meta name="description" content="RPG Stealer macOS infostealer and RAT disclosed by Jamf Threat Labs on 29 December 2026: a Developer ID-signed fake Chrome updater delivered by ClickFix curl steals browser passwords, keychain, crypto wallets and Claude Code, Codex, Gemini, Cursor and Copilot credentials, with hidden-browser HVNC access. The signing ID has been revoked; there is no CVE.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/macos-rpg-stealer-chrome-updater-clickfix">
+<meta property="og:type" content="article"><meta property="og:title" content="RPG Stealer macOS Malware: Fake Chrome Updater Steals Keychain, Wallets and AI Tool Credentials">
+<meta property="og:description" content="RPG Stealer macOS infostealer and RAT disclosed by Jamf Threat Labs on 29 December 2026: a Developer ID-signed fake Chrome updater delivered by ClickFix curl steals browser passwords, keychain, crypto wallets and Claude Code, Codex, Gemini, Cursor and Copilot credentials, with hidden-browser HVNC access. The signing ID has been revoked; there is no CVE.">
+<meta property="og:image" content="https://adityasunny06.cv/img/macos-rpg-stealer-chrome-updater-clickfix.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "RPG Stealer macOS Malware: Fake Chrome Updater Steals Keychain, Wallets and AI Tool Credentials", "description": "RPG Stealer macOS infostealer and RAT disclosed by Jamf Threat Labs on 29 December 2026: a Developer ID-signed fake Chrome updater delivered by ClickFix curl steals browser passwords, keychain, crypto wallets and Claude Code, Codex, Gemini, Cursor and Copilot credentials, with hidden-browser HVNC access. The signing ID has been revoked; there is no CVE.", "image": "https://adityasunny06.cv/img/macos-rpg-stealer-chrome-updater-clickfix.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-31", "mainEntityOfPage": "https://adityasunny06.cv/writeups/macos-rpg-stealer-chrome-updater-clickfix"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is RPG Stealer?", "acceptedAnswer": {"@type": "Answer", "text": "A macOS infostealer plus remote-access tool documented by Jamf Threat Labs on 29 December 2026. It arrives via a ClickFix-style curl command pasted into Terminal, installs behind a LaunchAgent impersonating an Apple service, and combines broad data theft with shell access and hidden browser sessions. The name comes from its operator panel branding."}}, {"@type": "Question", "name": "Is this a Chrome or macOS vulnerability?", "acceptedAnswer": {"@type": "Answer", "text": "No. Jamf describes no exploited vulnerability and there is no CVE. The victim runs the command themselves; curl downloads carry no quarantine attribute, so Gatekeeper never evaluates the loader. The loader was signed with a real Developer ID (DRASA STUDIO LTD) that Apple has since revoked."}}, {"@type": "Question", "name": "What does it steal?", "acceptedAnswer": {"@type": "Answer", "text": "Browser cookies and passwords, the login keychain, crypto wallets and extensions, password managers, messaging data, SSH/AWS/Azure/gcloud credentials, .env files, and credentials for AI coding tools including Claude Code, Codex, Gemini, Cursor and GitHub Copilot. Fake prompts harvest the Mac login password and Ledger/Trezor recovery phrases."}}, {"@type": "Question", "name": "How do I check and clean a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Look in ~/Library/LaunchAgents for Chrome.Updater.plist with the label com.apple.systemservices.launcher, and for Chrome.Updater.app and System Services.app. Treat any hit as full compromise: disconnect, rotate passwords and sessions from another device, move crypto to a new wallet, revoke developer keys, then erase and reinstall macOS."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · macOS Malware · RPG Stealer</p>
+<h1>RPG Stealer: <em>the Chrome update that was not</em></h1>
+<div class="meta"><span class="pill">Disclosed 29 Dec 2026, Jamf Threat Labs</span><span class="pill">ClickFix curl, signed loader</span><span class="pill">Steals keychain, wallets, AI creds</span><span class="pill">Developer ID revoked</span></div>
+<img class="hero" src="/img/macos-rpg-stealer-chrome-updater-clickfix.jpg" alt="Dark laptop with a lime fake update warning" loading="eager">
+<p class="cap">Signed, persistent, and patient — it waits for you to open Chrome before asking for your password.</p>
+<div class="tldr"><b>TL;DR —</b> <b>RPG Stealer</b>, a <b>signed macOS infostealer and RAT</b> disclosed by <b>Jamf Threat Labs on 29 December 2026</b>, poses as a <b>Chrome updater</b> delivered by a <b>ClickFix curl command</b>. It steals <b>keychain, browser passwords, crypto wallets and AI coding-tool credentials</b>, and gives operators <b>shell plus hidden-browser access</b> to logged-in sessions. Apple has <b>revoked the signing ID</b>; there is <b>no CVE</b> — the victim runs it.</div>
+<h2>Why it matters</h2>
+<p>Developer machines are the new vault: one Mac holds cloud keys, SSH keys, wallet seeds and now AI-tool tokens. RPG Stealer targets all of them, echoing the <a href="/writeups/cverc-windows-trojan-claude-code-cursor-credentials-crypto-mining">CVERC trojan stealing Claude Code and Cursor credentials</a> and the <a href="/writeups/anthropic-claude-desktop-umber-finch-fingerprinting-withdrawn">Umber Finch episode</a> — AI accounts and dev endpoints are contested ground. The signed loader and Apple-named persistence show macOS stealers maturing past simple grabbers into full RATs.</p>
+<h2>Technical mechanism</h2>
+<p>Stage one is a roughly 2.2 MB universal Mach-O signed as Chrome.Updater under DRASA STUDIO LTD (certificate valid 7 December, first VirusTotal submission eleven days later, since revoked). The real payload is encrypted inside a custom __appzip section; on run it installs Chrome.Updater.app (the agent) and System Services.app (a watchdog) behind LaunchAgent com.apple.systemservices.launcher, each restarting the other. On macOS 27 and later a fake Full Disk Access window claims Chrome needs the grant to finish updating. Further prompts fake the system password dialog — validated in-process so no dscl child process betrays it — time a Chrome-update password ask to a real Chrome launch, and fake Ledger/Trezor recovery-phrase windows. Collection covers browsers, keychain, wallets, password managers, messaging, cloud and AI credentials; the RAT adds shell, file transfer, SOCKS5, keylogging and HVNC, cloning the browser profile with stolen cookies so the operator rides sessions invisibly.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Delivery</td><td>ClickFix curl in Terminal, no quarantine attribute</td></tr>
+<tr><td>Signing</td><td>DRASA STUDIO LTD (HFB2HC2T4J), revoked</td></tr>
+<tr><td>Persistence</td><td>LaunchAgent com.apple.systemservices.launcher + watchdog</td></tr>
+<tr><td>Steals</td><td>Keychain, browsers, wallets, cloud + AI tool creds</td></tr>
+<tr><td>RAT</td><td>Shell, SOCKS5, keylogger, HVNC hidden browser</td></tr>
+<tr><td>Unknown</td><td>Operator identity, victim count</td></tr></table>
+<h2>Honest scoring / uncertainty</h2>
+<p>No CVE and no CVSS apply; severity is per-victim total. Jamf detonated against live C2, so capability claims are observed, but spread is unquantified and the panel's Russian language does not attribute the operator. The revoked certificate stops new signed installs, not already-infected Macs.</p>
+<h2>Defender actions</h2>
+<ul><li>Never paste Terminal commands from web pages; real Chrome updates never need Full Disk Access or your Mac password in a pop-up.</li>
+<li>Hunt for Chrome.Updater.plist, the Apple-named LaunchAgent label, and the two app bundles.</li>
+<li>On a hit: isolate, rotate everything from a clean device, move crypto, revoke SSH/cloud/AI keys, erase and reinstall.</li>
+<li>Hardware-wallet recovery phrases are never typed into desktop apps — any such window means compromise.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>ClickFix plus signed loaders defeats the "Macs don't get malware" heuristic and quarantine-based controls. In authorised awareness work, the durable lesson is provenance: who asked you to run this, and through which channel?</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> a fake update tricked people into installing a thief that also lets the attacker secretly use their logged-in browser. <b>How the signal was caught:</b> Jamf analysed the signed binary, unpacked its hidden payload and detonated it against its own control server. <b>Practice legally:</b> in a macOS VM, inspect LaunchAgents and code signatures of apps you install, and learn what normal persistence looks like.</p>
+<p><b>Sources:</b> Jamf Threat Labs, RPG Stealer analysis, 29 Dec 2026 (primary researcher, read in full); The Hacker News, 30 Dec 2026 (independent).</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
