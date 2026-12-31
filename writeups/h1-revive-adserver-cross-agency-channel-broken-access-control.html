@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Broken Access Control in Revive Adserver: Cross-Agency Channels Accepted in Banner Delivery Rules — Low 3.1, CVE-2026-93703 — Aditya Sunny</title>
+<meta name="description" content="Broken access control in Revive Adserver: banner delivery rules accepted channel references belonging to another agency without validation on save, letting a manager infer that channel&#x27;s targeting rules one condition at a time through anonymous delivery requests. HackerOne #4250617 by h0rk1p, Low 3.1, CVE-2026-93703, Resolved.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-revive-adserver-cross-agency-channel-broken-access-control">
+<meta property="og:type" content="article"><meta property="og:title" content="Broken Access Control in Revive Adserver: Cross-Agency Channels Accepted in Banner Delivery Rules — Low 3.1, CVE-2026-93703">
+<meta property="og:description" content="Broken access control in Revive Adserver: banner delivery rules accepted channel references belonging to another agency without validation on save, letting a manager infer that channel&#x27;s targeting rules one condition at a time through anonymous delivery requests. HackerOne #4250617 by h0rk1p, Low 3.1, CVE-2026-93703, Resolved.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-revive-cross-agency-channel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Broken Access Control in Revive Adserver: Cross-Agency Channels Accepted in Banner Delivery Rules \u2014 Low 3.1, CVE-2026-93703", "description": "Broken access control in Revive Adserver: banner delivery rules accepted channel references belonging to another agency without validation on save, letting a manager infer that channel's targeting rules one condition at a time through anonymous delivery requests. HackerOne #4250617 by h0rk1p, Low 3.1, CVE-2026-93703, Resolved.", "image": "https://adityasunny06.cv/img/h1-revive-cross-agency-channel.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-31", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-revive-adserver-cross-agency-channel-broken-access-control"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "Revive Adserver did not validate channel references when banner delivery rules were saved, so a manager could reference a channel belonging to another agency \u2014 or even a non-existent channel."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "A manager account able to edit banner delivery rules in a multi-agency Revive installation."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "Using anonymous delivery requests, the manager could infer the other agency channel's targeting rules one condition at a time; modifying other agencies' data was not possible. Rated Low 3.1, CVE-2026-93703, Resolved."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy access-control labs; in a two-tenant lab app, try referencing the other tenant's object IDs in every configuration form, not just in URLs."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Revive Adserver · Broken Access Control</p>
+<h1>Another agency's channel, in your rules. <em>And it answered questions.</em></h1>
+<div class="meta"><span class="pill">Program: Revive Adserver</span><span class="pill">Class: Broken Access Control</span><span class="pill">Severity: Low 3.1</span><span class="pill">HackerOne #4250617</span></div>
+<img class="hero" src="/img/h1-revive-cross-agency-channel.jpg" alt="Two agency fences with a glowing channel line crossing from one side to the other" loading="eager">
+<p class="cap">Validate every referenced object ID against the actor's tenant — on save, in UI and API.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Broken access control in Revive Adserver</b>: the channels referenced in a banner's <b>delivery rules were not validated when saved</b>, so a manager could reference a <b>channel belonging to another agency</b> in their own banner's rules and then use <b>anonymous delivery requests to infer that channel's targeting rules one condition at a time</b>. References to non-existent channels were accepted too; modifying other agencies' data was not possible. Researcher <b>h0rk1p</b> (mohamed ahmed) reported it as <b>HackerOne #4250617</b>, <b>Low, CVSS 3.1</b> final, <b>CVE-2026-93703</b>, bounty hidden, disclosed <b>16 December 2026</b>, <b>Resolved</b>.</div>
+<h2>What the bug was</h2>
+<p>Revive Adserver is multi-tenant: agencies share one installation, and the fence between agencies is the security model. A banner's delivery rules can reference channels — reusable sets of targeting conditions. The save handler trusted whatever channel IDs arrived in the request without checking that those channels belonged to the acting manager's agency (or existed at all). That alone is a broken reference; the clever part is the oracle it creates. By pointing their own banner at another agency's channel and then making anonymous delivery requests under varying conditions, the manager could watch when the banner did or did not deliver, and reconstruct the foreign channel's targeting rules condition by condition — competitor intelligence extracted through a yes/no signal.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Look past the URL IDOR:</b> object references hide inside configuration forms too — delivery rules, filters, templates, saved reports.</li>
+<li><b>Swap in a foreign ID:</b> with two agency accounts in a test setup, reference the other agency's channel and see whether the save is rejected.</li>
+<li><b>Build the oracle:</b> if the reference sticks, find an observable behaviour — here, anonymous ad delivery — that answers questions about the foreign object. (Related: <a href="/writeups/h1-revive-adserver-tracker-idor-cross-agency-takeover">the Revive Adserver tracker IDOR cross-agency takeover</a> and <a href="/writeups/h1-revive-adserver-report-scope-cross-agency-information-disclosure">the Revive Adserver report-scope cross-agency disclosure</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p>No data could be modified across the fence, which is why staff settled at <b>Low 3.1</b> — but one agency could <b>reconstruct another agency's channel targeting rules</b>, learning how a competitor segments and targets audiences. In ad tech, targeting logic is commercially sensitive, and the same unvalidated-reference pattern in other fields often leads somewhere worse.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Revive's fix: delivery rules now only accept channels available for the banner — its own agency's and its linked websites' — in both the UI and the API.</li>
+<li>Validate every referenced object ID server-side against the actor's tenant on save, including existence.</li>
+<li>Audit configuration surfaces, not just read endpoints, for cross-tenant references.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>broken access control on object references</i> — the server checks who you are, but not whether the objects you point at are yours to use.</p>
+<p><b>The signal to look for:</b> forms and APIs accepting IDs of related objects (channels, groups, templates, audiences) in a multi-tenant app; saves that accept IDs you could never select in the UI.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy access-control labs, HackTheBox web challenges, and your own two-tenant lab app. Only test programs whose scope includes the target.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: original disclosed report <a href="https://hackerone.com/reports/4250617">HackerOne #4250617</a> by h0rk1p (Revive Adserver program, Low 3.1, CVE-2026-93703, Resolved, disclosed 16 December 2026). This post is an original summary for learning; credit for the finding belongs to the researcher.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
