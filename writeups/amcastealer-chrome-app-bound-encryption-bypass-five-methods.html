@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>AmcaStealer Malware Bypasses Chrome App-Bound Encryption Five Ways to Steal Passwords and Cookies — Aditya Sunny</title>
+<meta name="description" content="AmcaStealer malware bypasses Chrome App-Bound Encryption with five methods — IElevator COM, DLL injection, SYSTEM token theft, scheduled task and CNG key storage — stealing passwords, cookies, cards and crypto wallets. First seen 4 December 2026, four builds by 23 December, data sent via Discord webhooks.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/amcastealer-chrome-app-bound-encryption-bypass-five-methods">
+<meta property="og:type" content="article"><meta property="og:title" content="AmcaStealer Malware Bypasses Chrome App-Bound Encryption Five Ways to Steal Passwords and Cookies">
+<meta property="og:description" content="AmcaStealer malware bypasses Chrome App-Bound Encryption with five methods — IElevator COM, DLL injection, SYSTEM token theft, scheduled task and CNG key storage — stealing passwords, cookies, cards and crypto wallets. First seen 4 December 2026, four builds by 23 December, data sent via Discord webhooks.">
+<meta property="og:image" content="https://adityasunny06.cv/img/amcastealer-chrome-app-bound-encryption-bypass-five-methods.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AmcaStealer Malware Bypasses Chrome App-Bound Encryption Five Ways to Steal Passwords and Cookies", "description": "AmcaStealer malware bypasses Chrome App-Bound Encryption with five methods \u2014 IElevator COM, DLL injection, SYSTEM token theft, scheduled task and CNG key storage \u2014 stealing passwords, cookies, cards and crypto wallets. First seen 4 December 2026, four builds by 23 December, data sent via Discord webhooks.", "image": "https://adityasunny06.cv/img/amcastealer-chrome-app-bound-encryption-bypass-five-methods.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-31", "mainEntityOfPage": "https://adityasunny06.cv/writeups/amcastealer-chrome-app-bound-encryption-bypass-five-methods"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is AmcaStealer?", "acceptedAnswer": {"@type": "Answer", "text": "AmcaStealer is a Windows infostealer first detected on 4 December 2026 and analysed by ThreatMon across four builds up to 23 December 2026. It disguises itself as WindowsSystemService.exe and steals browser passwords, cookies, payment cards, crypto wallets and messaging sessions."}}, {"@type": "Question", "name": "How does AmcaStealer bypass Chrome App-Bound Encryption?", "acceptedAnswer": {"@type": "Answer", "text": "It tries five methods in order: calling Chrome's IElevator COM decryption interface directly, injecting abe_hook.dll into a suspended browser, impersonating SYSTEM with a token taken from lsass, running itself as SYSTEM through a scheduled task, and reading keys from the Windows CNG key storage provider. A fallback scans the browser DLL for candidate keys."}}, {"@type": "Question", "name": "What does AmcaStealer steal?", "acceptedAnswer": {"@type": "Answer", "text": "Saved logins, cookies, card details with CVV, IBANs, autofill, history and bookmarks from Chromium browsers and Firefox, plus crypto wallet data, seed-phrase files, Discord tokens, Telegram sessions and FTP credentials. Its Discord component can capture new passwords, MFA codes and backup codes even after a reset."}}, {"@type": "Question", "name": "How do I know if I am infected and what should I do?", "acceptedAnswer": {"@type": "Answer", "text": "Look for a WindowsSystemService startup entry, a WinSysSvc folder in Temp, an unexpected Defender exclusion, and changed files in Discord's app resources. If found, treat every saved password and session as stolen: change passwords from a clean device, revoke sessions, and rotate wallet seeds. The delivery method and victim count are not established."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · AmcaStealer · Infostealer</p>
+<h1>AmcaStealer: <em>five ways past Chrome's password vault</em></h1>
+<div class="meta"><span class="pill">First seen 4 Dec 2026</span><span class="pill">5 ABE bypass methods</span><span class="pill">Discord webhook exfiltration</span><span class="pill">Victim count unknown</span></div>
+<img class="hero" src="/img/amcastealer-chrome-app-bound-encryption-bypass-five-methods.jpg" alt="Dark browser window with a lime padlock cracked open" loading="eager">
+<p class="cap">Chrome locked the vault to itself. AmcaStealer asks Chrome, impersonates SYSTEM, or steals the key.</p>
+<div class="tldr"><b>TL;DR —</b> <b>AmcaStealer</b>, a Windows infostealer first seen <b>4 December 2026</b>, defeats <b>Chrome App-Bound Encryption</b> — the defence meant to stop malware reading saved passwords and cookies — with <b>five fallback methods</b>, then ships passwords, cookies, cards, crypto wallets and chat sessions out through <b>Discord webhooks</b>. ThreatMon analysed <b>four builds</b> up to 23 December; how it reaches victims and how many are infected is <b>not established</b>.</div>
+<h2>Why it matters</h2>
+<p>App-Bound Encryption, introduced in Chrome 127, was Google's answer to the infostealer epidemic: browser secrets are encrypted so only Chrome itself, verified with SYSTEM privileges, can decrypt them. Google was explicit that malware would now need system privileges or code injection into Chrome. AmcaStealer does both, with redundancy — if one route fails, it tries the next. That engineering effort tells you how valuable browser sessions have become: a stolen cookie skips the password <i>and</i> the MFA prompt. Compare the <a href="/writeups/macos-rpg-stealer-chrome-updater-clickfix">RPG stealer hiding in a fake Chrome updater</a> and the <a href="/writeups/iphone-p7-stealer-logo-steganography-c2">P7 iPhone stealer hiding C2 in logos</a> from today's earlier batches — stealers are the year's defining commodity malware.</p>
+<h2>The five bypass methods</h2>
+<table><tr><th>#</th><th>Method</th><th>How it works</th></tr>
+<tr><td>1</td><td>IElevator COM</td><td>Calls Chrome's own decryption service directly to unlock the key.</td></tr>
+<tr><td>2</td><td>via_inject</td><td>Starts the browser suspended and injects abe_hook.dll so Chrome hands over the key.</td></tr>
+<tr><td>3</td><td>as_system</td><td>Impersonates SYSTEM using a token taken from lsass to strip the outer encryption layer.</td></tr>
+<tr><td>4</td><td>via_task</td><td>Creates a temporary scheduled task running as SYSTEM; run, stopped and deleted within seconds.</td></tr>
+<tr><td>5</td><td>CNG KSP</td><td>Reads keys directly from the Microsoft Software Key Storage Provider.</td></tr></table>
+<p>If all five fail, a fallback scans the browser DLL for candidate keys and tests them against a known cookie. The installer unpacks an Electron app named <code>WindowsSystemService.exe</code>; later builds carry a self-signed certificate labelled "Microsoft Corporation" — which proves nothing about the publisher. Persistence is via a startup entry, and the Discord desktop client is tampered with so future password changes, MFA codes and backup codes are captured too.</p>
+<h2>Honest scoring</h2>
+<p>No CVE and no CVSS — this is not a Chrome vulnerability being patched; it is malware abusing legitimate Windows and Chrome interfaces at high privilege. The honest limits: ThreatMon's report does not establish the infection vector or victim count, Turkish log strings suggest a Turkish-speaking operator (alias Jayoraxed) without proving identity or targeting, and whether Google will harden App-Bound Encryption further is unknown. What is solid is the technique list, corroborated across Cybernews, gHacks and CybersecurityNews summaries of the same ThreatMon analysis.</p>
+<h2>Defender actions</h2>
+<ul>
+<li>Hunt for <code>WindowsSystemService</code> startup entries, a <code>WinSysSvc</code> Temp folder, short-lived <code>abe_</code> tasks, unexpected Defender exclusions and modified Discord resource files.</li>
+<li>Assume session theft, not just password theft: revoke active sessions and refresh tokens after any stealer hit.</li>
+<li>Prefer passkeys and hardware-backed MFA; keep high-value passwords out of the browser where policy allows.</li>
+<li>Train users that a "system service" installer from a download is never legitimate.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The technique, in simple words:</b> an <i>infostealer</i> is malware whose whole job is to copy your saved logins, cookies and wallet files and send them to the attacker. Cookies are the prize because they prove you already logged in.</p>
+<p><b>The signal to look for:</b> a new program asking for admin rights, a fake system-service name, and browser data being read by something that is not the browser. Defenders watch for token impersonation and scheduled tasks created and deleted in seconds.</p>
+<p><b>Where to practice legally:</b> TryHackMe and HackTheBox malware-analysis and Windows forensics rooms, in a VM you own — never run real stealer samples outside an isolated lab.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: ThreatMon analysis via <a href="https://cybernews.com/security/amcastealer-bypasses-chrome-app-bound-encryption/">Cybernews, 31 Dec 2026</a> and <a href="https://www.ghacks.net/2026/12/30/amcastealer-chrome-app-bound-encryption-bypass/">gHacks, 30 Dec 2026</a>. Delivery vector and victim count not established. This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
