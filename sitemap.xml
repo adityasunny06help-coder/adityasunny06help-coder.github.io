@@ -31,6 +31,7 @@
 <url><loc>https://adityasunny06.cv/writeups/amazon-djl-cve-2026-158040-model-package-bundled-classes-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/amazon-health-ai-rein-security-planted-memory-admin-58-tools</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/amazon-n0n-102-million-records-claim</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/amcastealer-chrome-app-bound-encryption-bypass-five-methods</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/anacron-cve-2026-159651-backdoor-debian-ubuntu-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ansible-galaxy-compromise-import-worker-github-oauth-tokens-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/anthropic-claude-desktop-umber-finch-fingerprinting-withdrawn</loc></url>
@@ -468,6 +469,7 @@
 <url><loc>https://adityasunny06.cv/writeups/n8n-cve-2026-65014</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nable-ncentral-cve-2026-90436</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/napkin-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/navient-redwire-1-1-million-student-loan-records-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nazara-kiddopia-paper-boat-apps-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nec-univerge-cve-2026-113346-uc-suite-unauthenticated-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/needrestart-cve-2026-124757-local-root-apt-notify</loc></url>
@@ -484,6 +486,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nextjs-cve-2025-29927-middleware-bypass-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nhg-health-singapore-crm-breach-1-1-million-nric</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nhn-payco-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/nist-p256-ed25519-deprecated-post-quantum-migration-2027</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/node-opcua-ghsa-h7jw</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nodejs-cve-2026-143945-json-parse-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nordstrom-x-corp-extortion-claim-63gb-unverified</loc></url>
@@ -558,6 +561,7 @@
 <url><loc>https://adityasunny06.cv/writeups/redwire-blue-kc-bcbs-north-dakota-premier-healthcare-extortion-claims</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/resy-suspicious-activity-offline-2026</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/rhode-island-judiciary-cyberattack-court-dates-suspended-january-6</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rocket-rte-web-cve-2026-155261-unauthenticated-websocket-proxy-kev</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rogers-canada-breach-account-numbers-internet-tv-customers</loc></url>
@@ -590,6 +594,7 @@
 <url><loc>https://adityasunny06.cv/writeups/simpology-loanapp-amp-bank-4950-home-loan-breach-restoration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/siyuan-cve-2026-144211-publish-reader-memo-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/skills-sh-leaderboardcoup-fake-ai-skills-infostealer</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/slovakia-government-office-cyberattack-services-offline</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/socket-proxy-cve-2026-150514</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sogo-cve-2026-160954-sql-injection-mailcow-exploited-file-read</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/solace-event-broker-cve-2026-146900-web-transport-heap-overflow</loc></url>
@@ -604,6 +609,7 @@
 <url><loc>https://adityasunny06.cv/writeups/syncjacking-cve-2026-20961</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/syncpress-wordpress-hidden-plugins-clickfix-1000-sites</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/synkloader-azcopy-43-8-gb-exfiltration-fake-it-support</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/synlab-france-cegedim-support-tickets-health-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/synology-mailplus-cve-2026-13136</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/systancia-cyberelements-cve-2026-145722-preauth-rce-root-exploited</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tandoor-advisories</loc></url>
