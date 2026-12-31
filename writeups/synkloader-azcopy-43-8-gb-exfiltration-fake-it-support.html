@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>SynkLoader Fake IT Support Attack Stole 43.8 GB in 80 Minutes Using Microsoft AzCopy — Aditya Sunny</title>
+<meta name="description" content="SynkLoader fake IT support campaign reported by Unit 42 on 30 December 2026: employees tricked via external chats and voice calls into running remote support tools and the SynkLoader backdoor, then attackers abused Microsoft&#x27;s legitimate AzCopy utility to upload 43.8 GB of mailboxes, Office files, database backups and AutoCAD drawings to Azure storage in about 80 minutes.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/synkloader-azcopy-43-8-gb-exfiltration-fake-it-support">
+<meta property="og:type" content="article"><meta property="og:title" content="SynkLoader Fake IT Support Attack Stole 43.8 GB in 80 Minutes Using Microsoft AzCopy">
+<meta property="og:description" content="SynkLoader fake IT support campaign reported by Unit 42 on 30 December 2026: employees tricked via external chats and voice calls into running remote support tools and the SynkLoader backdoor, then attackers abused Microsoft&#x27;s legitimate AzCopy utility to upload 43.8 GB of mailboxes, Office files, database backups and AutoCAD drawings to Azure storage in about 80 minutes.">
+<meta property="og:image" content="https://adityasunny06.cv/img/synkloader-azcopy-43-8-gb-exfiltration-fake-it-support.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SynkLoader Fake IT Support Attack Stole 43.8 GB in 80 Minutes Using Microsoft AzCopy", "description": "SynkLoader fake IT support campaign reported by Unit 42 on 30 December 2026: employees tricked via external chats and voice calls into running remote support tools and the SynkLoader backdoor, then attackers abused Microsoft's legitimate AzCopy utility to upload 43.8 GB of mailboxes, Office files, database backups and AutoCAD drawings to Azure storage in about 80 minutes.", "image": "https://adityasunny06.cv/img/synkloader-azcopy-43-8-gb-exfiltration-fake-it-support.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2026-12-31", "mainEntityOfPage": "https://adityasunny06.cv/writeups/synkloader-azcopy-43-8-gb-exfiltration-fake-it-support"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the SynkLoader attack?", "acceptedAnswer": {"@type": "Answer", "text": "A fake IT support campaign reported by Unit 42 on 30 December 2026. Operators used external chats and voice calls to trick employees into running remote support tools and the SynkLoader backdoor (delivered via portable Python / FactAuth MSI), then stole data for rapid extortion."}}, {"@type": "Question", "name": "How was AzCopy abused?", "acceptedAnswer": {"@type": "Answer", "text": "Attackers used Microsoft's own legitimate AzCopy command-line utility to upload 43.8 GB \u2014 Outlook mailboxes, Office files, database backups and AutoCAD drawings \u2014 to attacker-controlled Azure storage in about 80 minutes. Because AzCopy is a signed Microsoft tool, the traffic blends with normal cloud activity."}}, {"@type": "Question", "name": "Why does this matter for Microsoft 365 estates?", "acceptedAnswer": {"@type": "Answer", "text": "The whole chain avoids classic malware signatures: social engineering for access, legitimate tools for movement and exfiltration. Defenders who only block known-bad binaries will miss it."}}, {"@type": "Question", "name": "How can teams detect it?", "acceptedAnswer": {"@type": "Answer", "text": "Alert on AzCopy execution by non-admin users, unsanctioned MSI and portable Python runtimes, remote support tools launched after external chat/voice contact, and large uploads to unknown Azure storage accounts."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · SynkLoader · AzCopy Exfiltration</p>
+<h1>SynkLoader: <em>43.8 GB gone in 80 minutes, via a Microsoft tool</em></h1>
+<div class="meta"><span class="pill">Unit 42 report, 30 Dec 2026</span><span class="pill">43.8 GB in ~80 minutes</span><span class="pill">Fake IT support + voice calls</span><span class="pill">AzCopy abused for exfiltration</span></div>
+<img class="hero" src="/img/synkloader-azcopy-43-8-gb-exfiltration-fake-it-support.jpg" alt="Dark file box with a lime upload arrow into a cloud outline" loading="eager">
+<p class="cap">The exfiltration tool was signed by Microsoft. That was the point.</p>
+<div class="tldr"><b>TL;DR —</b> <b>SynkLoader</b> operators ran a <b>fake IT support</b> campaign — external chats and voice calls talking employees into running remote support tools and a backdoor — then used <b>Microsoft's own AzCopy utility</b> to upload <b>43.8 GB</b> of mailboxes, Office files, database backups and AutoCAD drawings to Azure storage in <b>about 80 minutes</b>. Unit 42 reported the campaign on <b>30 December 2026</b>.</div>
+<h2>Why it matters</h2>
+<p>This is the modern extortion playbook in one story: no zero-day, no exotic malware, just a convincing human on a call and tools your own IT department trusts. AzCopy is signed by Microsoft and built to move data to Azure fast — which makes it perfect cover for stealing data to Azure fast. It rhymes with the <a href="/writeups/macos-rpg-stealer-chrome-updater-clickfix">macOS RPG Stealer ClickFix campaign</a> and the <a href="/writeups/iphone-p7-stealer-logo-steganography-c2">iPhone P7 stealer</a> from this week: the entry point is trust, not a vulnerability.</p>
+<h2>How the attack ran</h2>
+<ol>
+<li><b>The call:</b> operators contacted employees through external chat platforms and voice calls, posing as IT support.</li>
+<li><b>The foothold:</b> victims were talked into running remote support tools and the SynkLoader backdoor, delivered as portable Python / a FactAuth MSI installer — formats that slip past casual scrutiny.</li>
+<li><b>The theft:</b> with access established, attackers ran AzCopy to bulk-upload Outlook mailboxes, Office documents, database backups and AutoCAD drawings — 43.8 GB in roughly 80 minutes.</li>
+</ol>
+<p>Speed is the strategy: by the time anyone notices, the data is already out and the extortion clock is running. Unit 42's reporting, as summarised on 31 December, does not name victim organisations or a victim count, so treat any specific company claims elsewhere with suspicion until a primary source confirms them.</p>
+<h2>Honest scoring</h2>
+<p>No CVE here — the weaknesses are process weaknesses: employees who can be talked into running installers, endpoints where portable Python and random MSIs execute freely, and cloud egress nobody watches. The 43.8 GB and 80-minute figures come from Unit 42 via secondary summary; the primary report should be read before quoting them in a board deck.</p>
+<h2>Defender actions</h2>
+<ul>
+<li>Alert on AzCopy (and similar cloud copy tools) running outside approved admin workflows, and on uploads to Azure storage accounts you do not own.</li>
+<li>Application control: block unsanctioned MSI installers and portable Python runtimes on standard user endpoints.</li>
+<li>Helpdesk protocol: IT never asks staff to install remote tools from a chat link; publish a callback number and verify every support contact.</li>
+<li>Watch for remote-support tool launches immediately after external chat or voice contact.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The technique, in simple words:</b> <i>living off the land</i> — using legitimate, signed tools already trusted by the system to do the stealing, so antivirus sees a Microsoft program doing Microsoft-program things.</p>
+<p><b>The signal to look for:</b> trusted admin tools (AzCopy, rclone, curl, certutil) run by ordinary users, pointed at destinations the company does not own.</p>
+<p><b>Where to practice legally:</b> TryHackMe SOC and detection labs, and MITRE ATT&amp;CK technique pages for exfiltration over web services — in your own lab tenant only.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: Unit 42 reporting of 30 Dec 2026 via <a href="https://www.securityinsights.net/en/insights/kev-vcenter-papercut-trellix-perception-glibc-azcopy-asf-2026-12-31/">Security Insights, 31 Dec 2026</a> (primary Unit 42 page not directly opened — figures attributed accordingly). This post is an original beginner-oriented summary.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
