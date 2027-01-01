@@ -279,12 +279,16 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-evernote-xss-electron-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hackerone-apollo-upload-dos-cve-2021-39880</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hackerone-mermaid-jquery-ujs-stored-xss</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-hey-calendar-dom-xss-malicious-website</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hey-mail-spoofing-arbitrary-sender</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-hey-mailbox-oauth-csrf-access-token-trick</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hey-open-redirect-uppercase-scheme-desktop</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-cloud-pak-entitlement</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-dns-rebinding-database-tools</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-ibm-reflected-xss-ibm-com</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-ibm-ssrf-service-configuration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-impresscms-reflected-xss-cookie</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-khan-academy-open-redirect-whitespace-validation-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-lemlist-removed-member-jwt</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-libfilezilla-http-https-connection-reuse-credential-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-mariadb-grant-option-enumeration</loc></url>
@@ -294,6 +298,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-android-custom-url-scheme-open-redirect-account-hijack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-caldav-calendar-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-calendar-business-logic-booking</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-dav-pagination-token-cross-user-cache-replay</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-e2ee-metadata-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-mail-avatar-enumeration</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-mail-delegation-alias-impersonation-access-control</loc></url>
