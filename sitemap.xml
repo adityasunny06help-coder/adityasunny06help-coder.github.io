@@ -207,6 +207,7 @@
 <url><loc>https://adityasunny06.cv/writeups/foxconn-whitearmor-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/france-cadastre-land-registry-breach-81-million-records-claimed</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/france-national-assembly-defaced-35-million-records-claim</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/france-titres-ants-data-breach-portal-suspended</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/freertos-plus-tcp-cve-2026-144287-v4-4-3</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fujifilm-cloud-breach-15761-authentication-tokens-684-secrets</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fusionpbx-cve-2026-151154</loc></url>
@@ -389,6 +390,7 @@
 <url><loc>https://adityasunny06.cv/writeups/idunno-anticsrf-cve-2026-131914</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/iis-cve-2026-105519</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/iis2bleed-cve-2026-145705</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/imagemagick-webui-cve-2026-163630-default-jwt-secret-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/imd-website-cyberattack-weather-india-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/incus-cve-2026-150339-restricted-project-host-root</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/info-edge-jeevansathi-zwayam-unauthorized-access-december-2026</loc></url>
@@ -465,6 +467,7 @@
 <url><loc>https://adityasunny06.cv/writeups/microsoft-quic-cve-2026-135352</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/midea-whitearmor-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mikopbx-cve-2026-162911-cve-2026-162910-root-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/milvus-docker-hub-latest-credential-stealer-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mimori-ransomware-law-firms-grsm-blank-rome-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/minio-aistor-cve-2026-55802-multi-oidc-issuer-confusion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/miniorange-otp-cve-2026-100742-auth-bypass</loc></url>
@@ -475,6 +478,7 @@
 <url><loc>https://adityasunny06.cv/writeups/mitel-micollab-misa-2026-0015</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mixpanel-second-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/modi-visa-nigeria-immigration-breach-eaton-zveare</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/monai-label-cve-2026-163527-unauthenticated-access</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mongodb-ops-manager-cve-2026-155101-password-reset-twin</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/movable-type-cve-2026-125615</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/movable-type-cve-2026-139968-rce-cve-2026-144980-exploited</loc></url>
@@ -563,6 +567,7 @@
 <url><loc>https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/privatecontent-wordpress-cve-2026-84255-unauthenticated-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/progress-sharefile-cve-2026-133833-storage-zones</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/projectdiscovery-nuclei-templates-v10-5-6-signed-stealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/proxmox-cve-2026-157312-console-root-escape</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pymilvus-306-pypi-supply-chain-credential-stealer</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/qemu-cve-2026-137688-vhost-net-vm-escape-host-root</loc></url>
@@ -607,6 +612,7 @@
 <url><loc>https://adityasunny06.cv/writeups/shinyhunters-breachforums-indictment-el-mainy-lenoir</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shivam-medisoft-alleged-breach-13-6m-patients</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shop-apotheke-account-takeover</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/shortpixel-wordpress-cve-2026-159389-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/shree-renuka-sugars-ransomware-welspun-wtsl-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/signal-k-server-cve-2026-123807-path-traversal</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/silver-fox-valleyrat-telegram-belarus</loc></url>
