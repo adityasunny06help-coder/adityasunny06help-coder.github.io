@@ -130,6 +130,7 @@
 <url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/convex-auth-ghsa-hmvv-g278-4x95-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cpanel-cve-2026-41940-shellpanel-december-wave</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/craft-cms-cve-2026-163604-graphql-unauthenticated-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/crush-cve-2026-160396-git-grep-glob-argument-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cryraster-npm-raster-svg-crybound-rat-svg-metadata</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/csg-cyberattack-billing-vendor-comcast-spectrum-dish-f1tv</loc></url>
@@ -155,6 +156,7 @@
 <url><loc>https://adityasunny06.cv/writeups/dnssec-cve-2026-11721-cve-2026-52688-wildcard-cache-poisoning</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dokploy-cve-2026-159640-patch-path-command-injection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/dolibarr-cve-2026-162901-google-oauth-authentication-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/doordash-data-breach-ai-attack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dosher-memorial-hospital-osiris-ransomware-claim-156gb</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dospara-thirdwave-breach-7275328-customers-bank-details</loc></url>
@@ -358,6 +360,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-updater-race-condition-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-wordpress-wordcamp-csv-export-broken-authorization-pii</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/haivision-streamhub-cve-2026-150062-hardcoded-jwt-secret</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/halopsa-cve-2026-160777-cisa-kev-exploited</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/halopsa-halo2shell-unauthenticated-rce-hosted-offline</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/haproxy-cve-2026-159626-client-certificate-serial-heap-overflow</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hashicorp-github-signing-keys-breach</loc></url>
@@ -371,8 +374,10 @@
 <url><loc>https://adityasunny06.cv/writeups/howard-mccray-clabo-ransomware-dark-project-claim-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hpe-central-cve-2026-137285</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hpe-ilo-cve-2026-155706-cve-2026-155716-13-flaws</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/hy-korea-data-breach-24000-employees-sellers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hyundai-card-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ibm-verify-access-cve-2026-125351-template-rce-auth-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/icp-das-u-7526m-cve-2026-128813-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/idunno-anticsrf-cve-2026-131914</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/iis-cve-2026-105519</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/iis2bleed-cve-2026-145705</loc></url>
@@ -493,6 +498,7 @@
 <url><loc>https://adityasunny06.cv/writeups/nova-scotia-cyberattack-17007-files-fake-it-support</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/nsw-just-connect-breach-550000-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ntfy-cve-2026-150763</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/oauth2-proxy-cve-2026-162896-skip-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/oco-server-cve-2026-160090-deployment-rule-authorization-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ohiohealth-data-breach-3-million-ssn-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/omaha-douglas-county-ransomware-nemesiis-cve-2026-142748</loc></url>
@@ -604,6 +610,7 @@
 <url><loc>https://adityasunny06.cv/writeups/spark-new-zealand-data-breach-85000-customers-boxing-day-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/springer-nature-cyberattack-nature-springerlink-offline-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sshpiper-cve-2026-160651-any-password-authentication-bypass-kubernetes-yaml</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/stryker-whitearmor-ransomware-claim-15-million</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/suomirat-clickfix-rust-backdoor-worm-module</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/supre-card-skimmer-32462-shoppers-skyglue-quickfetch</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/syncjacking-cve-2026-20961</loc></url>
