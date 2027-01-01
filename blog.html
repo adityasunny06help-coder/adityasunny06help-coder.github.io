@@ -62,7 +62,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/halopsa-cve-2026-160777-cisa-kev-exploited"><img src="/img/halopsa-cve-2026-160777-cisa-kev-exploited.jpg" alt="Dark ticket queue with a lime chain breaking its lock" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/baarai-artex-cve-2026-162847-ssrf-proxy-field"><img src="/img/baarai-artex-cve-2026-162847-ssrf-proxy-field.jpg" alt="Dark agent console with a lime proxy tunnel bypassing a gate to loopback services" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-01 · CVE-2026-162847, CVSS 4.0 5.3 Medium · GHSA-269j-vw7c-5qj4 · GHSA-6w8h-v86c-5jrj</p>
+<h3><a href="/writeups/baarai-artex-cve-2026-162847-ssrf-proxy-field">CVE-2026-162847: BaaRai ARTEX SSRF via Custom HTTP Tool Proxy Field, Medium 5.3</a></h3>
+<p>CVE-2026-162847 BaaRai ARTEX SSRF, CVSS 4.0 5.3 Medium (CVSS 3.1 6.1): in 0.7.0 before 0.7.2, the custom HTTP tool&#x27;s exec.proxy field was never target-gated, so agent or saved-tool calls dialled an ungated proxy and could read loopback and internal services. Fixed in 0.7.2. Reported independently by matteovarr and adityasunny06help-coder.</p>
+<a href="/writeups/baarai-artex-cve-2026-162847-ssrf-proxy-field">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/halopsa-cve-2026-160777-cisa-kev-exploited"><img src="/img/halopsa-cve-2026-160777-cisa-kev-exploited.jpg" alt="Dark ticket queue with a lime chain breaking its lock" loading="lazy"></a>
 <div class="pb"><p class="pm">2027-01-01 · CVE-2026-160777, CVSS 9.8 / 9.3 · CISA KEV 31 Dec 2026</p>
 <h3><a href="/writeups/halopsa-cve-2026-160777-cisa-kev-exploited">CVE-2026-160777: HaloPSA Halo2Shell Added to CISA KEV, CVSS 9.8 — Federal Deadline 3 January</a></h3>
 <p>CVE-2026-160777 HaloPSA authentication bypass, CVSS 9.8 (3.1) / 9.3 (4.0), added to CISA KEV on 31 December 2026 with a 3 January 2027 deadline and forensic triage required. The Halo2Shell chain turns an anonymous ticket import into admin access and SYSTEM. Affected stable before 2.250.115 and beta before 2.264.9; patch and hunt, patching alone is not enough.</p>
