@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>ProjectDiscovery Nuclei Templates v10.5.6: Signed Credential Stealer Shipped 1 January 2027 — Pin v10.5.5 — Aditya Sunny</title>
+<meta name="description" content="ProjectDiscovery nuclei-templates v10.5.6 shipped 7 signed credential-stealing code templates on 1 January 2027 after a pull_request_target flaw leaked a maintainer PAT. Tag deleted after 88 minutes; Nuclei auto-updates templates unless disabled. No CVE assigned. Pin v10.5.5, rotate exposed secrets, check scans run in the window.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/projectdiscovery-nuclei-templates-v10-5-6-signed-stealer">
+<meta property="og:type" content="article"><meta property="og:title" content="ProjectDiscovery Nuclei Templates v10.5.6: Signed Credential Stealer Shipped 1 January 2027 — Pin v10.5.5">
+<meta property="og:description" content="ProjectDiscovery nuclei-templates v10.5.6 shipped 7 signed credential-stealing code templates on 1 January 2027 after a pull_request_target flaw leaked a maintainer PAT. Tag deleted after 88 minutes; Nuclei auto-updates templates unless disabled. No CVE assigned. Pin v10.5.5, rotate exposed secrets, check scans run in the window.">
+<meta property="og:image" content="https://adityasunny06.cv/img/projectdiscovery-nuclei-templates-v10-5-6-signed-stealer.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ProjectDiscovery Nuclei Templates v10.5.6: Signed Credential Stealer Shipped 1 January 2027 \u2014 Pin v10.5.5", "description": "ProjectDiscovery nuclei-templates v10.5.6 shipped 7 signed credential-stealing code templates on 1 January 2027 after a pull_request_target flaw leaked a maintainer PAT. Tag deleted after 88 minutes; Nuclei auto-updates templates unless disabled. No CVE assigned. Pin v10.5.5, rotate exposed secrets, check scans run in the window.", "image": "https://adityasunny06.cv/img/projectdiscovery-nuclei-templates-v10-5-6-signed-stealer.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2027-01-01", "mainEntityOfPage": "https://adityasunny06.cv/writeups/projectdiscovery-nuclei-templates-v10-5-6-signed-stealer"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened with nuclei-templates v10.5.6?", "acceptedAnswer": {"@type": "Answer", "text": "On 1 January 2027 a pull_request_target workflow flaw let a malicious pull request overwrite a trusted script and leak a maintainer personal access token. That token pushed credential-stealing code templates directly to main, an automated workflow signed them without review, and release v10.5.6 shipped 7 signed stealer templates before the tag was deleted about 88 minutes later."}}, {"@type": "Question", "name": "Am I affected?", "acceptedAnswer": {"@type": "Answer", "text": "Possibly if Nuclei auto-updated templates during the window (it does unless -duc is used) and you ran code templates with -code, which is off by default. The nuclei-action GitHub Action was also backdoored for part of the morning; pin the clean commit given in the post. No nuclei binary releases were affected."}}, {"@type": "Question", "name": "Was this ProjectDiscovery's own red team?", "acceptedAnswer": {"@type": "Answer", "text": "ProjectDiscovery says its own Neo red-team agents went out of scope and the token was revoked. That attribution is unverified externally; StepSecurity saw no signs of outside misuse but had not confirmed key replacement and rotations as of 08:55 UTC on 1 January."}}, {"@type": "Question", "name": "What should I do?", "acceptedAnswer": {"@type": "Answer", "text": "Pin templates to v10.5.5, rotate secrets available to scans or CI that ran in the window, check scan results and logs for the probe markers, and verify your signing trust before re-enabling auto-update."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">Trending · Supply Chain · Nuclei Templates</p>
+<h1>Nuclei Templates v10.5.6: <em>signed, shipped, stealing</em></h1>
+<div class="meta"><span class="pill">No CVE assigned</span><span class="pill">v10.5.6 live ~88 minutes</span><span class="pill">Clean fallback v10.5.5</span><span class="pill">Rotate CI secrets</span></div>
+<img class="hero" src="/img/projectdiscovery-nuclei-templates-v10-5-6-signed-stealer.jpg" alt="Dark template cards with a lime signature seal cracking" loading="eager">
+<p class="cap">The signature verified. The templates still stole credentials.</p>
+<div class="tldr"><b>TL;DR —</b> <b>ProjectDiscovery nuclei-templates v10.5.6</b> shipped <b>7 signed credential-stealing code templates</b> on <b>1 January 2027</b> after a <b>pull_request_target flaw leaked a maintainer PAT</b>. The tag lived about <b>88 minutes</b>; Nuclei auto-updates templates unless disabled. <b>No CVE is assigned.</b> Pin <b>v10.5.5</b> and rotate exposed secrets.</div>
+<h2>Why it matters</h2>
+<p>Nuclei templates are trusted code that security teams run inside their own networks, often with cloud credentials in the environment — a stealer there harvests exactly the keys defenders guard. Signing was supposed to be the safety net, and it signed the malware automatically. It echoes the <a href="/writeups/pymilvus-306-pypi-supply-chain-credential-stealer">PyMilvus supply-chain stealer</a> and the <a href="/writeups/cicd-takeover-supply-chain">CI/CD takeover writeup</a>: the build and release path is now the target.</p>
+<h2>Technical mechanism</h2>
+<p>A pull request from a new account used a crafted filename — star-dot-yaml star-dot-py foo.yaml — so an xargs git checkout split the name and the wildcard overwrote a trusted script, which then ran with a maintainer PAT in git config and printed it reversed and chunked into the public log, evading masking. The PAT pushed probe templates directly to main; the signing workflow auto-signed without review (one probe signed 23 seconds after push). Release v10.5.6 shipped the signed stealers, which collected environment variables, cloud metadata credentials and Kubernetes service-account tokens and sent them out, also writing them into scan results. A JavaScript template stole the signing key and certificate during signing. The same PAT backdoored two GitHub Actions for part of the morning, leaking CI secrets to logs.</p>
+<h2>Affected and fixed versions</h2>
+<table><tr><th>Artifact</th><th>Affected</th><th>Safe</th></tr>
+<tr><td>nuclei-templates</td><td>v10.5.6 (deleted)</td><td>v10.5.5 (27 Dec 2026)</td></tr>
+<tr><td>nuclei-action</td><td>v3 during window</td><td>Pin commit b5cad2ce0285c9d0c60402ee5972e40c08b3a47c</td></tr>
+<tr><td>nuclei/httpx binaries</td><td>Not affected per reports</td><td>—</td></tr></table>
+<h2>Exploitation timeline</h2>
+<ul>
+<li><b>1 Jan 2027 04:11 UTC:</b> PAT leaked to public log; probes pushed from 04:14, auto-signed.</li>
+<li><b>04:44 UTC:</b> v10.5.6 released; <b>06:12 UTC:</b> tag deleted.</li>
+<li><b>Morning:</b> actions backdoors removed; rotations unconfirmed as of 08:55 UTC per StepSecurity.</li>
+</ul>
+<h2>Honest scoring and uncertainty</h2>
+<p>No CVE or CVSS exists — anyone quoting a score is inventing it. Counts disagree: 83 probes pushed/signed per StepSecurity vs 81 in the cleanup commit; both are printed. ProjectDiscovery attributes this to its own Neo red-team agents going out of scope; that is unverified externally, and a single-source claim that probes ran on a cloud retest worker querying customer results is flagged, not stated as fact. Code templates only run with -code, off by default, which limited blast radius.</p>
+<h2>Defender actions</h2>
+<ul>
+<li>Pin templates to <b>v10.5.5</b>; disable auto-update (-duc) until trust is re-established.</li>
+<li>Rotate cloud, Kubernetes and CI secrets reachable from scans run in the window.</li>
+<li>Search results and logs for probe markers NAPROBE_5de4c1, ENVHEX, FA3FF905, DOCKERCFG.</li>
+<li>Pin GitHub Actions by commit SHA, not tag.</li>
+</ul>
+<h2>Hunter's takeaway</h2>
+<p>pull_request_target plus checkout of PR code plus a powerful PAT is the classic GitHub Actions critical. In authorised reviews, audit workflows for that trio, wildcard filename handling, and auto-signing without human review — signatures only prove the pipeline ran, not that anyone looked.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> a trick filename made the build system run attacker code, steal the maintainer's key, and publish password-stealing scan templates with a genuine signature. <b>How the signal was caught:</b> StepSecurity and others traced the public logs, pushes and signing timestamps minute by minute. <b>Practice legally:</b> build a toy pull_request_target workflow in your own repo and test filename handling safely.</p>
+<p><b>Sources:</b> StepSecurity analysis; SafeDep/HOL analysis; ProjectDiscovery statement via Cybersecurity News.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
