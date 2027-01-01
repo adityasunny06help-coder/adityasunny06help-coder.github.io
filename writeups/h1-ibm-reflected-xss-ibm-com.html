@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Reflected XSS in IBM (ibm.com): A Crafted Link Executed Script in the Victim&#x27;s Browser — Medium 6.1 — Aditya Sunny</title>
+<meta name="description" content="Reflected XSS on ibm.com: a parameter on an IBM research page reflected attacker input into the page without adequate encoding, so a crafted link could execute script in a visitor&#x27;s browser in the ibm.com origin. HackerOne #4223573 by shayanshaikh, Medium 6.1, Resolved.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-ibm-reflected-xss-ibm-com">
+<meta property="og:type" content="article"><meta property="og:title" content="Reflected XSS in IBM (ibm.com): A Crafted Link Executed Script in the Victim&#x27;s Browser — Medium 6.1">
+<meta property="og:description" content="Reflected XSS on ibm.com: a parameter on an IBM research page reflected attacker input into the page without adequate encoding, so a crafted link could execute script in a visitor&#x27;s browser in the ibm.com origin. HackerOne #4223573 by shayanshaikh, Medium 6.1, Resolved.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-ibm-reflected-xss.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Reflected XSS in IBM (ibm.com): A Crafted Link Executed Script in the Victim's Browser \u2014 Medium 6.1", "description": "Reflected XSS on ibm.com: a parameter on an IBM research page reflected attacker input into the page without adequate encoding, so a crafted link could execute script in a visitor's browser in the ibm.com origin. HackerOne #4223573 by shayanshaikh, Medium 6.1, Resolved.", "image": "https://adityasunny06.cv/img/h1-ibm-reflected-xss.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2027-01-01", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-ibm-reflected-xss-ibm-com"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "A page on ibm.com reflected attacker-controlled input into the response without adequate encoding, giving reflected XSS in the ibm.com origin via a crafted link."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "None for the attacker; a victim only had to open the crafted ibm.com link."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "Script execution in the victim's browser under a highly trusted domain \u2014 useful for phishing and session-context attacks. Rated Medium 6.1, Resolved, disclosed 29 December 2026."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "PortSwigger Academy reflected XSS labs; in your own lab, reflect a search term into HTML with and without encoding to see the difference."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · IBM · Reflected XSS</p>
+<h1>The link carried the payload. <em>The trusted domain ran it.</em></h1>
+<div class="meta"><span class="pill">Program: IBM</span><span class="pill">Class: Reflected XSS</span><span class="pill">Severity: Medium 6.1</span><span class="pill">HackerOne #4223573</span></div>
+<img class="hero" src="/img/h1-ibm-reflected-xss.jpg" alt="A browser window with a glowing reflected arrow bouncing script brackets back" loading="eager">
+<p class="cap">Encode reflected input for its output context — every parameter, every page, including marketing pages.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Reflected XSS in IBM (ibm.com)</b>: a parameter on an <b>IBM research page</b> reflected attacker input into the page <b>without adequate encoding</b>, so a <b>crafted ibm.com link could execute script in a visitor's browser</b> in the ibm.com origin. Researcher <b>shayanshaikh</b> reported it as <b>HackerOne #4223573</b>, <b>Medium, CVSS 6.1</b>, no bounty shown, disclosed <b>29 December 2026</b>, <b>Resolved</b> after IBM confirmed remediation.</div>
+<h2>What the bug was</h2>
+<p><b>Reflected XSS</b> is the simplest XSS shape: input from the request — typically a URL parameter — is copied straight into the HTML response. If that copy is not encoded for its context, characters that should be inert text become markup and script. The payload is not stored anywhere; it travels inside the link itself, which is why the attack is a crafted URL on the real domain. Big corporate domains are attractive targets for this because users and mail filters trust them, and because large sites have many semi-forgotten pages — research microsites, campaign pages, legacy tools — that escape the main application's output-encoding discipline.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Enumerate the long tail:</b> subdomains and older page trees of a large program, not just the flagship app.</li>
+<li><b>Reflect-and-check:</b> put a unique marker in each parameter and see where it lands in the response — inside HTML, an attribute, or a script block.</li>
+<li><b>Prove execution safely:</b> a harmless proof that script runs in the origin, then report with the exact page and parameter. (Related: <a href="/writeups/h1-revive-adserver-reflected-xss-adlayer-colour">the Revive Adserver reflected XSS</a> and <a href="/writeups/h1-impresscms-reflected-xss-cookie">the ImpressCMS reflected XSS</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p>A victim opening the link would run <b>attacker script under ibm.com</b> — enough for convincing phishing content on the real domain and for actions in whatever session context that origin holds. IBM triaged within days of the 6 November 2026 report and confirmed the fix before disclosure.</p>
+<h2>The defender fix</h2>
+<ul>
+<li>Context-encode every reflected value (HTML, attribute, URL and JavaScript contexts each need their own encoding).</li>
+<li>Use framework auto-escaping everywhere, including legacy and microsite pages — inventory them.</li>
+<li>Add a Content-Security-Policy as defence in depth so an encoding miss is not automatically script execution.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>reflected XSS</i> — the site copies something from your link into the page, and an attacker abuses that copy to inject script.</p>
+<p><b>The signal to look for:</b> search boxes, error messages and parameters echoed back in the page; older pages outside the main app's templates.</p>
+<p><b>Where to practice legally:</b> PortSwigger Academy XSS labs, HackTheBox web challenges, and your own lab page. Only test programs whose scope includes the target.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: original disclosed report <a href="https://hackerone.com/reports/4223573">HackerOne #4223573</a> by shayanshaikh (IBM program, Medium 6.1, Resolved, disclosed 29 December 2026). This post is an original summary for learning; credit for the finding belongs to the researcher.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
