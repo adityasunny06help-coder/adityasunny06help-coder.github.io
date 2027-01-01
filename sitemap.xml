@@ -126,6 +126,7 @@
 <url><loc>https://adityasunny06.cv/writeups/cognex-partner-portal-breach-claim-800k-ransom-108198-companies</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/coinbase-au10tix-breach-id-verification-data</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/coinbase-deposit-processing-bug-corporate-cash-stolen-christmas</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/comfyui-login-cve-2026-163495-authentication-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/compiler-explorer-kernel-exploit-hack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/connectwise-r1soft-cve-2026-155756-predictable-prng</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc></url>
@@ -158,6 +159,7 @@
 <url><loc>https://adityasunny06.cv/writeups/docker-sandboxes-api-key-leak</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dokploy-cve-2026-159640-patch-path-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dolibarr-cve-2026-162901-google-oauth-authentication-bypass</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/dolibarr-cve-2026-163740-ldap-empty-password-authentication-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/doordash-data-breach-ai-attack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dosher-memorial-hospital-osiris-ransomware-claim-156gb</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dospara-thirdwave-breach-7275328-customers-bank-details</loc></url>
@@ -423,6 +425,7 @@
 <url><loc>https://adityasunny06.cv/writeups/letta-cve-2026-150649</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/lg-energy-solution-cyberattack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/liberty-mutual-redwire-extortion</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/librechat-cve-2026-162891-unverified-email-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/libya-government-websites-cyberattack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linksys-mr6350-cve-2026-155989-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linktree-cicd-takeover</loc></url>
@@ -461,6 +464,7 @@
 <url><loc>https://adityasunny06.cv/writeups/microsoft-purview-cve-2026-125148-dataverse-cve-2026-122186</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/microsoft-quic-cve-2026-135352</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/midea-whitearmor-ransomware-claim-unverified</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/mikopbx-cve-2026-162911-cve-2026-162910-root-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mimori-ransomware-law-firms-grsm-blank-rome-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/minio-aistor-cve-2026-55802-multi-oidc-issuer-confusion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/miniorange-otp-cve-2026-100742-auth-bypass</loc></url>
@@ -557,6 +561,7 @@
 <url><loc>https://adityasunny06.cv/writeups/preface-hyflock-ransomware-claim-unverified</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/princess-cruises-phishing-real-booking-data-dkim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/principal-financial-cyber-incident-401k-outage</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/privatecontent-wordpress-cve-2026-84255-unauthenticated-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/progress-sharefile-cve-2026-133833-storage-zones</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/proxmox-cve-2026-157312-console-root-escape</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pymilvus-306-pypi-supply-chain-credential-stealer</loc></url>
@@ -572,10 +577,12 @@
 <url><loc>https://adityasunny06.cv/writeups/redsys-payment-gateway-breach-500000-cards</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/redwire-blue-kc-bcbs-north-dakota-premier-healthcare-extortion-claims</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rejetto-hfs-math-random</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/resource-agents-redis-cve-2026-162399-root-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/resy-suspicious-activity-offline-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rhode-island-judiciary-cyberattack-court-dates-suspended-january-6</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/roblox-malicious-extensions-youtube</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rocket-rte-web-cve-2026-155261-unauthenticated-websocket-proxy-kev</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/rogers-blackledger-ransomware-claim-4-million-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rogers-canada-breach-account-numbers-internet-tv-customers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/rolex-data-breach-first-disclosure-customer-emails</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/royal-boskalis-spacebears-ransomware-claim-sdj</loc></url>
