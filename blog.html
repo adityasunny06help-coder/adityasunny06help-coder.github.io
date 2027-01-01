@@ -62,7 +62,37 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/rogers-blackledger-ransomware-claim-4-million-records"><img src="/img/rogers-blackledger-ransomware-claim-4-million-records.jpg" alt="Dark telecom tower with a lime signal ring and a question-mark ledger" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/france-titres-ants-data-breach-portal-suspended"><img src="/img/france-titres-ants-data-breach-portal-suspended.jpg" alt="Dark identity card and passport shapes with a lime pause mark" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-01 · Confirmed 31 Dec 2026 · All services suspended</p>
+<h3><a href="/writeups/france-titres-ants-data-breach-portal-suspended">France Titres ANTS Data Breach: Passport, ID and Licence Portal Suspended 31 December 2026</a></h3>
+<p>France Titres (ANTS) data breach confirmed 31 December 2026: the passport, national ID and driving licence portal was suspended after an intrusion learned on 30 December, with personal data apparently compromised. Hacker claims of 45 GB and 120.4M rows are unverified. No reopening date from the ministry; minister said not before 4 January 2027.</p>
+<a href="/writeups/france-titres-ants-data-breach-portal-suspended">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/milvus-docker-hub-latest-credential-stealer-december-2026"><img src="/img/milvus-docker-hub-latest-credential-stealer-december-2026.jpg" alt="Dark container layers with a lime beacon signal leaving" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-01 · No CVE assigned · Malicious 22–31 Dec 2026</p>
+<h3><a href="/writeups/milvus-docker-hub-latest-credential-stealer-december-2026">Milvus Docker Hub latest Images: Credential Stealer for ~9 Days, Disclosed 31 December 2026 — Pin Version Tags</a></h3>
+<p>Milvus Docker Hub latest images carried a credential stealer for about 9 days in December 2026: milvus, milvus-operator, milvus-backup and milvus-config-tool latest tags were malicious from 22 December until restored 31 December. No CVE assigned. Version tags checked clean. Repull pinned tags and rotate cloud and Kubernetes secrets.</p>
+<a href="/writeups/milvus-docker-hub-latest-credential-stealer-december-2026">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/projectdiscovery-nuclei-templates-v10-5-6-signed-stealer"><img src="/img/projectdiscovery-nuclei-templates-v10-5-6-signed-stealer.jpg" alt="Dark template cards with a lime signature seal cracking" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-01 · No CVE assigned · v10.5.6 live ~88 minutes</p>
+<h3><a href="/writeups/projectdiscovery-nuclei-templates-v10-5-6-signed-stealer">ProjectDiscovery Nuclei Templates v10.5.6: Signed Credential Stealer Shipped 1 January 2027 — Pin v10.5.5</a></h3>
+<p>ProjectDiscovery nuclei-templates v10.5.6 shipped 7 signed credential-stealing code templates on 1 January 2027 after a pull_request_target flaw leaked a maintainer PAT. Tag deleted after 88 minutes; Nuclei auto-updates templates unless disabled. No CVE assigned. Pin v10.5.5, rotate exposed secrets, check scans run in the window.</p>
+<a href="/writeups/projectdiscovery-nuclei-templates-v10-5-6-signed-stealer">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/shortpixel-wordpress-cve-2026-159389-rce"><img src="/img/shortpixel-wordpress-cve-2026-159389-rce.jpg" alt="Dark image files renaming into a lime code file" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-01 · CVE-2026-159389, CVSS 9.9 (3.1) · Affected up to 6.6.3</p>
+<h3><a href="/writeups/shortpixel-wordpress-cve-2026-159389-rce">CVE-2026-159389: ShortPixel WordPress Plugin Remote Code Execution, CVSS 9.9 — Update to 6.6.4</a></h3>
+<p>CVE-2026-159389 ShortPixel Image Optimizer WordPress plugin RCE, CVSS 9.9 (3.1, no 4.0 score): versions up to 6.6.3 renamed jpg.jpg to php.php via a replace bug, enabling code execution where PHP runs in uploads. Fixed in 6.6.4. Exploitation claims disagree — Patchstack tags known exploited, CISA SSVC says none.</p>
+<a href="/writeups/shortpixel-wordpress-cve-2026-159389-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/imagemagick-webui-cve-2026-163630-default-jwt-secret-rce"><img src="/img/imagemagick-webui-cve-2026-163630-default-jwt-secret-rce.jpg" alt="Dark image frame with a lime key and terminal prompt" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-01 · CVE-2026-163630, CVSS 9.8 / 9.3 · Affected before 1.1.10</p>
+<h3><a href="/writeups/imagemagick-webui-cve-2026-163630-default-jwt-secret-rce">CVE-2026-163630: imagemagick-webui Default JWT Secret Authentication Bypass to RCE, CVSS 9.8 — Fixed in 1.1.10</a></h3>
+<p>CVE-2026-163630 imagemagick-webui authentication bypass, CVSS 9.8 (3.1) / 9.3 (4.0): before 1.1.10 a published default JWT_SECRET let anyone forge a token for any user, and terminal-mode file write chained to code execution. Fixed in v1.1.10. Rotate the secret and update.</p>
+<a href="/writeups/imagemagick-webui-cve-2026-163630-default-jwt-secret-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/monai-label-cve-2026-163527-unauthenticated-access"><img src="/img/monai-label-cve-2026-163527-unauthenticated-access.jpg" alt="Dark medical scan slices with a lime open network node" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-01 · CVE-2026-163527, CVSS 9.8 / 9.3 · Affected 0.1.0 – before 0.8.9</p>
+<h3><a href="/writeups/monai-label-cve-2026-163527-unauthenticated-access">CVE-2026-163527: MONAI Label Unauthenticated Access via Default Bind, CVSS 9.8 — Fixed in 0.8.9</a></h3>
+<p>CVE-2026-163527 MONAI Label unauthenticated access, CVSS 9.8 (3.1) / 9.3 (4.0): versions 0.1.0 before 0.8.9 bound the server to all IPv4 interfaces with authentication off by default, exposing medical studies and annotations. Fixed in 0.8.9; use 0.8.10 or later and enable auth.</p>
+<a href="/writeups/monai-label-cve-2026-163527-unauthenticated-access">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/rogers-blackledger-ransomware-claim-4-million-records"><img src="/img/rogers-blackledger-ransomware-claim-4-million-records.jpg" alt="Dark telecom tower with a lime signal ring and a question-mark ledger" loading="lazy"></a>
 <div class="pb"><p class="pm">2027-01-01 · Claimed 31 Dec 2026 · 20.90 GB / 4m records claimed</p>
 <h3><a href="/writeups/rogers-blackledger-ransomware-claim-4-million-records">Rogers Communications BlackLedger Ransomware Claim: 4 Million Records Claimed — What Rogers Actually Confirmed</a></h3>
 <p>Rogers Communications BlackLedger ransomware claim, 31 December 2026: the new group claims 20.90 GB and 4 million records including employee and session data. Rogers itself confirmed unauthorized access to an internal employee platform discovered 20 December, exposing names, addresses, emails, phones and account numbers — not passwords or financial details. The BlackLedger claim is unverified.</p>
