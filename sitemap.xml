@@ -247,6 +247,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-launchpad-csrf-oauth-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-launchpad-shared-signing-key-authentication-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-oauth-redirect-credential</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-basecamp-openexr-heap-overflow-video-poster-worker</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-public-board-cache-information-disclosure</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-stored-xss-admin-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-basecamp-stored-xss-crafted-message-email-reply</loc></url>
@@ -284,6 +285,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-stored-html-injection-contact-form</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-essity-supplier-portal-self-registration-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-evernote-xss-electron-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-filezilla-server-revoked-group-membership-incorrect-authorization</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hackerone-apollo-upload-dos-cve-2021-39880</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hackerone-mermaid-jquery-ujs-stored-xss</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-hey-calendar-dom-xss-malicious-website</loc></url>
@@ -305,6 +307,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-android-custom-url-scheme-open-redirect-account-hijack</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-caldav-calendar-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-calendar-business-logic-booking</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-confidential-tagging-hash-filename-access-control-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-dav-pagination-token-cross-user-cache-replay</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-e2ee-metadata-idor</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-mail-avatar-enumeration</loc></url>
@@ -314,6 +317,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-nextcloud-usersaml-webdav-group-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-dns-resolve-nul-ssrf-allowlist-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-json-parse-wrong-keys</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-nodejs-permission-model-bypass-heap-snapshot-allow-fs-write</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-proxy-credentials-error-message</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-nodejs-tls-renegotiation-client-certificate-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-openmage-customer-api-password-reset-token-disclosure-account-takeover</loc></url>
@@ -329,6 +333,7 @@
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-sql-injection-array-keys</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-tracker-idor-cross-agency-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-vast-xml-injection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/h1-revive-adserver-xml-injection-vast-video-ad</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-rocketchat-mass-assignment-message-forgery</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-rocketchat-oauth-session-fixation-authentication-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/h1-rockstar-games-invite-name-spoofing-idor</loc></url>
