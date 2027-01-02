@@ -62,7 +62,37 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/nocobase-cve-2026-163905-authorization-bypass"><img src="/img/nocobase-cve-2026-163905-authorization-bypass.jpg" alt="Dark database tables with a lime collection tag unlocking an admin row" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/alby-hub-breach-hosted-instances-bitcoin-drained"><img src="/img/alby-hub-breach-hosted-instances-bitcoin-drained.jpg" alt="Dark lightning bolt over wallet frames with a lime drain line" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · Disclosed 2 Jan 2027 · ~3.23 BTC traced, not confirmed</p>
+<h3><a href="/writeups/alby-hub-breach-hosted-instances-bitcoin-drained">Alby Hub Breach: Hosted Instances Drained, ~3.23 BTC Traced — Services Shut Down</a></h3>
+<p>Alby Hub breach disclosed 2 January 2027: attackers accessed Alby systems, hosted Alby Hub instances were affected and services shut down, with funds drained from some Alby Cloud users. Researcher Alex Thorn traced 449 transfers totalling about 3.23 BTC (~$152,000); Alby has not confirmed the amount. Self-hosted Hubs connected to an Alby account were also paused.</p>
+<a href="/writeups/alby-hub-breach-hosted-instances-bitcoin-drained">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/kuehne-nagel-data-breach-contained-unauthorised-access"><img src="/img/kuehne-nagel-data-breach-contained-unauthorised-access.jpg" alt="Dark shipping containers with a lime route line cut by a barrier" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · Confirmed 1 Jan 2027 · Contained, operations normal</p>
+<h3><a href="/writeups/kuehne-nagel-data-breach-contained-unauthorised-access">Kuehne+Nagel Data Breach: Contained Unauthorised Access Confirmed 1 January 2027</a></h3>
+<p>Kuehne+Nagel data breach: the Swiss logistics giant confirmed on 1 January 2027 that third parties accessed data without authorisation, said the incident is contained and operations run normally, and notified data protection authorities and law enforcement. A separate 104.6 GB seller claim is unverified and not linked by the company.</p>
+<a href="/writeups/kuehne-nagel-data-breach-contained-unauthorised-access">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/huggingface-hub-cve-2026-163887-safetensors-pickle-rce"><img src="/img/huggingface-hub-cve-2026-163887-safetensors-pickle-rce.jpg" alt="Dark model cube with a lime shard slipping past a shield outline" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · CVE-2026-163887, CVSS 8.8 / 8.7 · Affected 1.9.0 – before 1.29.0</p>
+<h3><a href="/writeups/huggingface-hub-cve-2026-163887-safetensors-pickle-rce">CVE-2026-163887: huggingface_hub Safetensors Pickle RCE, CVSS 8.8 — Update to 1.29.0+</a></h3>
+<p>CVE-2026-163887 huggingface_hub deserialization flaw (CWE-502), CVSS 8.8 (3.1) / 8.7 (4.0): a shard named only .safetensors passed validation but loaded as pickle via torch.load. Affected 1.9.0 to before 1.29.0, fixed in 1.29.0 in August 2026, CVE published 1 January 2027. Not in CISA KEV.</p>
+<a href="/writeups/huggingface-hub-cve-2026-163887-safetensors-pickle-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/sozoro-bridge-cve-2026-163955-gallery-auth-bypass-api-key"><img src="/img/sozoro-bridge-cve-2026-163955-gallery-auth-bypass-api-key.jpg" alt="Dark phone and computer frames with a lime key slipping through a gallery grid" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · CVE-2026-163955, CVSS 8.8 / 8.7 · Affected before 1.162.2</p>
+<h3><a href="/writeups/sozoro-bridge-cve-2026-163955-gallery-auth-bypass-api-key">CVE-2026-163955: Sozoro Bridge Auth Bypass, CVSS 8.8 — Update to 1.163.1</a></h3>
+<p>CVE-2026-163955 Sozoro Bridge missing authentication (CWE-306), CVSS 8.8 (3.1) / 8.7 (4.0): the unauthenticated gallery API plus symlink copying exposed the Bridge API key and host files. Before 1.162.2 affected; install 1.163.1 to fix all five January CVEs. Not in CISA KEV.</p>
+<a href="/writeups/sozoro-bridge-cve-2026-163955-gallery-auth-bypass-api-key">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/mlflow-cve-2026-116692-unauthenticated-rce-scorer-deserialization"><img src="/img/mlflow-cve-2026-116692-unauthenticated-rce-scorer-deserialization.jpg" alt="Dark experiment chart with a lime scorer module block breaking out" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · CVE-2026-116692, CVSS 9.8 · Affected 3.12.0rc0 – before 3.17.0</p>
+<h3><a href="/writeups/mlflow-cve-2026-116692-unauthenticated-rce-scorer-deserialization">CVE-2026-116692: MLflow Unauthenticated RCE, CVSS 9.8 — Upgrade to 3.17.0</a></h3>
+<p>CVE-2026-116692 MLflow unauthenticated remote code execution via third-party scorer deserialization (CWE-94), CVSS 9.8: mlflow 3.12.0rc0 to before 3.17.0 affected, fixed in 3.17.0 in October 2026 and resurfacing in January feeds. Not in CISA KEV; public harmless PoC exists.</p>
+<a href="/writeups/mlflow-cve-2026-116692-unauthenticated-rce-scorer-deserialization">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/agentbox-cve-2026-163684-git-argument-injection-host-rce"><img src="/img/agentbox-cve-2026-163684-git-argument-injection-host-rce.jpg" alt="Dark sandbox box with a lime git branch line escaping to a host frame" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · CVE-2026-163684, CVSS 9.3 / 8.8 · Affected before 0.39.0</p>
+<h3><a href="/writeups/agentbox-cve-2026-163684-git-argument-injection-host-rce">CVE-2026-163684: AgentBox Git Argument Injection, CVSS 9.3 — Update to 0.39.0</a></h3>
+<p>CVE-2026-163684 AgentBox git argument injection (CWE-88), CVSS 9.3 (4.0) / 8.8 (3.1): code inside a sandbox box could run commands on the host via a dash-prefixed git remote. All versions before 0.39.0 affected, fixed in 0.39.0 on 31 December 2026. Not in CISA KEV.</p>
+<a href="/writeups/agentbox-cve-2026-163684-git-argument-injection-host-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/nocobase-cve-2026-163905-authorization-bypass"><img src="/img/nocobase-cve-2026-163905-authorization-bypass.jpg" alt="Dark database tables with a lime collection tag unlocking an admin row" loading="lazy"></a>
 <div class="pb"><p class="pm">2027-01-02 · CVE-2026-163905, CVSS 9.8 / 9.3 · Affected before 2.2.59</p>
 <h3><a href="/writeups/nocobase-cve-2026-163905-authorization-bypass">CVE-2026-163905: NocoBase Authorization Bypass, CVSS 9.8 — Fixed in 2.2.59</a></h3>
 <p>CVE-2026-163905 NocoBase authorization bypass, CVSS 9.8 (3.1) / 9.3 (4.0): before 2.2.59, a signed-in user could override targetCollection to read other collections and grant themselves admin. Self sign-up is on by default. Fixed in 2.2.59; not in CISA KEV.</p>
