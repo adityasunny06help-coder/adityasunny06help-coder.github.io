@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Access Control Bypass in Nextcloud: A # in the Filename Defeated Confidential File Tagging — Low 2.3 — Aditya Sunny</title>
+<meta name="description" content="Access control bypass in Nextcloud: Files Confidential tagging, meant to block sharing of sensitive files, could be bypassed by putting a # character in the filename, desyncing the tag check from the actual file. HackerOne #3682163 by harrysingh2025, Low 2.3, $100 bounty, Resolved.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-nextcloud-confidential-tagging-hash-filename-access-control-bypass">
+<meta property="og:type" content="article"><meta property="og:title" content="Access Control Bypass in Nextcloud: A # in the Filename Defeated Confidential File Tagging — Low 2.3">
+<meta property="og:description" content="Access control bypass in Nextcloud: Files Confidential tagging, meant to block sharing of sensitive files, could be bypassed by putting a # character in the filename, desyncing the tag check from the actual file. HackerOne #3682163 by harrysingh2025, Low 2.3, $100 bounty, Resolved.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-nextcloud-confidential-hash.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Access Control Bypass in Nextcloud: A # in the Filename Defeated Confidential File Tagging \u2014 Low 2.3", "description": "Access control bypass in Nextcloud: Files Confidential tagging, meant to block sharing of sensitive files, could be bypassed by putting a # character in the filename, desyncing the tag check from the actual file. HackerOne #3682163 by harrysingh2025, Low 2.3, $100 bounty, Resolved.", "image": "https://adityasunny06.cv/img/h1-nextcloud-confidential-hash.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2027-01-02", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-nextcloud-confidential-tagging-hash-filename-access-control-bypass"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "Nextcloud's Files Confidential tagging is meant to block sharing or download of sensitive files, but putting a # character in a filename bypassed the tag check, likely because # is treated as a fragment delimiter somewhere in path handling."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "An authenticated user able to rename or share the file. No victim interaction was described."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "Files marked confidential could be shared despite the policy. Rated Low 2.3, $100 bounty, Resolved, disclosed 11 December 2026."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "In your own lab, build a file-share check keyed on filename and test special characters (#, ?, %, ../) against it. PortSwigger Academy's access-control and path-traversal labs teach the canonicalisation principle."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Nextcloud · Access Control Bypass</p>
+<h1>One hash character. <em>The confidential tag stopped applying.</em></h1>
+<div class="meta"><span class="pill">Program: Nextcloud</span><span class="pill">Class: Improper Access Control</span><span class="pill">Severity: Low 2.3</span><span class="pill">Bounty: $100</span><span class="pill">HackerOne #3682163</span></div>
+<img class="hero" src="/img/h1-nextcloud-confidential-hash.jpg" alt="A locked file tag slipping off a document marked with a glowing hash symbol" loading="eager">
+<p class="cap">Canonicalise names before authorization checks — special characters desync the checked path from the real one.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Access control bypass in Nextcloud</b>: the <b>Files Confidential tagging</b> feature, meant to block sharing of sensitive files, could be defeated by putting a <b># character in the filename</b>. Researcher <b>harrysingh2025</b> reported it as <b>HackerOne #3682163</b>, <b>Low, CVSS 2.3</b>, <b>$100 bounty</b>, disclosed <b>11 December 2026</b>, <b>Resolved</b>. The disclosure is summary-only, so this post teaches the concept from the title and vendor summary.</div>
+<h2>What the bug was</h2>
+<p>The # character has a special meaning in URLs: everything after it is a fragment, handled by the client and not part of the path the server sees. When a security check looks up a file by a name containing #, one layer can end up checking a <i>different</i> (truncated) name than the layer that actually serves or shares the file. The tag check then answers about the wrong resource — or no resource — and the confidential restriction silently does not apply. This checked-path vs actual-path desync is one of the most reusable bug patterns in web security.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Mark a file confidential</b> and confirm sharing is blocked under its normal name.</li>
+<li><b>Rename it to include a #</b> and try sharing again — the restriction no longer applied.</li>
+<li><b>That single-character difference</b> is the whole proof: the policy engine and the file layer disagreed about which file was being shared. (Related: <a href="/writeups/h1-nextcloud-rtlo-filename-spoofing">the Nextcloud filename-spoofing report</a> and <a href="/writeups/h1-nextcloud-dav-pagination-token-cross-user-cache-replay">the Nextcloud DAV token replay case</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p>Confidential tagging exists so organisations can guarantee certain files never leave. A rename trick that drops the tag check turns that guarantee into a suggestion — any user who can rename the file can share it outward. Low severity reflects the authenticated, own-file preconditions, not a lack of lesson value.</p>
+<h2>Defender fix</h2>
+<ul>
+<li><b>Canonicalise and encode filenames</b> consistently before any policy lookup, so every layer resolves the same resource.</li>
+<li>Key policy checks on the <b>file's internal ID</b>, never on a user-controlled name string.</li>
+<li>Regression-test policy features against <b>special-character names</b> (#, ?, %, unicode tricks) as a standard case.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>improper access control via parser desync</i> — the checker and the server read the same filename differently, so the check guards the wrong thing.</p>
+<p><b>The signal to look for:</b> security decisions made from filenames, paths, or URLs that users control; test each special character the surrounding protocols treat as syntax.</p>
+<p><b>Where to practice legally:</b> your own lab file-sharing app, PortSwigger Academy access-control labs, HackTheBox web challenges, and scope-covered programs only.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: original disclosed report <a href="https://hackerone.com/reports/3682163">HackerOne #3682163</a> by harrysingh2025 (Nextcloud program, Low 2.3, $100, Resolved, disclosed 11 December 2026). This post is an original summary for learning; credit for the finding belongs to the researcher.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
