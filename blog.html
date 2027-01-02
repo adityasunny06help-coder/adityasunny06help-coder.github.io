@@ -62,7 +62,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos"><img src="/img/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos.jpg" alt="Dark browser pages held open by an endless lime scroll loop while other requests queue behind a gate" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/h1-basecamp-openexr-heap-overflow-video-poster-worker"><img src="/img/h1-basecamp-openexr-heap-overflow.jpg" alt="A video frame feeding into a glowing memory block that overflows its bounds" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · Basecamp · Heap Buffer Overflow</p>
+<h3><a href="/writeups/h1-basecamp-openexr-heap-overflow-video-poster-worker">Heap Buffer Overflow in Basecamp: OpenEXR Overwrite in the Video Poster Worker — Medium, $2,000</a></h3>
+<p>Heap-based buffer overflow in Basecamp: a crafted EXR image reaching the video poster-frame worker could trigger a heap overwrite inside the OpenEXR library. HackerOne #3935469 by 0xc0ffee, Medium, $2,000 bounty, Resolved.</p>
+<a href="/writeups/h1-basecamp-openexr-heap-overflow-video-poster-worker">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nodejs-permission-model-bypass-heap-snapshot-allow-fs-write"><img src="/img/h1-nodejs-permission-heap-snapshot.jpg" alt="A sandbox wall with a glowing snapshot camera writing outside the boundary" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · Node.js · Improper Access Control</p>
+<h3><a href="/writeups/h1-nodejs-permission-model-bypass-heap-snapshot-allow-fs-write">Permission Model Bypass in Node.js: Heap Snapshots Written Outside --allow-fs-write — Low 3.3</a></h3>
+<p>Permission model bypass in Node.js: v8.setHeapSnapshotNearHeapLimit() let sandboxed code make Node write a heap snapshot outside the paths allowed by --allow-fs-write, escaping the intended filesystem boundary. HackerOne #3838598 by 0xoroot, Low 3.3, CVE-2026-123873, Resolved.</p>
+<a href="/writeups/h1-nodejs-permission-model-bypass-heap-snapshot-allow-fs-write">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-nextcloud-confidential-tagging-hash-filename-access-control-bypass"><img src="/img/h1-nextcloud-confidential-hash.jpg" alt="A locked file tag slipping off a document marked with a glowing hash symbol" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · Nextcloud · Improper Access Control</p>
+<h3><a href="/writeups/h1-nextcloud-confidential-tagging-hash-filename-access-control-bypass">Access Control Bypass in Nextcloud: A # in the Filename Defeated Confidential File Tagging — Low 2.3</a></h3>
+<p>Access control bypass in Nextcloud: Files Confidential tagging, meant to block sharing of sensitive files, could be bypassed by putting a # character in the filename, desyncing the tag check from the actual file. HackerOne #3682163 by harrysingh2025, Low 2.3, $100 bounty, Resolved.</p>
+<a href="/writeups/h1-nextcloud-confidential-tagging-hash-filename-access-control-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-revive-adserver-xml-injection-vast-video-ad"><img src="/img/h1-revive-vast-xml-injection.jpg" alt="A video play button with glowing injected markup brackets breaking out of a frame" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · Revive Adserver · XML Injection</p>
+<h3><a href="/writeups/h1-revive-adserver-xml-injection-vast-video-ad">XML Injection in Revive Adserver: VAST Video Ad Delivery Accepted Crafted Banner Markup — Medium 4.3</a></h3>
+<p>XML injection in Revive Adserver: fields from an Inline Network Video Ad banner were placed into the generated VAST XML without proper XML escaping, letting a banner author inject arbitrary XML elements into the ad response. HackerOne #4246200 by ahmet41, Medium 4.3, CVE-2026-138271, Resolved.</p>
+<a href="/writeups/h1-revive-adserver-xml-injection-vast-video-ad">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-filezilla-server-revoked-group-membership-incorrect-authorization"><img src="/img/h1-filezilla-revoked-group.jpg" alt="A revoked badge still opening a glowing server door" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · FileZilla · Incorrect Authorization</p>
+<h3><a href="/writeups/h1-filezilla-server-revoked-group-membership-incorrect-authorization">Incorrect Authorization in FileZilla Server: Revoked Unix Group Membership Still Worked in New FTP Sessions — Low</a></h3>
+<p>Incorrect authorization in FileZilla Server: after an admin removed a user from a Unix group that granted FTP access, brand-new FTP sessions still honoured the old group membership, so revocation did not actually cut access. HackerOne #4189761 by yuvrajt, Low, $250 bounty, Resolved.</p>
+<a href="/writeups/h1-filezilla-server-revoked-group-membership-incorrect-authorization">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos"><img src="/img/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos.jpg" alt="Dark browser pages held open by an endless lime scroll loop while other requests queue behind a gate" loading="lazy"></a>
 <div class="pb"><p class="pm">2027-01-02 · GHSA-2w9h-3vjq-xv58, CVSS 3.1 6.5 Medium · CWE-400 / CWE-770 resource consumption</p>
 <h3><a href="/writeups/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos">GHSA-2w9h-3vjq-xv58: Crawl4AI VirtualScrollConfig DoS Holds Every Browser Page, Medium 6.5</a></h3>
 <p>GHSA-2w9h-3vjq-xv58 Crawl4AI denial of service, CVSS 3.1 6.5 Medium: up to 0.9.6, the Docker server&#x27;s untrusted-input caps never covered VirtualScrollConfig, so an API client could set any scroll_count and wait_after_scroll and hold a browser page for scroll_count x wait_after_scroll seconds. Forty such requests held every page. Fixed in 0.9.7. Reported by adityasunny06help-coder.</p>
