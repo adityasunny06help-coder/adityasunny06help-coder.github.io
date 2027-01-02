@@ -62,7 +62,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/easyship-blackledger-ransomware-claim-20-76-gb"><img src="/img/easyship-blackledger-ransomware-claim-20-76-gb.jpg" alt="Dark shipping boxes with lime route lines and a warning tag" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos"><img src="/img/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos.jpg" alt="Dark browser pages held open by an endless lime scroll loop while other requests queue behind a gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · GHSA-2w9h-3vjq-xv58, CVSS 3.1 6.5 Medium · CWE-400 / CWE-770 resource consumption</p>
+<h3><a href="/writeups/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos">GHSA-2w9h-3vjq-xv58: Crawl4AI VirtualScrollConfig DoS Holds Every Browser Page, Medium 6.5</a></h3>
+<p>GHSA-2w9h-3vjq-xv58 Crawl4AI denial of service, CVSS 3.1 6.5 Medium: up to 0.9.6, the Docker server&#x27;s untrusted-input caps never covered VirtualScrollConfig, so an API client could set any scroll_count and wait_after_scroll and hold a browser page for scroll_count x wait_after_scroll seconds. Forty such requests held every page. Fixed in 0.9.7. Reported by adityasunny06help-coder.</p>
+<a href="/writeups/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/easyship-blackledger-ransomware-claim-20-76-gb"><img src="/img/easyship-blackledger-ransomware-claim-20-76-gb.jpg" alt="Dark shipping boxes with lime route lines and a warning tag" loading="lazy"></a>
 <div class="pb"><p class="pm">2027-01-02 · UNCONFIRMED threat-actor claim · Alleged 20.76 GB, 260,036 invoices</p>
 <h3><a href="/writeups/easyship-blackledger-ransomware-claim-20-76-gb">Easyship Ransomware Claim: Blackledger Alleges 20.76 GB and 260,036 Invoices — Unconfirmed</a></h3>
 <p>Easyship ransomware claim listed 1 January 2027: Blackledger alleges 20.76 GB including 260,036 invoice records, 175,456 consignee emails and 169,298 phone numbers, breach date claimed as 23 December 2026, deadline 5 January. Easyship has not confirmed — unverified threat-actor claim.</p>
