@@ -129,6 +129,7 @@
 <url><loc>https://adityasunny06.cv/writeups/comfyui-login-cve-2026-163495-authentication-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/compiler-explorer-kernel-exploit-hack-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/connectwise-r1soft-cve-2026-155756-predictable-prng</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/contest-gallery-cve-2026-160013-wordpress-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/contracon-238-fortigate-firewalls-socradar</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/convex-auth-ghsa-hmvv-g278-4x95-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/cpanel-cve-2026-41940-shellpanel-december-wave</loc></url>
@@ -169,6 +170,7 @@
 <url><loc>https://adityasunny06.cv/writeups/drupal-fail2install</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/dynamatic-technologies-orova-ransomware-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/easydiscuss-joomla-cve-2026-156692-unauthenticated-sql-injection</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/easyship-blackledger-ransomware-claim-20-76-gb</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/eating-recovery-center-redwire-extortion-claim-38-million-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/entra-device-code-phishing</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/erlang-otp-cve-2026-124286</loc></url>
@@ -205,6 +207,7 @@
 <url><loc>https://adityasunny06.cv/writeups/fortiweb-cve-2026-142383</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/fortra-cobalt-strike-license-revocation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/foxconn-whitearmor-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/foxit-admin-console-breach-entra-id-client-secrets</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/france-cadastre-land-registry-breach-81-million-records-claimed</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/france-national-assembly-defaced-35-million-records-claim</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/france-titres-ants-data-breach-portal-suspended</loc></url>
@@ -429,6 +432,7 @@
 <url><loc>https://adityasunny06.cv/writeups/liberty-mutual-redwire-extortion</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/librechat-cve-2026-162891-unverified-email-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/libya-government-websites-cyberattack-december-2026</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/lightsaml-ghsa-qc8x-xvmf-gxq5-saml-signature-wrapping-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linksys-mr6350-cve-2026-155989-command-injection</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linktree-cicd-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/linux-bunkerbuster-cve-2026-157642-ipv6-firewall-bypass</loc></url>
@@ -547,6 +551,7 @@
 <url><loc>https://adityasunny06.cv/writeups/papercut-smtp-cve-2026-160657-unauthenticated-rce-rules-api</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pendlock-rust-backdoor-operator-approved-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pentestcode-ai-agent-hijack-five-gaming-download-sites</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/perl-37-cves-json-pp-libnet-cpanel-json-xs-time-local</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/pexip-infinity-cve-2026-138599-cve-2026-156884-conferencing-node-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/phoenix-contact-cyberattack-data-theft-ransomware-preparation</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/php-cve-2026-151070-december-2026-security-release</loc></url>
@@ -626,6 +631,7 @@
 <url><loc>https://adityasunny06.cv/writeups/sompo-japan-scala-ientry-breach-2757-million</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sonicwall-sma1000-cve-2026-152654-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/south-korea-immigration-breach-398000-records-passport-numbers</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/sovos-whitearmor-ransomware-claim-26-5-million-records</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/spark-new-zealand-data-breach-85000-customers-boxing-day-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/springer-nature-cyberattack-nature-springerlink-offline-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sshpiper-cve-2026-160651-any-password-authentication-bypass-kubernetes-yaml</loc></url>
@@ -650,6 +656,7 @@
 <url><loc>https://adityasunny06.cv/writeups/toss-nightfall-vendor-breach-4507-employees</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/totolink-x6000r-cve-2026-155295-vpn-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/tp-link-omada-cve-2026-126502-cluster-service-rce</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/translatepress-cve-2026-156503-password-reset-account-takeover</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/trellix-hx-console-cve-2026-13403</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/trend-micro-nemesiis-cve-2026-142748-data-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/trendnet-tew-921dap-cve-2026-155981-command-injection</loc></url>
