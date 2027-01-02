@@ -21,10 +21,12 @@
 <url><loc>https://adityasunny06.cv/writeups/adoptium-temurin-signing-key-leak-altered-download</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/advancedmd-cyberattack-offline-65000-providers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/agenta-cve-2026-155908-replace-me-default-key</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/agentbox-cve-2026-163684-git-argument-injection-host-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/aidkit-rhysida-ransomware-claim-38704-applicants</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/airflow-cve-2026-101030-connection-extras-redaction</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/akira-ransomware-operation-dystopia-takedown</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/alberta-government-data-breach-sin-health-numbers</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/alby-hub-breach-hosted-instances-bitcoin-drained</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/alinext-cve-2026-148824-unauthenticated-lfi</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/all-in-one-wp-migration-cve-2026-136104</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/allstate-ai-driven-cyberattacks-outage-2026</loc></url>
@@ -395,6 +397,7 @@
 <url><loc>https://adityasunny06.cv/writeups/howard-mccray-clabo-ransomware-dark-project-claim-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hpe-central-cve-2026-137285</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hpe-ilo-cve-2026-155706-cve-2026-155716-13-flaws</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/huggingface-hub-cve-2026-163887-safetensors-pickle-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hy-korea-data-breach-24000-employees-sellers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/hyundai-card-breach</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ibm-verify-access-cve-2026-125351-template-rce-auth-bypass</loc></url>
@@ -433,6 +436,7 @@
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-capz-cve-2026-153060-azure-credential-theft</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubernetes-cve-2026-124275</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/kubio-extendthemes-feed-hijack-hidden-admins</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/kuehne-nagel-data-breach-contained-unauthorised-access</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/latitude-sh-security-incident</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/ledger-taproot-bitcoin-app-2-6-0-private-key</loc></url>
@@ -490,6 +494,7 @@
 <url><loc>https://adityasunny06.cv/writeups/mitel-micollab-cve-2026-146868-kev-eight-flaws</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mitel-micollab-misa-2026-0015</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mixpanel-second-breach</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/mlflow-cve-2026-116692-unauthenticated-rce-scorer-deserialization</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/modi-visa-nigeria-immigration-breach-eaton-zveare</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/monai-label-cve-2026-163527-unauthenticated-access</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/mongodb-ops-manager-cve-2026-155101-password-reset-twin</loc></url>
@@ -644,6 +649,7 @@
 <url><loc>https://adityasunny06.cv/writeups/sonicwall-sma1000-cve-2026-152654-auth-bypass</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/south-korea-immigration-breach-398000-records-passport-numbers</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sovos-whitearmor-ransomware-claim-26-5-million-records</loc></url>
+<url><loc>https://adityasunny06.cv/writeups/sozoro-bridge-cve-2026-163955-gallery-auth-bypass-api-key</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/spark-new-zealand-data-breach-85000-customers-boxing-day-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/springer-nature-cyberattack-nature-springerlink-offline-december-2026</loc></url>
 <url><loc>https://adityasunny06.cv/writeups/sshpiper-cve-2026-160651-any-password-authentication-bypass-kubernetes-yaml</loc></url>
