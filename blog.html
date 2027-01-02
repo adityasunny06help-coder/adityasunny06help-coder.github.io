@@ -62,7 +62,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;colo
 <div class="pagehead"><p class="kick" style="margin-top:0">The Blog</p>
 <h1>Write<em style="font-family:'Instrument Serif';font-style:italic;color:var(--acc);font-weight:400">ups</em></h1>
 <p style="max-width:640px">Every post is a verified, resolved finding — what the bug was, how I found it, what it meant, and how it was fixed. New writeups are added regularly.</p></div>
-<main class="grid"><article class="post"><a href="/writeups/h1-basecamp-openexr-heap-overflow-video-poster-worker"><img src="/img/h1-basecamp-openexr-heap-overflow.jpg" alt="A video frame feeding into a glowing memory block that overflows its bounds" loading="lazy"></a>
+<main class="grid"><article class="post"><a href="/writeups/nocobase-cve-2026-163905-authorization-bypass"><img src="/img/nocobase-cve-2026-163905-authorization-bypass.jpg" alt="Dark database tables with a lime collection tag unlocking an admin row" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · CVE-2026-163905, CVSS 9.8 / 9.3 · Affected before 2.2.59</p>
+<h3><a href="/writeups/nocobase-cve-2026-163905-authorization-bypass">CVE-2026-163905: NocoBase Authorization Bypass, CVSS 9.8 — Fixed in 2.2.59</a></h3>
+<p>CVE-2026-163905 NocoBase authorization bypass, CVSS 9.8 (3.1) / 9.3 (4.0): before 2.2.59, a signed-in user could override targetCollection to read other collections and grant themselves admin. Self sign-up is on by default. Fixed in 2.2.59; not in CISA KEV.</p>
+<a href="/writeups/nocobase-cve-2026-163905-authorization-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/ceva-logistics-blackledger-ransomware-claim-10-3-gb"><img src="/img/ceva-logistics-blackledger-ransomware-claim-10-3-gb.jpg" alt="Dark warehouse shelves and route lines with a lime warning tag" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · Listed 1 Jan 2027 · 10.3 GB claimed</p>
+<h3><a href="/writeups/ceva-logistics-blackledger-ransomware-claim-10-3-gb">CEVA Logistics Blackledger Ransomware Claim: 10.3 GB and 7.5 Million Rows Alleged — Unconfirmed</a></h3>
+<p>CEVA Logistics Blackledger ransomware claim listed 1 January 2027: the group alleges 10.3 GB stolen on 21 December 2026, including 7,563,482 CSV rows and 1,454,134 distinct emails, with a 5 January deadline. CEVA has not confirmed or denied; the claim is unverified.</p>
+<a href="/writeups/ceva-logistics-blackledger-ransomware-claim-10-3-gb">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/data-analysis-agent-cve-2026-163973-mcp-unauthenticated-rce"><img src="/img/data-analysis-agent-cve-2026-163973-mcp-unauthenticated-rce.jpg" alt="Dark agent console with a lime server plug opening a terminal" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · CVE-2026-163973, CVSS 9.8 / 9.3 · Affected before 1.7.2</p>
+<h3><a href="/writeups/data-analysis-agent-cve-2026-163973-mcp-unauthenticated-rce">CVE-2026-163973: Data-Analysis-Agent MCP Unauthenticated RCE, CVSS 9.8 — Fixed in 1.7.2</a></h3>
+<p>CVE-2026-163973 Data-Analysis-Agent unauthenticated remote code execution, CVSS 9.8 (3.1) / 9.3 (4.0): before 1.7.2, anyone could register a stdio MCP server via POST /api/mcp/servers and run shell commands as the app user. Fixed in 1.7.2 on 26 December 2026.</p>
+<a href="/writeups/data-analysis-agent-cve-2026-163973-mcp-unauthenticated-rce">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/strapi-drag-drop-cve-2027-26760-missing-authentication"><img src="/img/strapi-drag-drop-cve-2027-26760-missing-authentication.jpg" alt="Dark content blocks being dragged with a lime admin key exposed" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · CVE-2027-26760, CVSS 9.8 / 9.3 · Affected before 1.1.1</p>
+<h3><a href="/writeups/strapi-drag-drop-cve-2027-26760-missing-authentication">CVE-2027-26760: Strapi Drag-Drop Plugin Missing Authentication, CVSS 9.8 — Update to 1.1.2</a></h3>
+<p>CVE-2027-26760 drag-drop-content-types-strapi5 missing authentication, CVSS 9.8 (3.1) / 9.3 (4.0): before 1.1.1, unauthenticated admin routes allowed reading admin users and stealing a Super Admin reset token. Fixed in 1.1.1, but companion CVE-2027-26761 needs 1.1.2 — update to 1.1.2.</p>
+<a href="/writeups/strapi-drag-drop-cve-2027-26760-missing-authentication">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/pangolin-cve-2026-162435-authentication-bypass"><img src="/img/pangolin-cve-2026-162435-authentication-bypass.jpg" alt="Dark gateway path with a lime semicolon slipping around a gate" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · CVE-2026-162435, CVSS 8.2 / 9.2 · Affected before 1.29.0</p>
+<h3><a href="/writeups/pangolin-cve-2026-162435-authentication-bypass">CVE-2026-162435: Pangolin Authentication Bypass, CVSS 8.2 / 9.2 — Update to 1.29.1</a></h3>
+<p>CVE-2026-162435 Pangolin authentication bypass: vendor CVSS 8.2, CVE record 8.6 (3.1) and 9.2 (4.0). Before 1.29.0, a semicolon path trick bypassed path rules in front of semicolon-stripping backends like Tomcat. Fixed in 1.29.0; install 1.29.1. Not in CISA KEV.</p>
+<a href="/writeups/pangolin-cve-2026-162435-authentication-bypass">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/profile-builder-cve-2026-159932-wordpress-content-injection"><img src="/img/profile-builder-cve-2026-159932-wordpress-content-injection.jpg" alt="Dark profile cards with a lime injected content block slipping in" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · CVE-2026-159932, CVSS 8.2 · Affected before 4.1.1</p>
+<h3><a href="/writeups/profile-builder-cve-2026-159932-wordpress-content-injection">CVE-2026-159932: Profile Builder WordPress Content Injection, CVSS 8.2 — Update to 4.1.1</a></h3>
+<p>CVE-2026-159932 Profile Builder WordPress plugin unauthenticated content injection and Basic XSS, CVSS 8.2: affected before 4.1.1, fixed in 4.1.1 on 29 December 2026, over 40,000 installs. Exploitation status disputed; not in CISA KEV, listed in VulnCheck KEV.</p>
+<a href="/writeups/profile-builder-cve-2026-159932-wordpress-content-injection">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/apple-ios-27-d0wnp0ur-cve-2026-132519-cve-2026-113897-exploit-kit"><img src="/img/apple-ios-27-d0wnp0ur-cve-2026-132519-cve-2026-113897-exploit-kit.jpg" alt="Dark phone outline with lime rain lines breaking through a browser frame" loading="lazy"></a>
+<div class="pb"><p class="pm">2027-01-02 · CVE-2026-132519, CVSS 8.8 · iOS 27.0 – 27.2.1 targeted</p>
+<h3><a href="/writeups/apple-ios-27-d0wnp0ur-cve-2026-132519-cve-2026-113897-exploit-kit">CVE-2026-132519: Apple iOS 27 d0wnp0ur Exploit Kit, WebKit CVSS 8.8 — Update to 27.3.1</a></h3>
+<p>CVE-2026-132519 Apple iOS 27 WebKit out-of-bounds write, CVSS 8.8, chained in the d0wnp0ur exploit kit with sandbox-escape CVE-2026-113897. Targets iOS 27.0 to 27.2.1 via compromised websites. Fixed in iOS 27.3; update to 27.3.1. Not in CISA KEV, listed in VulnCheck KEV.</p>
+<a href="/writeups/apple-ios-27-d0wnp0ur-cve-2026-132519-cve-2026-113897-exploit-kit">Read the full writeup →</a></div></article>
+<article class="post"><a href="/writeups/h1-basecamp-openexr-heap-overflow-video-poster-worker"><img src="/img/h1-basecamp-openexr-heap-overflow.jpg" alt="A video frame feeding into a glowing memory block that overflows its bounds" loading="lazy"></a>
 <div class="pb"><p class="pm">2027-01-02 · Basecamp · Heap Buffer Overflow</p>
 <h3><a href="/writeups/h1-basecamp-openexr-heap-overflow-video-poster-worker">Heap Buffer Overflow in Basecamp: OpenEXR Overwrite in the Video Poster Worker — Medium, $2,000</a></h3>
 <p>Heap-based buffer overflow in Basecamp: a crafted EXR image reaching the video poster-frame worker could trigger a heap overwrite inside the OpenEXR library. HackerOne #3935469 by 0xc0ffee, Medium, $2,000 bounty, Resolved.</p>
