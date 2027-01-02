@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>Heap Buffer Overflow in Basecamp: OpenEXR Overwrite in the Video Poster Worker — Medium, $2,000 — Aditya Sunny</title>
+<meta name="description" content="Heap-based buffer overflow in Basecamp: a crafted EXR image reaching the video poster-frame worker could trigger a heap overwrite inside the OpenEXR library. HackerOne #3935469 by 0xc0ffee, Medium, $2,000 bounty, Resolved.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/h1-basecamp-openexr-heap-overflow-video-poster-worker">
+<meta property="og:type" content="article"><meta property="og:title" content="Heap Buffer Overflow in Basecamp: OpenEXR Overwrite in the Video Poster Worker — Medium, $2,000">
+<meta property="og:description" content="Heap-based buffer overflow in Basecamp: a crafted EXR image reaching the video poster-frame worker could trigger a heap overwrite inside the OpenEXR library. HackerOne #3935469 by 0xc0ffee, Medium, $2,000 bounty, Resolved.">
+<meta property="og:image" content="https://adityasunny06.cv/img/h1-basecamp-openexr-heap-overflow.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Heap Buffer Overflow in Basecamp: OpenEXR Overwrite in the Video Poster Worker \u2014 Medium, $2,000", "description": "Heap-based buffer overflow in Basecamp: a crafted EXR image reaching the video poster-frame worker could trigger a heap overwrite inside the OpenEXR library. HackerOne #3935469 by 0xc0ffee, Medium, $2,000 bounty, Resolved.", "image": "https://adityasunny06.cv/img/h1-basecamp-openexr-heap-overflow.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2027-01-02", "mainEntityOfPage": "https://adityasunny06.cv/writeups/h1-basecamp-openexr-heap-overflow-video-poster-worker"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the bug?", "acceptedAnswer": {"@type": "Answer", "text": "Basecamp's background worker that extracts poster frames from uploaded videos uses the OpenEXR image library, and a crafted EXR image reaching that flow could trigger a heap buffer overwrite inside the worker process."}}, {"@type": "Question", "name": "What access was needed?", "acceptedAnswer": {"@type": "Answer", "text": "An authenticated user able to upload video or media that reaches poster generation. No victim interaction."}}, {"@type": "Question", "name": "What was the impact?", "acceptedAnswer": {"@type": "Answer", "text": "Memory corruption in a server-side worker \u2014 at minimum a crash, with code execution in the worker context as the theoretical ceiling. Medium severity, $2,000 bounty, Resolved, disclosed 12 December 2026."}}, {"@type": "Question", "name": "How can beginners practice this legally?", "acceptedAnswer": {"@type": "Answer", "text": "Fuzz image parsers locally with malformed files under AddressSanitizer, and study how upload pipelines chain parsers. Only ever test uploads on systems whose scope covers you."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">HackerOne Disclosed · Basecamp · Heap Buffer Overflow</p>
+<h1>You uploaded a video. <em>A parser you never see took the hit.</em></h1>
+<div class="meta"><span class="pill">Program: Basecamp</span><span class="pill">Class: Heap Buffer Overflow</span><span class="pill">Severity: Medium</span><span class="pill">Bounty: $2,000</span><span class="pill">HackerOne #3935469</span></div>
+<img class="hero" src="/img/h1-basecamp-openexr-heap-overflow.jpg" alt="A video frame feeding into a glowing memory block that overflows its bounds" loading="eager">
+<p class="cap">Upload pipelines inherit the bugs of every parser they invoke — inventory them like attack surface.</p>
+<div class="tldr"><b>TL;DR —</b> <b>Heap buffer overflow in Basecamp</b>: the background worker that extracts <b>poster frames from uploaded videos</b> uses the <b>OpenEXR</b> image library, and a crafted EXR image reaching that flow could trigger a <b>heap overwrite inside the worker</b>. Researcher <b>0xc0ffee</b> reported it as <b>HackerOne #3935469</b>, <b>Medium</b> severity, <b>$2,000 bounty</b>, disclosed <b>12 December 2026</b>, <b>Resolved</b>. The disclosure is summary-only, with no hunter steps or fix detail published.</div>
+<h2>What the bug was</h2>
+<p>Modern upload features are pipelines: a video goes in, and a chain of tools — demuxers, decoders, image libraries — touches it before anything is stored. Each of those parsers is native code parsing attacker-controlled bytes, and each inherits its library's bug history. Here the weak link was OpenEXR inside the poster-frame worker: malformed image data could write past a heap buffer, corrupting worker memory. The user-facing feature looked like "upload a video"; the actual attack surface was every parser downstream of it.</p>
+<h2>How the hunter found it</h2>
+<ol>
+<li><b>Map the pipeline:</b> figure out which background workers process uploads and which libraries they load — error messages, file-type handling and timing all leak hints.</li>
+<li><b>Feed the parser, not the form:</b> craft media whose embedded or derived image data reaches the vulnerable library in a malformed state.</li>
+<li><b>Prove memory corruption</b> in the worker — the crash/overwrite is the finding, even without a full exploit chain. Exact proof is not in the public summary. (Related: <a href="/writeups/h1-basecamp-avatar-upload-libwmf-use-after-free-command-execution">the Basecamp avatar-upload parser case</a> and <a href="/writeups/h1-curl-failed-redirect-upload-use-after-free-cve-2026-125702">the curl use-after-free report</a>.)</li>
+</ol>
+<h2>Impact — the concrete consequences</h2>
+<p>A heap overwrite in a server-side worker means, at minimum, worker crashes and denial of service for media processing. The theoretical ceiling — code execution in the worker's context, with whatever credentials and network access that worker holds — is what justifies a $2,000 bounty on a Medium. Workers often run with broader internal access than the web tier, which raises the stakes of exactly this bug class.</p>
+<h2>Defender fix</h2>
+<ul>
+<li><b>Keep parser libraries patched</b> and treat their security releases as your own — you ship their bugs.</li>
+<li>Run media workers <b>sandboxed with least privilege</b>: no broad credentials, restricted network, disposable filesystem.</li>
+<li>Validate and <b>re-encode uploads</b> early, and fuzz your own pipeline with malformed media before hunters do.</li>
+</ul>
+<h2>Beginner Breakdown</h2>
+<p><b>The vuln class, in simple words:</b> <i>heap buffer overflow</i> — a program writes more data into a memory region than it reserved, overwriting neighbouring memory and corrupting the process.</p>
+<p><b>The signal to look for:</b> upload features that process files server-side with native libraries (images, video, documents, archives) — the parser chain is the surface, not the upload form.</p>
+<p><b>Where to practice legally:</b> local fuzzing of image parsers under AddressSanitizer, HackTheBox binary/pwn challenges, and scope-covered programs where upload testing is explicitly allowed.</p>
+<p style="color:var(--muted);font-size:.88rem">Sources: original disclosed report <a href="https://hackerone.com/reports/3935469">HackerOne #3935469</a> by 0xc0ffee (Basecamp program, Medium, $2,000, Resolved, disclosed 12 December 2026). This post is an original summary for learning; credit for the finding belongs to the researcher.</p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
