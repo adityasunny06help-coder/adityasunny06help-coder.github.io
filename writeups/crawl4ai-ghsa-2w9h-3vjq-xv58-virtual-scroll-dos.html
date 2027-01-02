@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C0E">
+<title>GHSA-2w9h-3vjq-xv58: Crawl4AI VirtualScrollConfig DoS Holds Every Browser Page, Medium 6.5 — Aditya Sunny</title>
+<meta name="description" content="GHSA-2w9h-3vjq-xv58 Crawl4AI denial of service, CVSS 3.1 6.5 Medium: up to 0.9.6, the Docker server&#x27;s untrusted-input caps never covered VirtualScrollConfig, so an API client could set any scroll_count and wait_after_scroll and hold a browser page for scroll_count x wait_after_scroll seconds. Forty such requests held every page. Fixed in 0.9.7. Reported by adityasunny06help-coder.">
+<link rel="canonical" href="https://adityasunny06.cv/writeups/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos">
+<meta property="og:type" content="article"><meta property="og:title" content="GHSA-2w9h-3vjq-xv58: Crawl4AI VirtualScrollConfig DoS Holds Every Browser Page, Medium 6.5">
+<meta property="og:description" content="GHSA-2w9h-3vjq-xv58 Crawl4AI denial of service, CVSS 3.1 6.5 Medium: up to 0.9.6, the Docker server&#x27;s untrusted-input caps never covered VirtualScrollConfig, so an API client could set any scroll_count and wait_after_scroll and hold a browser page for scroll_count x wait_after_scroll seconds. Forty such requests held every page. Fixed in 0.9.7. Reported by adityasunny06help-coder.">
+<meta property="og:image" content="https://adityasunny06.cv/img/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="RTqb5ChXSLkseQvgH2pC3Ld8kGVqDATebiURzQiFjfo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4DJWPVEJFZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4DJWPVEJFZ");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GHSA-2w9h-3vjq-xv58: Crawl4AI VirtualScrollConfig DoS Holds Every Browser Page, Medium 6.5", "description": "GHSA-2w9h-3vjq-xv58 Crawl4AI denial of service, CVSS 3.1 6.5 Medium: up to 0.9.6, the Docker server's untrusted-input caps never covered VirtualScrollConfig, so an API client could set any scroll_count and wait_after_scroll and hold a browser page for scroll_count x wait_after_scroll seconds. Forty such requests held every page. Fixed in 0.9.7. Reported by adityasunny06help-coder.", "image": "https://adityasunny06.cv/img/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos.jpg", "author": {"@type": "Person", "name": "Aditay Kumar"}, "datePublished": "2027-01-02", "mainEntityOfPage": "https://adityasunny06.cv/writeups/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GHSA-2w9h-3vjq-xv58?", "acceptedAnswer": {"@type": "Answer", "text": "A denial-of-service flaw (CWE-400, CWE-770) in the Crawl4AI Docker server up to 0.9.6. The untrusted-input caps added for an earlier advisory, GHSA-rhjm-7hj7-75fx, did not cover VirtualScrollConfig: an API client could send any scroll_count and wait_after_scroll, and the crawler waited scroll_count times wait_after_scroll seconds with a browser page open. The advisory was published 24 December 2026, CVSS 3.1 6.5 Medium, and fixed in 0.9.7. No CVE ID is assigned in the advisory record as of this writeup."}}, {"@type": "Question", "name": "Who found GHSA-2w9h-3vjq-xv58?", "acceptedAnswer": {"@type": "Answer", "text": "I did. The advisory credits adityasunny06help-coder as reporter, and its credit line reads: Reported by Aditay Kumar. My proof loaded a config exactly the way the Docker server loads an untrusted body and showed scroll_count=100000 and wait_after_scroll=3600 surviving the untrusted loader while the other delays were capped, then timed a crawl running past its page_timeout."}}, {"@type": "Question", "name": "Which Crawl4AI versions are affected and fixed?", "acceptedAnswer": {"@type": "Answer", "text": "The advisory lists crawl4ai up to and including 0.9.6 as affected and 0.9.7 as patched. The fix caps scroll_count at 1000 and wait_after_scroll at 60 seconds for untrusted callers, stops the scroll loop at page_timeout, and gives the multi-URL path of POST /crawl/stream the same wall-clock deadline as the rest of the server."}}, {"@type": "Question", "name": "What should Crawl4AI operators do now?", "acceptedAnswer": {"@type": "Answer", "text": "Update to 0.9.7 or later, including the Docker image. If you cannot update yet, the advisory's workaround is to reject crawler_config bodies containing virtual_scroll_config at your reverse proxy, or give API tokens only to trusted clients \u2014 the flaw needs a valid API token, so token hygiene bounds the exposure."}}]}</script>
+<style>:root{--bg:#0B0C0E;--raise:#131518;--raise2:#1A1D21;--line:#23262B;--ink:#F2F3F5;--body:#B7BBC2;--muted:#7A7F88;--acc:#D8FF3E;--crit:#FF4D5E;--high:#FF8A3D;--med:#FFC531;--low:#4CC2FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#0B0C0E}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Space Grotesk";font-weight:700;color:var(--ink);font-size:1.15rem}.logo em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+.top nav a{color:var(--body);margin-left:18px;font-size:.92rem}.top nav a:hover{color:var(--acc);text-decoration:none}
+.kick{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:44px 0 10px}
+h1{font-family:"Space Grotesk";font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.12;color:var(--ink);margin:0 0 14px}
+h1 em{font-family:"Instrument Serif";font-style:italic;color:var(--acc);font-weight:400}
+h2{font-family:"Space Grotesk";color:var(--ink);font-size:1.45rem;margin:38px 0 10px}
+h3{font-family:"Space Grotesk";color:var(--ink);font-size:1.12rem;margin:26px 0 8px}
+p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--raise2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+pre{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.6;color:var(--body)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);margin:22px 0 6px;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pill{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--body)}
+.sev-Critical{color:var(--crit);border-color:var(--crit)}.sev-High{color:var(--high);border-color:var(--high)}.sev-Medium{color:var(--med);border-color:var(--med)}.sev-Multiple{color:var(--acc);border-color:var(--acc)}
+.tldr{background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:18px 20px;margin:22px 0}
+.tldr b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}
+td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}th{color:var(--ink);background:var(--raise)}
+.cta{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px;margin:40px 0}
+.cta h3{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.9rem}
+.grid{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:var(--acc)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:1.12rem;line-height:1.35}
+.post h3 a{color:var(--ink)}.post h3 a:hover{color:var(--acc);text-decoration:none}
+.post p{font-size:.92rem;margin:0;flex:1}
+.post .pm{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.pagehead{max-width:1180px;margin:0 auto;padding:48px 20px 26px}
+.pagehead h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="/">Aditya <em>Sunny</em></a>
+<nav><a href="/">Home</a><a href="/#findings">Findings</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="mailto:sr558079@gmail.com">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="kick">My Finding · Crawl4AI · GHSA-2w9h-3vjq-xv58</p>
+<h1>GHSA-2w9h-3vjq-xv58: <em>the scroll config nobody capped</em></h1>
+<div class="meta"><span class="pill">GHSA-2w9h-3vjq-xv58, CVSS 3.1 6.5 Medium</span><span class="pill">CWE-400 / CWE-770 resource consumption</span><span class="pill">Affected: Crawl4AI up to 0.9.6 (Docker server)</span><span class="pill">Fixed in 0.9.7</span></div>
+<img class="hero" src="/img/crawl4ai-ghsa-2w9h-3vjq-xv58-virtual-scroll-dos.jpg" alt="Dark browser pages held open by an endless lime scroll loop while other requests queue behind a gate" loading="eager">
+<p class="cap">Every other delay was capped for untrusted callers. Virtual scroll was not — so one config field could hold all 40 browser pages.</p>
+<div class="tldr"><b>TL;DR —</b> <b>GHSA-2w9h-3vjq-xv58</b> is a <b>denial-of-service flaw in the Crawl4AI Docker server up to 0.9.6, CVSS 3.1 6.5 Medium</b>. The caps that limit untrusted request configs <b>never covered <code>VirtualScrollConfig</code></b>, so any API client could set an arbitrary <code>scroll_count</code> and <code>wait_after_scroll</code> and hold a browser page for <b>scroll_count × wait_after_scroll seconds</b>. <b>Forty such requests — the default page-permit count — stopped every other crawl</b> while the server stayed up and passed health checks. <b>Fixed in 0.9.7.</b> Reported by <b>adityasunny06help-coder</b>.</div>
+<h2>Why it matters</h2>
+<p>Crawl4AI's Docker server is a shared resource: a fixed pool of browser pages serves every API client, so one tenant's config values are everyone else's availability. The project already knew this — an earlier advisory, GHSA-rhjm-7hj7-75fx, added untrusted-input caps for delay fields in <code>CrawlerRunConfig</code> bodies. But a cap list is only as complete as its enumeration of config types. <code>VirtualScrollConfig</code> sat on the untrusted type allowlist with no field allowlist and no clamping branch, so the two fields that decide how long a page stays busy arrived exactly as sent. It is the same sibling-input shape as my <a href="/writeups/baarai-artex-cve-2026-162847-ssrf-proxy-field">BaaRai ARTEX proxy-field SSRF</a>: the guard existed and worked, one input simply never met it.</p>
+<h2>Technical mechanism</h2>
+<p>In <code>crawl4ai/async_configs.py</code>, <code>VirtualScrollConfig</code> is on the untrusted type allowlist, but <code>_clamp_untrusted()</code> had no branch for it. <code>AsyncPlaywrightCrawlerStrategy._handle_virtual_scroll()</code> runs the scroll loop inside one <code>page.evaluate()</code> call, sleeping <code>wait_after_scroll</code> seconds per scroll — and unlike <code>scan_full_page</code>, that call was not wrapped in <code>page_timeout</code>. On <code>POST /crawl</code> the only bound was the server's <code>limits.wall_clock_s</code> deadline, 300 seconds by default and removable by setting it to 0; the multi-URL path of <code>POST /crawl/stream</code> had no deadline at all. My proof of concept, published in the advisory, loaded a config through the same untrusted path the server uses: <code>page_timeout</code> and <code>delay_before_return_html</code> came back capped, while <code>scroll_count=100000</code> and <code>wait_after_scroll=3600</code> were kept as sent. A timed crawl then showed virtual scroll running in full past a 3-second <code>page_timeout</code>. Multiply by 40 concurrent requests and every page permit is held — new crawls queue behind pages that are technically busy scrolling, and health checks still pass because the server itself never falls over.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Advisory</td><td>GHSA-2w9h-3vjq-xv58, published 24 December 2026; no CVE ID assigned in the record yet</td></tr>
+<tr><td>Class</td><td>CWE-400 Uncontrolled Resource Consumption; CWE-770 Allocation of Resources Without Limits or Throttling</td></tr>
+<tr><td>Score</td><td>CVSS 3.1 6.5 Medium (AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H)</td></tr>
+<tr><td>Affected</td><td>Crawl4AI up to 0.9.6, Docker server API surface</td></tr>
+<tr><td>Fixed</td><td>0.9.7 — scroll_count capped at 1000, wait_after_scroll at 60s for untrusted callers; scroll loop stops at page_timeout; /crawl/stream multi-URL path gains the wall-clock deadline</td></tr>
+<tr><td>Credit</td><td>adityasunny06help-coder (reporter)</td></tr></table>
+<h2>Disclosure timeline</h2>
+<p>The advisory was published on 24 December 2026 with the 0.9.7 fix available on PyPI and in the Docker image, crediting me as reporter. A CVE ID was requested but is not assigned in the advisory record, so this is a published GHSA credit, not a CVE — I count it separately from my CVE credits. It sits in a family of Crawl4AI Docker-server hardening advisories from the same period, including GHSA-7628-8pmq-4xhq on an unbounded <code>screenshot_wait_for</code> holding browser pages the same way — the pattern is uncapped time fields in untrusted configs, and each field has to be capped individually.</p>
+<h2>Honest scoring / uncertainty</h2>
+<p>The 6.5 assumes a valid API token (PR:L) — this is an authenticated-client DoS, not an unauthenticated one, and the advisory is explicit that the library used directly is not affected the same way, because there the caller chooses their own config. Impact is availability only: no data read, no code execution, and the server process stays healthy, which is exactly what makes it awkward to detect — monitoring sees a live server while every crawl times out behind held pages. On <code>/crawl</code> the default 300-second wall clock bounded each request, so sustained denial there meant repeating requests; on <code>/crawl/stream</code>'s multi-URL path there was no deadline, so pages could be held indefinitely. No exploitation in the wild is reported in the advisory.</p>
+<h2>Defender actions</h2>
+<ul><li>Update Crawl4AI to <b>0.9.7 or later</b>, and pull the matching Docker image — the caps and the <code>/crawl/stream</code> deadline ship there.</li>
+<li>If you cannot update yet, apply the advisory workaround: at your reverse proxy, <b>reject <code>crawler_config</code> bodies containing <code>virtual_scroll_config</code></b>, or restrict API tokens to trusted clients.</li>
+<li>Keep <code>limits.wall_clock_s</code> at a finite value — setting it to 0 removed the only bound on <code>/crawl</code>.</li>
+<li>Alert on page-permit saturation and crawl queue depth, not just process health: this flaw passes health checks while serving nobody.</li></ul>
+<h2>Hunter's takeaway</h2>
+<p>When a vendor adds caps for untrusted input, diff the cap list against the allowlist. Every type the untrusted loader accepts but the clamper does not mention is a candidate — here <code>VirtualScrollConfig</code> was accepted, unclamped, and its two fields multiplied into page-holding time. The second check is where the time is spent: a loop inside <code>page.evaluate()</code> that no timeout wraps will outlive every deadline set around it. Enumerate sibling fields, then check which clock actually bounds each one.</p>
+<h2>Beginner Breakdown</h2>
+<p><b>Concept in simple words:</b> the Crawl4AI server has 40 browser 'seats'. A virtual-scroll setting tells a seat to keep scrolling a page and wait between scrolls — and nobody limited how many scrolls or how long each wait could be, so one client could book every seat for hours with 40 requests. <b>How the signal was caught:</b> by comparing the list of config types untrusted clients may send against the list the server actually caps, then proving the uncapped values survived loading and ran past the page timeout. <b>Practice legally:</b> run the Crawl4AI Docker server locally on 0.9.6, send a crawl with a large <code>scroll_count</code> and <code>wait_after_scroll</code> against your own test page, and watch the page stay busy; then upgrade to 0.9.7 and see the same values capped.</p>
+<p><b>Sources:</b> unclecode/crawl4ai advisory GHSA-2w9h-3vjq-xv58, published 24 Dec 2026, read via repository advisory API (summary, mechanism, PoC, patch and workaround as published); related advisory GHSA-7628-8pmq-4xhq from the same repository list. Advisory: <a href="https://github.com/unclecode/crawl4ai/security/advisories/GHSA-2w9h-3vjq-xv58">github.com/unclecode/crawl4ai/security/advisories/GHSA-2w9h-3vjq-xv58</a></p>
+<div class="cta"><h3>Found something similar?</h3><p>I help teams verify and fix issues like this — and I retest my own reports for free. Reach me at <a href="mailto:sr558079@gmail.com">sr558079@gmail.com</a> or read more <a href="/blog">writeups</a>.</p></div>
+</main>
+<footer><div class="wrap">© 2026 Aditay Kumar (Aditya Sunny) · Arwal, Bihar, India · <a href="/blog">All writeups</a> · <a href="/">adityasunny06.cv</a></div></footer>
+</body></html>
